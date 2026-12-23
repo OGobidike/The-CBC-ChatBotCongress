@@ -1,0 +1,1 @@
+I pick Cicero, because well firstly wordplay,  he successfully proved that a question’s pedagogical power is entirely dependent on prior answers.  dont know much about pedagogs but he was able to come out on top in my opinion.   His closing statement: "The question opens the hand; the answer fills it" remained unrefuted in the end.
