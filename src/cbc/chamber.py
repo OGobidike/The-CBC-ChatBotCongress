@@ -31,7 +31,24 @@ DEFAULT_MAX_COST = 2.00
 # When one of these models declines a request, the API can run it again on another model
 # inside the same call. Claude Haiku 5.5 has no such fallback, so it is not listed.
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
-MODELS_WITH_FALLBACK = frozenset({"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"})
+MODELS_WITH_FALLBACK = frozenset(
+    {
+        "claude-fable-5-2",
+        "claude-opus-5-6",
+        "claude-opus-5-5",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-5",
+    }
+)
+# The models each of those may fall back to, as the Claude API docs list them. A request that
+# falls back is billed for the declined attempt and for the attempt that replied.
+FALLBACK_TARGETS = {
+    "claude-fable-5-2": ("claude-fable-5-1", "claude-opus-4-8", "claude-opus-5"),
+    "claude-opus-5-6": ("claude-opus-5-5", "claude-opus-5", "claude-opus-4-8"),
+    "claude-opus-5-5": ("claude-opus-5", "claude-opus-4-8"),
+    "claude-sonnet-5-6": ("claude-sonnet-5-5", "claude-sonnet-5"),
+    "claude-sonnet-5-5": ("claude-sonnet-5",),
+}
 
 _ON_THE_TABLE = (
     "The motion before the house: {motion}\n\n"

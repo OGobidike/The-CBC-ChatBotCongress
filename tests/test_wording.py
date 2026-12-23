@@ -6,6 +6,7 @@ point was met, beaten or let go, so the code, the help text and the screen never
 
 import io
 import re
+import tokenize
 from pathlib import Path
 
 import pytest
@@ -77,3 +78,48 @@ def test_the_check_would_catch_each_word():
     for claim in ("answered", "Refuted", "dropped", "won", "taken up"):
         assert CLAIMS_TOO_MUCH.findall(f"the point was {claim} by Cicero")
     assert CLAIMS_TOO_MUCH.findall("answer the point; it won't drop; a wonder") == []
+
+
+# A comment that points at a review round, a decision section, a finding's code or a review
+# role, which a reader of this repository has no way to look up. UTF-8, SHA-256 and ISO-8601
+# are names, not codes.
+POINTS_OUTSIDE = re.compile(
+    r"\b[Rr]ound [0-9]|\b[Ss]ections? [A-Z]{1,2}\b"
+    r"|\b(?!(?:UTF|SHA|ISO)-)[A-Z][A-Z0-9]{0,4}(?:-[A-Z]{2,4})?-[0-9]+\b"
+    r"|\b[Cc]ritic\b|\b[Ss]keptic\b"
+)
+
+
+def comments(path):
+    """The comments in a Python file, as tokenize finds them, never text in a string."""
+    with open(path, encoding="utf-8") as file:
+        tokens = tokenize.generate_tokens(file.readline)
+        return [token.string for token in tokens if token.type == tokenize.COMMENT]
+
+
+@pytest.mark.parametrize(
+    "path", sorted(Path(__file__).parent.glob("*.py")), ids=lambda path: path.name
+)
+def test_no_test_comment_points_at_notes_outside_the_repository(path):
+    assert [comment for comment in comments(path) if POINTS_OUTSIDE.search(comment)] == []
+
+
+def test_the_comment_check_would_catch_each_kind():
+    for comment in (
+        "--- Round 4, repair pass",
+        "Section AD 2. The first",
+        "x (section T)",
+        "The probe (C4-1): a copy",
+        "as R6-COR-1 found",
+        "SCI-2 says",
+        "The critic's probe",
+        "the skeptic's note",
+    ):
+        assert POINTS_OUTSIDE.search(comment)
+    for comment in (
+        "The round trip of a record, in Section 2",
+        "a section of the plan",
+        "written as UTF-8, checked by SHA-256, at an ISO-8601 time",
+        "judged by claude-opus-5-6",
+    ):
+        assert POINTS_OUTSIDE.search(comment) is None

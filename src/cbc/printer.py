@@ -10,6 +10,7 @@ as there is something to print.
 """
 
 import textwrap
+import unicodedata
 from typing import Any, TextIO
 
 from cbc import chair
@@ -49,7 +50,10 @@ def _is_terminal(out: TextIO) -> bool:
 def _say(
     out: TextIO, text: str, indent: str = "", hang: str | None = None, style: str = ""
 ) -> None:
-    """Print one paragraph, wrapped, with every line after the first indented by `hang`."""
+    """Print one paragraph, wrapped, with every line after the first indented by `hang`.
+    With no stream to print to (stdout closed when Python began), nothing is printed."""
+    if out is None:
+        return
     lines = textwrap.wrap(
         text,
         WIDTH,
@@ -66,6 +70,80 @@ def _say(
 def counted(number: int, one: str, many: str | None = None) -> str:
     """A count with its noun: "1 pin", "3 pins", "2 speeches"."""
     return f"{number} {one if number == 1 else many or one + 's'}"
+
+
+# Marks a file's path inside a message, on both sides. A line may pass WIDTH only when it
+# holds a command to copy or one file's path and nothing else, so a path too long to share a
+# line is moved to a line of its own (see naming).
+PATH = "\x1f"
+
+
+def path(name: object) -> str:
+    """A file's path, marked for naming() to move to a line of its own when it must.
+
+    A control character in the name, the mark itself among them, is shown as an escape such
+    as \\x1f, so the marks always pair up and no name can break a line or hide a letter.
+    """
+    shown = "".join(
+        f"\\x{ord(letter):02x}" if unicodedata.category(letter) == "Cc" else letter
+        for letter in str(name)
+    )
+    return f"{PATH}{shown}{PATH}"
+
+
+def unprintable(name: str) -> str | None:
+    """Why a command to copy could not carry a name: it holds a control character, or bytes
+    that are not UTF-8. None when it can."""
+    if any(unicodedata.category(letter) == "Cc" for letter in name):
+        return "holds a control character"
+    try:
+        name.encode("utf-8")
+    except UnicodeEncodeError:
+        return "is not valid UTF-8"
+    return None
+
+
+def unmarked(text: str) -> str:
+    """The text with its path marks taken out, as it reads when every line fits."""
+    return text.replace(PATH, "")
+
+
+def naming(text: str, indent: str = "", hang: str | None = None, alone: str = "  ") -> str:
+    """One paragraph, wrapped at WIDTH, that may name files marked by path().
+
+    When every wrapped line fits, the paragraph is printed as it reads, marks taken out. When
+    one does not, each marked path goes on a line of its own, indented by `alone` (by
+    `indent` when it opens the paragraph), and the words around it are wrapped apart: a path
+    is never broken, and no line of words passes WIDTH. Punctuation that only joined the
+    path to the words after it is left out, so each piece still reads.
+    """
+    hang = indent if hang is None else hang
+
+    def wrapped(words: str, first: str) -> str:
+        return textwrap.fill(
+            words,
+            WIDTH,
+            initial_indent=first,
+            subsequent_indent=hang,
+            break_long_words=False,
+            break_on_hyphens=False,
+        )
+
+    whole = wrapped(unmarked(text), indent)
+    if PATH not in text or all(len(line) <= WIDTH for line in whole.split("\n")):
+        return whole
+    lines: list[str] = []
+    for number, part in enumerate(text.split(PATH)):
+        if number % 2:
+            # In a tally list item, ruling._listed passes alone="    ": four spaces, not two.
+            lines.append(((indent or alone) if not lines else alone) + part)
+            continue
+        words = part.strip()
+        if number:
+            words = words.lstrip(".,:;").strip()
+        if words:
+            lines.append(wrapped(words, hang if lines else indent))
+    return "\n".join(lines)
 
 
 class Typist:
@@ -151,14 +229,14 @@ class Typist:
 
 
 def opening(record: dict[str, Any], out: TextIO) -> None:
-    """The top of a sitting: the stand-in banner where it applies, the motion and the seats."""
+    """The top of a sitting: the stand-in banner where it applies, the motion and the speakers."""
     if record["provenance"] == "stand-in":
         _say(out, STAND_IN_BANNER)
         out.write("\n")
     _say(out, f"THE CBC  a sitting begun {record['started']}", style=_BOLD)
     _say(out, f"Motion: {record['motion']}", hang="  ")
-    seats = ", ".join(f"{seat['name']} {seat['school']}" for seat in record["seats"])
-    _say(out, f"Seats: {seats}", hang="  ")
+    speakers = ", ".join(f"{seat['name']} {seat['school']}" for seat in record["seats"])
+    _say(out, f"Speakers: {speakers}", hang="  ")
 
 
 def heading(seat: str, round_name: str, out: TextIO) -> None:

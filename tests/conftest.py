@@ -6,11 +6,15 @@ marked "live", to check how that label is handled, make it in memory or in a tem
 """
 
 import copy
+import functools
+import json
 import socket
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
+from cbc import judge
 from cbc.chair import order
 from cbc.record import new_record
 from cbc.seats import SEATS
@@ -21,12 +25,68 @@ STARTED = "2026-11-18T19:00:00Z"
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
-    """Fail any test that tries to open a network connection."""
+    """Fail any test that tries to open a network connection. The live-path tests let
+    through only connections to the stand-in API server they start on 127.0.0.1."""
 
     def refuse(*args, **kwargs):
         raise AssertionError("a test tried to reach the network")
 
     monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+SITTINGS = Path(__file__).resolve().parent.parent / "sittings"
+
+
+def committed_records():
+    """Every record committed under sittings/. This is the one place the tests list that
+    folder: a check that holds for any sitting reads them all from here, and a test about
+    particular sittings names them, so committing a new sitting never turns the suite red."""
+    return sorted(SITTINGS.rglob("*.json"))
+
+
+@functools.cache
+def real_sittings():
+    """The sittings of the real records in sittings/, by judge.sitting_of."""
+    found = set()
+    for path in committed_records():
+        try:
+            found.add(judge.sitting_of(json.loads(path.read_text(encoding="utf-8"))))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return frozenset(found)
+
+
+@pytest.fixture(autouse=True)
+def no_real_sitting_is_judged(monkeypatch):
+    """Fail any test that judges a real sitting in sittings/: one that builds a request for
+    the judge (judge.build_request) or asks for a ruling (judge.rule) on it. Those sittings are
+    judged only live. Building the transcript is not judging: the check of a ruling file
+    rebuilds its hidden-name counts from it, and must run on a committed ruling of a real
+    sitting."""
+
+    def guard(judging, at):
+        # The record is the argument named "record", or else the one at this position.
+        def guarded(*args, **kwargs):
+            record = kwargs["record"] if "record" in kwargs else args[at]
+            try:
+                sitting = judge.sitting_of(record)
+            except (KeyError, TypeError):
+                sitting = None
+            if sitting in real_sittings():
+                raise AssertionError("a test tried to judge a real sitting in sittings/")
+            return judging(*args, **kwargs)
+
+        return guarded
+
+    monkeypatch.setattr(judge, "build_request", guard(judge.build_request, 0))
+    monkeypatch.setattr(judge, "rule", guard(judge.rule, 1))
+
+
+@pytest.fixture(autouse=True)
+def no_env_file(monkeypatch):
+    """Keep a developer's real .env out of every test: a test that runs the command line with
+    no client would otherwise load it, and the key in it, into the test process."""
+    monkeypatch.setattr("cbc.cli.load_dotenv", lambda: None)
 
 
 @pytest.fixture

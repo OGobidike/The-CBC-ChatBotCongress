@@ -21,7 +21,7 @@ PAPER = ["One fine day.", "Two came along.", "Three is a crowd.", "Four."]
 def test_a_new_record_says_what_the_sitting_is_held_with(personas):
     record = blank_record(personas)
     assert record["format"] == "cbc-record/1"
-    assert record["producer"] == {"name": "cbc", "version": "0.1.0", "runner": "local"}
+    assert record["producer"] == {"name": "cbc", "version": "0.2.0", "runner": "local"}
     assert record["provenance"] == "stand-in"
     assert record["started"] == STARTED
     assert record["motion"] == MOTION

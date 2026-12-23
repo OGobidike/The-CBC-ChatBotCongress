@@ -1,6 +1,7 @@
 import io
 import json
 from datetime import UTC, datetime
+from pathlib import Path
 
 import anthropic
 import httpx2
@@ -14,17 +15,28 @@ from cbc.record import load, save, verify
 NOW = datetime(2026, 11, 18, 19, 0, 0, tzinfo=UTC)
 
 
-@pytest.fixture(autouse=True)
-def no_env_file(monkeypatch):
-    """Keep a developer's real .env out of the tests."""
-    monkeypatch.setattr("cbc.cli.load_dotenv", lambda: None)
-
-
 def run(*args, client=None):
     """Run the command line. Returns the exit code and everything printed."""
     out = io.StringIO()
     code = main(list(args), client=client, out=out, now=NOW)
     return code, out.getvalue()
+
+
+@pytest.fixture
+def here(tmp_path, monkeypatch):
+    """Run from the test's own folder, so a file is named as a user names it, by a short
+    path: a message wraps the same way wherever the temporary folder is."""
+    monkeypatch.chdir(tmp_path)
+
+
+def flat(text):
+    return " ".join(text.split())
+
+
+def fits(printed):
+    """Every line fits the terminal, except a command to copy on a line of its own."""
+    for line in printed.splitlines():
+        assert len(line) <= printer.WIDTH or ": cbc " in line, line
 
 
 def a_sitting_with_pins():
@@ -42,19 +54,36 @@ def refused(status, kind):
     )
 
 
-def test_help_lists_the_three_commands(capsys):
+def test_help_lists_the_six_commands(capsys):
     with pytest.raises(SystemExit) as stopped:
         main(["--help"])
     assert stopped.value.code == 0
     shown = capsys.readouterr().out
-    for command in ("debate", "replay", "verify"):
+    for command in ("debate", "replay", "verify", "judge", "ruling", "tally"):
         assert command in shown
     # Wherever the read-back is described, what a pin does not prove is said too.
     assert "A pin proves two things only" in " ".join(shown.split())
 
 
-def test_a_sitting_from_the_ceiling_to_the_record(tmp_path):
-    path = tmp_path / "sitting.json"
+@pytest.mark.parametrize(
+    "command", [[], ["debate"], ["replay"], ["verify"], ["judge"], ["ruling"], ["tally"]]
+)
+def test_help_fits_the_width_in_a_wide_terminal_and_keeps_names_whole(capsys, monkeypatch, command):
+    monkeypatch.setenv("COLUMNS", "200")
+    with pytest.raises(SystemExit) as stopped:
+        main([*command, "--help"])
+    assert stopped.value.code == 0
+    shown = capsys.readouterr().out
+    assert [line for line in shown.splitlines() if len(line) > printer.WIDTH] == []
+    # No flag and no model's name is broken at a hyphen across two lines.
+    assert [line for line in shown.splitlines() if line.rstrip().endswith("-")] == []
+    if command == ["judge"]:
+        assert "claude-opus-5-6" in shown
+        assert "--let-a-speaker-judge" in shown
+
+
+def test_a_sitting_from_the_ceiling_to_the_record(here):
+    path = Path("sitting.json")
     code, printed = run(
         "debate", MOTION, "--out", str(path), client=FakeClient(*a_sitting_with_pins())
     )
@@ -137,16 +166,17 @@ def test_the_file_name_is_made_of_plain_letters_and_is_never_empty():
     assert default_path("¿¡…?", NOW).name == "2026-11-18-motion.json"
 
 
-def test_a_record_already_there_is_never_overwritten(tmp_path):
-    path = tmp_path / "sitting.json"
+def test_a_record_already_there_is_never_overwritten(here):
+    path = Path("sitting.json")
     path.write_text("an earlier sitting", encoding="utf-8")
     client = FakeClient(*plain_sitting())
     code, printed = run("debate", MOTION, "--out", str(path), client=client)
     assert code == 2
-    assert printed == (
+    assert flat(printed) == (
         f"{path} already exists. Carry a stopped sitting on with --resume, "
-        "or name another file with --out.\n"
+        "or name another file with --out."
     )
+    fits(printed)
     assert path.read_text(encoding="utf-8") == "an earlier sitting"
     assert client.calls == []
 
@@ -249,10 +279,10 @@ def test_a_key_claude_does_not_accept_is_explained(tmp_path):
         {"cut_off": True},
     ],
 )
-def test_a_lost_connection_keeps_the_record_so_far_and_says_how_to_carry_on(tmp_path, failure):
+def test_a_lost_connection_keeps_the_record_so_far_and_says_how_to_carry_on(here, failure):
     script = plain_sitting()
     script[4] = reply("Half a sen", **failure)
-    path = tmp_path / "sitting.json"
+    path = Path("sitting.json")
     code, printed = run("debate", MOTION, "--out", str(path), client=FakeClient(*script))
     assert code == 1
     assert "The connection to Claude was lost before the speech was whole." in printed
@@ -264,10 +294,10 @@ def test_a_lost_connection_keeps_the_record_so_far_and_says_how_to_carry_on(tmp_
     assert verify(load(path)) == []
 
 
-def test_an_error_from_the_api_is_shown_and_the_record_so_far_kept(tmp_path):
+def test_an_error_from_the_api_is_shown_and_the_record_so_far_kept(here):
     script = plain_sitting()
     script[2] = reply(fails_before=refused(429, anthropic.RateLimitError))
-    path = tmp_path / "sitting.json"
+    path = Path("sitting.json")
     code, printed = run("debate", MOTION, "--out", str(path), client=FakeClient(*script))
     assert code == 1
     assert "Claude replied with an error: plain words from the API" in printed
@@ -338,32 +368,34 @@ def test_carrying_on_keeps_the_settings_in_the_record(tmp_path):
         ["--no-fallbacks"],
     ):
         code, printed = run("debate", "--resume", str(path), *flags, client=client)
-        assert (code, printed) == (2, RESUME_KEEPS_ITS_SETTINGS + "\n")
+        assert (code, flat(printed)) == (2, RESUME_KEEPS_ITS_SETTINGS)
+        fits(printed)
     code, printed = run(
         "debate", "--resume", str(path), "--out", str(tmp_path / "other.json"), client=client
     )
-    assert (code, printed) == (2, RESUME_KEEPS_ITS_SETTINGS + "\n")
+    assert (code, flat(printed)) == (2, RESUME_KEEPS_ITS_SETTINGS)
     assert client.calls == []
     code, _ = run("debate", "--resume", str(path), client=client)
     assert code == 0
     assert {request["model"] for request in client.calls} == {"claude-haiku-5-5"}
 
 
-def test_carrying_on_with_another_motion_is_refused(tmp_path):
+def test_carrying_on_with_another_motion_is_refused(here):
     script = plain_sitting()
-    path = tmp_path / "sitting.json"
+    path = Path("sitting.json")
     cut = [*script[:4], reply(fails_during=httpx2.ReadError("the line went dead"))]
     run("debate", MOTION, "--out", str(path), client=FakeClient(*cut))
     client = FakeClient(*script[4:])
     code, printed = run("debate", "Another motion entirely.", "--resume", str(path), client=client)
-    assert (code, printed) == (2, f"The motion in {path} is: {MOTION}\n")
+    assert (code, flat(printed)) == (2, f"The motion in {path} is: {MOTION}")
+    fits(printed)
     code, _ = run("debate", MOTION, "--resume", str(path), client=client)
     assert code == 0
 
 
-def test_a_record_that_does_not_hold_is_not_carried_on(tmp_path, fixed_record):
+def test_a_record_that_does_not_hold_is_not_carried_on(here, fixed_record):
     fixed_record["speeches"][1]["segments"][0]["pins"][0]["words"] = "What is school for?"
-    path = tmp_path / "forged.json"
+    path = Path("forged.json")
     save(fixed_record, path)
     client = FakeClient(*plain_sitting())
     code, printed = run("debate", "--resume", str(path), client=client)
@@ -394,12 +426,18 @@ def test_the_cost_limit_stops_the_sitting_and_says_how_to_carry_on(tmp_path):
     assert code == 0
     assert "reached $0.0060 (--max-cost)" in " ".join(printed.split())
     assert "The sitting stopped before Cicero's rebuttal" in printed
+    # What was spent ($0.00768), plus six speeches at their most ($0.32 each), to the cent.
     assert printed.rstrip().endswith(
-        f"Carry on with a higher limit: cbc debate --resume {path} --max-cost D"
+        f"Carry on with a higher limit: cbc debate --resume {path} --max-cost 1.93"
     )
     assert len(load(path)["speeches"]) == 3
     code, _ = run(
-        "debate", "--resume", str(path), "--max-cost", "1", client=FakeClient(*plain_sitting()[3:])
+        "debate",
+        "--resume",
+        str(path),
+        "--max-cost",
+        "1.93",
+        client=FakeClient(*plain_sitting()[3:]),
     )
     assert code == 0
     assert len(load(path)["speeches"]) == 9
@@ -414,8 +452,8 @@ def test_a_limit_of_nothing_holds_no_sitting_and_writes_no_file(tmp_path):
     assert client.calls == [] and not path.exists()
 
 
-def test_a_path_with_a_space_is_quoted_in_the_line_to_copy(tmp_path):
-    path = tmp_path / "my sitting.json"
+def test_a_path_with_a_space_is_quoted_in_the_line_to_copy(here):
+    path = Path("my sitting.json")
     _, printed = run("debate", MOTION, "--out", str(path), client=FakeClient(*plain_sitting()))
     assert printed.rstrip().endswith(f"Replay it with: cbc replay '{path}'")
 
@@ -452,38 +490,47 @@ def test_verify_says_a_record_holds_and_counts_its_pins(tmp_path, fixed_record):
     code, printed = run("verify", str(path))
     assert code == 0
     # Five exact pins and one relocated one are checked. The two unresolved ones are not.
+    # Both lines are wrapped to fit the terminal.
     assert printed == (
-        "the record holds: 6 pins checked (5 exact, 1 relocated), 2 unresolved, in 4 speeches\n"
-        f"{printer.STAND_IN_BANNER}\n"
+        "the record holds: 6 pins checked (5 exact, 1 relocated), 2 unresolved, in 4\n"
+        "speeches\n"
+        "STAND-IN RECORD. Its speeches are a script written to test the chamber. No\n"
+        "sitting produced them.\n"
     )
+    assert " ".join(printed.split()).endswith(printer.STAND_IN_BANNER)
+    assert all(len(line) <= printer.WIDTH for line in printed.splitlines())
 
 
 def test_verify_says_nothing_of_a_stand_in_about_a_live_record(tmp_path, fixed_record):
     path = tmp_path / "record.json"
     save(fixed_record | {"provenance": "live"}, path)
     code, printed = run("verify", str(path))
-    assert (code, printed.count("\n")) == (0, 1)
-    assert printed.startswith("the record holds: 6 pins checked")
-
-
-def test_verify_lists_every_fault_and_fails(tmp_path, fixed_record):
-    fixed_record["speeches"][1]["segments"][0]["pins"][0]["words"] = "What is school for?"
-    fixed_record["speeches"][2]["segments"][0]["pins"][0]["paper"] = 4
-    path = tmp_path / "forged.json"
-    save(fixed_record, path)
-    code, printed = run("verify", str(path))
-    assert code == 1
-    assert printed == (
-        f"The record in {path} does not hold:\n"
-        "  speech 2 (Cicero, opening), pin 1: it is stored as exact, "
-        "but against the record it is unresolved\n"
-        "  speech 3 (Omnibus, opening), pin 1: it points at paper 4, which is not an earlier one\n"
+    assert (code, " ".join(printed.split())) == (
+        0,
+        "the record holds: 6 pins checked (5 exact, 1 relocated), 2 unresolved, in 4 speeches",
     )
 
 
-def test_a_record_that_does_not_hold_is_not_replayed(tmp_path, fixed_record):
+def test_verify_lists_every_fault_and_fails(here, fixed_record):
     fixed_record["speeches"][1]["segments"][0]["pins"][0]["words"] = "What is school for?"
-    path = tmp_path / "forged.json"
+    fixed_record["speeches"][2]["segments"][0]["pins"][0]["paper"] = 4
+    path = Path("forged.json")
+    save(fixed_record, path)
+    code, printed = run("verify", str(path))
+    assert code == 1
+    # Each fault is a line of the list, wrapped at the terminal's width with a hanging indent.
+    assert printed == (
+        f"The record in {path} does not hold:\n"
+        "  speech 2 (Cicero, opening), pin 1: it is stored as exact, but against the\n"
+        "    record it is unresolved\n"
+        "  speech 3 (Omnibus, opening), pin 1: it points at paper 4, which is not an\n"
+        "    earlier one\n"
+    )
+
+
+def test_a_record_that_does_not_hold_is_not_replayed(here, fixed_record):
+    fixed_record["speeches"][1]["segments"][0]["pins"][0]["words"] = "What is school for?"
+    path = Path("forged.json")
     save(fixed_record, path)
     code, printed = run("replay", str(path))
     assert code == 1
@@ -492,13 +539,13 @@ def test_a_record_that_does_not_hold_is_not_replayed(tmp_path, fixed_record):
 
 
 @pytest.mark.parametrize("command", ["verify", "replay"])
-def test_a_file_that_cannot_be_read_gets_a_plain_message(tmp_path, command):
-    missing = tmp_path / "nowhere.json"
+def test_a_file_that_cannot_be_read_gets_a_plain_message(here, tmp_path, command):
+    missing = Path("nowhere.json")
     code, printed = run(command, str(missing))
     assert code == 1
     assert printed.startswith(f"Could not read a record from {missing}:")
 
-    not_json = tmp_path / "notes.json"
+    not_json = Path("notes.json")
     not_json.write_text("these are not the papers", encoding="utf-8")
     code, printed = run(command, str(not_json))
     assert code == 1

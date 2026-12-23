@@ -206,7 +206,9 @@ def test_a_live_record_has_no_banner(fixed_record):
 def test_the_top_of_a_sitting_names_the_motion_and_the_seats(fixed_record):
     printed = shown(fixed_record)
     assert "Motion: This house would ban homework.\n" in printed
-    assert "Seats: Broad the questioner, Cicero the advocate, Omnibus the storyteller\n" in printed
+    assert (
+        "Speakers: Broad the questioner, Cicero the advocate, Omnibus the storyteller\n" in printed
+    )
 
 
 def test_each_speech_is_printed_under_its_speakers_name(fixed_record):
