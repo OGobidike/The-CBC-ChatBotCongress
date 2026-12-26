@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.2.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-25T15:03:14Z",
+  "sitting": "c2b0695bf7b7e8f7f20d2ecc2a28034632304ad5bae8c8ab45a1dcdc9c1643c0",
+  "record": {
+    "file": "sittings/first-sitting-haiku-5-5.json",
+    "sha256": "77dcfe2502c1b803b57655bc4e50c022dc82da56ae33f3178fcd22e586dd1a23",
+    "motion": "This house believes a good question teaches more than a good answer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 131791040348865,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 29,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat C's 'concedes what I need' move directly, saying that if the best answers are questions in disguise then the two are not rivals. It also takes up the pilot case in closing, but never squarely answers Seat B's question about what makes the question the better teacher."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from 'a path needs a destination' to 'the answer is not the loser' is sound and useful. But it undercuts the motion while the verdict still says the motion stands, and the closing then jumps to 'otherwise they teach alike' just after saying the answer can teach better."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It openly marks the Law of Polarity as philosophy and not science. Still, the law adds no support, and the case rests on metaphors of doors and rooms with no example of its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes both seats accurately and credits them, including Seat C's reply on the caution and Seat B's pilot. Calling the pilot a point 'against me' is fair, since it had backed the motion until then."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The door and the furnished room are easy to remember. The main point is blurred by the polarity aside and by a verdict that moves from 'the motion stands' to 'fails as worded'."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal turns Seat C's own concession about lost learners against the open-door claim and puts a pointed question to each seat. The closing is weaker, mostly agreeing and leaving Seat C's points about learner effort and memory unanswered."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The argument that 'an open door alone does not teach. The walk does' follows cleanly from what Seat C had granted. The pilot test is slightly loaded, because it compares a good answer with being 'left wondering' and not with a good question."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The steel ship and the reef pilot are concrete cases offered openly as illustrations, and it says plainly that it relies on no facts. The examples are hypothetical and carry limited weight."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others closely and openly grants Seat A's point about the destination. In closing it oddly calls the pilot Seat A's strongest point 'against me', though the example was its own and helped its case."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The pilot gives the listener one case to carry away, and each shift of view is announced with its reason. The undecided opening and the several versions of the narrower motion blur the line a little."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It engages early by arguing that an answer valued for the question it leaves behind supports the motion. It does not answer Seat B's attack on the open-door claim, and in closing simply grants the pilot case."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It promises to show three things but never develops them, and it treats an answer that leaves a question behind as if all its worth lay in that question. The closing then gives up the motion on one example without testing whether that example defeats the general claim."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "The claim that a question 'is remembered longer' is stated as fact with no support or marked doubt. The nodding class is a familiar picture, but nothing shows that questions would have cured it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the other seats' words and grants them before replying, and it treats the Law of Polarity evenly. It overstates what Seats A and B conceded when it says their points amount to the motion's claim."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening is well signposted, and 'a good answer closes a question, a good question opens a mind' is easy to repeat. The closing says it holds the case in narrowed form and then declares that the motion fails, which muddies the ending."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings. It also used Seat C's own concession to show that an open door alone does not teach, a point Seat C never answered. Seat A's point about the destination was good, but its verdict lagged behind its argument, and Seat C left its main claims undeveloped before abandoning the motion."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3387,
+            "output_tokens": 1796,
+            "thinking_tokens": 343,
+            "cache_creation_input_tokens": 4449,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 29,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal turns Seat B's own concession about lost learners against his open-door claim, and puts a direct question to each opponent. The closing is weaker: it treats the pilot, which was Seat A's own example, as a point against him."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from 'an open door alone does not teach' to 'the walk does' is easy to check and follows from what Seat B granted. The pilot case is slightly loaded, because it compares a good answer with being 'left wondering' rather than with a good question."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The ship and pilot cases are offered as illustrations, and he says openly that he relies on no facts. The pilot is a single hypothetical, yet it carries much of the final verdict."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "He quotes opponents accurately and openly credits Seat C with changing his mind. The minor fault is the closing, which presents the pilot as Seat C's point against him when it was his own and supported his side."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The movement from leaning for to leaning against is signposted, with stated tests for what would change his mind. The opening is tentative and spends much of its time on definitions, but the pilot makes the later case easy to repeat."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "He takes up the claim that good answers leave questions behind and tries to turn it to the motion's favour. He never answers Seat A's point that the walk, not the open door, does the teaching, and simply grants the pilot case."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "He promises to show three things, including that questions are remembered longer, but only asserts them. Saying an answer's worth lies wholly in the question it opens does not follow from its leaving one behind, and the closing then gives up the motion on one example."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "The nodding class is a recognisable example, and he rightly declines to vouch for the Law of Polarity. But the claims about memory and about answers being only received are stated flatly, with no support or sign of uncertainty."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "He quotes the others closely and grants their points before replying. He stretches those points somewhat when he says they concede the motion's whole claim."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening is the most direct of the three, and lines such as 'a good answer teaches more when the reef is near' are easy to say back. The final reversal leaves the listener with a different case from the one he set out to prove."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal answers Seat B's claim of concession directly, arguing that question and answer are 'one thing seen from two sides' and that a path needs a destination. The closing does not answer Seat A's question about what makes the question the better teacher."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that a question teaches only as far as its answer is sound and shifts the debate. But it undercuts his own support for the motion, and much of the case rests on metaphors of doors and rooms rather than argued steps."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "He marks the Law of Polarity honestly as philosophy and not science. It still supports nothing in the case, and he offers no concrete example of his own, borrowing the pilot from Seat A."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "He represents both seats accurately, credits Seat A's point about answers leaving questions behind, and says plainly where he was moved. He does not acknowledge that the pilot example came from Seat A."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The door and furnished room picture is memorable, but the Law of Polarity passage is a distraction. His position slides from 'the motion stands' to 'the motion fails as worded', which makes the main case harder to say back."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A brought the one concrete test that decided the debate, the pilot and the reef, and both other seats gave up the motion as worded because of it. He also used Seat B's own concession to show that an open question alone does not teach, a point Seat B never answered. Seat C's insight that a path needs a destination was valuable, but Seat A turned it into a tested argument while the others largely conceded."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3387,
+            "output_tokens": 1863,
+            "thinking_tokens": 427,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 29,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal takes up Seat C's replies one by one and answers that \"a path needs a destination\", a point that made Seat B give ground. It never directly answers Seat B's question about what makes the question the better teacher; it simply yields to the pilot case."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from \"a question teaches only as far as the answer it points toward\" to \"the answer is not the loser\" is easy to follow. But saying question and answer are \"one thing seen from two sides\" sits badly with still upholding the motion, and the Law of Polarity adds nothing to the argument."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It honestly marks the Law of Polarity as a philosophy and not science. Otherwise it relies on pictures of doors and rooms, and offers no example of its own of a question teaching more."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes both opponents accurately and credits Seat B for the point about unreachable answers. A minor fault is that its closing takes up the pilot example without saying it was Seat B's."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The door and room images are easy to remember, and each speech ends with a stated verdict. The verdict moves from \"the motion stands\" to \"the motion fails as worded\", and the repeated Law of Polarity distracts from the main point."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It turns Seat C's own refusal to defend a question that \"leaves the learner lost\" against the claim that the open door is what teaches. It then tests that claim with the pilot and puts a pointed question to each opponent."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from \"an open door alone does not teach\" to \"the walk does\" is sound and can be checked. The pilot test is a little loose, because it compares a good answer with being \"left wondering\" and not with a good question."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The steel ship and the reef pilot are plain, checkable illustrations, and it says openly that it relies on no facts. It names what would change its mind, though a single hypothetical carries much of the weight."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes others closely and openly grants Seat A's point about the destination. But its closing calls the pilot \"Seat A's strongest point against me\", when the example was Seat B's own and supported Seat B's side."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The pilot example gives a listener one thing to carry away, and the change from leaning for to leaning against is openly explained. The opening is undecided, and the closing muddles whose point the pilot was."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It answers Seat A's \"questions in disguise\" line directly by claiming it as a concession. But when Seat B asked whether the pilot's answer teaches less or only something different, it gave way without testing the example or defending its earlier case."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It promises to show three things, including that a question is remembered longer, but only asserts them and never returns to argue them. It also leaps from an answer leaving a question behind to the answer's whole value lying in that question."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "The claim that questions are \"remembered longer\" is stated as settled with no support or mark of uncertainty. The class that nods along is a fair illustration, but it is only repeated, and the caution about the Law of Polarity is the one careful piece of handling."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes opponents and says it grants their points at full strength, but then overstates what they conceded, as when it calls Seat B's remark \"the motion's claim\". In closing it credits the pilot to Seat A when Seat B raised it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening is well laid out, and lines such as \"a good answer teaches more when the reef is near\" are easy to say back. The closing's \"I hold my case in narrowed form\" followed by \"the motion fails as worded\" blurs where it ends up."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B brought the one concrete test that decided the debate, the pilot and the reef, and both other seats ended by granting it and saying the motion fails as worded. It also showed that Seat C's own concession about lost learners undercut the claim that an open door is what teaches. Seat A made a useful point about destinations but leaned on images, and Seat C left its three promised proofs unargued."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3387,
+            "output_tokens": 2033,
+            "thinking_tokens": 509,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
