@@ -2,16 +2,18 @@
 
 The token counts come from the API and are exact. The dollar figure is an estimate: prices
 change, and a discount is not modelled. A speech that fell back to a model with no price
-listed here gets no dollar figure. Only the top-level counts of a reply are read: when a
-request falls back, the API also lists each attempt apart, and that list is not read.
-Claude Haiku 5.5 costs more for prompts over 100,000 tokens, which is not modelled either.
+listed here gets no dollar figure. A speech's cost is read from the top-level counts of its
+reply: when a request falls back, the API also lists each attempt apart, and the chamber does
+not read that list. The judge does (see request_cost). Claude Haiku 5.5 costs more for
+prompts over 100,000 tokens, which is not modelled either.
 """
 
+import math
 from dataclasses import dataclass
 from typing import Any
 
 # Read from https://platform.claude.com/docs/en/about-claude/pricing on this date.
-PRICES_AS_OF = "2026-11-16"
+PRICES_AS_OF = "2026-12-22"
 
 
 @dataclass(frozen=True)
@@ -26,9 +28,17 @@ class Price:
 
 PRICES = {
     "claude-fable-5-2": Price(input=8.00, output=40.00, cache_write=10.00, cache_read=0.20),
+    "claude-opus-5-6": Price(input=4.00, output=20.00, cache_write=5.00, cache_read=0.20),
     "claude-opus-5-5": Price(input=4.00, output=20.00, cache_write=5.00, cache_read=0.20),
+    "claude-sonnet-5-6": Price(input=2.00, output=10.00, cache_write=2.50, cache_read=0.10),
     "claude-sonnet-5-5": Price(input=2.00, output=10.00, cache_write=2.50, cache_read=0.10),
     "claude-haiku-5-5": Price(input=0.10, output=0.50, cache_write=0.125, cache_read=0.01),
+    # Models a request may fall back to (see chamber.FALLBACK_TARGETS). A cache write costs
+    # 1.25 times the input price, and a read a tenth of it unless the docs give another.
+    "claude-fable-5-1": Price(input=10.00, output=50.00, cache_write=12.50, cache_read=0.25),
+    "claude-opus-5": Price(input=5.00, output=25.00, cache_write=6.25, cache_read=0.50),
+    "claude-opus-4-8": Price(input=5.00, output=25.00, cache_write=6.25, cache_read=0.50),
+    "claude-sonnet-5": Price(input=2.00, output=10.00, cache_write=2.50, cache_read=0.20),
 }
 
 
@@ -39,6 +49,12 @@ def _count(usage: dict[str, int], name: str) -> int:
 def dollars(amount: float) -> str:
     """A sum of money for the terminal: in cents where that is exact, else to four places."""
     return f"${amount:.2f}" if round(amount, 2) == amount else f"${amount:.4f}"
+
+
+def limit_to_finish(spent: float, to_come: float) -> float:
+    """A --max-cost that lets the rest run: what was spent, plus the most the rest can cost as
+    estimated, rounded up to the cent."""
+    return math.ceil(round((spent + to_come) * 100, 6)) / 100
 
 
 def estimate_cost(model: str, usage: dict[str, int]) -> float | None:
@@ -52,6 +68,24 @@ def estimate_cost(model: str, usage: dict[str, int]) -> float | None:
         + _count(usage, "cache_creation_input_tokens") * price.cache_write
         + _count(usage, "cache_read_input_tokens") * price.cache_read
     ) / 1_000_000
+
+
+def request_cost(entry: dict[str, Any], requested: str) -> tuple[float, bool]:
+    """The estimated cost of one request the judge sent, and whether any part was unpriced.
+
+    When the reply lists its attempts apart (usage.iterations, which a fallback fills), each
+    attempt is priced at the model that ran it and the top-level counts are not added again:
+    they repeat the last attempt. An attempt that names no model ran on the one asked for.
+    """
+    attempts = entry.get("iterations") or [entry]
+    spent, unpriced = 0.0, False
+    for attempt in attempts:
+        price = estimate_cost(attempt.get("model") or requested, attempt["usage"])
+        if price is None:
+            unpriced = True
+        else:
+            spent += price
+    return spent, unpriced
 
 
 def sitting_cost(speeches: list[dict[str, Any]]) -> tuple[float, int]:

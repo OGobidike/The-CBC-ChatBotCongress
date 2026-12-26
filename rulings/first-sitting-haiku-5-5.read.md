@@ -1,0 +1,3 @@
+I agree with Broad winning, Broad was the only speaker to bring a concrete test/rebuttal (pilot and the reef), which forced a defense and concession of the other speakers. Also did a good job turning Ciceros arguments.  Broads concrete examples decided the debate, but i dont agree that he was fully fair and clear in the closing statement made. In the debate, Broad oddly called the pilot example the opponent's strongest point "against me," when the example was actually Broad's own and supported Broad's side, which creates unnecessary confusion.
+
+I agree with the judge's scores here: 4, 4 and 3 out of 5 for fairness, and 4 each time for clarity.

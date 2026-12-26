@@ -73,6 +73,58 @@ explores the rooms.
 
 A test checks this passage against the record, so the README cannot drift from what was said.
 
+## 🔍 The first two sittings, judged
+
+Another model, Claude Opus 5.6, which spoke in neither sitting, then judged both. It wasn't told who was speaking: a seat letter stood in for each speaker's name, though a speaker's manner can still give them away.
+
+It scored each speaker from 1 to 5 on five lines: clash (answering what was really said), reasoning, evidence, fairness and clarity. Then it named a winner and called the margin narrow, clear or decisive.
+
+It did this three times for each sitting, in separate requests: under one set of letters, then with a new letter for every speaker, then under the first set again. The program calls a set of letters a key. The steps are under "Judging a sitting", further down.
+
+| | Haiku sitting | Fable sitting |
+|---|---|---|
+| Winner in all three rulings (margin) | **Broad** (clear) | **Broad** (narrow) |
+| Broad's totals out of 25, one for each ruling | 20, 20, 20 | 22, 22, 22 |
+| Cicero's totals | 15, 16, 14 | 21, 21, 22 |
+| Omnibus's totals | 17, 17, 17 | 20, 19, 20 |
+| My own pick, committed before the judging | Broad | Cicero |
+| Estimated cost of the three rulings | about **18 cents** | about **15 cents** |
+
+The totals compare the speakers within one sitting, not the two models. The judge names a winner on the whole case, not by adding up. In its third ruling on the Fable sitting, Broad and Cicero tied at 22, and it still named Broad.
+
+**Did the letters matter? Not that I can see.** Each time the judge gave 30 scores, 15 for each sitting. Under new letters, 2 of the 30 differed from the first time, by one point each. Under the first letters again, 4 of the 30 did, by one point each. So a change of letters moved the scores no more than simply asking again. Two of those 4 cancel out in Broad's total for the Haiku sitting, so the table doesn't show them.
+
+**What this does not show.** A judge that agrees with itself is consistent, not necessarily right, and two sittings on one motion are an example, not a finding. The judge and I agreed on one sitting of the two. After reading its reasons I changed my mind about the other, but a mind changed by the judge's reasons is no check on the judge, so the pick I count is the one I made first.
+
+Here is why the judge named Broad the first time it ruled on the Fable sitting, as the program prints it:
+
+<!-- ruling: rulings/first-sitting-fable-5-2.claude-opus-5-6.json -->
+
+```
+The judge's deciding reason for Broad, under the first key (A = Omnibus, B =
+Cicero, C = Broad):
+  Seat C set the sense of "teaches" that Seat A adopted and Seat B never
+  contested, then broke Seat B's central claim with the doctor example, which
+  Seat B conceded. It also offered a clear test for changing its mind, which
+  Seat B admitted it could not meet. Seat B's closing was honest and well put
+  but reached only mutual dependence, while Seat A leaned more on images and
+  asserted laws.
+```
+
+The ruling files, my picks and my notes on the judge's reasons are in [`rulings/`](rulings). With no API key you can read every reason the judge gave on the Fable sitting:
+
+```bash
+uv run cbc ruling rulings/first-sitting-fable-5-2.claude-opus-5-6.json --reasons
+```
+
+and count what the rulings show, over every judged sitting:
+
+```bash
+uv run cbc tally rulings/*.json
+```
+
+Tests check the table, the counts and the passage against the files in `rulings/`.
+
 ## ✨ What it does today
 
 | | |
@@ -84,7 +136,8 @@ A test checks this passage against the record, so the README cannot drift from w
 | **Replays with no key** | `cbc replay` prints a recorded sitting from its file, through the same code that prints a live one. |
 | **Checks itself** | `cbc verify` checks every pin against the record with plain code. No model is asked. |
 | **Closes with the flow** | A sheet of how much of each speech another speaker read back, the sentences both other speakers read back, and a count of those left standing. |
-| **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the four models whose prices it lists; it can pass the limit by one speech). |
+| **Judges a finished sitting** | Another Claude model scores the speakers blind, three times, and the program compares the three rulings. |
+| **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the models whose prices it lists; it can pass the limit by one speech). |
 
 ### What a pin proves, and what it doesn't
 
@@ -94,9 +147,9 @@ It does not prove the reply is a good one, or that the speaker described the poi
 
 `cbc verify` checks that a record agrees with itself. It is not a signature: someone who rewrites a sentence and every pin on it together can make a changed record that still passes.
 
-## 🎭 The three seats
+## 🎭 The three speakers
 
-| Seat | School | How they argue |
+| Speaker | School | How they argue |
 |---|---|---|
 | **Broad** | The questioner | Finds the assumption under a claim and tests it with a question and an everyday case. He always has a retort for Cicero. His firm rule: never answer a claim nobody made. |
 | **Cicero** | The advocate | Builds the whole case in order, with a lawyer's wit, and loves to play devil's advocate. His firm rule: state the other side's best point before answering it. |
@@ -117,13 +170,13 @@ uv sync
 cp .env.example .env
 ```
 
-Paste your key into `.env`, then:
+Paste your key into `.env`. The commands the program prints for you to copy begin with `cbc`: put `uv run` in front of each, or activate `.venv` first. Then:
 
 ```bash
 uv run cbc debate "This house believes a good question teaches more than a good answer."
 ```
 
-**Each sitting costs real money**, charged to your key. Before the first speech the command prints the most each speech can cost to write (what the model reads is extra), and it stops before a speech once the estimate has reached `--max-cost` (2 dollars unless you change it). By default every seat is played by Claude Fable 5.2, the most capable Claude model on general release. To hold a sitting for a fraction of the price:
+**Each sitting costs real money**, charged to your key. Before the first speech the command prints the most each speech can cost to write (what the model reads is extra), and it stops before a speech once the estimate has reached `--max-cost` (2 dollars unless you change it). By default every speaker is played by Claude Fable 5.2, the most capable Claude model on general release. To hold a sitting for a fraction of the price:
 
 ```bash
 uv run cbc debate "This house believes a good question teaches more than a good answer." --model claude-haiku-5-5
@@ -143,17 +196,65 @@ Add `--standing` to a replay to list every sentence of the openings and rebuttal
 
 `uv run cbc debate --help` lists the other settings.
 
+## ⚖️ Judging a sitting
+
+A judge reads a finished sitting with each speaker's name, as written, replaced by a seat letter, scores each seat against a written rubric, and names a winner. It does this three times: under a first key, under a second key that gives every speaker a new letter, and under the first key again as a control. The rubric (`src/cbc/rubric.md`), the docket (`docket/motions.md`) and the plan for reading the rulings (`docs/judging-plan.md`) are frozen by checksum before anything is judged, and a test checks all three. The judge's own fixed instructions (the words before the transcript, the system block that holds the rubric, with its cache mark, the form of the answer and the settings that shape it, and the transcript's own fixed words: the words before the motion, each speech's heading and the break after it, the words for a speech not given, the divider between the parts, the end of the transcript, and the seat a hidden name becomes) are frozen with the rubric, by one more checksum, and every ruling file keeps it. They may change only until the first live judging begins: the commit that holds them is made before any `cbc judge` on a live record. After that, a change needs a new card that pins them again and says so in the plan. The first live judging has now been made, so that rule applies from here on.
+
+Both sittings in this repository are already judged, so `cbc judge` refuses to judge them again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
+
+The steps, in order. First read the sitting yourself, with no key:
+
+```bash
+uv run cbc replay sittings/<the file>.json
+```
+
+Write down which speaker you think made the better case, in your own words, in `rulings/<record name>.pick.md`, and commit it before you run `cbc judge`: the judge prints its own winner at the end, and your pick must not lean on it. The record name is the record's file name without `.json`: for `sittings/first-sitting-haiku-5-5.json`, the pick goes in `rulings/first-sitting-haiku-5-5.pick.md`. If your copy has no `rulings/` folder, make it first with `mkdir -p rulings`. Then judge the sitting. Judging costs real money, charged to your key:
+
+```bash
+uv run cbc judge sittings/<the file>.json
+```
+
+Before the first request it prints the most the three rulings can cost. That ceiling is an estimate of the most, and it can be above the limit, `--max-cost` ($2.00 unless you change it), so judging may stop part way. The limit is checked against what has been spent so far: on a judge model whose price the program lists, judging stops before any request, a retry included, once the estimated cost so far has reached the limit, so it can pass the limit by one request. Every request that came back whole is kept in the ruling file once a ruling has been saved, even one of a ruling that was cut off part way and not kept, and a run that carries the file on counts it against the limit. A request cut off on the way, and the requests of a first ruling that was never saved, are kept in no file, and the screen says so: then the cost the file gives, and the cost a later run counts against the limit, can be less than was spent. A request is cut off on the way when the connection is lost, when an error comes in the middle of its reply, or when you stop the run by hand (Ctrl-C) while it is out. `--max-cost 0` prints the ceiling and sends nothing. The judge refuses a sitting that is not finished, and a judge model that spoke in the sitting. It saves the ruling file after each ruling, in `rulings/<record name>.<model>.json` unless you name another with `--out` (for a live record, another `.json` file directly in `rulings/`, its name not beginning with a dot), and at the end it prints each key, the scores by speaker, the winner under each key, whether the named speaker survived the swap and held under the same key, and the cost.
+
+If judging stops part way, the rulings already saved are kept, and it carries on from the file:
+
+```bash
+uv run cbc judge --resume <the ruling file>.json
+```
+
+To read the ruling file again, with every reason the judge gave, you need no key:
+
+```bash
+uv run cbc ruling <the ruling file>.json --reasons
+```
+
+Add `--record` to `cbc ruling` or to `cbc judge --resume` to name the sitting's record if it has moved.
+
+After you have read every reason, write down where you disagree with the judge, and why, in `rulings/<record name>.read.md`, beside your pick, and commit it.
+
+Keep and commit every ruling file made on a live record in `rulings/`, finished or not, wanted or not, together with the sitting's record in `sittings/`: a test fails a committed ruling file whose record is not in the repository. Never delete or replace one. If a ruling file cannot be saved, the ruling is written to a rescue file in the folder you ran the command from, named after the ruling file with `.rescued` (or `.rescued-2` and on) before `.json`, under a name taken neither there nor in `rulings/`. The screen says to carry it on if it is unfinished (unless another judging by the same judge was begun first, when it says not to), and to move it into `rulings/` under its own name, beside its original, with `mv -n <the rescue> rulings/`, which replaces nothing. Move every rescue in, finished or not: the tally settles the copies of one judging by what they hold. Before any request, `cbc judge` looks in `rulings/` and in the folder you run it from for a ruling file on the same sitting by the same judge (the same model at the same effort, under the same rubric and instructions), and refuses to judge the sitting again: the tally counts only the first judging, so a new one would be paid for and never counted. It looks once, before the first request, so judge a sitting in one run at a time: a run begun while another is still waiting for its first ruling is not refused, though its first save never replaces the other's file, and its ruling goes to a rescue file. If the judging it finds is unfinished and was made from the same record, it names the command that carries it on instead. Another model may still judge the sitting, and so may another effort, with `--out` naming a new `.json` file in `rulings/`. `cbc judge --resume` also refuses to carry on a copy of a judging while another copy holds more rulings, and names that copy. It refuses as well to carry on a judging begun after another judging of the sitting by the same judge kept there, which the tally would never count, and names the earlier one. Once several sittings are judged, count what their rulings show, as the plan reports it, over all of them:
+
+```bash
+uv run cbc tally rulings/*.json
+```
+
+The tally counts one judge: Claude Opus 5.6 at high effort, unless you name another model with `--judge` or another effort with `--effort`. A file judged by a model that spoke in the sitting is never counted. Of the files on one sitting, known by its motion and start time, that pass the judge, effort and rubric checks, only the one judged first can count, even when the record was saved again with other bytes. `rulings/*.json` finds only the files directly in `rulings/`, so save ruling files there, not in a folder under it. Only sittings on a motion in `docket/motions.md` are counted. Every file it does not count is listed apart, with the reason. The tally counts only the files it is given, so "only the one judged first" holds over the files kept: that is why every one is kept. Copies of that first judging are settled by what they hold; a later judging never counts, whether its copies agree or differ.
+
+`uv run cbc judge --help` lists the other settings, among them `--model`, `--max-tokens` and `--fallbacks`.
+
 ## ✅ Tested
 
-- ✅ **329 tests**, run by CI on every push to main and every pull request
-- ✅ **No test needs a key, touches the network or costs anything.** A fixture fails any test that tries to connect.
+- ✅ **997 tests**, run by CI on every push to main and every pull request
+- ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
 - ✅ **A sitting that is stopped and resumed** ends with the same record as one that ran straight through (tested with scripted replies).
+- ✅ **The judge is tested on the real SDK against a stand-in judge server**, and every figure the tally tests expect is worked out by hand. No test judges the records in `sittings/`, and a test checks every ruling file committed in `rulings/`.
+- ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
 - ✅ `ruff check` and `ruff format --check` pass
-- ✅ **The passage in this README is checked against its record**, and both records in `sittings/` are verified by the tests.
+- ✅ **The passages and the table of rulings in this README are checked against their files**, and both records in `sittings/` are verified by the tests.
 
-Every speech written for the tests is a script, and its record is marked as a stand-in, except in a few tests that check the live label itself, in a temporary folder. A test refuses any record in `sittings/` that is not marked as a real sitting, so a test record cannot be committed there by mistake.
+Every speech written for the tests is a script, and its record is marked as a stand-in, except in a few tests that check the live label itself or run the live path, in a temporary folder. A test refuses any record in `sittings/` that is not marked as a real sitting, so a test record cannot be committed there by mistake.
 
 Run them yourself:
 
@@ -166,7 +267,7 @@ uv run pytest
 | File | What it holds |
 |---|---|
 | [`src/cbc/personas/`](src/cbc/personas) | The three characters, as prose |
-| [`src/cbc/seats.py`](src/cbc/seats.py) | The seats, and the chamber's standing rules that follow each character |
+| [`src/cbc/seats.py`](src/cbc/seats.py) | The speakers, and the chamber's standing rules that follow each character |
 | [`src/cbc/chair.py`](src/cbc/chair.py) | The Chair: who speaks when and what each speaker is asked. Plain code, no model |
 | [`src/cbc/chamber.py`](src/cbc/chamber.py) | One sitting: what is sent to Claude, and how citations become pins |
 | [`src/cbc/record.py`](src/cbc/record.py) | The record, and the check that needs no key |
@@ -174,7 +275,12 @@ uv run pytest
 | [`src/cbc/flow.py`](src/cbc/flow.py) | The closing sheet, counted from the pins |
 | [`src/cbc/printer.py`](src/cbc/printer.py) | What the terminal shows. A live sitting and a replay print through the same code |
 | [`src/cbc/pricing.py`](src/cbc/pricing.py) | The cost lines |
-| [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay` and `verify` |
+| [`src/cbc/judge.py`](src/cbc/judge.py) | The blind judge: the keys, the hidden names, and what is sent to Claude |
+| [`src/cbc/ruling.py`](src/cbc/ruling.py) | The ruling file, its checks, how a ruling is printed, and the tally with its counting rules |
+| [`src/cbc/rubric.md`](src/cbc/rubric.md) | What the judge is told to score, frozen by checksum |
+| [`docket/motions.md`](docket/motions.md) | The motions waiting to be argued, frozen by checksum |
+| [`docs/judging-plan.md`](docs/judging-plan.md) | How the rulings are read, written before any sitting was judged |
+| [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
 | [`tests/`](tests) | The tests and the stand-ins for Claude |
 
 A few choices worth knowing about:
@@ -188,15 +294,16 @@ A few choices worth knowing about:
 
 ## ⚠️ What it does not do yet
 
-- **Nobody rules on who won.** The flow sheet counts pointing. It is not a verdict.
+- **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
 - **Nothing checks the facts.** The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one, and checking the facts themselves comes later.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
 - **A record is not signed.** `cbc verify` shows that a record agrees with itself, not who made it.
+- **A ruling file is not signed**, so the tally trusts the files it is given. Keeping them all in git is what makes a missing one visible.
+- **The judge may still tell who is speaking.** A name is hidden only as written (and in capitals), not in lower case or as a nickname, and each speaker argues in its own manner. The judging plan (`docs/judging-plan.md`) says what the swap does and does not test.
 
 ## 🗺️ What comes next
 
-- **A blind judge.** The names are hidden, the judge scores against a written rubric, then judges again with the seats swapped.
 - **A clerk** who checks each source a speaker cites.
 - **A Book of Precedent.** Each ruling is kept, and later sittings must follow it or overturn it.
 - **A hosted chamber** that writes this same record format.

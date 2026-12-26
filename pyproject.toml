@@ -1,6 +1,6 @@
 [project]
 name = "cbc"
-version = "0.1.0"
+version = "0.2.0"
 description = "The CBC, a Chatbot Congress: three characters debate a motion on Claude, and every sitting leaves a record."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -32,6 +32,9 @@ packages = ["src/cbc"]
 
 [tool.ruff]
 line-length = 100
+# rulings/ holds my own notes beside the ruling files. They are not code, and ruff format
+# would check a Python block written in one.
+extend-exclude = ["rulings"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I"]

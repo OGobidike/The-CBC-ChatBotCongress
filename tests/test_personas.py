@@ -1,3 +1,4 @@
+import hashlib
 import re
 import zipfile
 from pathlib import Path
@@ -5,6 +6,7 @@ from pathlib import Path
 import pytest
 from hatchling.builders.wheel import WheelBuilder
 
+from cbc import judge
 from cbc.seats import SCHOOLS, SEATS, charter, load_personas
 
 REPO = Path(__file__).parent.parent
@@ -69,4 +71,8 @@ def test_the_character_files_ship_inside_the_wheel(tmp_path):
             assert shipped in names
             assert built.read(shipped).decode("utf-8") == load_personas()[seat]
         assert "cbc/chamber.py" in names
+        # The judge reads its rubric from inside the package, so an installed judge needs it.
+        assert "cbc/rubric.md" in names
+        shipped = hashlib.sha256(built.read("cbc/rubric.md")).hexdigest()
+        assert shipped == judge.FROZEN["src/cbc/rubric.md"]
     assert not [name for name in names if name.startswith("tests/")]

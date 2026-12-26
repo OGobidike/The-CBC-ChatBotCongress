@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.2.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-25T15:08:14Z",
+  "sitting": "7cb1531156fa08ee32f0362dccab6c072ef6538834a78a8eaece39652c25e9cb",
+  "record": {
+    "file": "sittings/first-sitting-fable-5-2.json",
+    "sha256": "c300c02f7725ac5cc4aba0c107482765a4b1120173339d58ed814e29bfafbf38",
+    "motion": "This house believes a good question teaches more than a good answer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-fable-5-2"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 214407991752485,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat B's Euclid point directly by saying the reader supplies the question, and answered the parentage point with \"which teaches more, not which was born first\". Its closing mostly borrows Seat C's line about work being asking and adds little new."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between origin and teaching is sound, and the Meno point about dislodging error is a real argument. But the \"Law of Polarity\" and \"Law of Cause and Effect\" are asserted rather than argued, and tracing the chain to a question at the root revives the birth-order test it had just called irrelevant."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It flagged the Meno as \"Plato's dialogue, not a court record\" and marked its later recollection as still to be checked. The claim that every proof answers something somebody first wondered is stated flatly, without support."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quoted Seat B accurately, conceded that Socrates leads the boy, and in closing named Seat B's strongest standing point before replying."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The flint and strike image makes the main point easy to repeat. The many images and personal laws (ray, stick, chain, rooms, flint) scatter the case a little."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat C's request for a plain case with Euclid and turned the Meno against Seat A by noting the leading questions. It never answered Seat A's reply that the questions exposed the boy's confident error, which a told answer would not have done."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that the sums example set a good question against a poor answer was sharp and won a concession. But after granting that parentage is not credit, its closing shows only that question and answer need each other, which does not establish that the answer teaches more."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Meno account was marked \"from memory, and to be checked\", and Euclid is a checkable example. That students learned to prove merely by following his proofs was stated more firmly than it was supported."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It repeatedly put the opposing point \"at full strength\" in the other seat's own words. It also openly admitted that it could not produce the student Seat C asked for."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "Each speech announces its points and ends on a line that carries the case, such as \"The question opens the hand; the answer fills it.\" A listener could repeat the position after one hearing."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It picked out the claim Seat B's case leaned on most, that the good answer bred the question, and tested it with the doctor and her patient. Seat B conceded the point in closing."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It defined \"teaches\" at the start, drew a limited conclusion and named what would change its mind. The minor gap is that it treats the learner's work as simply being asking, posed as a rhetorical question rather than shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relied on plain illustrations offered openly as tests, and made no inflated factual claims. It brought no real case of its own, and leaned on nobody having produced a counterexample."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It admitted \"my comparison was unfair\" about the told child, and in closing stated Seat B's parentage point accurately as the strongest against it before answering."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The case can be said back as \"answers supply and breed, and the question does the teaching\". The opening is slightly slowed by posing questions to the house before taking its stand, and the position shifts narrower as it goes."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C set the sense of \"teaches\" that Seat A adopted and Seat B never contested, then broke Seat B's central claim with the doctor example, which Seat B conceded. It also offered a clear test for changing its mind, which Seat B admitted it could not meet. Seat B's closing was honest and well put but reached only mutual dependence, while Seat A leaned more on images and asserted laws."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 2973,
+            "output_tokens": 1988,
+            "thinking_tokens": 580,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat B's request for a plain case with Euclid and turned Seat C's Meno and flint images back on their author. It never answered Seat B's question of what the learner's work is, if not asking."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that 'count the rows' compares a good question with a poor answer is sharp. But after conceding that parentage is not credit, the closing shows only that question and answer need each other, not that the answer teaches more."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Meno is marked 'from memory, and to be checked', and its details are specific enough to check. The claim that Euclid's readers learned to prove what he never wrote is stated flatly, with no hint of how much other teaching they had."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It puts rivals' best points 'at full strength' in nearly their own words. In closing it openly admits it cannot produce the student Seat B asked for."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "Each speech signposts its points and ends on a line that sums up the case, such as 'The question opens the hand; the answer fills it.' A listener could easily repeat it."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It went straight at the claim Seat A leaned on most, that the good answer bred the question, and tested it with the doctor and her patient. Seat A then conceded the point outright."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It separates two senses of 'teach', limits its claim and names what would change its mind, so the steps can be checked. The move from 'the learner must work' to 'that work is asking' is posed as a question rather than shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on plain illustrations offered as tests, not as proof, and claims no more than they can bear. It brings no real case of its own and leans on nobody having met its challenge."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It admits its told child 'got a poor answer' and that the comparison was unfair. In closing it names Seat A's strongest point and grants the parentage before replying."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line 'answers supply and breed, and the question does the teaching' is easy to say back. The opening is slower, because it puts questions to the house and hedges before the stance settles."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Euclid well by saying the reader supplies the question, and it separates 'which teaches more' from 'which was born first'. Its closing borrows Seat B's question to meet Seat A's main point and adds little beyond an image."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The points about the reader's 'why' and the boy's error are sound. But the 'Law of Polarity' and 'Law of Cause and Effect' are asserted rather than argued, and tracing proofs back to a question uses the same origins argument it had just called beside the point."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Meno is offered as 'Plato's dialogue, not a court record', and the later recollection is marked as still to be checked. The personal 'laws' are given as authority with no support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A accurately and concedes the leading questions in the Meno. The remark that it will 'treasure' Seat A's concession makes slightly more of that concession than Seat A gave."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The flint and strike give a memorable main point. The ray, the stick, the rooms and the two laws crowd around it, so the case sometimes moves by picture rather than by one clear line."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B found the claim Seat A's case rested on, that the answer earns credit for the question it bred, and tested it with the doctor example so plainly that Seat A conceded it. It also set a clear test for its own view, which Seat A admitted it could not meet. Seat A was as fair and a little clearer but ended by showing only that each needs the other, while Seat C relied more on images and asserted laws."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 2973,
+            "output_tokens": 1849,
+            "thinking_tokens": 479,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat B's Euclid example head on by saying the reader supplies the question, and answers the 'bred the question' claim with 'which teaches more, not which was born first'. The closing leans mostly on Seat C's line about work being asking and adds little new."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between parentage and teaching is sound, and the point about the boy's error in the Meno is a real argument. But the 'Law of Polarity' and 'Law of Cause and Effect' are asserted rather than argued, and tracing the chain back to a first question sits badly with its own claim that origin does not matter."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Meno is flagged as Plato's dialogue, 'not a court record', and later recollections are marked 'still to be checked'. The claim that every proof answers something somebody first wondered is stated flatly, without support."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes Seat B accurately, concedes that Socrates leads the boy, and grants both the reasoned 'twelve' and the dependence of questions on answers before replying."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The flint and strike image makes the case easy to repeat. The run of other images and named laws (ray, stick, root, rooms) scatters the line a little."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It takes up the strongest opposing points each time: it answers Seat C's request for a plain case with Euclid, turns the Meno against Seat A, and turns the flint image around in closing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The objection that Seat C compared a good question with a poor answer is sharp and wins a concession. But the closing grants that 'parentage is not credit', which gives up its main rebuttal, and what remains shows only that questions need answers, not that answers teach more."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Meno details are marked 'from memory, and to be checked', and the closing admits it cannot produce the student Seat C asked for. The claim that Euclid's readers learned to prove from his pages is offered without considering what teachers or exercises added."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It states Seat C's and Seat A's best points in their own words and at full strength, and openly concedes what it cannot answer."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "Each speech signposts its points and ends on a line that sums up the case, such as 'The question opens the hand; the answer fills it.' A listener could easily say the position back."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It picks out 'the good answer bred the question' as the claim Seat B's case leans on most and tests it directly with the doctor and her patient. It also presses Seat B's concession that the learner must work."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It separates two senses of 'teach', limits its claim, and uses the doctor case to show that origin does not settle credit. The step from the learner's work to 'asking' is posed as a question more than proved, and showing that asking is necessary does not fully show it teaches more."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Its examples are plainly hypothetical and it names what would change its mind. It treats the lack of a counterexample from the other seats as stronger support than a short debate can give."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It admits that its comparison of the two children was unfair, quotes Seat B exactly, and grants the parentage point before answering it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "'Honour the parent, but pay the workman' states the case memorably. The opening splits its attention between questions to the house and its own stance, and the position narrows as the debate goes on."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C set the sense of 'teach' that the debate turned on, then broke Seat B's central argument with the doctor example, which Seat B conceded in closing along with the challenge to name a student who never asked why. Seat B was the clearest speaker and equally fair, but its final ground showed only that questions need answers, not that answers teach more. Seat A argued on the same side with good images, but relied on asserted 'laws' and borrowed Seat C's key point at the close."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 2973,
+            "output_tokens": 1836,
+            "thinking_tokens": 402,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

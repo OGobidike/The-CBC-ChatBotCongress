@@ -3,6 +3,10 @@
 
 # The draft of a record, left behind only if a save was cut off.
 *.json.tmp
+# The draft of a ruling file, or the file that checks its folder can be written, left behind
+# only if cbc judge was killed part of the way through.
+.cbc-*.tmp
+.cbc-*.probe
 
 # Python
 .venv/

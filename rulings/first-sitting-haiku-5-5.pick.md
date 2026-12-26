@@ -1,0 +1,1 @@
+I pick Broad, because He controlled the narrative and gave good counter arguments that forced universal consession, also he was able to succesfully narrow down cicero  making it seem like he knew more or was more correct on the topic
