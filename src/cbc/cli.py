@@ -1,4 +1,8 @@
-"""The command line: hold a sitting, replay or check a record, and judge it blind."""
+"""The command line: hold a sitting, replay or check a record, and judge it blind.
+
+The clerk's commands are in desk.py. It uses this module's helpers, so it is imported where
+it is needed and not at the top.
+"""
 
 import argparse
 import contextlib
@@ -71,6 +75,7 @@ COMMAND_LABELS = (
     "Carry it on with:",
     "Print it with:",
     "Print it again with:",
+    "Print them again with:",
     "Finish it first with:",
     "Replay it with:",
     "Move it with:",
@@ -358,6 +363,10 @@ def build_parser() -> argparse.ArgumentParser:
         default="docket/motions.md",
         help="the frozen docket the motions are checked against (default: %(default)s)",
     )
+
+    from cbc import desk
+
+    desk.add_commands(commands, _Help)
     return parser
 
 
@@ -433,6 +442,10 @@ def _run(
         return _judge(args, client, out, now)
     if args.command == "tally":
         return _tally(args.paths, args.docket, args.judge, args.effort, out)
+    if args.command in ("clerk", "findings", "exam"):
+        from cbc import desk
+
+        return desk.run(args, client, out, now)
     return _debate(args, client, out, now)
 
 
@@ -469,10 +482,10 @@ def _debate(args: argparse.Namespace, client: Any, out: TextIO, now: datetime | 
             raise
         print(f"\n{NO_KEY}", file=out)
         return 2
-    except anthropic.AuthenticationError:
-        print(f"\nClaude did not accept the API key.\n{NO_KEY}", file=out)
+    except anthropic.AuthenticationError as error:
+        print(_refused_key(error, NO_KEY), file=out)
         return 2
-    except (anthropic.APIConnectionError, httpx2.TransportError, ReplyLost):
+    except (anthropic.APIConnectionError, httpx2.RequestError, ReplyLost):
         print("\nThe connection to Claude was lost before the speech was whole.", file=out)
         return _cut_off(record, path, out)
     except anthropic.APIStatusError as error:
@@ -786,11 +799,11 @@ def _judge(args: argparse.Namespace, client: Any, out: TextIO, now: datetime | N
         print(f"\n{JUDGE_NO_KEY}", file=out)
         stop.say(saved, in_flight)
         return 2
-    except anthropic.AuthenticationError:
-        print(f"\nClaude did not accept the API key.\n{JUDGE_NO_KEY}", file=out)
+    except anthropic.AuthenticationError as error:
+        print(_refused_key(error, JUDGE_NO_KEY), file=out)
         stop.say(saved, in_flight)
         return 2
-    except (anthropic.APIConnectionError, httpx2.TransportError, judge.ReplyLost):
+    except (anthropic.APIConnectionError, httpx2.RequestError, judge.ReplyLost):
         print("\nThe connection to Claude was lost before the ruling was whole.", file=out)
         # A request that never reached Claude (no connection was made) was never sent.
         stop.say(saved, in_flight, cut_off=flight.sent or flight.lost > 0)
@@ -897,6 +910,13 @@ def _api_message(error: anthropic.APIStatusError) -> str:
     if isinstance(inner, dict) and isinstance(inner.get("message"), str):
         return inner["message"]
     return error.message
+
+
+def _refused_key(error: anthropic.APIStatusError, no_key: str) -> str:
+    """What the screen says when Claude refuses the key. Claude's own reason is printed too,
+    because a key can be refused for more than one."""
+    reason = _fill(f"Claude's own reason: {_api_message(error)}")
+    return f"\nClaude did not accept the API key.\n{reason}\n{no_key}"
 
 
 def _print_command(path: Path) -> str:
@@ -1683,19 +1703,7 @@ def _ruling_out(out: str | None, record_path: str, wanted: dict[str, Any]) -> Pa
     `record_path` is the record given, named in a command that carries an existing file on
     when it is that file's record, and `wanted` is the new ruling file. Raises ValueError.
     """
-    if out is not None and out.endswith(("/", os.sep)):
-        raise ValueError(f"--out names a file, not a folder: {printer.path(out)}")
-    path = Path(out) if out else ruling_path(record_path, wanted["judge"]["model"])
-    try:
-        longest = os.pathconf(path.parent if path.parent.is_dir() else ".", "PC_NAME_MAX")
-    except (AttributeError, OSError, ValueError):  # not known here: save() will tell
-        longest = None
-    if longest is not None and len(os.fsencode(path.name)) > longest:
-        raise ValueError(
-            "The ruling file's name is too long for this folder. Name a shorter file with --out."
-        )
-    if path.is_dir():
-        raise ValueError(f"--out names a file, not a folder: {printer.path(path)}")
+    path = _new_file(out, ruling_path(record_path, wanted["judge"]["model"]), "ruling")
     found = [
         pair
         for pair in ruling_files_here(*([path] if path.exists() else []))
@@ -1705,15 +1713,40 @@ def _ruling_out(out: str | None, record_path: str, wanted: dict[str, Any]) -> Pa
         raise ValueError(_already_judged(found, record_path, wanted))
     if path.exists():
         raise ValueError(_existing(path, record_path, wanted))
+    _probe(path, "ruling")
+    return path
+
+
+def _new_file(out: str | None, default: Path, what: str) -> Path:
+    """The file that --out names, or the default. Raises ValueError if it names a folder, or if
+    the name is too long for its folder. `what` is what the file holds, for the message."""
+    if out is not None and out.endswith(("/", os.sep)):
+        raise ValueError(f"--out names a file, not a folder: {printer.path(out)}")
+    path = Path(out) if out else default
+    try:
+        longest = os.pathconf(path.parent if path.parent.is_dir() else ".", "PC_NAME_MAX")
+    except (AttributeError, OSError, ValueError):  # not known here: save() will tell
+        longest = None
+    if longest is not None and len(os.fsencode(path.name)) > longest:
+        raise ValueError(
+            f"The {what} file's name is too long for this folder. Name a shorter file with --out."
+        )
+    if path.is_dir():
+        raise ValueError(f"--out names a file, not a folder: {printer.path(path)}")
+    return path
+
+
+def _probe(path: Path, what: str) -> None:
+    """Write a probe file in a file's folder, so that nothing is paid for that could not then
+    be saved. Raises ValueError with plain words."""
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".cbc-", suffix=".probe"):
             pass
     except OSError as error:
         raise ValueError(
-            f"The ruling cannot be written to {printer.path(path)}: {error.strerror or error}."
+            f"The {what} cannot be written to {printer.path(path)}: {error.strerror or error}."
         ) from error
-    return path
 
 
 def _existing(path: Path, record_path: str, wanted: dict[str, Any]) -> str:

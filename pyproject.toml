@@ -1,6 +1,6 @@
 [project]
 name = "cbc"
-version = "0.2.0"
+version = "0.3.0"
 description = "The CBC, a Chatbot Congress: three characters debate a motion on Claude, and every sitting leaves a record."
 readme = "README.md"
 requires-python = ">=3.12"

@@ -242,15 +242,48 @@ The tally counts one judge: Claude Opus 5.6 at high effort, unless you name anot
 
 `uv run cbc judge --help` lists the other settings, among them `--model`, `--max-tokens` and `--fallbacks`.
 
+## 🔎 Looking up the facts
+
+A speaker can state a wrong date with a straight face. The clerk reads a finished sitting, lists the claims of fact in it, looks each one up on the web, and files it as **supported**, **contradicted** or **unsettled**.
+
+Every finding is pinned at both ends. One end is the speaker's own sentence, taken from the record. The other is a passage on a page the clerk opened. The API hands over the page's text and says where in it the passage stands, so plain code checks that the words are there, letter for letter. **A verdict with no such passage under it is filed as unsettled, whatever the model said.**
+
+This costs real money, charged to your key:
+
+```bash
+uv run cbc clerk sittings/<the file>.json
+```
+
+The findings are saved in `findings/`, after the list and after every claim. The clerk stops before a claim once the estimated cost has reached `--max-cost` ($1.00 unless you change it), and the screen then gives the command that carries it on with a higher limit. To print the findings and check them again, you need no key:
+
+```bash
+uv run cbc findings <the findings file>.json --reports
+```
+
+The text of each page is somebody else's work, so it stays on your machine, in a `pages` folder beside the findings file, which git leaves alone. The findings file keeps the page's address, its fingerprint (SHA-256) and the passages cited. While a page's copy is still there, `cbc findings` looks for each passage on it again.
+
+**The clerk sits an exam first.** [`exam/clerk-exam.json`](exam/clerk-exam.json) is a debate written for the purpose, with twelve claims planted in it: five true, five false and two that no source could settle. One of the false ones is a famous first line credited to the wrong novel. The clerk is never sent the key, and plain code marks it:
+
+```bash
+uv run cbc clerk exam/clerk-exam.json
+```
+
+```bash
+uv run cbc exam findings/clerk-exam.claude-haiku-5-5.json
+```
+
+The pass mark, which model sits first, and what follows if it fails are in [`docs/clerk-plan.md`](docs/clerk-plan.md). I wrote them down, with the exam and its key, before the clerk first sat it, and a test checks them by checksum. The clerk never changes a record, and the judge never sees what it found.
+
 ## ✅ Tested
 
-- ✅ **997 tests**, run by CI on every push to main and every pull request
+- ✅ **1,240 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
 - ✅ **A sitting that is stopped and resumed** ends with the same record as one that ran straight through (tested with scripted replies).
 - ✅ **The judge is tested on the real SDK against a stand-in judge server**, and every figure the tally tests expect is worked out by hand. No test judges the records in `sittings/`, and a test checks every ruling file committed in `rulings/`.
 - ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
+- ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
 - ✅ `ruff check` and `ruff format --check` pass
 - ✅ **The passages and the table of rulings in this README are checked against their files**, and both records in `sittings/` are verified by the tests.
 
@@ -280,7 +313,13 @@ uv run pytest
 | [`src/cbc/rubric.md`](src/cbc/rubric.md) | What the judge is told to score, frozen by checksum |
 | [`docket/motions.md`](docket/motions.md) | The motions waiting to be argued, frozen by checksum |
 | [`docs/judging-plan.md`](docs/judging-plan.md) | How the rulings are read, written before any sitting was judged |
+| [`src/cbc/clerk.py`](src/cbc/clerk.py) | The clerk: listing the claims, looking each one up, and settling the verdict |
+| [`src/cbc/findings.py`](src/cbc/findings.py) | The findings file, its checks and how it is printed |
+| [`src/cbc/exam.py`](src/cbc/exam.py) | The marking of the clerk's exam, and the checksums that freeze it |
+| [`exam/`](exam) | The trial sitting, the exam sitting and its answer key |
+| [`docs/clerk-plan.md`](docs/clerk-plan.md) | How the clerk is checked, written before it sat its exam |
 | [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
+| [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
 | [`tests/`](tests) | The tests and the stand-ins for Claude |
 
 A few choices worth knowing about:
@@ -295,16 +334,18 @@ A few choices worth knowing about:
 ## ⚠️ What it does not do yet
 
 - **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
-- **Nothing checks the facts.** The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one, and checking the facts themselves comes later.
+- **The clerk has looked nothing up yet.** It has run only against stand-ins, and it has not sat its exam. The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
+- **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
 - **A record is not signed.** `cbc verify` shows that a record agrees with itself, not who made it.
 - **A ruling file is not signed**, so the tally trusts the files it is given. Keeping them all in git is what makes a missing one visible.
+- **A findings file is not signed either.** `cbc findings` shows that it agrees with itself, with its record and with the pages kept beside it, not who made it or that no claim was taken out.
 - **The judge may still tell who is speaking.** A name is hidden only as written (and in capitals), not in lower case or as a nickname, and each speaker argues in its own manner. The judging plan (`docs/judging-plan.md`) says what the swap does and does not test.
 
 ## 🗺️ What comes next
 
-- **A clerk** who checks each source a speaker cites.
+- **The clerk's exam**, sat for real, and then its first real sitting.
 - **A Book of Precedent.** Each ruling is kept, and later sittings must follow it or overturn it.
 - **A hosted chamber** that writes this same record format.
 - **A gallery** where anyone can watch recorded sittings.

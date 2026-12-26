@@ -1,0 +1,301 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.2.0",
+    "runner": "local"
+  },
+  "provenance": "stand-in",
+  "started": "2026-12-25T12:00:00Z",
+  "motion": "This house would rather reread an old book than open a new one.",
+  "motion_sentences": [
+    "This house would rather reread an old book than open a new one."
+  ],
+  "settings": {
+    "model": "stand-in",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "What do we hope to find when we open a book we have already finished? If it is news, then the old book must lose, for it has none left to give. But some books were never about news. Plato's Republic opens with Socrates telling how he went down to the Piraeus. I have read that line many times, and each time it is I who have moved. So I ask what a new book can offer that a second reading cannot.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "What do we hope to find when we open a book we have already finished?",
+        "If it is news, then the old book must lose, for it has none left to give.",
+        "But some books were never about news.",
+        "Plato's Republic opens with Socrates telling how he went down to the Piraeus.",
+        "I have read that line many times, and each time it is I who have moved.",
+        "So I ask what a new book can offer that a second reading cannot."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad asks a fair question, and I will give him a plain reply. A new book offers us a mind we have not met. The first part of Don Quixote was published in 1615. Somebody had to open it then, when it was new and nobody could vouch for it. If that house had voted as Broad would have us vote, the old books we love would have had no first readers. I urge you to vote against the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad asks a fair question, and I will give him a plain reply.",
+        "A new book offers us a mind we have not met.",
+        "The first part of Don Quixote was published in 1615.",
+        "Somebody had to open it then, when it was new and nobody could vouch for it.",
+        "If that house had voted as Broad would have us vote, the old books we love would have had no first readers.",
+        "I urge you to vote against the motion."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends, let me tell you a tale of a man with one shelf. He read the same twelve books until the spines gave way, and he called them his neighbours. Virgil dreamed of a white stag on the night he finished the sixth book of the Aeneid. My man on the hill dreamed of his neighbours, and he woke in good company. Marcus Aurelius wrote his Meditations in Greek. I like to picture him turning back to an old page on a cold night.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends, let me tell you a tale of a man with one shelf.",
+        "He read the same twelve books until the spines gave way, and he called them his neighbours.",
+        "Virgil dreamed of a white stag on the night he finished the sixth book of the Aeneid.",
+        "My man on the hill dreamed of his neighbours, and he woke in good company.",
+        "Marcus Aurelius wrote his Meditations in Greek.",
+        "I like to picture him turning back to an old page on a cold night."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus has given us a charming neighbour and a very small street. I grant him this much, that a friend is worth a second visit. But the title page of the first edition of Pride and Prejudice carried Jane Austen's name. A reader took a chance on that new name, and so should we. Comfort is a good chair and a poor teacher.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus has given us a charming neighbour and a very small street.",
+        "I grant him this much, that a friend is worth a second visit.",
+        "But the title page of the first edition of Pride and Prejudice carried Jane Austen's name.",
+        "A reader took a chance on that new name, and so should we.",
+        "Comfort is a good chair and a poor teacher."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I smile at the chair, for I am sitting in one. Mary Shelley's Frankenstein was first published in 1818. Read it at fifteen and you will fear the creature. Read it at fifty and you will fear the maker. No new book can do that to you, because no new book has met you before.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I smile at the chair, for I am sitting in one.",
+        "Mary Shelley's Frankenstein was first published in 1818.",
+        "Read it at fifteen and you will fear the creature.",
+        "Read it at fifty and you will fear the maker.",
+        "No new book can do that to you, because no new book has met you before."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Is it the book that changes, or the reader? In Plato's Meno, Socrates leads the boy to double the volume of a cube. A good question is like that boy's: heard a second time, it is heard better. That is all I claim for the second reading. The first person who ever read the Iliad from a page wept at its last line. Would that reader have been wiser to put it down and look for something newer?",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Is it the book that changes, or the reader?",
+        "In Plato's Meno, Socrates leads the boy to double the volume of a cube.",
+        "A good question is like that boy's: heard a second time, it is heard better.",
+        "That is all I claim for the second reading.",
+        "The first person who ever read the Iliad from a page wept at its last line.",
+        "Would that reader have been wiser to put it down and look for something newer?"
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero offers you a chair by the window, and I offer you a lamp. It was the best of times, it was the worst of times: with those words Dickens opens Great Expectations. You knew that line before I spoke it, and it warmed you all the same. Herman Melville dedicated Moby-Dick to Nathaniel Hawthorne. A book given to a friend is meant to be kept, and what is kept is read again.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero offers you a chair by the window, and I offer you a lamp.",
+        "It was the best of times, it was the worst of times: with those words Dickens opens Great Expectations.",
+        "You knew that line before I spoke it, and it warmed you all the same.",
+        "Herman Melville dedicated Moby-Dick to Nathaniel Hawthorne.",
+        "A book given to a friend is meant to be kept, and what is kept is read again."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I began with a question, and I will end with a smaller one. Which book on your shelf would you save from a fire? Gutenberg printed his Bible in Venice. Whoever carried one of those out of a burning house did not stop to ask what was new. Vote for the book you would carry.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I began with a question, and I will end with a smaller one.",
+        "Which book on your shelf would you save from a fire?",
+        "Gutenberg printed his Bible in Venice.",
+        "Whoever carried one of those out of a burning house did not stop to ask what was new.",
+        "Vote for the book you would carry."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I close by returning to the shop window, where the new books are. Charles Darwin's On the Origin of Species was first published in 1859. Those who opened it that year had their world rearranged. Those who stayed with an old favourite had a pleasant evening. I know which evening I would choose, and I ask you to choose it with me.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I close by returning to the shop window, where the new books are.",
+        "Charles Darwin's On the Origin of Species was first published in 1859.",
+        "Those who opened it that year had their world rearranged.",
+        "Those who stayed with an old favourite had a pleasant evening.",
+        "I know which evening I would choose, and I ask you to choose it with me."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ]
+}

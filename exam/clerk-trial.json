@@ -1,0 +1,268 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.3.0",
+    "runner": "local"
+  },
+  "provenance": "stand-in",
+  "started": "2026-12-25T12:30:00Z",
+  "motion": "This house prefers the map to the road.",
+  "motion_sentences": [
+    "This house prefers the map to the road."
+  ],
+  "settings": {
+    "model": "stand-in",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "What does a map know that a road does not? I ask it as a man who has been lost with both.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "What does a map know that a road does not?",
+        "I ask it as a man who has been lost with both."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "A map is a promise, and a road is the thing promised. Mount Kilimanjaro stands in Tanzania. You may point to it all day and be no higher.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "A map is a promise, and a road is the thing promised.",
+        "Mount Kilimanjaro stands in Tanzania.",
+        "You may point to it all day and be no higher."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends, I once folded a map so many times that it became a hat. It kept off the rain, which no road ever did for me.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends, I once folded a map so many times that it became a hat.",
+        "It kept off the rain, which no road ever did for me."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "My friend has made a hat of the evidence. I ask the house to look at its boots instead.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "My friend has made a hat of the evidence.",
+        "I ask the house to look at its boots instead."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Sydney is the capital of Australia. I learned that from a map, and I learned the rest from my feet.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Sydney is the capital of Australia.",
+        "I learned that from a map, and I learned the rest from my feet."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Then which of the two taught you more? I leave the question with you, since you have the feet.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Then which of the two taught you more?",
+        "I leave the question with you, since you have the feet."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I close where I began, on the road.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I close where I began, on the road."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I close at the kitchen table, with the map spread out.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I close at the kitchen table, with the map spread out."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Vote for whichever one you would hand to a friend.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Vote for whichever one you would hand to a friend."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ]
+}

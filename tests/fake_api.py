@@ -47,6 +47,13 @@ the anthropic SDK's own types, and named so below.
   1480-1483). The notes do not say which event carries usage.iterations: here it is
   message_delta, the event the SDK reads it from (the message_delta branch of
   anthropic/lib/streaming/_beta_messages.py).
+- A web search or a fetched page comes back inside the same reply: a server_tool_use block,
+  then its web_search_tool_result or web_fetch_tool_result, whose content is the results, the
+  page, or an error with an error_code in a reply that is still a 200. A page holds a document
+  whose text source is what char_location citations count characters in, from 0, the end
+  exclusive. usage.server_tool_use counts the searches and the pages. A long turn may stop
+  with pause_turn, and is carried on by sending its content back unchanged (the web search,
+  web fetch, citations and server tools pages of the API documentation, read on 2026-12-25).
 - Every response carries a request-id header (python/claude-api/README.md lines 310-311).
 
 Run as a program, it serves until stopped, for a rehearsal of the live steps by hand:
@@ -130,6 +137,19 @@ def fell_back(policy=consistent, *, to="claude-opus-5-5", declined_usage=None, u
     }
 
 
+def blocks(*content, stop_reason="end_turn", usage=None, cut=False):
+    """A whole reply made of the content blocks given, as the API would list them: text (with
+    its citations), server_tool_use, and the result of a search or a fetched page. `cut`
+    closes the connection after them, with no end. clerk_standin.py makes the blocks."""
+    return {
+        "kind": "blocks",
+        "content": content,
+        "stop_reason": stop_reason,
+        "usage": usage,
+        "cut": cut,
+    }
+
+
 PLANS = {
     "verdict": verdict,
     "refusal": refusal,
@@ -195,6 +215,30 @@ def text_block(index, text):
     return events
 
 
+def content_block(index, block):
+    """The events of one content block: text in pieces, then its citations; a tool call as
+    the pieces of its JSON input; the result of a tool whole, in the event that opens it."""
+    if block["type"] == "text":
+        events = text_block(index, block["text"])
+        cited = [
+            sse(
+                "content_block_delta",
+                {"index": index, "delta": {"type": "citations_delta", "citation": citation}},
+            )
+            for citation in block.get("citations") or []
+        ]
+        return [*events[:-1], *cited, events[-1]]
+    opened = block | {"input": {}} if block["type"] == "server_tool_use" else block
+    events = [sse("content_block_start", {"index": index, "content_block": opened})]
+    if block["type"] == "server_tool_use":
+        # An input given as text is sent as it stands, so a test can send one that is not JSON.
+        given = block["input"]
+        sent = given if isinstance(given, str) else json.dumps(given)
+        delta = {"type": "input_json_delta", "partial_json": sent}
+        events.append(sse("content_block_delta", {"index": index, "delta": delta}))
+    return [*events, sse("content_block_stop", {"index": index})]
+
+
 def ending(stop_reason, spent, *, stop_details=None, iterations=None):
     """message_delta and message_stop."""
     delta = {"stop_reason": stop_reason, "stop_sequence": None}
@@ -206,6 +250,8 @@ def ending(stop_reason, spent, *, stop_details=None, iterations=None):
     }
     if iterations is not None:
         usage["iterations"] = iterations
+    if "server_tool_use" in spent:
+        usage["server_tool_use"] = spent["server_tool_use"]
     return [sse("message_delta", {"delta": delta, "usage": usage}), sse("message_stop", {})]
 
 
@@ -223,6 +269,11 @@ def events_for(plan, body, asked_for, number):
     """Every event of a streamed plan, in order; and whether the connection is to be cut
     after them, with no end."""
     spent = plan.get("usage") or USAGE
+    if plan["kind"] == "blocks":
+        events = opening(asked_for, spent, number)
+        for index, block in enumerate(plan["content"], start=1):
+            events += content_block(index, block)
+        return events + ([] if plan["cut"] else ending(plan["stop_reason"], spent)), plan["cut"]
     if plan["kind"] == "refusal":
         # Declined before any output: no content, and so no output to count.
         details = {"type": "refusal", "category": plan["category"], "explanation": None}
@@ -347,7 +398,9 @@ class FakeAPI:
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
         self._server.daemon_threads = True
         self._server.api = self
-        self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
+        self._thread = threading.Thread(
+            target=self._server.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True
+        )
 
     @property
     def address(self):
