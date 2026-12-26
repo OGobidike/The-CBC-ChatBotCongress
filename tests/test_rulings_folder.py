@@ -2,8 +2,8 @@
 against the record it names, directly in rulings/, where `cbc tally rulings/*.json` finds it.
 Every ruling file made on a live record is kept, so one that is unfinished, as one stopped at
 the cost limit is, is allowed: the tally lists its sitting apart. A file of another kind, such
-as the reader's own pick or notes in Markdown, is left alone. With no ruling committed yet,
-these pass with nothing to check."""
+as the reader's own pick or notes in Markdown, is left alone. Were no ruling committed,
+these would pass with nothing to check."""
 
 import ast
 import fnmatch

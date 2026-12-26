@@ -73,6 +73,58 @@ explores the rooms.
 
 A test checks this passage against the record, so the README cannot drift from what was said.
 
+## 🔍 The first two sittings, judged
+
+Another model, Claude Opus 5.6, which spoke in neither sitting, then judged both. It wasn't told who was speaking: a seat letter stood in for each speaker's name, though a speaker's manner can still give them away.
+
+It scored each speaker from 1 to 5 on five lines: clash (answering what was really said), reasoning, evidence, fairness and clarity. Then it named a winner and called the margin narrow, clear or decisive.
+
+It did this three times for each sitting, in separate requests: under one set of letters, then with a new letter for every speaker, then under the first set again. The program calls a set of letters a key. The steps are under "Judging a sitting", further down.
+
+| | Haiku sitting | Fable sitting |
+|---|---|---|
+| Winner in all three rulings (margin) | **Broad** (clear) | **Broad** (narrow) |
+| Broad's totals out of 25, one for each ruling | 20, 20, 20 | 22, 22, 22 |
+| Cicero's totals | 15, 16, 14 | 21, 21, 22 |
+| Omnibus's totals | 17, 17, 17 | 20, 19, 20 |
+| My own pick, committed before the judging | Broad | Cicero |
+| Estimated cost of the three rulings | about **18 cents** | about **15 cents** |
+
+The totals compare the speakers within one sitting, not the two models. The judge names a winner on the whole case, not by adding up. In its third ruling on the Fable sitting, Broad and Cicero tied at 22, and it still named Broad.
+
+**Did the letters matter? Not that I can see.** Each time the judge gave 30 scores, 15 for each sitting. Under new letters, 2 of the 30 differed from the first time, by one point each. Under the first letters again, 4 of the 30 did, by one point each. So a change of letters moved the scores no more than simply asking again. Two of those 4 cancel out in Broad's total for the Haiku sitting, so the table doesn't show them.
+
+**What this does not show.** A judge that agrees with itself is consistent, not necessarily right, and two sittings on one motion are an example, not a finding. The judge and I agreed on one sitting of the two. After reading its reasons I changed my mind about the other, but a mind changed by the judge's reasons is no check on the judge, so the pick I count is the one I made first.
+
+Here is why the judge named Broad the first time it ruled on the Fable sitting, as the program prints it:
+
+<!-- ruling: rulings/first-sitting-fable-5-2.claude-opus-5-6.json -->
+
+```
+The judge's deciding reason for Broad, under the first key (A = Omnibus, B =
+Cicero, C = Broad):
+  Seat C set the sense of "teaches" that Seat A adopted and Seat B never
+  contested, then broke Seat B's central claim with the doctor example, which
+  Seat B conceded. It also offered a clear test for changing its mind, which
+  Seat B admitted it could not meet. Seat B's closing was honest and well put
+  but reached only mutual dependence, while Seat A leaned more on images and
+  asserted laws.
+```
+
+The ruling files, my picks and my notes on the judge's reasons are in [`rulings/`](rulings). With no API key you can read every reason the judge gave on the Fable sitting:
+
+```bash
+uv run cbc ruling rulings/first-sitting-fable-5-2.claude-opus-5-6.json --reasons
+```
+
+and count what the rulings show, over every judged sitting:
+
+```bash
+uv run cbc tally rulings/*.json
+```
+
+Tests check the table, the counts and the passage against the files in `rulings/`.
+
 ## ✨ What it does today
 
 | | |
@@ -84,6 +136,7 @@ A test checks this passage against the record, so the README cannot drift from w
 | **Replays with no key** | `cbc replay` prints a recorded sitting from its file, through the same code that prints a live one. |
 | **Checks itself** | `cbc verify` checks every pin against the record with plain code. No model is asked. |
 | **Closes with the flow** | A sheet of how much of each speech another speaker read back, the sentences both other speakers read back, and a count of those left standing. |
+| **Judges a finished sitting** | Another Claude model scores the speakers blind, three times, and the program compares the three rulings. |
 | **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the models whose prices it lists; it can pass the limit by one speech). |
 
 ### What a pin proves, and what it doesn't
@@ -145,7 +198,9 @@ Add `--standing` to a replay to list every sentence of the openings and rebuttal
 
 ## ⚖️ Judging a sitting
 
-A judge reads a finished sitting with each speaker's name, as written, replaced by a seat letter, scores each seat against a written rubric, and names a winner. It does this three times: under a first key, under a second key that gives every speaker a new letter, and under the first key again as a control. The rubric (`src/cbc/rubric.md`), the docket (`docket/motions.md`) and the plan for reading the rulings (`docs/judging-plan.md`) are frozen by checksum before anything is judged, and a test checks all three. The judge's own fixed instructions (the words before the transcript, the system block that holds the rubric, with its cache mark, the form of the answer and the settings that shape it, and the transcript's own fixed words: the words before the motion, each speech's heading and the break after it, the words for a speech not given, the divider between the parts, the end of the transcript, and the seat a hidden name becomes) are frozen with the rubric, by one more checksum, and every ruling file keeps it. They may change only until the first live judging begins: the commit that holds them is made before any `cbc judge` on a live record. After that, a change needs a new card that pins them again and says so in the plan.
+A judge reads a finished sitting with each speaker's name, as written, replaced by a seat letter, scores each seat against a written rubric, and names a winner. It does this three times: under a first key, under a second key that gives every speaker a new letter, and under the first key again as a control. The rubric (`src/cbc/rubric.md`), the docket (`docket/motions.md`) and the plan for reading the rulings (`docs/judging-plan.md`) are frozen by checksum before anything is judged, and a test checks all three. The judge's own fixed instructions (the words before the transcript, the system block that holds the rubric, with its cache mark, the form of the answer and the settings that shape it, and the transcript's own fixed words: the words before the motion, each speech's heading and the break after it, the words for a speech not given, the divider between the parts, the end of the transcript, and the seat a hidden name becomes) are frozen with the rubric, by one more checksum, and every ruling file keeps it. They may change only until the first live judging begins: the commit that holds them is made before any `cbc judge` on a live record. After that, a change needs a new card that pins them again and says so in the plan. The first live judging has now been made, so that rule applies from here on.
+
+Both sittings in this repository are already judged, so `cbc judge` refuses to judge them again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
 
 The steps, in order. First read the sitting yourself, with no key:
 
@@ -153,7 +208,7 @@ The steps, in order. First read the sitting yourself, with no key:
 uv run cbc replay sittings/<the file>.json
 ```
 
-Write down which speaker you think made the better case, in your own words, in `rulings/<record name>.pick.md`, and commit it before you run `cbc judge`: the judge prints its own winner at the end, and your pick must not lean on it. The record name is the record's file name without `.json`: for `sittings/first-sitting-haiku-5-5.json`, the pick goes in `rulings/first-sitting-haiku-5-5.pick.md`. `cbc judge` has not made the folder yet, so make it first with `mkdir -p rulings`. Then judge the sitting. Judging costs real money, charged to your key:
+Write down which speaker you think made the better case, in your own words, in `rulings/<record name>.pick.md`, and commit it before you run `cbc judge`: the judge prints its own winner at the end, and your pick must not lean on it. The record name is the record's file name without `.json`: for `sittings/first-sitting-haiku-5-5.json`, the pick goes in `rulings/first-sitting-haiku-5-5.pick.md`. If your copy has no `rulings/` folder, make it first with `mkdir -p rulings`. Then judge the sitting. Judging costs real money, charged to your key:
 
 ```bash
 uv run cbc judge sittings/<the file>.json
@@ -189,7 +244,7 @@ The tally counts one judge: Claude Opus 5.6 at high effort, unless you name anot
 
 ## ✅ Tested
 
-- ✅ **993 tests**, run by CI on every push to main and every pull request
+- ✅ **997 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -197,7 +252,7 @@ The tally counts one judge: Claude Opus 5.6 at high effort, unless you name anot
 - ✅ **The judge is tested on the real SDK against a stand-in judge server**, and every figure the tally tests expect is worked out by hand. No test judges the records in `sittings/`, and a test checks every ruling file committed in `rulings/`.
 - ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
 - ✅ `ruff check` and `ruff format --check` pass
-- ✅ **The passage in this README is checked against its record**, and both records in `sittings/` are verified by the tests.
+- ✅ **The passages and the table of rulings in this README are checked against their files**, and both records in `sittings/` are verified by the tests.
 
 Every speech written for the tests is a script, and its record is marked as a stand-in, except in a few tests that check the live label itself or run the live path, in a temporary folder. A test refuses any record in `sittings/` that is not marked as a real sitting, so a test record cannot be committed there by mistake.
 
@@ -239,7 +294,7 @@ A few choices worth knowing about:
 
 ## ⚠️ What it does not do yet
 
-- **No sitting has been judged yet.** The judge has run only against stand-ins. The flow sheet counts pointing; it is not a verdict.
+- **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
 - **Nothing checks the facts.** The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one, and checking the facts themselves comes later.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
@@ -249,7 +304,6 @@ A few choices worth knowing about:
 
 ## 🗺️ What comes next
 
-- **The first ruling on a real sitting**, read by a person beside the judge, as the judging plan sets out.
 - **A clerk** who checks each source a speaker cites.
 - **A Book of Precedent.** Each ruling is kept, and later sittings must follow it or overturn it.
 - **A hosted chamber** that writes this same record format.
