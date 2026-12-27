@@ -23,6 +23,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
+from cbc import reading
 from cbc.chamber import EFFORTS, ReplyLost, _usage
 from cbc.judge import sha256
 from cbc.pricing import PRICES
@@ -506,16 +507,58 @@ _NOTHING = re.compile(r"NONE\b|None(?:[.:;]|$)")
 _AROUND = " *_`\"'\u2018\u2019\u201c\u201d"  # what may be set around a passage that is copied out
 # A copy between quotation marks, with a full stop or a source in brackets after them.
 _BETWEEN = re.compile(
-    r"[\"'\u2018\u201c](.+)[\"'\u2019\u201d][.,;]?(?:[ *_]*\((?:[^()]|\([^()]*\))*\)\.?)?"
+    r"[\"'\u2018\u201c](.+)[\"'\u2019\u201d][.,;]?(?: ?\((?:[^()]|\([^()]*\))*\)\.?)?"
 )
 LEAST_COPIED = 12  # letters and digits: anything shorter could stand on a page by chance
 
 # A page may be set with curly quotes, long dashes and line breaks where a copy has plain ones.
-# These alone may differ. Every other character of a copy must be the page's own.
-_DASHES = "[-\u2010\u2011\u2012\u2013\u2014\u2015\u2212]+"
-_ALIKE = {"'": "['\u2018\u2019]", '"': '["\u201c\u201d]', "-": _DASHES}
+# These alone may differ, and the brackets round a small number, which may be a note's. Every other
+# letter of a copy must be one a reader of the page sees.
+_DASH = "[-\u2010\u2011\u2012\u2013\u2014\u2015\u2212]"
+_MINUS = "[-\u2010\u2011\u2012\u2013\u2212]"
+_LONG = "[\u2014\u2015]"
+_THREE_DOTS = r"(?:\.\s?\.\s?\.|\u2026)"
+_ALIKE = {"'": "['\u2018\u2019]", '"': '["\u201c\u201d]', " ": r"\s++"}
 _ALIKE |= dict.fromkeys("\u2018\u2019", _ALIKE["'"]) | dict.fromkeys("\u201c\u201d", _ALIKE['"'])
-_LETTER = r"[^\W_]"  # or a digit
+_LETTER = r"\w"  # or a digit, or the line in a name such as snake_case
+_YEAR = r"(?<![\d.,])(?:1\d|20)\d\d"
+# The first word of a sentence, and not a unit or a short code that belongs to the number before
+# it, as in "1500Million", "1500Ma" or "GTX 1080Ti".
+_HOW_MANY = r"[mbtr]+illion|thousand|hundred|dozen|lakh|crore"
+_MANY = rf"(?:{_HOW_MANY}|[bmt]n|per\ ?cent)\b"
+_MORE = rf"(?:(?:{_HOW_MANY})s|percentage)\b"  # with a capital it begins a sentence
+_SMALL = (
+    r"(?:A[mnst]|B[ey]|D[eor]|E[dhl]|Go|He|I[flnst]?|Jo|L[aeo]|M[ery]|Mrs|No|O[fhnrx]|S[ot]|To"
+    r"|U[nps]|We|Y[eo])\b"
+)
+_FIRST_WORD = rf"(?!(?i:{_MANY}))(?:(?=[AEIOUY]|[A-Z][a-z]*[aeiouy])[A-Z][a-z]{{2}}|{_SMALL})"
+# Not a part of the number before it, as "5" is in "12,5". But two notes may be "worldwide1,2".
+_AFRESH = r"(?:(?<!\d[.,:/])|(?<=[^\W\d]\d,)|(?<=[^\W\d]\d\d,))"
+_PARTS = re.compile(
+    rf"""(?P<dashes>\ ?{_DASH}+(?:\ {_DASH}+)*\ ?) | (?P<lost>(?<={_YEAR})\ (?={_FIRST_WORD}))
+      | (?<!\d){_AFRESH}(?:(?P<number>\d{{1,3}})(?!\d)|(?<=.)\[(?P<boxed>\d{{1,3}})\](?=.))
+      | (?P<dots>{_THREE_DOTS}) | (?P<letter>.)""",
+    re.VERBOSE | re.DOTALL,
+)
+# A copy does not begin after a part of the same number, or after a sign that changes it. Nor does
+# it end before the rest of the number, or before a sign, a word or a power that changes it.
+_NOT_AFTER = (
+    r"(?<!\d[.,:/\u00b7\u2044])(?<!\d\])(?<!\d[\u00a0\u2009\u202f])(?<!\u2212\s)"
+    r"(?<![-+.^\u2010-\u2013\u2212\u207a\u207b\u00d7])"
+    r"(?<![<>\u2264\u2265~\u2248\u00b1])(?<![<>\u2264\u2265~\u2248\u00b1\u00d7]\s)"
+    r"(?<![-+\u2010-\u2013\u2212<>\u2264\u2265~\u2248\u00b1][$\u00a3\u20ac\u00a5])"
+    r"(?<![<>\u2264\u2265~\u2248\u00b1\u2212]\s[$\u00a3\u20ac\u00a5])"
+)
+_NOT_BEFORE = (
+    r"(?![.,:/\u00b7\u2044\u2013\u00a0\u2009\u202f]?\d|\[\d|\s\d+/\d"
+    r"|[^\S\n]?[%\u2030\u00bc-\u00be\u2150-\u215e\u00d7]|[+\u00b0^\u207a\u207b]|<su[pb]\b)"
+)
+# Such as [disputed], close behind a passage or after a space, in the same part of the page.
+_GAP = r"[^\S\n]*+(?:\n(?![^\S\n]*\n)[^\S\n]*+)?+"
+_DOUBT = (
+    r"(?P<doubt>(?:[.,;:!?\"'\u2019\u201d]{0,2}"
+    rf"{_GAP}\[(?!picture\]|struck\ out\]|\w\]\w|\d{{1,3}}\])[^\[\]]{{1,60}}\])*+)"
+)
 
 
 def copied_witness(
@@ -530,45 +573,110 @@ def copied_witness(
     parts = _PASSAGE.split(report)
     if len(parts) == 1:
         return None
-    # A copy may be set as a quoted block or as an item of a list.
-    line = re.sub(r"^(?:[>-] )+", "", " ".join(parts[-1].split()).strip(" *_`"))
+    last, witness = parts[-1], None
+    # A clerk may leave out the numbers of a page's notes, or copy them with the rest.
+    for notes in (False, True):
+        copies = _copies(reading.read(last, notes=notes).text)
+        if not copies or _NOTHING.match(copies[0]):
+            return None
+        entries = [page.entry() for page in pages]
+        cited = [w["words"] for w in witnesses if holds(w, entries)]
+        cited = [reading.words_of(words, notes=notes) for words in cited]
+        as_read = [reading.read(page.text or "", notes=notes) for page in pages]
+        for pattern in map(_loosely, copies):
+            known = [words for words in cited if pattern.search(words)]
+            for number in sorted(range(len(pages)), key=lambda at: own_page(pages[at].url)):
+                found = pattern.search(as_read[number].text)
+                if found:
+                    # A passage cited already is one witness, unless a doubt was left out of it.
+                    if any(found["doubt"].strip() in words for words in known):
+                        return None
+                    start, end = as_read[number].place(*found.span())
+                    return _witness(number, start, end, pages[number].text[start:end], "quoted")
+            if known:
+                return None
+        witness = witness or _witness(None, None, None, copies[0], "unresolved")
+    return witness
+
+
+def _copies(line: str) -> list[str]:
+    """What a clerk may have meant to copy out on a PASSAGE line: all of it, or what stands in it
+    between quotation marks."""
+    # A copy may be set as an item of a list.
+    line = re.sub(r"^(?:- )+", "", " ".join(line.split()).strip(" *_`"))
     copies = [line.strip(_AROUND)]
     between = _BETWEEN.fullmatch(line)
     if between:
         copies.append(between.group(1).strip(_AROUND))
-    copies = [copy for copy in copies if sum(map(str.isalnum, copy)) >= LEAST_COPIED]
-    if not copies or _NOTHING.match(copies[0]):
-        return None
-    entries = [page.entry() for page in pages]
-    for pattern in map(_loosely, copies):
-        if any(holds(cited, entries) and pattern.search(cited["words"]) for cited in witnesses):
-            return None
-        for number in sorted(range(len(pages)), key=lambda number: own_page(pages[number].url)):
-            found = pattern.search(pages[number].text or "")
-            if found:
-                return _witness(number, found.start(), found.end(), found.group(), "quoted")
-    return _witness(None, None, None, copies[0], "unresolved")
+    return [copy for copy in copies if sum(map(str.isalnum, copy)) >= LEAST_COPIED]
 
 
 def _loosely(copy: str) -> re.Pattern[str]:
-    """A pattern for a copied passage, in which only what _ALIKE names and white space may differ.
-    A match does not begin or end inside a word or a number that is written without a space."""
-    copy = re.sub(_DASHES, "-", copy)
-    words = ("".join(_ALIKE.get(letter, re.escape(letter)) for letter in w) for w in copy.split())
+    """A pattern for a copied passage, in which only white space, quotation marks, dashes, three
+    dots and the brackets round a small number may differ. A match does not begin or end inside a
+    word or a number that is written without a space. But a page can lose the space between a
+    number that ends one part of it and the word that begins the next ("1813The first edition"),
+    so there a match may begin, or end after a year. A doubt that the page sets close behind the
+    passage is taken in."""
+    copy = " ".join(copy.split())
+    pattern = ""
+    for part in _PARTS.finditer(copy):
+        if part["dashes"]:
+            pattern += _dashes(copy, part)
+        elif part["lost"]:
+            pattern += r"\s*+"
+        elif part["number"] or part["boxed"]:
+            # The number of a note may be copied with its brackets or without them.
+            number = part["number"] or part["boxed"]
+            pattern += rf"(?:{number}|\[{number}\])"
+        elif part["dots"]:
+            pattern += _THREE_DOTS
+        else:
+            pattern += _ALIKE.get(part["letter"], re.escape(part["letter"]))
     begin = end = ""
     if copy[0].isalnum():
         begin = rf"(?<!{_LETTER})(?<!{_LETTER}['\u2019\u2010\u2011-])"
-    elif re.match(r"-|[.,:/]\d", copy):
-        begin = rf"(?<!{_LETTER})"
-    if copy[0].isdigit():
-        begin += r"(?<!\d[.,:/\u2013])(?<![-\u2010\u2011\u2212])"
+    elif re.match(rf"{_DASH}|[.,:/]\d", copy):
+        begin = rf"(?<!{_LETTER})(?<!{_DASH})"
+    if re.match(r"[$\u00a3\u20ac\u00a5]?\d", copy):
+        begin += _NOT_AFTER
+        if re.match(r"\d{3}(?!\d)", copy):  # "500" may be the end of "1 500"
+            begin += r"(?<!\b\d\ )(?<!\b\d\d\ )(?<!\b\d\d\d\ )"
+    elif re.match(rf"(?i:{_MANY})", copy):
+        begin += r"(?<!\d\s)"
+    elif re.match(_FIRST_WORD, copy):
+        begin = rf"(?:{begin}|(?<=\d))"
     if copy[-1].isalnum():
         end = rf"(?!{_LETTER}|['\u2019\u2010\u2011-]{_LETTER})"
-    elif copy[-1] == "-":
+    elif re.search(rf"{_DASH}$", copy):
         end = rf"(?!{_LETTER})"
     if re.search(r"\d[.,:/]?$", copy):
-        end += r"(?![.,:/\u2013]?\d)"
-    return re.compile(begin + r"\s+".join(words) + end)
+        end += _NOT_BEFORE
+        if copy[-1].isdigit():
+            end += rf"(?!\s?(?i:{_MANY}))(?!\s?{_MORE})"
+        if re.search(r"\b\d{1,3}$", copy):  # "1" may be the start of "1 500"
+            end += r"(?!\ \d{3}\b)"
+    if re.search(rf"{_YEAR}$", copy):
+        end = rf"(?:{end}|(?={_FIRST_WORD}))"
+    return re.compile(begin + pattern + end + _DOUBT)
+
+
+def _dashes(copy: str, part: re.Match[str]) -> str:
+    """A pattern for the dashes at one place in a copy, of any length and with or without spaces
+    round them. But a hyphen or a short dash straight before a number, with a space or nothing
+    before it, is a minus sign, and a minus sign is no other dash. Nothing matched here is given
+    back, so that a long row of dashes costs no time."""
+    dashes = part["dashes"]
+    row = r"\s++".join([rf"{_DASH}++"] * len(dashes.split()))
+    first, last = part.start() == 0, part.end() == len(copy)
+    if first or last:
+        return row + r"\s++" * dashes.endswith(" ") if first else r"\s++" * (dashes[0] == " ") + row
+    if not re.match(r"[.$\u00a3\u20ac]?\d", copy[part.end() :]):
+        return rf"\s*+{row}\s*+"
+    if re.search(rf" {_MINUS}$", dashes):
+        before = row.removesuffix(rf"{_DASH}++")
+        return (r"\s*+" if " " in dashes[1:] else r"\s++") + before + _MINUS
+    return rf"(?:\s++{row}\s++|{row}\s*+|\s*+{_LONG}++\s*+)(?<!{_LONG}{_MINUS})"
 
 
 def _witness(

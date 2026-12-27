@@ -20,7 +20,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, TextIO
 
-from cbc import __version__, clerk, printer
+from cbc import __version__, clerk, printer, reading
 from cbc.judge import sha256
 from cbc.pricing import dollars, estimate_cost
 from cbc.record import PROVENANCES
@@ -328,7 +328,7 @@ def _show_finding(finding: dict[str, Any], say: Any, reports: bool) -> None:
         say(f"On the page: {shown(page['title']) or '(no title)'}", "    ", "      ")
         # An address is printed whole on its own line, however long it is.
         say(printer.path(shown(page["url"])), "      ")
-        say(f'"{shown(witness["words"], MOST_SHOWN)}"', "      ", "      ")
+        say(f'"{shown(reading.words_of(witness["words"]), MOST_SHOWN)}"', "      ", "      ")
     if reports:
         for trouble in finding["troubles"]:
             say(f"Trouble on the way: {shown(trouble)}", "    ", "      ")

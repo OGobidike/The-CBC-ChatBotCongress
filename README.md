@@ -246,7 +246,7 @@ The tally counts one judge: Claude Opus 5.6 at high effort, unless you name anot
 
 A speaker can state a wrong date with a straight face. The clerk reads a finished sitting, lists the claims of fact in it, looks each one up on the web, and files it as **supported**, **contradicted** or **unsettled**.
 
-Every finding is pinned at both ends. One end is the speaker's own sentence, taken from the record. The other is a passage on a page the clerk opened. The API hands over the page's text and says where in it the passage stands, so plain code checks that the words are there, letter for letter. The API does not promise a citation, so the clerk also copies the passage out, and plain code looks for that copy on the pages it opened. **A verdict with no such passage under it is filed as unsettled, whatever the model said.**
+Every finding is pinned at both ends. One end is the speaker's own sentence, taken from the record. The other is a passage on a page the clerk opened. The API hands over the page's text and says where in it the passage stands, so plain code checks that the words are there, letter for letter. The API does not promise a citation, so the clerk also copies the passage out, and plain code looks for that copy on the pages it opened. There it reads a page as you would see it, passing over marks such as the address behind a link. **A verdict with no such passage under it is filed as unsettled, whatever the model said.**
 
 This costs real money, charged to your key:
 
@@ -262,21 +262,23 @@ uv run cbc findings <the findings file>.json --reports
 
 The text of each page is somebody else's work, so it stays on your machine, in a `pages` folder beside the findings file, which git leaves alone. The findings file keeps the page's address, its fingerprint (SHA-256) and the passages cited. While a page's copy is still there, `cbc findings` looks for each passage on it again.
 
-**The clerk sits an exam first.** [`exam/clerk-exam.json`](exam/clerk-exam.json) is a debate written for the purpose, with twelve claims planted in it: five true, five false and two that no source could settle. One of the false ones is a famous first line credited to the wrong novel. The clerk is never sent the key, and plain code marks it:
+**The clerk sits an exam first.** [`exam/clerk-exam-2.json`](exam/clerk-exam-2.json) is a debate written for the purpose, with twelve claims planted in it: five true, five false and two that no source could settle. One of the false ones is a famous first line credited to the wrong novel. The clerk is never sent the key, and plain code marks it:
 
 ```bash
-uv run cbc clerk exam/clerk-exam.json
+uv run cbc clerk exam/clerk-exam-2.json
 ```
 
 ```bash
-uv run cbc exam findings/clerk-exam.claude-haiku-5-5.json
+uv run cbc exam findings/clerk-exam-2.claude-haiku-5-5.json
 ```
 
-The pass mark, which model sits first, and what follows if it fails are in [`docs/clerk-plan.md`](docs/clerk-plan.md). I wrote them down, with the exam and its key, before the clerk first sat it, and a test checks them by checksum. The clerk never changes a record, and the judge never sees what it found.
+It is the second exam. Claude Haiku 5.5 sat [the first](exam/clerk-exam.json) and did not pass it, and the fault was in my code: it did not find passages that were on the page. I mended the code and wrote a new exam with new claims. The first result stands, and its findings file is kept.
+
+The pass mark, which model sits first, and what follows if it fails are in [`docs/clerk-plan.md`](docs/clerk-plan.md). I wrote them down, with the exam and its key, before anyone sat it, and a test checks them by checksum. The clerk never changes a record, and the judge never sees what it found.
 
 ## ✅ Tested
 
-- ✅ **1,318 tests**, run by CI on every push to main and every pull request
+- ✅ **1,733 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -315,9 +317,10 @@ uv run pytest
 | [`docs/judging-plan.md`](docs/judging-plan.md) | How the rulings are read, written before any sitting was judged |
 | [`src/cbc/clerk.py`](src/cbc/clerk.py) | The clerk: listing the claims, looking each one up, and settling the verdict |
 | [`src/cbc/findings.py`](src/cbc/findings.py) | The findings file, its checks and how it is printed |
-| [`src/cbc/exam.py`](src/cbc/exam.py) | The marking of the clerk's exam, and the checksums that freeze it |
-| [`exam/`](exam) | The trial sitting, the exam sitting and its answer key |
-| [`docs/clerk-plan.md`](docs/clerk-plan.md) | How the clerk is checked, written before it sat its exam |
+| [`src/cbc/reading.py`](src/cbc/reading.py) | A web page as a reader sees it, without the marks in its text |
+| [`src/cbc/exam.py`](src/cbc/exam.py) | The marking of the clerk's exams, and the checksums that freeze them |
+| [`exam/`](exam) | The trial sitting, the two exam sittings and their answer keys |
+| [`docs/clerk-plan.md`](docs/clerk-plan.md) | How the clerk is checked, and what the first exam showed |
 | [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
 | [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
 | [`tests/`](tests) | The tests and the stand-ins for Claude |
@@ -334,7 +337,7 @@ A few choices worth knowing about:
 ## ⚠️ What it does not do yet
 
 - **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
-- **The clerk has not sat its exam yet.** It has been tried on two plain facts. It judged both rightly, but gave no passage for one of them, so the code filed that one as unsettled. I changed the clerk after that, and [the plan](docs/clerk-plan.md) says how. The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
+- **The clerk has not passed an exam yet.** Claude Haiku 5.5 sat the first one on 27 December 2026. It filed 4 of the 5 true claims and 3 of the 5 false ones rightly, one short of the pass mark. It had ruled rightly on the three it missed, but my code did not find the passages it had copied out. The code is mended, and nobody has sat the second exam yet. [The plan](docs/clerk-plan.md) tells the whole of it, with the two trials that came before. The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
 - **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
@@ -345,7 +348,7 @@ A few choices worth knowing about:
 
 ## 🗺️ What comes next
 
-- **The clerk's exam**, sat for real, and then its first real sitting.
+- **The clerk's second exam**, sat for real, and then its first real sitting.
 - **A Book of Precedent.** Each ruling is kept, and later sittings must follow it or overturn it.
 - **A hosted chamber** that writes this same record format.
 - **A gallery** where anyone can watch recorded sittings.

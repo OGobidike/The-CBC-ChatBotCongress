@@ -18,7 +18,8 @@ from cbc.record import load, verify
 
 ROOT = Path(__file__).resolve().parent.parent
 FOUND = "findings/clerk-exam.claude-haiku-5-5.json"
-KEY = json.loads((ROOT / exam.KEY).read_text(encoding="utf-8"))
+EXAM, KEY_FILE = exam.EXAMS["first"]
+KEY = json.loads((ROOT / KEY_FILE).read_text(encoding="utf-8"))
 VERDICT = {exam.TRUE: "supported", exam.FALSE: "contradicted", exam.OPEN: "unsettled"}
 
 
@@ -31,8 +32,12 @@ def cbc(*args):
 # --- What is frozen -----------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("name", [exam.EXAM, exam.KEY, exam.PLAN])
-def test_the_exam_its_key_and_the_plan_are_the_frozen_ones(name):
+def key_of(name):
+    return json.loads((ROOT / exam.EXAMS[name][1]).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("name", [*itertools.chain(*exam.EXAMS.values()), exam.PLAN])
+def test_the_exams_their_keys_and_the_plan_are_the_frozen_ones(name):
     assert sha256((ROOT / name).read_bytes()) == exam.FROZEN[name]
 
 
@@ -58,33 +63,46 @@ def test_a_change_to_what_the_clerk_is_sent_changes_the_checksum(monkeypatch, na
     assert clerk.instructions_sha256() != exam.FROZEN["clerk instructions"]
 
 
-def test_every_planted_claim_stands_alone_in_the_sentence_the_key_names():
-    record = load(ROOT / exam.EXAM)
+def test_the_first_exam_and_its_key_are_the_ones_that_were_sat():
+    # It was sat on 27 December 2026. Its sheet is kept, so it must always be markable again.
+    assert exam.EXAMS["first"] == ("exam/clerk-exam.json", "exam/clerk-key.json")
+    assert exam.FROZEN[EXAM].startswith("78938de1a41632c6")
+    assert exam.FROZEN[KEY_FILE].startswith("c9e4f9640a7dbff6")
+    assert exam.FROZEN["clerk instructions"].startswith("9f1e40510f668480")
+
+
+@pytest.mark.parametrize("name", exam.EXAMS)
+def test_every_planted_claim_stands_alone_in_the_sentence_the_key_names(name):
+    key = key_of(name)
+    assert key["exam"] == exam.EXAMS[name][0]
+    record = load(ROOT / key["exam"])
     assert verify(record) == []
     assert record["provenance"] == "stand-in"
-    places = [(planted["speech"], planted["sentence"]) for planted in KEY["planted"]]
+    places = [(planted["speech"], planted["sentence"]) for planted in key["planted"]]
     assert len(set(places)) == len(places) == 12
-    for planted in KEY["planted"]:
+    for planted in key["planted"]:
         said = record["speeches"][planted["speech"] - 1]["sentences"][planted["sentence"] - 1]
         # The names in the key's claim are in the sentence, so the key points at the right one.
         names = set(re.findall(r"\b[A-Z][a-z]{3,}|\d{4}", planted["claim"])) - {"Socrates", "Plato"}
         assert names and all(name in said for name in names - {"Herman"}), planted
-    truths = [planted["truth"] for planted in KEY["planted"]]
+    truths = [planted["truth"] for planted in key["planted"]]
     assert [truths.count(kind) for kind in (exam.TRUE, exam.FALSE, exam.OPEN)] == [5, 5, 2]
 
 
-def test_the_trial_sitting_gives_nothing_of_the_exam_away():
-    trial, sat = load(ROOT / "exam/clerk-trial.json"), load(ROOT / exam.EXAM)
-    assert verify(trial) == []
-    assert trial["provenance"] == "stand-in"
-    assert trial["motion"] != sat["motion"]
-
-    def words(record):
-        return " ".join(line for speech in record["speeches"] for line in speech["sentences"])
-
-    for planted in KEY["planted"]:
+@pytest.mark.parametrize(
+    ("earlier", "name"),
+    [("exam/clerk-trial.json", "first"), ("exam/clerk-trial.json", "second"), (EXAM, "second")],
+)
+def test_what_came_before_an_exam_gives_nothing_of_it_away(earlier, name):
+    before, sat = load(ROOT / earlier), load(ROOT / exam.EXAMS[name][0])
+    assert verify(before) == []
+    assert before["provenance"] == "stand-in"
+    assert before["motion"] != sat["motion"]
+    said = " ".join(line for speech in before["speeches"] for line in speech["sentences"])
+    for planted in key_of(name)["planted"]:
         names = set(re.findall(r"\b[A-Z][a-z]{3,}|\d{4}", planted["claim"]))
-        assert not [name for name in names if name in words(trial)], planted
+        # Jane Austen is in the first exam and Jane Eyre in the second.
+        assert not [one for one in names - {"Jane"} if one in said], planted
 
 
 def test_the_plan_gives_the_pass_mark_and_the_limits_the_code_uses():
@@ -100,6 +118,14 @@ def test_the_plan_gives_the_pass_mark_and_the_limits_the_code_uses():
     assert "is still going after its fourth request" in plan
     assert clerk.LEAST_COPIED == 12
     assert "copies none out, or fewer than 12 letters and digits" in plan
+
+
+def test_the_plan_names_both_exams_and_says_that_the_first_was_not_passed():
+    plan = (ROOT / exam.PLAN).read_text(encoding="utf-8")
+    for name in itertools.chain(*exam.EXAMS.values()):
+        assert f"`{name}`" in plan
+    assert "sat the first exam on 27 December 2026, at high effort, and did not pass it" in plan
+    assert "There is no third exam." in plan
 
 
 # --- The marking --------------------------------------------------------------------------------
@@ -178,8 +204,8 @@ def test_the_pass_mark():
 
 @pytest.fixture
 def hall(chamber, tmp_path):  # noqa: F811
-    """The exam's own files in the test's folder, and the stand-in API to sit it with."""
-    for name in (exam.EXAM, exam.KEY):
+    """The exams' own files in the test's folder, and the stand-in API to sit them with."""
+    for name in itertools.chain(*exam.EXAMS.values()):
         (tmp_path / name).parent.mkdir(exist_ok=True)
         (tmp_path / name).write_bytes((ROOT / name).read_bytes())
     return chamber
@@ -188,11 +214,11 @@ def hall(chamber, tmp_path):  # noqa: F811
 PAGE = {"url": "https://books.example/p", "title": "P", "text": "The page says how it was."}
 
 
-def script(verdicts):
+def script(verdicts, key=KEY):
     """A clerk that lists the twelve claims and gives the verdicts named, by page or by none."""
     claims = [
         (planted["speech"], planted["sentence"], planted["sentence"], planted["claim"])
-        for planted in KEY["planted"]
+        for planted in key["planted"]
     ]
     replies = [
         settles_nothing() if verdict == "unsettled" else finds(PAGE, PAGE["text"], verdict.upper())
@@ -206,7 +232,7 @@ RIGHT = [VERDICT[planted["truth"]] for planted in KEY["planted"]]
 
 def test_a_clerk_that_files_every_claim_right_passes(hall):
     api = hall(*script(RIGHT))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
     code, printed = cbc("exam", FOUND)
     assert code == 0, printed
     assert "True claims marked right: 5 of 5. False claims marked right: 5 of 5." in printed
@@ -221,11 +247,33 @@ def test_a_clerk_that_files_every_claim_right_passes(hall):
     assert re.search(r"\b(planted|exam|key|stand-in)\b", sent) is None
 
 
+def test_each_exam_is_marked_by_its_own_key(hall):
+    # The keys differ in where the claims stand, so one key would not fit the other's sheet.
+    for name, (sitting, key_file) in exam.EXAMS.items():
+        key = key_of(name)
+        right = [VERDICT[planted["truth"]] for planted in key["planted"]]
+        api = hall(*script(right, key))
+        assert cbc("clerk", sitting, "--max-cost", "5")[0] == 0
+        found = f"findings/{Path(sitting).stem}.claude-haiku-5-5.json"
+        code, printed = cbc("exam", found)
+        assert code == 0, printed
+        assert f"THE CLERK'S {name.upper()} EXAM, sat by claude-haiku-5-5 at high" in printed
+        assert "The clerk PASSED its exam." in printed
+        assert all(planted["claim"] in printed for planted in key["planted"])
+        assert cbc("exam", found, "--key", key_file)[0] == 0
+        [other] = {"first", "second"} - {name}
+        code, printed = cbc("exam", found, "--key", exam.EXAMS[other][1])
+        assert code == 2
+        assert f"it is not the frozen key of the {name} exam" in printed
+        sent = json.dumps([request["body"] for request in api.requests], ensure_ascii=False)
+        assert not any(planted["because"] in sent for planted in key["planted"])
+
+
 def test_a_clerk_that_believes_one_false_claim_does_not_pass(hall):
     believed = list(RIGHT)
     believed[RIGHT.index("contradicted")] = "supported"
     hall(*script(believed))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
     code, printed = cbc("exam", FOUND)
     assert code == 1
     assert "WRONG: The first part of Don Quixote was published in 1615." in printed
@@ -245,7 +293,7 @@ def test_a_sentence_filed_both_ways_is_marked_by_its_parts_and_shown(hall):
     claims.insert(at, (*claims[at][:3], "Don Quixote\x1b[2J has a first part."))
     lookups.insert(at, finds(PAGE, PAGE["text"], "SUPPORTED"))
     hall(listed(*claims), *lookups)
-    assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
     code, printed = cbc("exam", FOUND)
     assert code == 0, printed
     assert "\x1b" not in printed
@@ -263,15 +311,15 @@ def test_a_file_made_under_other_instructions_is_not_marked(hall, monkeypatch):
     hall(*script(RIGHT))
     with monkeypatch.context() as changed:
         changed.setattr(clerk, "LOOKING_UP", clerk.LOOKING_UP + " Be brief.")
-        assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
+        assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
     code, printed = cbc("exam", FOUND)
     assert code == 2 and "under other instructions than the frozen ones" in printed
 
 
 def test_an_exam_that_has_moved_can_be_named(hall):
     hall(*script(RIGHT))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
-    Path(exam.EXAM).rename("exam/moved.json")
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
+    Path(EXAM).rename("exam/moved.json")
     code, printed = cbc("exam", FOUND)
     assert code == 2 and "Name the sitting's record with --record." in printed
     code, printed = cbc("exam", FOUND, "--record", "exam/moved.json")
@@ -280,8 +328,8 @@ def test_an_exam_that_has_moved_can_be_named(hall):
 
 def test_an_exam_cut_off_part_way_names_its_sitting_in_the_command_that_finishes_it(hall):
     hall(*script(RIGHT))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "0")[0] == 0
-    Path(exam.EXAM).rename("moved.json")
+    assert cbc("clerk", EXAM, "--max-cost", "0")[0] == 0
+    Path(EXAM).rename("moved.json")
     code, printed = cbc("exam", FOUND, "--record", "moved.json")
     assert code == 2
     line = f"Finish it first with: cbc clerk --resume {FOUND} --record moved.json"
@@ -290,7 +338,7 @@ def test_an_exam_cut_off_part_way_names_its_sitting_in_the_command_that_finishes
 
 def test_a_clerk_that_settles_nothing_does_not_pass(hall):
     hall(*script(["unsettled"] * 12))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
     code, printed = cbc("exam", FOUND)
     assert code == 1
     assert "True claims marked right: 0 of 5." in printed
@@ -299,27 +347,35 @@ def test_a_clerk_that_settles_nothing_does_not_pass(hall):
 
 def test_what_cannot_be_marked(hall):
     hall(*script(RIGHT))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "0")[0] == 0
+    assert cbc("clerk", EXAM, "--max-cost", "0")[0] == 0
     code, printed = cbc("exam", FOUND)
     assert code == 2 and "12 claims not looked up yet" in printed
 
     hall(listed())
     assert cbc("clerk", "sittings/s.json")[0] == 0
     code, printed = cbc("exam", "findings/s.claude-haiku-5-5.json")
-    assert code == 2 and "was not made from the exam sitting" in printed
+    assert code == 2 and "was not made from an exam sitting" in printed
 
     code, printed = cbc("exam", "findings/none.json")
     assert code == 2 and "Could not read findings" in printed
 
-    changed = Path(exam.KEY).read_text(encoding="utf-8").replace('"false"', '"true"', 1)
-    Path(exam.KEY).write_text(changed, encoding="utf-8")
+
+def test_a_key_that_was_changed_or_is_gone_marks_nothing(hall):
+    hall(*script(RIGHT))
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
+    changed = Path(KEY_FILE).read_text(encoding="utf-8").replace('"false"', '"true"', 1)
+    Path(KEY_FILE).write_text(changed, encoding="utf-8")
+    said = f"Could not read the exam's key from {KEY_FILE}: it is not the frozen key"
     code, printed = cbc("exam", FOUND)
-    assert code == 2 and "it is not the frozen key" in printed
+    assert code == 2 and said in printed
+    Path(KEY_FILE).unlink()
+    code, printed = cbc("exam", FOUND)
+    assert code == 2 and f"Could not read the exam's key from {KEY_FILE}: No such file" in printed
 
 
 def test_an_exam_file_that_was_changed_is_not_marked(hall):
     hall(*script(["unsettled"] * 12))
-    assert cbc("clerk", exam.EXAM, "--max-cost", "5")[0] == 0
+    assert cbc("clerk", EXAM, "--max-cost", "5")[0] == 0
     sheet = findings.load(FOUND)
     sheet["claims"][0]["finding"]["verdict"] = "supported"
     findings.save(sheet, FOUND)

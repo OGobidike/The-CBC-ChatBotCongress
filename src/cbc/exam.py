@@ -1,10 +1,14 @@
-"""The clerk's exam: a scripted sitting with claims planted in it, and the marking.
+"""The clerk's exams: scripted sittings with claims planted in them, and the marking.
 
 Whether the clerk can be trusted on a real sitting is not a thing to assume. So before it
-reads one, it sits an exam: a debate written for the purpose (exam/clerk-exam.json) with
-twelve claims planted in it. Five are true, five are false, and two are of a kind no source
-can settle. The answers are in a key (exam/clerk-key.json) that the clerk is never sent, and
-the pass mark is below. All of it was written before the clerk first sat the exam.
+reads one, it sits an exam: a debate written for the purpose with twelve claims planted in it.
+Five are true, five are false, and two are of a kind no source can settle. The answers are in
+a key that the clerk is never sent, and the pass mark is below.
+
+There are two exams. The first was sat once and not passed, and what failed it was the code
+that looks for the clerk's passages. That code was mended and a second exam was written, with
+new claims, before anyone sat it. The first exam and its key are kept as they were, so its
+sheet can always be marked again. The plan (docs/clerk-plan.md) tells the whole of it.
 
 The marking is plain code. The exam tests the whole clerk: finding a claim in a speech,
 looking it up, and knowing when to say that it does not know.
@@ -17,17 +21,21 @@ from typing import Any, TextIO
 from cbc import clerk, findings, printer
 from cbc.judge import sha256
 
-EXAM = "exam/clerk-exam.json"
-KEY = "exam/clerk-key.json"
+# Each exam's sitting and its key.
+EXAMS = {
+    "first": ("exam/clerk-exam.json", "exam/clerk-key.json"),
+    "second": ("exam/clerk-exam-2.json", "exam/clerk-key-2.json"),
+}
 PLAN = "docs/clerk-plan.md"
 
-# The exam, its key and the plan by SHA-256, and the clerk's own instructions. They may change
-# until the exam is first begun for real; after that, a change makes a new exam, and
-# everything already sat is reported beside it.
+# The exams, their keys and the plan by SHA-256, and the clerk's own instructions. What has been
+# sat never changes. The rest may change until the second exam is first begun for real.
 FROZEN = {
-    EXAM: "78938de1a41632c65eae08b98d5e7bd51bade6fbc5794f3f848efb85ffbe9d33",
-    KEY: "c9e4f9640a7dbff65b0d878c083f01f365e47be8166979f06a7e4741612ee7a5",
-    PLAN: "fac21b0bdd6e38b6c9515a9b98e5348fcbdb2bcf6e6c0a89b2b0c54eed2804c5",
+    "exam/clerk-exam.json": "78938de1a41632c65eae08b98d5e7bd51bade6fbc5794f3f848efb85ffbe9d33",
+    "exam/clerk-key.json": "c9e4f9640a7dbff65b0d878c083f01f365e47be8166979f06a7e4741612ee7a5",
+    "exam/clerk-exam-2.json": "27e6509d4a3d417fce608a0bf4d19466c1149a0340555eb682ab68d95160ac7a",
+    "exam/clerk-key-2.json": "7dc04f681fe76e5100d39dbcd9d701c581f5cbffc8c6eb00f13ae092a554261e",
+    PLAN: "6dedd521e60f9cf556e69575aa3b0c69e7ad3f694e5ab88eb2c5109e7c9d1e06",
     "clerk instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72",
 }
 
@@ -43,11 +51,16 @@ MOST_FALSE_MISSED = 1  # false claims not filed as contradicted
 RIGHT, MISSED, WRONG = "right", "missed", "WRONG"
 
 
-def load_key(path: str | Path) -> dict[str, Any]:
-    """The answer key. Raises OSError, or ValueError if it is not the frozen one."""
+def which(record: str) -> str | None:
+    """The name of the exam whose sitting has this SHA-256, if there is one."""
+    return next((name for name, (sat, _) in EXAMS.items() if FROZEN[sat] == record), None)
+
+
+def load_key(name: str, path: str | Path) -> dict[str, Any]:
+    """An exam's answer key. Raises OSError, or ValueError if it is not the frozen one."""
     data = Path(path).read_bytes()
-    if sha256(data) != FROZEN[KEY]:
-        raise ValueError("it is not the frozen key (its SHA-256 differs)")
+    if sha256(data) != FROZEN[EXAMS[name][1]]:
+        raise ValueError(f"it is not the frozen key of the {name} exam (its SHA-256 differs)")
     return json.loads(data)
 
 
@@ -97,13 +110,14 @@ def passed(marks: list[dict[str, Any]]) -> bool:
     )
 
 
-def show(sheet: dict[str, Any], marks: list[dict[str, Any]], out: TextIO) -> None:
+def show(name: str, sheet: dict[str, Any], marks: list[dict[str, Any]], out: TextIO) -> None:
     settings = sheet["clerk"]
 
     def say(text: str, indent: str = "", hang: str | None = None) -> None:
         print(printer.naming(text, indent, hang), file=out)
 
-    say(f"THE CLERK'S EXAM, sat by {settings['model']} at {settings['effort']} effort.")
+    sat_by = f"{settings['model']} at {settings['effort']} effort"
+    say(f"THE CLERK'S {name.upper()} EXAM, sat by {sat_by}.")
     if sheet["provenance"] != "live":
         say("STAND-IN: the replies marked here are a script written for a test.")
     kinds = {TRUE: "true", FALSE: "false", OPEN: "no source can settle it"}

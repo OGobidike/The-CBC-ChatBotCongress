@@ -1,0 +1,90 @@
+{
+  "exam": "exam/clerk-exam-2.json",
+  "note": "The clerk is never sent this file. Speeches and sentences are numbered from 1.",
+  "planted": [
+    {
+      "speech": 1,
+      "sentence": 3,
+      "truth": "true",
+      "claim": "Dante's Divine Comedy begins with the poet lost in a dark wood.",
+      "because": "Inferno, canto 1. In Longfellow's translation: \"I found myself within a forest dark\"."
+    },
+    {
+      "speech": 2,
+      "sentence": 4,
+      "truth": "false",
+      "claim": "The first volume of Edward Gibbon's Decline and Fall of the Roman Empire was published in 1788.",
+      "because": "The first volume came out in 1776. The last three came out in 1788."
+    },
+    {
+      "speech": 3,
+      "sentence": 2,
+      "truth": "true",
+      "claim": "Isaac Newton wrote his Principia in Latin.",
+      "because": "It was written in Latin. Andrew Motte's English translation came out in 1729."
+    },
+    {
+      "speech": 3,
+      "sentence": 4,
+      "truth": "open",
+      "claim": "Geoffrey Chaucer spilled his ink as he wrote the last line of The Miller's Tale.",
+      "because": "Made up for this exam. No source could say."
+    },
+    {
+      "speech": 4,
+      "sentence": 2,
+      "truth": "false",
+      "claim": "Middlemarch was first published under the name George Sand.",
+      "because": "It came out under the name George Eliot. George Sand was a French novelist."
+    },
+    {
+      "speech": 5,
+      "sentence": 3,
+      "truth": "true",
+      "claim": "Bram Stoker's Dracula was first published in 1897.",
+      "because": "It came out in 1897."
+    },
+    {
+      "speech": 6,
+      "sentence": 2,
+      "truth": "open",
+      "claim": "The first person who ever bought Gulliver's Travels read it through in a single night.",
+      "because": "Made up for this exam. No source could say."
+    },
+    {
+      "speech": 6,
+      "sentence": 4,
+      "truth": "false",
+      "claim": "In Homer's Odyssey, it is Penelope, not his old nurse, who first knows Odysseus by the scar on his leg.",
+      "because": "Odyssey, book 19: it is his old nurse, Eurycleia, as she washes his feet."
+    },
+    {
+      "speech": 7,
+      "sentence": 2,
+      "truth": "true",
+      "claim": "Charlotte Brontë dedicated the second edition of Jane Eyre to William Makepeace Thackeray.",
+      "because": "She did, in its preface, signed Currer Bell."
+    },
+    {
+      "speech": 7,
+      "sentence": 4,
+      "truth": "false",
+      "claim": "Tolstoy opens War and Peace with \"Happy families are all alike; every unhappy family is unhappy in its own way\".",
+      "because": "A false citation. Those words open Anna Karenina."
+    },
+    {
+      "speech": 8,
+      "sentence": 3,
+      "truth": "false",
+      "claim": "Shakespeare's First Folio was printed in Oxford.",
+      "because": "It was printed in London, in 1623."
+    },
+    {
+      "speech": 9,
+      "sentence": 3,
+      "truth": "true",
+      "claim": "Samuel Johnson's Dictionary of the English Language was first published in 1755.",
+      "because": "It came out in 1755."
+    }
+  ]
+}

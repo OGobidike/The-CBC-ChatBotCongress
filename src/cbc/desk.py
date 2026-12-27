@@ -112,15 +112,16 @@ def add_commands(commands: Any, help_format: Any) -> None:
         formatter_class=help_format,
         help="mark the clerk's findings on the exam sitting",
         description=(
-            "Mark the clerk's exam. Hold it first with: cbc clerk exam/clerk-exam.json. The "
+            "Mark the clerk's exam. Hold it first with: cbc clerk exam/clerk-exam-2.json. An "
             "exam is a scripted sitting with twelve claims planted in it, five true, five "
-            "false and two that no source can settle, and a key the clerk is never sent. "
-            "No API key, no network."
+            "false and two that no source can settle, and a key the clerk is never sent. There "
+            "are two, and each findings file is marked by the key of the exam it was made "
+            "from. No API key, no network."
         ),
     )
     marking.add_argument("path", help="the findings file made from the exam sitting")
     marking.add_argument(
-        "--key", metavar="PATH", default=exam.KEY, help="the answer key (default: %(default)s)"
+        "--key", metavar="PATH", help="the answer key (default: the one kept beside that exam)"
     )
     marking.add_argument(
         "--record",
@@ -496,15 +497,10 @@ def _findings(args: argparse.Namespace, out: TextIO) -> int:
 def _exam(args: argparse.Namespace, out: TextIO) -> int:
     """0: passed. 1: not passed. 2: the file cannot be marked."""
     try:
-        key = exam.load_key(args.key)
-    except (OSError, ValueError) as error:
-        said = f"Could not read the exam's key from {printer.path(args.key)}: {cli._why(error)}."
-        print(cli._message(said), file=out)
-        return 2
-    try:
         sheet, _, _ = _checked(args.path, args.record)
-        if sheet["record"]["sha256"] != exam.FROZEN[exam.EXAM]:
-            raise ValueError(f"{printer.path(args.path)} was not made from the exam sitting.")
+        name = exam.which(sheet["record"]["sha256"])
+        if name is None:
+            raise ValueError(f"{printer.path(args.path)} was not made from an exam sitting.")
         if sheet["clerk"]["instructions"] != exam.FROZEN["clerk instructions"]:
             raise ValueError(
                 f"{printer.path(args.path)} was made under other instructions than the frozen "
@@ -519,6 +515,13 @@ def _exam(args: argparse.Namespace, out: TextIO) -> int:
     except ValueError as error:
         print(cli._message(str(error)), file=out)
         return 2
+    path = args.key or exam.EXAMS[name][1]
+    try:
+        key = exam.load_key(name, path)
+    except (OSError, ValueError) as error:
+        said = f"Could not read the exam's key from {printer.path(path)}: {cli._why(error)}."
+        print(cli._message(said), file=out)
+        return 2
     marks = exam.mark(sheet, key)
-    exam.show(sheet, marks, out)
+    exam.show(name, sheet, marks, out)
     return 0 if exam.passed(marks) else 1

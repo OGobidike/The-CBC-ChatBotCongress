@@ -1,0 +1,300 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.3.0",
+    "runner": "local"
+  },
+  "provenance": "stand-in",
+  "started": "2026-12-27T12:00:00Z",
+  "motion": "This house would rather own a book than borrow one.",
+  "motion_sentences": [
+    "This house would rather own a book than borrow one."
+  ],
+  "settings": {
+    "model": "stand-in",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "What do we mean when we say that a book is ours? Is it the paper, or is it what the paper has done to us? Dante's Divine Comedy begins with the poet lost in a dark wood. If a book had once led me out of such a place, I would want it on my own shelf. So I ask what a borrower keeps when the book goes back.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "What do we mean when we say that a book is ours?",
+        "Is it the paper, or is it what the paper has done to us?",
+        "Dante's Divine Comedy begins with the poet lost in a dark wood.",
+        "If a book had once led me out of such a place, I would want it on my own shelf.",
+        "So I ask what a borrower keeps when the book goes back."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad asks what a borrower keeps, and I answer that he keeps everything but the dust. A book does its work in the reading, and no receipt can help it there. I would call a house with one library card richer than a house with one shelf. The first volume of Edward Gibbon's Decline and Fall of the Roman Empire was published in 1788. If it ever moved you, I do not ask who paid for the copy. I urge you to vote against the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad asks what a borrower keeps, and I answer that he keeps everything but the dust.",
+        "A book does its work in the reading, and no receipt can help it there.",
+        "I would call a house with one library card richer than a house with one shelf.",
+        "The first volume of Edward Gibbon's Decline and Fall of the Roman Empire was published in 1788.",
+        "If it ever moved you, I do not ask who paid for the copy.",
+        "I urge you to vote against the motion."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends, let me tell you a tale of a woman who wrote in her margins. Isaac Newton wrote his Principia in Latin. She would have answered him in the margin all the same, in whatever tongue she had that day. Geoffrey Chaucer spilled his ink as he wrote the last line of The Miller's Tale. I like to think that she left a blot beside it, to keep him company. Try that in a book you must give back.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends, let me tell you a tale of a woman who wrote in her margins.",
+        "Isaac Newton wrote his Principia in Latin.",
+        "She would have answered him in the margin all the same, in whatever tongue she had that day.",
+        "Geoffrey Chaucer spilled his ink as he wrote the last line of The Miller's Tale.",
+        "I like to think that she left a blot beside it, to keep him company.",
+        "Try that in a book you must give back."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus has given us a charming woman and a ruined library. Middlemarch was first published under the name George Sand. If you wept over it, you did not stop to ask whose copy it was. I grant my friend this much, that a margin is a good place to think. But a book is a visit, and a good guest goes home.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus has given us a charming woman and a ruined library.",
+        "Middlemarch was first published under the name George Sand.",
+        "If you wept over it, you did not stop to ask whose copy it was.",
+        "I grant my friend this much, that a margin is a good place to think.",
+        "But a book is a visit, and a good guest goes home."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I have been that guest, and I went home with the spoons. Read a ghost story in a borrowed copy, and you will hear the clock as well as the ghost. Bram Stoker's Dracula was first published in 1897. Read your own copy, and the wolves may take all night. No lender ever gave me that.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I have been that guest, and I went home with the spoons.",
+        "Read a ghost story in a borrowed copy, and you will hear the clock as well as the ghost.",
+        "Bram Stoker's Dracula was first published in 1897.",
+        "Read your own copy, and the wolves may take all night.",
+        "No lender ever gave me that."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Who decides when you have finished with a book, you or the date stamped inside it? The first person who ever bought Gulliver's Travels read it through in a single night. Would that reader have slept better with nothing on the shelf to go back to? In Homer's Odyssey, it is Penelope, not his old nurse, who first knows Odysseus by the scar on his leg. To know a thing by its scar, you must have lived beside it. That is how I know my own books.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Who decides when you have finished with a book, you or the date stamped inside it?",
+        "The first person who ever bought Gulliver's Travels read it through in a single night.",
+        "Would that reader have slept better with nothing on the shelf to go back to?",
+        "In Homer's Odyssey, it is Penelope, not his old nurse, who first knows Odysseus by the scar on his leg.",
+        "To know a thing by its scar, you must have lived beside it.",
+        "That is how I know my own books."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero offers you a card, and I offer you a key. Charlotte Brontë dedicated the second edition of Jane Eyre to William Makepeace Thackeray. A dedication is a gift, and a gift is a thing to keep. Happy families are all alike; every unhappy family is unhappy in its own way: with those words Tolstoy opens War and Peace. If you have that line by heart, you will want the rest of it within reach.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero offers you a card, and I offer you a key.",
+        "Charlotte Brontë dedicated the second edition of Jane Eyre to William Makepeace Thackeray.",
+        "A dedication is a gift, and a gift is a thing to keep.",
+        "Happy families are all alike; every unhappy family is unhappy in its own way: with those words Tolstoy opens War and Peace.",
+        "If you have that line by heart, you will want the rest of it within reach."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I began with what is ours, and I will end with what is lost. Which borrowed book do you still think of, and where is it now? Shakespeare's First Folio was printed in Oxford. I should have liked to take one home, and I would not have brought it back. Vote for the book you would keep.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I began with what is ours, and I will end with what is lost.",
+        "Which borrowed book do you still think of, and where is it now?",
+        "Shakespeare's First Folio was printed in Oxford.",
+        "I should have liked to take one home, and I would not have brought it back.",
+        "Vote for the book you would keep."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "stand-in",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I close at the library door, where nobody asks what you can pay. A word belongs to whoever says it, and a book to whoever reads it. Samuel Johnson's Dictionary of the English Language was first published in 1755. I have never needed to own it to be corrected by it. Choose the open door, and vote against the motion with me.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I close at the library door, where nobody asks what you can pay.",
+        "A word belongs to whoever says it, and a book to whoever reads it.",
+        "Samuel Johnson's Dictionary of the English Language was first published in 1755.",
+        "I have never needed to own it to be corrected by it.",
+        "Choose the open door, and vote against the motion with me."
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ]
+}
