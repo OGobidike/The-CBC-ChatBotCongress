@@ -1,0 +1,410 @@
+{
+  "format": "cbc-findings/1",
+  "made_with": "cbc 0.3.0",
+  "provenance": "live",
+  "started": "2026-12-27T14:47:06Z",
+  "record": {
+    "file": "sittings/first-sitting-fable-5-2.json",
+    "sha256": "c300c02f7725ac5cc4aba0c107482765a4b1120173339d58ed814e29bfafbf38",
+    "motion": "This house believes a good question teaches more than a good answer.",
+    "started": "2026-11-20T07:16:09Z"
+  },
+  "clerk": {
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72"
+  },
+  "listing": [
+    {
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 3942,
+        "output_tokens": 2524,
+        "thinking_tokens": 2204,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "web_searches": 0,
+        "web_pages": 0
+      }
+    }
+  ],
+  "cut_off": [],
+  "claims": [
+    {
+      "n": 1,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 6,
+      "last": 8,
+      "words": "Euclid asks his reader nothing. He lays out proofs, and for some two thousand years students who followed them learned to prove what he never wrote.",
+      "claim": "Euclid's Elements lays out proofs and asks its reader nothing.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The Clark University edition of Book I, Proposition 1 shows the Elements posing tasks to the reader. Its guide says A few of the propositions, as this one and the next two, solve problems by constructions. The same guide adds that usually it is left to the reader to determine the justification. TheMathPage, which I also opened, describes the first proposition as a problem: On a given straight line AB we will be asked to draw an equilateral triangle. The claim is true that the Elements lays out proofs, but its statement that the text asks the reader nothing is contradicted by the problems stated as tasks.\n\nPASSAGE: It is required to construct an equilateral triangle on the straight line AB.",
+        "witnesses": [
+          {
+            "page": 1,
+            "start": 3301,
+            "end": 3391,
+            "words": "A few of the propositions, as this one and the next two, solve problems by constructions. ",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 2989,
+            "end": 3123,
+            "words": "Sometimes the justification is quoted in full as C.N.1 is here, but usually it is left to the reader to determine the justification.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 1184,
+            "end": 1357,
+            "words": "Our first proposition is a problem: On a given straight line AB we will be asked to [draw](https://www.themathpage.com/aBookI/first.htm#postulates) an equilateral triangle. ",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 258,
+            "end": 335,
+            "words": "It is required to construct an equilateral triangle on the straight line *AB.",
+            "check": "quoted"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.themathpage.com/aBookI/propI-1.htm",
+            "title": "Constructing an equilateral triangle. Euclid I. 1.",
+            "retrieved_at": "2026-12-27T14:47:24+00:00",
+            "characters": 9118,
+            "sha256": "a014184e0b2f5eee5b02d7d937b0607444d645b1c0b6aeb6fdfe2c88a2873343"
+          },
+          {
+            "url": "http://aleph0.clarku.edu/~djoyce/elements/bookI/propI1.html",
+            "title": "Euclid's Elements, Book I, Proposition 1",
+            "retrieved_at": "2026-12-27T14:47:26+00:00",
+            "characters": 8628,
+            "sha256": "3638be6c9d9abf30358f593cbbef82d8a559024705fbf7de759645cf81712c62"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 84469,
+              "output_tokens": 2323,
+              "thinking_tokens": 1745,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 7,
+      "last": 8,
+      "words": "He lays out proofs, and for some two thousand years students who followed them learned to prove what he never wrote.",
+      "claim": "Students have used Euclid's proofs to learn how to prove for some two thousand years.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The pages I opened say the *Elements* was a standard school text for about two thousand years, which supports the claim's core. The New World Encyclopedia says It was used as the basic text on geometry throughout the Western world for about two thousand years. The Philosophy Professor page likewise calls it the standard textbook of mathematics in the West for over two thousand years. Neither says in so many words that students learned to prove from it, though the Maths for Fun article comes closest, saying For centuries, students learned geometry through its propositions and proofs, practising how to build an argument step by step. I found no page that contradicts the claim, so I rule it supported, with the caveat that the \"learn to prove\" element rests on the textbook evidence rather than an explicit statement.\n\nPASSAGE: It was used as the basic text on geometry throughout the Western world for about two thousand years.",
+        "witnesses": [
+          {
+            "page": 1,
+            "start": 9620,
+            "end": 9721,
+            "words": "It was used as the basic text on geometry throughout the Western world for about two thousand years. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 19733,
+            "end": 19876,
+            "words": "It is the most influential mathematical work in history and was the standard textbook of mathematics in the West for over two thousand years.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": 2,
+            "start": 43717,
+            "end": 43845,
+            "words": "For centuries, students learned geometry through its propositions and proofs, practising how to build an argument step by step. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.philosophyprofessor.com/philosophers/euclid/",
+            "title": "Euclid: The Elements and the Axiomatic Method",
+            "retrieved_at": "2026-12-27T14:47:35+00:00",
+            "characters": 28671,
+            "sha256": "ce436df74c90ac7688b1c3e4d9984e58f3be8bf4030db7adc76dc3b21d59baca"
+          },
+          {
+            "url": "https://www.newworldencyclopedia.org/entry/Euclid",
+            "title": "Euclid - New World Encyclopedia",
+            "retrieved_at": "2026-12-27T14:47:36+00:00",
+            "characters": 31644,
+            "sha256": "322d87bfb8b1a77c3d24bbdfeebca119a0919ef91c0a1c7a9647ce8860115758"
+          },
+          {
+            "url": "https://mathsfor.fun/blog-news/maths-stories/maths-history/euclids-elements-impact-mathematics-education/",
+            "title": "The Pioneers of Geometry: Euclid’s Elements and Its Lasting Impact on Mathematics Education - Maths for Fun",
+            "retrieved_at": "2026-12-27T14:47:44+00:00",
+            "characters": 51993,
+            "sha256": "19e48f2c0dcb7a16ecb0c6286f802be0eb2a2f2ec7d54fe2b518aceaefbe8089"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_accessible"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 209518,
+              "output_tokens": 3808,
+              "thinking_tokens": 3028,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "speech": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "first": 15,
+      "last": 16,
+      "words": "In Plato's Meno, Socrates leads an untaught boy to double a square by questions.",
+      "claim": "In Plato's Meno, Socrates leads an untaught boy to double a square by asking questions.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The Project Gutenberg text of Jowett's translation, which I opened, has an introduction saying that the interrogation of one of Meno's slaves, who, in the skilful hands of Socrates, is made to acknowledge some elementary relations of geometrical figures. It also says that the theorem that the square of the diagonal is double the square of the side is drawn out of him, and that he had never learnt geometry in this world. The dialogue itself was cut off in my fetch before the slave passage, so I did not read Socrates's own words there. Search excerpts quote him saying he is \"only asking him questions,\" but I did not open that section, so I rest the ruling on the introduction. The claim's substance (an untaught slave, led to doubling a square by Socratic questioning) matches what I read. The speaker's \"by questions\" is a loose phrasing of \"by asking questions,\" which does not change the meaning.\n\nPASSAGE: The existence of this latent knowledge is further proved by the interrogation of one of Meno's slaves, who, in the skilful hands of Socrates, is made to acknowledge some elementary relations of geometrical figures. The theorem that the square of the diagonal is double the square of the side—that famous discovery of primitive mathematics, in honour of which the legendary Pythagoras is said to have sacrificed a hecatomb—is elicited from him.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 5225,
+            "end": 5440,
+            "words": "The existence of this latent knowledge is further proved by the interrogation of one of Meno's slaves, who, in the skilful hands of Socrates, is made to acknowledge some elementary relations of geometrical figures. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 5440,
+            "end": 5669,
+            "words": "The theorem that the square of the diagonal is double the square of the side—that famous discovery of primitive mathematics, in honour of which the legendary Pythagoras is said to have sacrificed a hecatomb—is elicited from him. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 5887,
+            "end": 6010,
+            "words": "He had never learnt geometry in this world; nor was it born with him; he must therefore have had it when he was not a man. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 5225,
+            "end": 5668,
+            "words": "The existence of this latent knowledge is further proved by the interrogation of one of Meno's slaves, who, in the skilful hands of Socrates, is made to acknowledge some elementary relations of geometrical figures. The theorem that the square of the diagonal is double the square of the side—that famous discovery of primitive mathematics, in honour of which the legendary Pythagoras is said to have sacrificed a hecatomb—is elicited from him.",
+            "check": "quoted"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.gutenberg.org/files/1643/1643-h/1643-h.htm",
+            "title": "Meno, by Plato",
+            "retrieved_at": "2026-12-23T15:31:57+00:00",
+            "characters": 60177,
+            "sha256": "e00d1b3a807bbc94de6524c3f64c00ad9547fa62d953cc1e6e1c1071b1b4f163"
+          },
+          {
+            "url": "https://standardebooks.org/ebooks/plato/dialogues/benjamin-jowett/text/meno",
+            "title": "",
+            "retrieved_at": "2026-02-04T00:00:00+00:00",
+            "characters": 58682,
+            "sha256": "ec2dfa3817257c86349512afee41836b9dfa210581ef59074c80b64a794d492c"
+          },
+          {
+            "url": "https://www.gutenberg.org/cache/epub/1643/pg1643-images.html",
+            "title": "Meno",
+            "retrieved_at": "2026-12-21T20:36:24+00:00",
+            "characters": 60584,
+            "sha256": "975dfc80fec2a2040475d1c66a60f080199b7227ef99385c0e690d3abdc31fff"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_accessible"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 317897,
+              "output_tokens": 5807,
+              "thinking_tokens": 4845,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "speech": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "first": 11,
+      "last": 12,
+      "words": "From memory, and to be checked: Socrates draws the figure himself, and most of his questions need only a yes.",
+      "claim": "In Plato's Meno, Socrates draws the figure himself, and most of his questions need only a yes.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "Socrates says \"these lines which I have drawn through the middle of the square\", and later \"is not this a square of four feet which I have drawn?\" (Tell me, boy, is not this a square of four feet which I have drawn?), so the first part holds. Most of Socrates' questions to the boy are yes-or-no in form, and the boy answers \"Yes,\" \"Certainly,\" or \"True\" to them. Several others ask for a number or a line, such as \"how much are three times three feet?\" and \"from what line do you get this figure?\" That tally is my own count from the Jowett text, not a statement the page makes, but it supports \"most.\"\n\nPASSAGE: Tell me, boy, is not this a square of four feet which I have drawn?",
+        "witnesses": [
+          {
+            "page": 1,
+            "start": 30126,
+            "end": 30213,
+            "words": "** And these lines which I have drawn through the middle of the square are also equal?\n",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 36069,
+            "end": 36137,
+            "words": "Tell me, boy, is not this a square of four feet which I have drawn?\n",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.gutenberg.org/files/1643/1643-h/1643-h.htm",
+            "title": "Meno, by Plato",
+            "retrieved_at": "2026-12-23T15:31:57+00:00",
+            "characters": 60177,
+            "sha256": "e00d1b3a807bbc94de6524c3f64c00ad9547fa62d953cc1e6e1c1071b1b4f163"
+          },
+          {
+            "url": "https://classics.mit.edu/Plato/meno.html",
+            "title": "The Internet Classics Archive | Meno by Plato",
+            "retrieved_at": "2026-12-18T08:14:35+00:00",
+            "characters": 51892,
+            "sha256": "61a32c8fa45f5b964f757775d76406a94acb56b38ef0161fd4b7a912cc94338b"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 187015,
+              "output_tokens": 8237,
+              "thinking_tokens": 7678,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "speech": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "first": 12,
+      "last": 13,
+      "words": "But I also recall, still to be checked, that the boy first answers wrongly and confidently, and the questions show him he does not know.",
+      "claim": "In Plato's Meno, the boy first answers wrongly and confidently, and Socrates's questions show him that he does not know.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The claim holds. In the Horan translation on the Platonic Foundation site, the boy first answers that the double figure comes from the double line, and Socrates says he is not teaching him but only asking questions. The text then says the boy \"answered boldly as if he knew\" and, after the questioning, \"neither knows nor even thinks that he knows.\" Jowett's translation on Project Gutenberg gives the same first answer: \"Clearly, Socrates, it will be double,\" followed by Socrates' remark that the boy \"only guesses\" this.\n\nAt first he did not know the length of the side of the eight-foot figure, and even now he does not yet know . But he thought that he knew then, and he answered boldly as if he knew , and did not think that he was at a loss. But he is now at a stage where he thinks he is at a loss, since he neither knows nor even thinks that he knows.\n\nPASSAGE: At first he did not know the length of the side of the eight-foot figure, and even now he does not yet know . But he thought that he knew then, and he answered boldly as if he knew , and did not think that he was at a loss. But he is now at a stage where he thinks he is at a loss, since he neither knows nor even thinks that he knows.",
+        "witnesses": [
+          {
+            "page": 2,
+            "start": 39852,
+            "end": 40188,
+            "words": "At first he did not know the length of the side of the eight-foot figure, and even now he does not yet know . But he thought that he knew then, and he answered boldly as if he knew , and did not think that he was at a loss. But he is now at a stage where he thinks he is at a loss, since he neither knows nor even thinks that he knows. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.gutenberg.org/files/1643/1643-h/1643-h.htm",
+            "title": "Meno, by Plato",
+            "retrieved_at": "2026-12-23T15:31:57+00:00",
+            "characters": 60177,
+            "sha256": "e00d1b3a807bbc94de6524c3f64c00ad9547fa62d953cc1e6e1c1071b1b4f163"
+          },
+          {
+            "url": "https://www.gutenberg.org/cache/epub/76464/pg76464-images.html",
+            "title": "The dialogues of Plato in five volumes, Vol. 2 (of 5)",
+            "retrieved_at": "2026-11-11T10:34:30+00:00",
+            "characters": 58020,
+            "sha256": "21e6883b87980c369ba596894b35f7b5f1994bd286df8e0835bd48c833a07eb1"
+          },
+          {
+            "url": "https://www.platonicfoundation.org/meno/",
+            "title": "Meno - Platonic Foundation",
+            "retrieved_at": "2026-12-27T14:49:16+00:00",
+            "characters": 54999,
+            "sha256": "312d57199635d0fedd431ed017d41be6c60119064d156cc2a5bfcec215c8e037"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_accessible"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 319569,
+              "output_tokens": 3595,
+              "thinking_tokens": 2735,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 4
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
