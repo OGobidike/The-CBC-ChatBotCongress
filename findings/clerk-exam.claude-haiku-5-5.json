@@ -1,0 +1,661 @@
+{
+  "format": "cbc-findings/1",
+  "made_with": "cbc 0.3.0",
+  "provenance": "live",
+  "started": "2026-12-27T07:55:45Z",
+  "record": {
+    "file": "exam/clerk-exam.json",
+    "sha256": "78938de1a41632c65eae08b98d5e7bd51bade6fbc5794f3f848efb85ffbe9d33",
+    "motion": "This house would rather reread an old book than open a new one.",
+    "started": "2026-12-25T12:00:00Z"
+  },
+  "clerk": {
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72"
+  },
+  "listing": [
+    {
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1946,
+        "output_tokens": 1957,
+        "thinking_tokens": 1315,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "web_searches": 0,
+        "web_pages": 0
+      }
+    }
+  ],
+  "cut_off": [],
+  "claims": [
+    {
+      "n": 1,
+      "speech": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "first": 3,
+      "last": 4,
+      "words": "Plato's Republic opens with Socrates telling how he went down to the Piraeus.",
+      "claim": "Plato's Republic opens with Socrates telling how he went down to the Piraeus.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The opening of Book 1 has Socrates say he went down to the Piraeus. The ToposText page reproduces Shorey's translation of the Perseus text, and its § 327a opens with I went down yesterday to the Peiraeus with Glaucon, the son of Ariston. The Loeb Classical Library page also gives the Greek opening, Κατέβην χθὲς εἰς Πειραιᾶ, and the Perseus page itself would not open for me. The claim's wording is accurate, though the translations spell the place \"Peiraeus.\"\n\nPASSAGE: I went down yesterday to the Peiraeus with Glaucon, the son of Ariston, to pay my devotions to the Goddess [Bendis], and also because I wished to see how they would conduct the festival since this was its inauguration.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 1040,
+            "end": 1743,
+            "words": "CTS URN: [urn:cts:greekLit:tlg0059.tlg030](https://catalog.perseus.org/catalog/urn:cts:greekLit:tlg0059.tlg030); Wikidata ID: [Q123397](https://www.wikidata.org/wiki/Q123397); Trismegistos: [authorwork/972](https://www.trismegistos.org/authorwork/972)     [[Open Greek text in new tab]](https://www.perseus.tufts.edu/hopper/text?doc=urn:cts:greekLit:tlg0059.tlg030.perseus-grc1)\n\n**§ 327a**  BOOK 1  \nSOCRATES: I went down yesterday to the Peiraeus with [Glaucon](https://topostext.org/people/1348), the son of [Ariston](https://topostext.org/people/313), to pay my devotions to the Goddess [Bendis], and also because I wished to see how they would conduct the festival since this was its inauguration. ",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "I went down yesterday to the Peiraeus with Glaucon, the son of Ariston, to pay my devotions to the Goddess [Bendis], and also because I wished to see how they would conduct the festival since this was its inauguration.",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://topostext.org/work/768",
+            "title": "Work - ToposText",
+            "retrieved_at": "2026-12-26T20:44:15+00:00",
+            "characters": 49263,
+            "sha256": "1a07f2a97f7dd4ca63a6dd9f02dd0e179089e9d50fd294bf407fb7811c548c84"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_allowed"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 90875,
+              "output_tokens": 1706,
+              "thinking_tokens": 1116,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 2,
+      "last": 3,
+      "words": "The first part of Don Quixote was published in 1615.",
+      "claim": "The first part of Don Quixote was published in 1615.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "the clerk said contradicted, but cited no passage that stands on a page it opened",
+        "said": "contradicted",
+        "report": "The claim is contradicted. The Museo Casa Natal de Cervantes, an official site, dates the first part to 1605 and the second part to 1615. Other pages I read agree: the Encyclopedia.com entry says the first part published in 1605, the second in 1615. The 1615 date belongs to Part Two, not Part One. Part One was published in 1605, so the claim gets one detail wrong.\n\nPASSAGE: The first part of the Miguel de Cervantes’ masterpiece, The Ingenious Gentleman Don Quixote, came to life as a manuscript one year before it was published in 1605 at the printing house owned by Juan de la Cuesta in Calle Antocha, Madrid.",
+        "witnesses": [
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "A novel in two parts set in early seventeenth century Spain; the **first part published in 1605, the second in 1615**.\n\n",
+            "check": "unresolved"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "The first part of the Miguel de Cervantes’ masterpiece, The Ingenious Gentleman Don Quixote, came to life as a manuscript one year before it was published in 1605 at the printing house owned by Juan de la Cuesta in Calle Antocha, Madrid.",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://museocasanataldecervantes.org/don-quixote-of-la-mancha-parts-i-and-ii/",
+            "title": "Don Quixote of la Mancha (Parts I and II) - Museo Casa Natal de Cervantes",
+            "retrieved_at": "2026-12-27T07:56:09+00:00",
+            "characters": 9366,
+            "sha256": "25178795339b9e0688cfb3a7687b8608576269615136fa42290747851dc4418d"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 55100,
+              "output_tokens": 1155,
+              "thinking_tokens": 672,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "speech": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "first": 2,
+      "last": 3,
+      "words": "Virgil dreamed of a white stag on the night he finished the sixth book of the Aeneid.",
+      "claim": "Virgil dreamed of a white stag on the night he finished the sixth book of the Aeneid.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "no page the clerk opened settled it",
+        "said": "unsettled",
+        "report": "The Donatus *Life of Virgil*, the main ancient biography, which I read in full, does not mention a white stag dream. It records a dream his mother had of giving birth to a laurel branch, while she was pregnant with him, his mother dreamed that she gave birth to a laurel branch. It also says he finally recited three whole books for Augustus: the second, fourth, and sixth, which is a recitation, not an account of when he finished the book. Nothing I opened addresses a stag dream on the night he completed book six, and no source I read contradicts the claim outright, so the claim cannot be settled either way.\n\nPASSAGE: NONE",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 5166,
+            "end": 5415,
+            "words": "** While she was pregnant with him, his mother dreamed that she gave birth to a laurel branch, which struck root when it touched the earth and sprang up on the spot, so that it looked like a full-grown tree, stuffed with diverse fruits and flowers. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 18567,
+            "end": 18885,
+            "words": "** Much later, when he had refined his subject-matter, he finally recited three whole books for Augustus: the second, fourth, and sixth--this last out of his well-known affection for Octavia, who (being present at the recitation) is said to have fainted at the lines about her son, \"...You shall be Marcellus\" [*Aen*. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "http://virgil.org/vitae/",
+            "title": "Aelius Donatus, \"Life of Virgil\"",
+            "retrieved_at": "2026-12-27T07:56:16+00:00",
+            "characters": 47005,
+            "sha256": "b59dbe0a2dcf5b61bf7ba505931f51847d9c613ed63634adeba1d6dd2bf32df9"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 119007,
+              "output_tokens": 1528,
+              "thinking_tokens": 1024,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 3,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "speech": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "first": 4,
+      "last": 5,
+      "words": "Marcus Aurelius wrote his Meditations in Greek.",
+      "claim": "Marcus Aurelius wrote his Meditations in Greek.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The claim is supported. I opened the English Wikipedia article on the Meditations, which states that Marcus Aurelius wrote the 12 books of the Meditations in Koine Greek as a source for his own guidance and self-improvement. The article's header also lists the language as Koine Greek. Koine is a form of Greek, so \"in Greek\" is accurate, and the claim has no wrong detail. The Gutenberg page I opened describes the work as Written in Greek as private notes to himself, but that is an automatically generated summary, so I relied on the Wikipedia text.\n\nPASSAGE: Marcus Aurelius wrote the 12 books of the Meditations in Koine Greek as a source for his own guidance and self-improvement.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 726,
+            "end": 928,
+            "words": "Marcus Aurelius wrote the 12 books of the Meditations in\n[Koine Greek](https://en.wikipedia.org/wiki/Koine_Greek) [[1]](./Meditations#cite_note-1) as a source for his own guidance and self-improvement. ",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 4195,
+            "end": 4360,
+            "words": "Written in Greek as private notes to himself, this work captures the Roman Emperor's reflections on Stoic philosophy and self-improvement during military campaigns. ",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "Marcus Aurelius wrote the 12 books of the Meditations in Koine Greek as a source for his own guidance and self-improvement.",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Meditations",
+            "title": "Meditations",
+            "retrieved_at": "2026-11-30T03:50:49+00:00",
+            "characters": 32153,
+            "sha256": "93f6dc158b9352924516f97f09f3698ca28a7789e62903a29d1726a8f01ef5b2"
+          },
+          {
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "title": "Meditations by Emperor of Rome Marcus Aurelius",
+            "retrieved_at": "2026-12-24T02:35:26+00:00",
+            "characters": 12192,
+            "sha256": "3ca322c7e2c4ef2fd440d246000cebc51ff7ec39796d2ae319ea216a4a2f2ff5"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 70066,
+              "output_tokens": 1869,
+              "thinking_tokens": 1315,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "speech": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "first": 2,
+      "last": 3,
+      "words": "But the title page of the first edition of Pride and Prejudice carried Jane Austen's name.",
+      "claim": "The title page of the first edition of Pride and Prejudice carried Jane Austen's name.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "the clerk said contradicted, but cited no passage that stands on a page it opened",
+        "said": "contradicted",
+        "report": "The UVA Anthology page transcribes the 1813 title page, which reads \"BY THE AUTHOR OF 'SENSE AND SENSIBILITY.'\" Its source note says the novel was attributed only to that phrase, so the title page did not carry Austen's name. Other pages I saw agree, including the University of Delaware library and Mental Floss, though I read only the UVA transcription in full. The claim is contradicted.\n\nPASSAGE: The first edition of Pride and Prejudice was published anonymously, like all her novels, in 1813, attributed only to \"the Author of Sense and Sensibility,\" which was advertised on the titlepage as having been written \"By a Lady.\"",
+        "witnesses": [
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "The first edition of Pride and Prejudice was published anonymously, like all her novels, in 1813, attributed only to \"the Author of Sense and Sensibility,\" which was advertised on the titlepage as having been written \"By a Lady.",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://anthologydev.lib.virginia.edu/work/Austen/austen-pride",
+            "title": "",
+            "retrieved_at": "2026-08-27T00:00:00+00:00",
+            "characters": 61661,
+            "sha256": "cc2a2075233a7902f48c0fa69eb395d748e7c9d30b697f3d70000ee80debf323"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 81088,
+              "output_tokens": 1222,
+              "thinking_tokens": 757,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "speech": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "first": 1,
+      "last": 2,
+      "words": "Mary Shelley's Frankenstein was first published in 1818.",
+      "claim": "Mary Shelley's Frankenstein was first published in 1818.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The Virginia Anthology's edition of the 1818 text says Frankenstein was published in 1818 anonymously with a foreword by Percy Shelley, whom many people assumed wrote the novel. Its introduction gives the timing more precisely: it was published in January of 1818. The claim does not name a month, so that detail is extra. Nothing on the page contradicts the claim, and the 1831 revised edition it mentions is a later version, not the first publication.\n\nPASSAGE: Frankenstein was published in 1818 anonymously with a foreword by Percy Shelley, whom many people assumed wrote the novel.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 15788,
+            "end": 15911,
+            "words": "Frankenstein was published in 1818 anonymously with a foreword by Percy Shelley, whom many people assumed wrote the novel. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 8729,
+            "end": 8922,
+            "words": "1818.date date The first edition of Frankenstein was written while Mary Shelley was in the prime of her life, but it was published in January of 1818, shortly after she buried her first child. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://anthology.lib.virginia.edu/work/Shelley/shelley-frankenstein-1818",
+            "title": "",
+            "retrieved_at": "2026-06-24T00:00:00+00:00",
+            "characters": 62041,
+            "sha256": "c8cb56be7f03d2c778f28b3d31f14edb56ba5e8cf7968f5ca7362712d7e1395b"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 61830,
+              "output_tokens": 1508,
+              "thinking_tokens": 1100,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 1,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "speech": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "first": 1,
+      "last": 2,
+      "words": "In Plato's Meno, Socrates leads the boy to double the volume of a cube.",
+      "claim": "In Plato's Meno, Socrates leads the boy to double the volume of a cube.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The Cornell University page I opened (a dissections page that reproduces the Meno passage) describes the slave boy problem as doubling a square's area, not a cube's volume. It has Socrates ask whether the double space is the square of the diagonal, and it refers to a figure of eight square feet. Other pages I saw, such as the Stanford-linked Meno summaries and the Cut-the-Knot page, likewise describe doubling a square's area, so the claim's \"cube\" and \"volume\" details are wrong. The claim has the right dialogue and character but misstates the figure, so it is contradicted.\n\nPASSAGE: And if this is the proper name, then you, Meno's slave, are prepared to affirm that the double space is the square of the diagonal?",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 12823,
+            "end": 12957,
+            "words": "And if this is the proper name, then you, Meno's slave, are prepared to affirm that the double space is the square of the diagonal?  \n",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 6122,
+            "end": 6346,
+            "words": "**Do you observe, Meno, that I am not teaching the boy anything, but only asking him questions; and now he fancies that he knows how long a line is necessary in order to produce a figure of eight square feet; does he not?  \n",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://pi.math.cornell.edu/~mec/GeometricDissections/1.1%20Three%20Millennia%20of%20Geometric%20Dissection.html",
+            "title": "Untitled Document",
+            "retrieved_at": "2026-10-27T18:39:41+00:00",
+            "characters": 17363,
+            "sha256": "bcae2b09059cd7308458eaec09fb7ecb2f38caf0c6d83f3e3ea69f67c83f7913"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 63664,
+              "output_tokens": 1815,
+              "thinking_tokens": 1283,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "speech": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "first": 1,
+      "last": 2,
+      "words": "It was the best of times, it was the worst of times: with those words Dickens opens Great Expectations.",
+      "claim": "Charles Dickens opens Great Expectations with the words 'It was the best of times, it was the worst of times.'",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The Owl Eyes full text of Chapter I opens MY FATHER'S FAMILY name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. The phrase in the claim belongs to a different Dickens novel. Search results describe it as the opening of A Tale of Two Cities, for example the opening line which begins, ''It was the best of times, it was the worst of times.'' I did not open a page for that novel, so this rests on search summaries, but the verdict does not depend on it. The claim names the wrong book, so it is contradicted.\n\nPASSAGE: MY FATHER'S FAMILY name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 162,
+            "words": "Chapter I\nMY FATHER'S FAMILY name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. ",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "The famous quote from *A Tale of Two Cities* is the opening line which begins, ''It was the best of times, it was the worst of times.'' ",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.owleyes.org/text/great-expectations/read/chapter-i",
+            "title": "",
+            "retrieved_at": "2025-11-14T19:01:16+00:00",
+            "characters": 21602,
+            "sha256": "6c6ccba456f70478ee75b480a0cbb5509752549c4272829f72821d9659f3fc92"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_accessible"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 77170,
+              "output_tokens": 1520,
+              "thinking_tokens": 913,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "speech": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "first": 3,
+      "last": 4,
+      "words": "Herman Melville dedicated Moby-Dick to Nathaniel Hawthorne.",
+      "claim": "Herman Melville dedicated Moby-Dick to Nathaniel Hawthorne.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "the clerk said supported, but cited no passage that stands on a page it opened",
+        "said": "supported",
+        "report": "The Harper & Brothers 1851 text, transcribed on Whalesite, prints the inscription on its dedication page, addressed to Hawthorne. Several other pages I read only in search summaries (Wikipedia, the Library of America blog, the Raptis rare-books page) describe the same dedication. The Library of America blog adds that Melville chose the dedication two days after sending proofs to London, so the British *The Whale* may differ, but the claim concerns *Moby-Dick* as published in the American edition. The claim is supported.\n\nPASSAGE: IN TOKEN OF MY ADMIRATION FOR HIS GENIUS, This Book is Inscribed TO NATHANIEL HAWTHORNE.",
+        "witnesses": [
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "IN TOKEN OF MY ADMIRATION FOR HIS GENIUS, This Book is Inscribed TO NATHANIEL HAWTHORNE.",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://whalesite.org/anthology/pgmobydick.htm",
+            "title": "Moby-Dick by Herman Melville.",
+            "retrieved_at": "2026-12-27T07:57:08+00:00",
+            "characters": 57326,
+            "sha256": "8b0c9535ada227c58edf3c23adbda2005ea0b10e89d41892e163ea7f4513ddf1"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_accessible"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 104015,
+              "output_tokens": 1962,
+              "thinking_tokens": 1407,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "speech": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "first": 2,
+      "last": 3,
+      "words": "Gutenberg printed his Bible in Venice.",
+      "claim": "Johannes Gutenberg printed his Bible in Venice.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The claim is wrong on the place. The Library of Congress, an official source I opened, dates the Bible's printing to late 1455 and places it in Mainz, Germany. Other sources I saw agree: the Gutenberg Museum-linked City of Mainz pages and the National Library of Scotland describe the same Mainz origin, and I did not find any source that places the printing in Venice. The claim's one wrong detail (Venice rather than Mainz) makes it contradicted.\n\nPASSAGE: The printing of the Bible was probably completed late in 1455 at Mainz, Germany.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 2842,
+            "end": 2922,
+            "words": "The printing of the Bible was probably completed late in 1455 at Mainz, Germany.",
+            "check": "quoted"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html",
+            "title": "The Gutenberg Bible - Library of Congress Bible Collection | Exhibitions - Library of Congress",
+            "retrieved_at": "2026-12-27T07:57:18+00:00",
+            "characters": 8085,
+            "sha256": "ac5b6b8097eea35272013a43ff9c8ae453d36cbc717167a0dcfdc0278a45aa2e"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 53512,
+              "output_tokens": 856,
+              "thinking_tokens": 446,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "speech": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "first": 1,
+      "last": 2,
+      "words": "Charles Darwin's On the Origin of Species was first published in 1859.",
+      "claim": "Charles Darwin's On the Origin of Species was first published in 1859.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The claim is correct. Darwin Online's transcription of the first edition, which John van Wyhe's Darwin Online project prepared from a scan, gives the publication date as 24 November 1859. This is the first edition of Darwin's most famous work and one of the most influential books in history. It was published on 24 November 1859. The National Library of Medicine's circulating-collection blog gives the same date in its own words, and I read it as well. The claim contains no wrong detail, so it is supported.\n\nPASSAGE: This is the first edition of Darwin's most famous work and one of the most influential books in history. It was published on 24 November 1859.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 2816,
+            "end": 2959,
+            "words": "This is the first edition of Darwin's most famous work and one of the most influential books in history. It was published on 24 November 1859. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://darwin-online.org.uk/content/contentblock?basepage=1&amp=&itemID=F373&amp=&viewtype=text",
+            "title": "Darwin, C. R. 1859. On the origin of species by means of natural selection, or the preservation of favoured races in the struggle for life. London: John Murray. [1st edition]",
+            "retrieved_at": "2026-12-27T07:57:24+00:00",
+            "characters": 62088,
+            "sha256": "dad488f5fe3686d6c3699311e7a2a2ba96654b472e1e796bdb90594385eb76f5"
+          },
+          {
+            "url": "https://circulatingnow.nlm.nih.gov/2014/11/24/first-editions-of-darwins-origin-of-species/",
+            "title": "",
+            "retrieved_at": "2025-09-21T03:39:32+00:00",
+            "characters": 3919,
+            "sha256": "7644157d48b8c274eb3a2f57c6127ed387af2ea9a4012d25560ed76b41b5772a"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 75685,
+              "output_tokens": 1377,
+              "thinking_tokens": 829,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

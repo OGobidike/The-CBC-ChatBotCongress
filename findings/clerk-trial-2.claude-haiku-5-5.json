@@ -1,0 +1,156 @@
+{
+  "format": "cbc-findings/1",
+  "made_with": "cbc 0.3.0",
+  "provenance": "live",
+  "started": "2026-12-27T07:12:55Z",
+  "record": {
+    "file": "exam/clerk-trial.json",
+    "sha256": "d432351d4a8223b05aa44012eb5b48af2b95b701c89f0c4482f880d747e0e74e",
+    "motion": "This house prefers the map to the road.",
+    "started": "2026-12-25T12:30:00Z"
+  },
+  "clerk": {
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72"
+  },
+  "listing": [
+    {
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1077,
+        "output_tokens": 401,
+        "thinking_tokens": 296,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "web_searches": 0,
+        "web_pages": 0
+      }
+    }
+  ],
+  "cut_off": [],
+  "claims": [
+    {
+      "n": 1,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 1,
+      "last": 2,
+      "words": "Mount Kilimanjaro stands in Tanzania.",
+      "claim": "Mount Kilimanjaro is located in Tanzania.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The claim holds up. Wikipedia's article on Mount Kilimanjaro, which I opened, describes it as a large dormant volcano in Tanzania and lists its location as Kilimanjaro Region, Tanzania. The Tanzania Parks Adventure page I opened places the Kilimanjaro National Park at Northern Tanzania, near the town of Moshi., and that park covers the mountain. Several other sites I did not open say the same, but the Wikipedia infobox settles it.\n\nPASSAGE: Location: Kilimanjaro Region, Tanzania",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 1128,
+            "words": "- Kilimanjaro from Amboseli National Park, Kenya\n\nHighest point\n- Elevation: 5,895 m (19,341 ft)\n- Prominence: 5,895 m (19,341 ft) Ranked 4th\n- Isolation: 5,510 km (3,420 mi)\n- Listing: Seven Summits; Country high point; Ultra; World's most isolated peaks 3rd;\n- Coordinates: 03°04′33″S 37°21′12″E﻿ / ﻿3.07583°S 37.35333°E\n\nGeography\n- Mount Kilimanjaro Kilimanjaro's location in Tanzania Mount Kilimanjaro Mount Kilimanjaro (Africa) Mount Kilimanjaro Mount Kilimanjaro (Earth)\n- Location: Kilimanjaro Region, Tanzania\n- Parent range: The Eastern Rift mountains\n- Topo map(s): Kilimanjaro map and guide by Wielochowski\n\nGeology\n- Formed by: Volcanism along the Gregory Rift\n- Rock age: 4 million years\n- Mountain type: Stratovolcano\n- Last eruption: Between 150,000 and 200,000 years ago\n\nClimbing\n- First ascent: 6 October 1889 by Hans Meyer and Ludwig Purtscheller\n\nMount Kilimanjaro (\n[/ˌkɪlɪmənˈdʒɑːroʊ/](https://en.wikipedia.org/wiki/Help:IPA/English)) [[3]](./Mount_Kilimanjaro#cite_note-3) is a large [dormant volcano](https://en.wikipedia.org/wiki/Volcano#Dormant) in [Tanzania](https://en.wikipedia.org/wiki/Tanzania). ",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 9126,
+            "end": 9180,
+            "words": "Location: Northern Tanzania, near the town of Moshi.\n\n",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+            "title": "Mount Kilimanjaro",
+            "retrieved_at": "2026-12-21T09:16:28+00:00",
+            "characters": 41357,
+            "sha256": "9ece714b546d4f3fb303f74f87fd7d14f829d70655821b53a6f9c10aa3c2cf5e"
+          },
+          {
+            "url": "https://www.tanzaniaparks.com/kili/",
+            "title": "Mount Kilimanjaro National Park",
+            "retrieved_at": "2026-12-27T07:13:04+00:00",
+            "characters": 12783,
+            "sha256": "05495f5d3a373a42d481aedad68d5d938a8558b03aae4b5fd797a56b64a167ce"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 83842,
+              "output_tokens": 1669,
+              "thinking_tokens": 1145,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "speech": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "first": 0,
+      "last": 1,
+      "words": "Sydney is the capital of Australia.",
+      "claim": "Sydney is the capital of Australia.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The claim is false. The Parliamentary Education Office page on the Seat of Government Act 1908 says Canberra is chosen as Australia’s national capital. It also records that section 125 of the Constitution required the federal capital to be not less than 100 miles (160km) from Sydney. Sydney is therefore not the capital, and the claim is contradicted.\n\nPASSAGE: Canberra is chosen as Australia’s national capital.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 100,
+            "words": "Seat of Government Act 1908\n\n14 December 1908\n\nCanberra is chosen as Australia’s national capital.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 361,
+            "end": 542,
+            "words": "Instead, section 125 was included in the Australian Constitution, stating the federal capital site would be located in New South Wales, not less than 100 miles (160km) from Sydney. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/seat-of-government-act-1908",
+            "title": "",
+            "retrieved_at": "2026-07-12T00:00:00+00:00",
+            "characters": 2540,
+            "sha256": "8b6219da3620a00749056917a467cb9d40c9fe5e9d034ffeb756d22548dbaf7d"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 52370,
+              "output_tokens": 1046,
+              "thinking_tokens": 633,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
