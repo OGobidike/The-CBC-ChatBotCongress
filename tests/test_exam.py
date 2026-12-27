@@ -98,6 +98,8 @@ def test_the_plan_gives_the_pass_mark_and_the_limits_the_code_uses():
     assert "Claude Haiku 5.5 at high effort sits first" in plan
     assert clerk.MOST_REQUESTS == 4
     assert "is still going after its fourth request" in plan
+    assert clerk.LEAST_COPIED == 12
+    assert "copies none out, or fewer than 12 letters and digits" in plan
 
 
 # --- The marking --------------------------------------------------------------------------------

@@ -179,7 +179,7 @@ def test_the_findings_are_printed_again_from_the_file_with_no_key(chamber, monke
     sheet = again.split("\nThe file holds.")[0]
     assert sheet in live
     assert "Pages cited: 1. Kept here, and checked again: 1." in again
-    assert "Passages cited: 1 (1 exact, 0 relocated, 0 unresolved)." in flat(again)
+    assert "Passages cited: 1 (1 exact, 0 quoted, 0 relocated, 0 unresolved)." in flat(again)
     assert "A relocated passage" not in again
 
 
@@ -286,8 +286,10 @@ def test_a_verdict_with_no_passage_under_it_is_unsettled(chamber, verdict, citat
     assert "no passage that stands on a page it opened" in finding["why"]
     assert all(witness["check"] == "unresolved" for witness in finding["witnesses"])
     cited = len(finding["witnesses"])
-    counts = f"Passages cited: {cited} (0 exact, 0 relocated, {cited} unresolved)."
-    assert counts in flat(cbc("findings", FOUND)[1])
+    counts = f"Passages cited: {cited} (0 exact, 0 quoted, 0 relocated, {cited} unresolved)."
+    printed = flat(cbc("findings", FOUND)[1])
+    assert counts in printed
+    assert ("An unresolved one stands on no page" in printed) == bool(cited)
 
 
 def test_a_passage_cited_twice_is_one_witness(chamber):
@@ -313,8 +315,334 @@ def test_a_passage_at_another_place_is_found_and_marked(chamber):
     assert CITIES["text"][witness["start"] : witness["end"]] == BEST_OF_TIMES
     assert finding["verdict"] == "contradicted"
     printed = flat(cbc("findings", FOUND)[1])
-    assert "Passages cited: 1 (0 exact, 1 relocated, 0 unresolved)." in printed
+    assert "Passages cited: 1 (0 exact, 0 quoted, 1 relocated, 0 unresolved)." in printed
     assert "not at the place the API named" in printed
+
+
+# --- A passage the clerk copies out -----------------------------------------------------------
+
+CAPITAL = {
+    "url": "https://parliament.example/seat-of-government",
+    "title": "Seat of Government Act 1908",
+    "text": (
+        "Seat of Government Act 1908\n\nCanberra is chosen as Australia\u2019s national capital.\n"
+        "Over 60 sites were considered \u2013 all of them inland.\nCanberra, ACT.\n"
+        "The Act calls it \u201cthe seat of government\u201d (section 3)."
+    ),
+}
+CHOSEN = "Canberra is chosen as Australia\u2019s national capital."
+
+
+def retells(page, last_lines, *citations, before=()):
+    """A lookup that opens a page and retells it, as the first trial's did, then ends as given."""
+    report = "The page I opened says Canberra, not Sydney, was chosen as the capital."
+    return blocks(
+        *search("the capital", page), *before, *opened(page), said(report, *citations),
+        said(last_lines), usage=used(),
+    )  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        f"PASSAGE: {CHOSEN}",
+        "PASSAGE: Canberra is chosen as Australia's national capital.",
+        f'PASSAGE: "{CHOSEN}"',
+        f"PASSAGE: \u201c{CHOSEN}\u201d",
+        f"PASSAGE: \u2018{CHOSEN}\u2019",
+        f"**PASSAGE:** {CHOSEN}",
+        f"**PASSAGE**: {CHOSEN}",
+        f'PASSAGE: "{CHOSEN}',
+        f'PASSAGE: "{CHOSEN}" (Seat of Government Act 1908)',
+        f"PASSAGE: \u2018{CHOSEN}\u2019 (Seat of Government Act 1908 (Cth))",
+        f'PASSAGE: **"{CHOSEN}"** (Seat of Government Act 1908)',
+        f'PASSAGE: "{CHOSEN}" *(Seat of Government Act 1908)*',
+        f"PASSAGE: \u201c{CHOSEN[:-1]}\u201d.",
+        f"PASSAGE:\n> {CHOSEN}",
+        f"PASSAGE:\n- {CHOSEN}",
+        f"Passage: {CHOSEN}",
+        f"1. PASSAGE : {CHOSEN}",
+        f"PASSAGE:\n{CHOSEN}",
+        "PASSAGE:  Canberra is  chosen as Australia\u2019s\u00a0national capital. ",
+    ],
+    ids=[
+        "as it is",
+        "straight quote",
+        "in quotes",
+        "curly quotes",
+        "single quotes",
+        "bold",
+        "bold label",
+        "quotes never closed",
+        "a source after the quotes",
+        "a source with brackets in it, after single quotes",
+        "a source after stars that close",
+        "a source between stars",
+        "a full stop outside the quotes",
+        "a quoted block",
+        "a list item",
+        "small letters",
+        "a numbered line",
+        "next line",
+        "spaces",
+    ],
+)
+def test_a_passage_copied_out_is_found_on_its_page(chamber, line):
+    # The first trial's fault: a right verdict, the page retold, and no citation at all.
+    finding = one_finding(chamber, retells(CAPITAL, f"\n\n{line}\nVERDICT: CONTRADICTED"))
+    assert (finding["said"], finding["verdict"]) == ("contradicted", "contradicted")
+    [witness] = finding["witnesses"]
+    # What is kept is the page's own words at their place, never the clerk's copy of them.
+    assert (witness["check"], witness["page"]) == ("quoted", 0)
+    assert witness["words"] in (CHOSEN, CHOSEN[:-1])
+    assert CAPITAL["text"][witness["start"] : witness["end"]] == witness["words"]
+    printed = flat(cbc("findings", FOUND)[1])
+    assert f'"{witness["words"]}"' in printed
+    assert "Passages cited: 1 (0 exact, 1 quoted, 0 relocated, 0 unresolved)." in printed
+    assert "A quoted passage is one the clerk copied out" in printed
+    assert "A relocated passage" not in printed
+
+
+def test_a_passage_across_a_line_of_the_page_keeps_the_pages_own_letters(chamber):
+    line = "PASSAGE: national capital. Over 60 sites were considered - all of them inland."
+    finding = one_finding(chamber, retells(CAPITAL, f"\n{line}\nVERDICT: CONTRADICTED"))
+    [witness] = finding["witnesses"]
+    assert witness["words"] == (
+        "national capital.\nOver 60 sites were considered \u2013 all of them inland."
+    )
+    assert finding["verdict"] == "contradicted"
+
+
+@pytest.mark.parametrize(
+    ("line", "witnesses"),
+    [
+        ("PASSAGE: Canberra is the national capital of Australia.", 1),
+        ("PASSAGE: canberra is chosen as australia\u2019s national capital.", 1),
+        ("PASSAGE: Canberra is chosen as ... national capital.", 1),
+        ("PASSAGE: Canberra is chosen as Australia.s national capital.", 1),
+        ("PASSAGE: Seat of Government Act 1908\nSydney is chosen as the national capital.", 1),
+        ('PASSAGE: "Seat of Government Act 1908" says that Sydney is the capital.', 1),
+        (f"PASSAGE: {CHOSEN}\n(From the page of the Act.)", 1),
+        ("PASSAGE: none", 0),
+        ("PASSAGE: NONE. No page that I opened settles the claim.", 0),
+        ("PASSAGE: None. No page that I opened settles the claim.", 0),
+        ("PASSAGE:", 0),
+    ],
+    ids=[
+        "reworded",
+        "capitals",
+        "cut",
+        "one letter off",
+        "a heading, then words of its own",
+        "a heading in quotes, then words of its own",
+        "a remark after it",
+        "none",
+        "none, and why",
+        "none, in small letters",
+        "empty",
+    ],
+)
+def test_a_passage_that_is_not_on_the_page_carries_no_verdict(chamber, line, witnesses):
+    finding = one_finding(chamber, retells(CAPITAL, f"\n{line}\nVERDICT: CONTRADICTED"))
+    assert (finding["said"], finding["verdict"]) == ("contradicted", "unsettled")
+    assert "no passage that stands on a page it opened" in finding["why"]
+    assert [witness["check"] for witness in finding["witnesses"]] == ["unresolved"] * witnesses
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "PASSAGE: Canberra, ACT.",
+        'PASSAGE: "' + "\t" * 15 + '"',
+        "**PASSAGE:** \u201c" + "\u00a0" * 15 + "\u201d",
+        "PASSAGE: is" + "\t" * 15 + "chosen",
+        "PASSAGE: | --- | --- | --- | --- |",
+        f"The passage: {CHOSEN}",
+        f"I looked for a PASSAGE: {CHOSEN}",
+    ],
+    ids=[
+        "too short",
+        "tabs",
+        "hard spaces",
+        "short and spread out",
+        "no letters",
+        "no label",
+        "a label inside a line",
+    ],
+)
+def test_words_that_stand_on_the_page_but_are_no_passage_count_for_nothing(chamber, line):
+    page = CAPITAL | {"text": CAPITAL["text"] + "\n| --- | --- | --- | --- |"}
+    finding = one_finding(chamber, retells(page, f"\n{line}\nVERDICT: CONTRADICTED"))
+    assert (finding["verdict"], finding["witnesses"]) == ("unsettled", [])
+    # And the file that was paid for holds.
+    assert cbc("findings", FOUND)[0] == 0
+
+
+def test_a_passage_copied_out_of_a_pdf_carries_no_verdict(chamber):
+    source = {"type": "base64", "media_type": "application/pdf", "data": "JVBERi0="}
+    pdf = CAPITAL | {"source": source}
+    finding = one_finding(chamber, retells(pdf, f"\nPASSAGE: {CHOSEN}\nVERDICT: CONTRADICTED"))
+    assert finding["verdict"] == "unsettled"
+    assert [witness["check"] for witness in finding["witnesses"]] == ["unresolved"]
+
+
+def looked_for(copy, text):
+    """What is kept of a passage copied out, when the page the clerk opened says `text`."""
+    pages = [clerk.Page("https://library.example/", "A page", "", text)]
+    witness = clerk.copied_witness(f"PASSAGE: {copy}", [], pages)
+    return witness["words"] if witness["check"] == "quoted" else None
+
+
+@pytest.mark.parametrize(
+    ("copy", "text"),
+    [
+        ("anberra is chosen as the capital.", "Canberra is chosen as the capital."),
+        ("Canberra is chosen as the cap", "Canberra is chosen as the capital."),
+        ("president of the Commonwealth", "He was vice-president of the Commonwealth."),
+        ("-president of the Commonwealth", "He was vice-president of the Commonwealth."),
+        ("He was at that time a vice-", "He was at that time a vice-president."),
+        ("It is a thing that you can", "It is a thing that you can\u2019t see."),
+        ("t see the thing from here", "You can't see the thing from here."),
+        ("He was born in Canberra", "He was born in Canberra-Queanbeyan."),
+        ("fiction was all that he read.", "Non\u2011fiction was all that he read."),
+        ("He sat there from 1908", "He sat there from 1908\u201112."),
+        ("100 people came to the town.", "Some 4,100 people came to the town."),
+        (".5 million people in 1908.", "There were 2.5 million people in 1908."),
+        ("4 of the crowd went home.", "And 3/4 of the crowd went home."),
+        ("30 the doors were opened.", "At 10:30 the doors were opened."),
+        ("5 degrees at noon that day.", "It was \u22125 degrees at noon that day."),
+        ("5 degrees at noon that day.", "It was \u20115 degrees at noon that day."),
+        ("The ticket to the tower cost 2", "The ticket to the tower cost 2.50 in 1908."),
+        ("The ticket to the tower cost 2.", "The ticket to the tower cost 2.50 in 1908."),
+        ("He sat there from 1908", "He sat there from 1908\u201312."),
+    ],
+)
+def test_a_passage_never_begins_or_ends_inside_a_word_or_a_number(copy, text):
+    assert looked_for(copy, text) is None
+
+
+@pytest.mark.parametrize(
+    ("copy", "text"),
+    [
+        ("_It was the best of times._", "He wrote: _It was the best of times._"),
+        ("_Great Expectations_ is by Dickens.", "_Great Expectations_ is by Dickens."),
+        ("The novel is _Great Expectations_", "The novel is _Great Expectations_, I say."),
+        ("the period was so far like\u2014in short", "the period was so far like--in short"),
+        ("the period was so far like--in short", "the period was so far like\u2014in short"),
+        ("\u2014It was the best of times, he said.", "\u2015It was the best of times, he said."),
+        ("Canberra is the capital.", "It was built in 1908.Canberra is the capital."),
+        ("Canberra is the capital.", "Canberra is the capital.[3] It was built."),
+        ("The capital has been Canberra", "The capital has been Canberra.2 It is inland."),
+        ("It was the worst of times", "\u2018It was the worst of times\u2019"),
+        ("*Canberra is the capital.*", "Canberra is the capital."),
+    ],
+    ids=[
+        "all in underscores",
+        "a title in underscores first",
+        "a title in underscores last",
+        "a long dash for two short ones",
+        "two short dashes for a long one",
+        "the dash that opens a line of speech",
+        "a lost space before it",
+        "a footnote mark after it",
+        "a footnote number after it",
+        "in quotes on the page",
+        "stars of the clerk's own",
+    ],
+)
+def test_a_passage_is_found_as_books_and_web_pages_set_it(copy, text):
+    kept = looked_for(copy, text)
+    assert kept in text
+    assert len(kept) >= len(copy.strip("*_")) - 1
+
+
+def test_quotes_and_brackets_inside_a_passage_are_read_as_they_stand(chamber):
+    line = 'PASSAGE: The Act calls it "the seat of government" (section 3).'
+    finding = one_finding(chamber, retells(CAPITAL, f"\n{line}\nVERDICT: CONTRADICTED"))
+    [witness] = finding["witnesses"]
+    assert witness["words"] == ("The Act calls it \u201cthe seat of government\u201d (section 3).")
+
+
+def test_a_passage_copied_from_a_search_result_carries_no_verdict(chamber):
+    # The clerk copied the words of a page it was shown in a search and never opened.
+    lines = f"\nPASSAGE: {BEST_OF_TIMES}\nVERDICT: CONTRADICTED"
+    before = search("the first line", CITIES, number=2)
+    finding = one_finding(chamber, retells(CAPITAL, lines, before=before))
+    assert finding["verdict"] == "unsettled"
+
+
+def test_a_passage_both_cited_and_copied_out_is_one_witness(chamber):
+    lines = "\nPASSAGE: chosen as Australia\u2019s national capital\nVERDICT: CONTRADICTED"
+    finding = one_finding(chamber, retells(CAPITAL, lines, cites(CAPITAL, CHOSEN)))
+    [witness] = finding["witnesses"]
+    assert (witness["check"], witness["words"]) == ("exact", CHOSEN)
+
+
+def test_a_second_passage_copied_out_is_kept_beside_the_one_cited(chamber):
+    lines = "\nPASSAGE: Over 60 sites were considered\nVERDICT: CONTRADICTED"
+    finding = one_finding(chamber, retells(CAPITAL, lines, cites(CAPITAL, CHOSEN)))
+    assert [witness["check"] for witness in finding["witnesses"]] == ["exact", "quoted"]
+
+
+def test_only_the_last_passage_line_is_read(chamber):
+    lines = f"\nPASSAGE: Over 60 sites were considered\nPASSAGE: {CHOSEN}\nVERDICT: CONTRADICTED"
+    finding = one_finding(chamber, retells(CAPITAL, lines))
+    assert [witness["words"] for witness in finding["witnesses"]] == [CHOSEN]
+
+
+def test_a_copied_passage_is_looked_for_last_on_a_page_of_this_project(chamber):
+    ours = CAPITAL | {"url": "https://ogobidike.github.io/cbc/"}
+    lines = said(f"PASSAGE: {CHOSEN}\nVERDICT: CONTRADICTED")
+    alone = one_finding(chamber, blocks(*opened(ours), lines, usage=used()))
+    assert alone["verdict"] == "unsettled"
+    assert "this project's own pages" in alone["why"]
+    Path(FOUND).unlink()
+    both = blocks(*opened(ours), *opened(CAPITAL, 2), lines, usage=used(pages=2))
+    finding = one_finding(chamber, both)
+    assert (finding["verdict"], finding["witnesses"][0]["page"]) == ("contradicted", 1)
+
+
+def test_a_passage_cited_on_a_page_of_this_project_is_still_looked_for_elsewhere(chamber):
+    ours = CAPITAL | {"url": "https://ogobidike.github.io/cbc/"}
+    report = said("It was Canberra.", cites(ours, CHOSEN))
+    lines = said(f"\nPASSAGE: {CHOSEN}\nVERDICT: CONTRADICTED")
+    lookup = blocks(*opened(ours), *opened(CAPITAL, 2), report, lines, usage=used(pages=2))
+    finding = one_finding(chamber, lookup)
+    assert finding["verdict"] == "contradicted"
+    places = [(witness["check"], witness["page"]) for witness in finding["witnesses"]]
+    assert places == [("exact", 0), ("quoted", 1)]
+
+
+def test_a_copied_passage_changed_in_the_file_does_not_hold(chamber):
+    one_finding(chamber, retells(CAPITAL, f"\nPASSAGE: {CHOSEN}\nVERDICT: CONTRADICTED"))
+    sheet = findings.load(FOUND)
+    witness = sheet["claims"][0]["finding"]["witnesses"][0]
+    witness["words"] = witness["words"].replace("Canberra", "Kanberra")
+    findings.save(sheet, FOUND)
+    code, printed = cbc("findings", FOUND)
+    assert code == 1
+    assert "its words do not stand at that place on its page" in flat(printed)
+
+
+def test_the_clerk_is_told_the_form_the_code_reads(chamber):
+    api = chamber(listed(FALSE_CITATION), finds(CITIES, BEST_OF_TIMES, "CONTRADICTED"))
+    assert cbc("clerk", RECORD)[0] == 0
+    told = api.requests[1]["body"]["system"]
+    text = flat(told if isinstance(told, str) else told[0]["text"])
+    assert "PASSAGE: the passage that settles the claim VERDICT: SUPPORTED" in text
+    assert "copied word for word" in text
+    assert "a few that stand together when one is very short or not enough" in text
+    assert "an address you make up yourself is refused" in text
+    # The form it is shown is one the code reads: the last lines of the instructions, filled in.
+    form = text[text.index("PASSAGE: the passage that") :].split(" or VERDICT")[0]
+    form = form.replace("the passage that settles the claim", CHOSEN)
+    ended = form.replace(" VERDICT", "\nVERDICT")
+    Path(FOUND).unlink()
+    finding = one_finding(chamber, retells(CAPITAL, "\n" + ended))
+    assert (finding["verdict"], finding["witnesses"][0]["words"]) == ("supported", CHOSEN)
+
+
+# --- Pages that carry no verdict --------------------------------------------------------------
 
 
 @pytest.mark.parametrize(

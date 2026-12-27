@@ -231,7 +231,7 @@ def _witness_fault(
     at, start, end, words = (witness[name] for name in ("page", "start", "end", "words"))
     if at is None:
         return None if witness["check"] == "unresolved" else "it names no page, yet it is counted"
-    if witness["check"] not in ("exact", "relocated"):
+    if witness["check"] not in ("exact", "quoted", "relocated"):
         return f"it names a page, yet it is stored as {witness['check']!r}"
     if type(at) is not int or not 0 <= at < len(pages):
         return "it names a page the clerk did not open"
@@ -349,7 +349,12 @@ def _show_counts(sheet: dict[str, Any], say: Any) -> None:
     ]
     kinds = ", ".join(f"{checks.count(kind)} {kind}" for kind in clerk.CHECKS)
     say(f"Passages cited: {len(checks)} ({kinds}).")
-    if checks.count("exact") < len(checks):
+    if "quoted" in checks:
+        say(
+            "A quoted passage is one the clerk copied out. Plain code found it on a page the "
+            "clerk opened, and what is kept here is the page's own words."
+        )
+    if "relocated" in checks or "unresolved" in checks:
         say(
             "A relocated passage stands on a page the clerk opened, but not at the place the API "
             "named. An unresolved one stands on no page that can be checked here."

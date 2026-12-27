@@ -27,8 +27,8 @@ PLAN = "docs/clerk-plan.md"
 FROZEN = {
     EXAM: "78938de1a41632c65eae08b98d5e7bd51bade6fbc5794f3f848efb85ffbe9d33",
     KEY: "c9e4f9640a7dbff65b0d878c083f01f365e47be8166979f06a7e4741612ee7a5",
-    PLAN: "0a06d1ec25bedc62319012a642f9fcf704bad168e6b1d30a67d96ae4b0a04e62",
-    "clerk instructions": "40427afb5ddc8238a9bcc2aea3eaa5cb140a0ac4d96f6c77bb33fe29463459b6",
+    PLAN: "fac21b0bdd6e38b6c9515a9b98e5348fcbdb2bcf6e6c0a89b2b0c54eed2804c5",
+    "clerk instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72",
 }
 
 TRUE, FALSE, OPEN = "true", "false", "open"

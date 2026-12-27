@@ -246,7 +246,7 @@ The tally counts one judge: Claude Opus 5.6 at high effort, unless you name anot
 
 A speaker can state a wrong date with a straight face. The clerk reads a finished sitting, lists the claims of fact in it, looks each one up on the web, and files it as **supported**, **contradicted** or **unsettled**.
 
-Every finding is pinned at both ends. One end is the speaker's own sentence, taken from the record. The other is a passage on a page the clerk opened. The API hands over the page's text and says where in it the passage stands, so plain code checks that the words are there, letter for letter. **A verdict with no such passage under it is filed as unsettled, whatever the model said.**
+Every finding is pinned at both ends. One end is the speaker's own sentence, taken from the record. The other is a passage on a page the clerk opened. The API hands over the page's text and says where in it the passage stands, so plain code checks that the words are there, letter for letter. The API does not promise a citation, so the clerk also copies the passage out, and plain code looks for that copy on the pages it opened. **A verdict with no such passage under it is filed as unsettled, whatever the model said.**
 
 This costs real money, charged to your key:
 
@@ -276,7 +276,7 @@ The pass mark, which model sits first, and what follows if it fails are in [`doc
 
 ## ✅ Tested
 
-- ✅ **1,240 tests**, run by CI on every push to main and every pull request
+- ✅ **1,318 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -334,7 +334,7 @@ A few choices worth knowing about:
 ## ⚠️ What it does not do yet
 
 - **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
-- **The clerk has looked nothing up yet.** It has run only against stand-ins, and it has not sat its exam. The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
+- **The clerk has not sat its exam yet.** It has been tried on two plain facts. It judged both rightly, but gave no passage for one of them, so the code filed that one as unsettled. I changed the clerk after that, and [the plan](docs/clerk-plan.md) says how. The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
 - **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.

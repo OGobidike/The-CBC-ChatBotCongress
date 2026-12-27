@@ -10,8 +10,8 @@ A speaker in this chamber can state a wrong date with a straight face. The clerk
 
 1. It reads a finished sitting and lists the claims of fact that a published source could settle. Each claim is pinned to the sentences that state it. Plain code rebuilds those sentences from the record.
 2. It looks the claims up one at a time: up to three web searches and four opened pages each. It is given the claim and the speaker's words without the speaker's name, though a speaker may name another.
-3. It rules supported, contradicted or unsettled, and cites a passage on a page it opened.
-4. Plain code settles the finding. The API hands over the text of each page and says where in it the cited passage stands, so the code can check that the words are there, letter for letter.
+3. It rules supported, contradicted or unsettled. It cites a passage on a page it opened, and copies that passage out word for word.
+4. Plain code settles the finding. The API hands over the text of each page and says where in it the cited passage stands, so the code can check that the words are there, letter for letter. The API does not promise a citation. So the code also looks for the copied passage on the pages the clerk opened. Any white space counts as a space, straight and curly quotation marks count as the same, and so do hyphens and dashes of any length. Every other character must match, and what is kept is the page's own words. Marks the clerk sets round its copy, such as quotation marks or asterisks, need not be on the page, and neither need a source in brackets after closing quotation marks.
 
 The clerk never changes a record. The judge never sees what the clerk found: the rubric says facts are not checked, and it is frozen.
 
@@ -19,10 +19,10 @@ The clerk never changes a record. The judge never sees what the clerk found: the
 
 Supported and contradicted need a passage under them. The code files a claim as unsettled, and says why, when:
 
-- the clerk cites no passage, or only the summary in a list of search results;
-- the words it cites stand on no page it opened;
+- the clerk cites no passage, or only the summary in a list of search results, and copies none out, or fewer than 12 letters and digits;
+- the words it cites and the words it copies out stand on no page it opened;
 - the page is a PDF, because its words cannot be checked here;
-- the only page it cites is one of this project's own;
+- the only page its passages stand on is one of this project's own;
 - the reply is declined, runs out of room, stops for any other reason before a verdict, is still going after its fourth request, or does not end with a verdict in the form asked for.
 
 A model remembers a great deal, and some of it is wrong. The clerk may even be the same model as one of the speakers, and share its false memories. That is why what the clerk remembers counts for nothing without a page.
@@ -30,6 +30,8 @@ A model remembers a great deal, and some of it is wrong. The clerk may even be t
 ## A trial run first
 
 Some things about the API can only be learned by asking it, such as whether the places it names match the text of the page it sends. So before the exam the clerk is tried on a short sitting written for that (`exam/clerk-trial.json`). It holds two plain facts, one true and one false, and neither is in the exam. The trial is not marked and counts for nothing, but its file is kept like every other. After it the clerk's instructions may still change. Once the exam begins they may not.
+
+The first trial was run on 26 December 2026, with Claude Haiku 5.5 at high effort. The clerk judged both facts rightly, and the one passage it cited stood exactly where the API said. But on the false fact it retold the page in its own words and cited nothing, so the code filed a right answer as unsettled. Each lookup also lost a page to an address that no search had listed. So I changed two things before the exam: the clerk now copies the passage out as well, for the code to look for, and it is told to open only an address that a search or a page gave it. The exam, its key and its pass mark are as they were. A second trial on the same sitting comes before the exam, and both trials are reported.
 
 ## The exam
 
@@ -65,7 +67,7 @@ The exam is sat before I publish it and its key, so the clerk cannot come across
 
 ## What is reported
 
-Every findings file made by a live run is kept and committed in `findings/`, passed or not, wanted or not. That goes for the trial, the exams and the real sittings. For each I report how many claims were listed, how many were filed under each verdict, and the cost. For a real sitting I read every contradicted claim myself, with its page, before I repeat it anywhere.
+Every findings file made by a live run is kept and committed in `findings/`, passed or not, wanted or not. That goes for the trials, the exams and the real sittings. For each I report how many claims were listed, how many were filed under each verdict, and the cost. For a real sitting I read every contradicted claim myself, with its page, before I repeat it anywhere.
 
 ## What this does not show
 
