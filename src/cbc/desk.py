@@ -112,11 +112,11 @@ def add_commands(commands: Any, help_format: Any) -> None:
         formatter_class=help_format,
         help="mark the clerk's findings on the exam sitting",
         description=(
-            "Mark the clerk's exam. Hold it first with: cbc clerk exam/clerk-exam-2.json. An "
-            "exam is a scripted sitting with twelve claims planted in it, five true, five "
-            "false and two that no source can settle, and a key the clerk is never sent. There "
-            "are two, and each findings file is marked by the key of the exam it was made "
-            "from. No API key, no network."
+            "Mark an exam the clerk has sat, by its findings file. One is kept in "
+            "findings/clerk-exam-2.claude-haiku-5-5.json. An exam is a scripted sitting with "
+            "twelve claims planted in it, five true, five false and two that no source can "
+            "settle, and a key the clerk is never sent. There are two, and each findings file "
+            "is marked by the key of the exam it was made from. No API key, no network."
         ),
     )
     marking.add_argument("path", help="the findings file made from the exam sitting")

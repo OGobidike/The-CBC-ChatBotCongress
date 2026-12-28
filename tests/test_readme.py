@@ -1,5 +1,5 @@
-"""The README shows a passage from a real sitting, and what the judge made of the first two.
-These check each against the files it came from."""
+"""The README shows a passage from a real sitting, what the judge made of the first two and what
+the clerk found in them. These check each against the files it came from."""
 
 import io
 import re
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from cbc import judge, pricing, printer, ruling
+from cbc import cli, exam, findings, judge, pricing, printer, ruling
 from cbc.record import load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -197,3 +197,275 @@ def test_ruff_leaves_the_notes_in_rulings_alone():
     # A note in rulings/ may hold a code block, and CI runs ruff format --check on the tree.
     settings = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert "rulings" in settings["tool"]["ruff"]["extend-exclude"]
+
+
+# In the README: a comment naming the findings file, then a fenced block holding one finding.
+FINDING = re.compile(r"<!-- findings: (\S+) -->\n+```\n(.*?)\n```", re.DOTALL)
+
+# The columns of the README's table of the clerk's trials and exams, and the file of each.
+TRIED = {
+    "First trial": "clerk-trial",
+    "Second trial": "clerk-trial-2",
+    "First exam": "clerk-exam",
+    "Second exam": "clerk-exam-2",
+}
+
+
+@pytest.fixture
+def haiku_prices(monkeypatch):
+    # The prices on the day the clerk worked: a later price list doesn't change what was spent.
+    price = pricing.Price(input=0.10, output=0.50, cache_write=0.125, cache_read=0.01)
+    dearer = pricing.Price(input=0.50, output=2.50, cache_write=0.625, cache_read=0.05)
+    monkeypatch.setitem(pricing.PRICES, "claude-haiku-5-5", price)
+    monkeypatch.setitem(pricing.LONG_PROMPT_PRICES, "claude-haiku-5-5", dearer)
+    monkeypatch.setattr(pricing, "SEARCH_PRICE", 0.01)
+    monkeypatch.setattr(pricing, "LONG_PROMPT", 100_000)
+
+
+def readme_part(heading):
+    """The part of the README under one heading, up to the next of the same size."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    start = text.index(f"{heading}\n")
+    return text[start : text.index("\n## ", start + 1)]
+
+
+def table(part):
+    """The rows of the one table in a part of the README, without its bold marks."""
+    rows = [
+        [cell.strip().replace("**", "") for cell in line.strip("|").split("|")]
+        for line in part.splitlines()
+        if line.startswith("|")
+    ]
+    return rows[0], {row[0]: row[1:] for row in rows[2:]}
+
+
+def clerk_file(name):
+    return findings.load(ROOT / "findings" / f"{name}.claude-haiku-5-5.json")
+
+
+def counted(names):
+    """The rows both of the clerk's tables share, worked out from the files."""
+    sheets = [clerk_file(name) for name in names]
+    assert not any(findings.unfinished(sheet) for sheet in sheets)
+    counts = [findings.count(sheet) for sheet in sheets]
+    rows = {"Claims of fact the clerk listed": [str(len(sheet["claims"])) for sheet in sheets]}
+    for verdict in ("supported", "contradicted", "unsettled"):
+        rows[verdict.capitalize()] = [str(count[verdict]) for count in counts]
+    spent = [round(findings.cost(sheet) * 100) for sheet in sheets]
+    rows["Estimated cost"] = [f"about {cents} cents" for cents in spent]
+    return rows
+
+
+def test_the_table_of_findings_in_the_readme_is_what_the_files_hold(haiku_prices):
+    columns, rows = table(readme_part("What the clerk found in them"))
+    assert columns == ["", *JUDGED]
+    assert rows == counted(JUDGED.values())
+
+
+def test_the_table_of_trials_and_exams_in_the_readme_is_what_the_files_hold(haiku_prices):
+    columns, rows = table(readme_part("Looking up the facts"))
+    assert columns == ["", *TRIED]
+    expected = counted(TRIED.values())
+    right = {exam.TRUE: [], exam.FALSE: [], exam.OPEN: []}
+    results, left_out = [], []
+    for name in TRIED.values():
+        sheet = clerk_file(name)
+        sat = exam.which(sheet["record"]["sha256"])
+        if sat is None:
+            for cells in (*right.values(), results):
+                cells.append("not marked")
+            continue
+        marks = exam.mark(sheet, exam.load_key(sat, ROOT / exam.EXAMS[sat][1]))
+        for truth, cells in right.items():
+            planted = [entry["mark"] for entry in marks if entry["truth"] == truth]
+            cells.append(f"{planted.count(exam.RIGHT)} of {len(planted)}")
+        results.append("passed" if exam.passed(marks) else "not passed")
+        left_out.append([entry["truth"] for entry in marks if not entry["listed"]])
+    expected["True claims marked right"] = right[exam.TRUE]
+    expected["False claims marked right"] = right[exam.FALSE]
+    expected["Open claims marked right"] = right[exam.OPEN]
+    expected["Result"] = results
+    assert rows == expected
+    assert results == ["not marked", "not marked", "not passed", "passed"]
+    assert left_out == [[exam.OPEN], [exam.OPEN]]
+    assert (
+        "In each exam the clerk listed 11 of the 12 planted claims. The one it left out was one "
+        "that no source could settle, and leaving that out counts as right."
+    ) in flat_readme()
+
+
+def test_the_finding_in_the_readme_is_what_its_file_prints():
+    found = FINDING.findall(readme_part("What the clerk found in them"))
+    assert found, "the README should show the claim the clerk filed as contradicted"
+    for path, passage in found:
+        out = io.StringIO()
+        findings.show(findings.load(ROOT / path), out)
+        assert passage in out.getvalue(), f"the passage is not in what {path} prints"
+        # One finding, whole: from its number to the empty line under it.
+        assert re.match(r"\[\d+\] CONTRADICTED: ", passage)
+        assert out.getvalue().split(passage)[1].startswith("\n\n")
+
+
+def test_every_contradicted_claim_of_a_real_sitting_has_my_ruling_beside_it():
+    # The plan says I read each one myself before I repeat it.
+    for sitting in JUDGED.values():
+        note = ROOT / "findings" / f"{sitting}.read.md"
+        wrong = [
+            claim["claim"]
+            for claim in clerk_file(sitting)["claims"]
+            if claim["finding"]["verdict"] == "contradicted"
+        ]
+        if wrong:
+            text = " ".join(note.read_text(encoding="utf-8").split())
+            assert all(claim in text for claim in wrong)
+            assert sitting == "first-sitting-fable-5-2"
+            # The README gives my reason as the note does.
+            quoted = re.findall(r"^> ?(.*)$", readme_part("What the clerk found in them"), re.M)
+            reason = " ".join(" ".join(quoted).split())
+            assert reason
+            assert reason in text
+            assert "I side with Cicero." in text
+            assert "I ruled for Cicero:" in flat_readme()
+
+
+def test_the_readme_says_who_the_clerk_was_and_when():
+    for sitting in JUDGED.values():
+        sheet = clerk_file(sitting)
+        assert sheet["clerk"]["model"] == "claude-haiku-5-5"
+        assert sheet["started"].startswith("2026-12-27")
+    words = " ".join(readme_part("What the clerk found in them").split())
+    assert "Claude Haiku 5.5 did it for both sittings on 27 December 2026" in words
+    assert "after passing its second exam. It did not pass the first." in words
+
+
+def test_the_readme_counts_the_claims_as_the_files_do():
+    claims = [claim for name in JUDGED.values() for claim in clerk_file(name)["claims"]]
+    [wrong] = [claim for claim in claims if claim["finding"]["verdict"] == "contradicted"]
+    assert (len(claims), wrong["seat"]) == (7, "Cicero")
+    words = " ".join(readme_part("What the clerk found in them").split())
+    assert "It is the only one of the seven that the clerk filed as contradicted." in words
+    assert "I have not checked the other six verdicts by hand." in words
+    # Every claim the clerk listed in the Haiku sitting is unsettled, for want of a page.
+    haiku = [claim["finding"] for claim in clerk_file("first-sitting-haiku-5-5")["claims"]]
+    assert [found["why"] for found in haiku] == ["no page the clerk opened settled it"] * 2
+    assert "only two claims of fact in the Haiku sitting" in words
+    assert "no page it opened settled either one" in words
+
+
+def test_the_readme_says_which_claims_the_speakers_asked_to_have_checked():
+    asked = {}
+    for name, sitting in JUDGED.items():
+        speeches = load(ROOT / "sittings" / f"{sitting}.json")["speeches"]
+        for claim in clerk_file(sitting)["claims"]:
+            said = speeches[claim["speech"] - 1]["sentences"]
+            near = " ".join(said[claim["first"] : claim["last"] + 1])
+            marked = bool(re.search(r"to be checked|look it up", near))
+            if "Law of Polarity" in claim["claim"]:  # the others ask for it, speeches later
+                later = " ".join(" ".join(speech["sentences"]) for speech in speeches)
+                marked = "The house should treat it as a claim to be checked." in later
+            asked[name, claim["n"]] = (marked, claim["finding"]["verdict"])
+    assert asked == {
+        ("Haiku sitting", 1): (False, "unsettled"),
+        ("Haiku sitting", 2): (True, "unsettled"),
+        ("Fable sitting", 1): (False, "contradicted"),
+        ("Fable sitting", 2): (False, "supported"),
+        ("Fable sitting", 3): (True, "supported"),
+        ("Fable sitting", 4): (True, "supported"),
+        ("Fable sitting", 5): (True, "supported"),
+    }
+    assert (
+        "In the two sittings the speakers asked for four of the seven claims to be checked. The "
+        "clerk filed three of them as supported, all about the *Meno*. No page it opened settled "
+        "the fourth, Omnibus's Law of Polarity."
+    ) in flat_readme()
+
+
+def test_the_readme_gives_the_doubts_the_clerk_reported():
+    reports = {
+        claim["n"]: " ".join(claim["finding"]["report"].split())
+        for claim in clerk_file("first-sitting-fable-5-2")["claims"]
+    }
+    assert "Neither says in so many words that students learned to prove from it" in reports[2]
+    assert "The dialogue itself was cut off in my fetch before the slave passage" in reports[3]
+    assert "That tally is my own count from the Jowett text" in reports[4]
+    words = flat_readme()
+    assert "On three of the four its own reports give a doubt:" in words
+    assert (
+        "- **That students learned to prove from Euclid.** No page said it in so many words. "
+        "- **That Socrates led the boy by questions.** The page was cut off before the boy's "
+        "lesson, so the finding rests on its introduction. "
+        "- **That most of those questions need only a yes.** This is the clerk's own count."
+    ) in words
+    supported = [
+        claim["claim"]
+        for claim in clerk_file("first-sitting-fable-5-2")["claims"]
+        if claim["finding"]["verdict"] == "supported"
+    ]
+    assert [("Meno" in claim, "Euclid" in claim) for claim in supported].count((True, False)) == 3
+    assert "Three of the four are about the boy in Plato's *Meno*" in words
+
+
+def test_the_readme_gives_the_costs_at_the_ordinary_price_too(haiku_prices, monkeypatch):
+    monkeypatch.setattr(pricing, "LONG_PROMPT_PRICES", {})
+    haiku, fable = (round(findings.cost(clerk_file(name)) * 100) for name in JUDGED.values())
+    first, second = (
+        round(findings.cost(clerk_file(name)) * 100) for name in ("clerk-exam", "clerk-exam-2")
+    )
+    assert (
+        "The costs of the exams may be too high too, for the reason given further up: at the "
+        f"ordinary price they come to about {first} and {second} cents."
+    ) in flat_readme()
+    assert (
+        f"At the ordinary price the Fable sitting comes to about {fable} cents and the Haiku "
+        f"sitting to about {haiku}."
+    ) in flat_readme()
+    assert f"when one prompt holds over {pricing.LONG_PROMPT:,} tokens" in flat_readme()
+
+
+def test_the_readme_says_what_went_wrong_in_the_first_exam():
+    sheet = clerk_file("clerk-exam")
+    marks = exam.mark(sheet, exam.load_key("first", ROOT / exam.EXAMS["first"][1]))
+    said = {claim["claim"]: claim["finding"]["said"] for claim in sheet["claims"]}
+    right = {exam.TRUE: "supported", exam.FALSE: "contradicted"}
+    missed = [entry for entry in marks if entry["mark"] == exam.MISSED]
+    assert len(missed) == 3
+    assert all(
+        said[claim] == right[entry["truth"]] for entry in missed for claim in entry["listed"]
+    )
+    truths = [entry["truth"] for entry in marks]
+    assert [truths.count(truth) for truth in (exam.TRUE, exam.FALSE, exam.OPEN)] == [5, 5, 2]
+    assert (exam.MOST_TRUE_MISSED, exam.MOST_FALSE_MISSED) == (1, 1)
+    trial = clerk_file("clerk-trial")["claims"]
+    assert [claim["finding"]["said"] for claim in trial] == ["supported", "contradicted"]
+    assert [claim["finding"]["verdict"] for claim in trial] == ["supported", "unsettled"]
+    words = flat_readme()
+    assert (
+        "In the first trial it ruled rightly on both claims, but on one it cited nothing" in words
+    )
+    assert (
+        "To pass, the clerk had to file at least 4 of the 5 true claims and 4 of the 5 false ones "
+        "rightly, and make no error that would mislead a reader."
+    ) in words
+    assert "the clerk had ruled rightly on the three claims it missed" in words
+    assert "five true, five false and two that no source could settle (the open ones)" in words
+
+
+def test_the_readme_and_the_help_point_to_an_exam_that_can_be_marked(capsys):
+    # The clerk's file on each exam is kept, so sitting one again by the same model is refused.
+    marked = "findings/clerk-exam-2.claude-haiku-5-5.json"
+    assert (ROOT / marked).exists()
+    assert f"uv run cbc exam {marked}" in flat_readme()
+    with pytest.raises(SystemExit):
+        cli.main(["exam", "--help"])
+    printed = " ".join(capsys.readouterr().out.split())
+    assert marked in printed.replace("- ", "-")
+    assert "Hold it first" not in printed
+    assert (
+        "A findings file is never replaced, so on the two sittings in this repository the command "
+        "stops and says so."
+    ) in flat_readme()
+
+
+def test_ruff_leaves_the_notes_in_findings_alone():
+    settings = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert "findings" in settings["tool"]["ruff"]["extend-exclude"]

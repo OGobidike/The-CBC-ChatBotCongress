@@ -32,9 +32,9 @@ packages = ["src/cbc"]
 
 [tool.ruff]
 line-length = 100
-# rulings/ holds my own notes beside the ruling files. They are not code, and ruff format
-# would check a Python block written in one.
-extend-exclude = ["rulings"]
+# rulings/ and findings/ hold my own notes beside the files Claude's work is kept in. They are
+# not code, and ruff format would check a Python block written in one.
+extend-exclude = ["rulings", "findings"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I"]

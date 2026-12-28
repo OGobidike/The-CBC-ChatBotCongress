@@ -10,8 +10,9 @@ in the page's own text, and what is kept as a passage is that text, marks and al
 keep a mark that is passed over from changing what the page says. Two numbers with a link, a star
 or a note between them are never read as one number, nor two words with a note between them as
 one word. A star is passed over only as one of a pair, or beside a word when there are two or
-more together. And a number in brackets is a note only when its address says so or it stands
-close behind a word, a full stop or a year.
+more together, or where a passage was cut and left half of a pair at its edge. And a number in
+brackets is a note only when its address says so or it stands close behind a word, a full stop
+or a year.
 """
 
 import html
@@ -73,6 +74,12 @@ _TO_NOTE = re.compile(r"\#[\w.:-]*?(?:note|fn|ftn|edn|cite|(?<![a-z])ref)", re.I
 # What any other note stands close behind: a word, the end of a sentence or a quotation, a year
 # or a number in thousands. Anywhere else a number in brackets is the page's own.
 _NOTED = re.compile(r"(?:[^\W\d_]|[.,;:!?)\]%\u2019\u201d]|[^\s(\[:][\"']|[\d,]\d{3})\Z")
+# Half of a pair of stars or lines, left at the edge of a passage by the cut. One alone with a
+# space on both sides is never half of a pair, and beside a number they may mean something, as in
+# "2 ** 3", so those stay.
+_EDGE = re.compile(r"\A\s*[*_]{2,3}(?=\s(?!\s*\d))|(?<=\s)(?<!\d\s)[*_]{2,3}\s*\Z")
+# The second half of a link whose first half was cut off: "ublic](/wiki/Republic)".
+_HALF_LINK = re.compile(rf"{_LABEL}\]{_ADDRESS}", re.VERBOSE | re.IGNORECASE)
 _NEW_PART = re.compile(r"\n[ \t]*\n")
 _PRINTED = {"picture": "[picture]", "struck": "[struck out]", "newline": " "}
 
@@ -279,8 +286,11 @@ def _printed(text: str, kind: str, start: int, end: int, part: bool) -> bool:
 
 def words_of(passage: str, *, notes: bool = False) -> str:
     """A passage as a reader sees it. One that begins or ends inside a link holds only half of
-    it, so the other half is put back first, where that makes the passage read shorter. A number
-    after a bracket may be the page's own, so nothing is put back there."""
+    it, so the other half is put back first. At its end that is done where it makes the passage
+    read shorter. But a number after a bracket may be the page's own, so nothing is put back
+    there."""
+    passage = _EDGE.sub("", passage)
     ends = ("",) if re.search(r"\[\d[^\]]*\Z", passage) else ("", "](/)")
-    whole = (begin + passage + end for begin in ("", "[") for end in ends)
+    begin = "[" if _HALF_LINK.match(passage) else ""
+    whole = (begin + passage + end for end in ends)
     return min((read(each, notes=notes, part=True).text for each in whole), key=len)

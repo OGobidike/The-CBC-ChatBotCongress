@@ -1857,6 +1857,29 @@ def test_a_passage_is_refused_when_a_reader_would_see_the_difference(name):
 @pytest.mark.parametrize(
     ("passage", "printed"),
     [
+        # Cut inside a bracket that is no link, so nothing goes back before its first word.
+        (
+            '** He read it to them, "...Marcellus" [*Aen*. ',
+            ' He read it to them, "...Marcellus" Aen. ',
+        ),
+        ("*He* read [in Greek", "He read in Greek"),
+        # Half of a pair of stars or lines, left at the edge by the cut.
+        ("** Much later he read it", " Much later he read it"),
+        ("He read it. **", "He read it. "),
+        ("__ Much later he read it", " Much later he read it"),
+        # One alone, with a space on both sides, is never half of a pair.
+        ("force = mass * ", "force = mass * "),
+        ("signed by Smith * ", "signed by Smith * "),
+        ("\n* one of them", "\n* one of them"),
+        ("\n** Much later he read it", " Much later he read it"),
+        ("He read it. **\n", "He read it. "),
+        # Beside a number they may mean something, as in "2 ** 3".
+        ("it is 2 **", "it is 2 **"),
+        ("** 3 is eight", "** 3 is eight"),
+        ("it was rated 5 *", "it was rated 5 *"),
+        ("* 3 is fifteen", "* 3 is fifteen"),
+        # Cut inside a link at both ends.
+        ("epublic](/wiki/Republic) and the [Me", "epublic and the Me"),
         ("in January 1648[9] by him", "in January 1648[9] by him"),
         ("a 5* hotel in town", "a 5* hotel in town"),
         ("There were [12", "There were [12"),

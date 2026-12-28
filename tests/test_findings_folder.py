@@ -1,7 +1,6 @@
 """What may be committed under findings/: every JSON file there is a live findings file that
 holds against the record it names, and that record is in the repository. An unfinished file is
-allowed, because every file a live run made is kept. With none committed yet, these pass with
-nothing to check."""
+allowed, because every file a live run made is kept."""
 
 import shutil
 import subprocess

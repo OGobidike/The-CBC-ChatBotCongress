@@ -28,8 +28,8 @@ EXAMS = {
 }
 PLAN = "docs/clerk-plan.md"
 
-# The exams, their keys and the plan by SHA-256, and the clerk's own instructions. What has been
-# sat never changes. The rest may change until the second exam is first begun for real.
+# The exams, their keys and the plan by SHA-256, and the clerk's own instructions. Both exams have
+# been sat, so none of these may change.
 FROZEN = {
     "exam/clerk-exam.json": "78938de1a41632c65eae08b98d5e7bd51bade6fbc5794f3f848efb85ffbe9d33",
     "exam/clerk-key.json": "c9e4f9640a7dbff65b0d878c083f01f365e47be8166979f06a7e4741612ee7a5",
