@@ -1,0 +1,81 @@
+{
+  "format": "cbc-precedent/1",
+  "case": "case-001",
+  "versions": [
+    {
+      "version": 1,
+      "before": null,
+      "judged": "2026-12-25T15:03:14Z",
+      "change": "entered",
+      "entry": {
+        "motion": "This house believes a good question teaches more than a good answer.",
+        "question": "case-001",
+        "turned": false,
+        "holds": "against",
+        "settles_nothing_because": null,
+        "reason": "The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings. It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered. The second supporter's point about the destination was good, but its verdict lagged behind its argument, and the first supporter left its main claims undeveloped before abandoning the motion.",
+        "reason_left_out": null,
+        "rulings": [
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "clear"
+          },
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "clear"
+          },
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "clear"
+          }
+        ],
+        "told": null,
+        "table": null,
+        "judged": "2026-12-25T15:03:14Z",
+        "provenance": "live",
+        "judge": {
+          "model": "claude-opus-5-6",
+          "effort": "high",
+          "seed": "record"
+        },
+        "held_with": {
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "max_tokens": 8000,
+          "chair": "system",
+          "fallbacks": true,
+          "words": {
+            "opening": 220,
+            "rebuttal": 180,
+            "closing": 120
+          }
+        },
+        "characters": {
+          "Broad": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea",
+          "Cicero": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b",
+          "Omnibus": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+        },
+        "sitting": "c2b0695bf7b7e8f7f20d2ecc2a28034632304ad5bae8c8ab45a1dcdc9c1643c0",
+        "record": {
+          "file": "sittings/first-sitting-haiku-5-5.json",
+          "sha256": "77dcfe2502c1b803b57655bc4e50c022dc82da56ae33f3178fcd22e586dd1a23",
+          "speakers": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "ruling": {
+          "file": "rulings/first-sitting-haiku-5-5.claude-opus-5-6.json",
+          "sha256": "1ab3037d5d8652bc607bf596d56b29c7cafa8c3d58d1951aadd355d924232111"
+        },
+        "standing": {
+          "kind": "first",
+          "case": null,
+          "same_way": null
+        }
+      }
+    }
+  ]
+}
