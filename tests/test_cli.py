@@ -54,19 +54,21 @@ def refused(status, kind):
     )
 
 
-def test_help_lists_the_six_commands(capsys):
+def test_help_lists_the_commands(capsys):
     with pytest.raises(SystemExit) as stopped:
         main(["--help"])
     assert stopped.value.code == 0
     shown = capsys.readouterr().out
-    for command in ("debate", "replay", "verify", "judge", "ruling", "tally"):
+    for command in ("debate", "replay", "verify", "judge", "ruling", "tally", "clerk", "book"):
         assert command in shown
     # Wherever the read-back is described, what a pin does not prove is said too.
     assert "A pin proves two things only" in " ".join(shown.split())
 
 
 @pytest.mark.parametrize(
-    "command", [[], ["debate"], ["replay"], ["verify"], ["judge"], ["ruling"], ["tally"]]
+    "command",
+    [[], ["debate"], ["replay"], ["verify"], ["judge"], ["ruling"], ["tally"], ["book"]]
+    + [["book", does] for does in ("enter", "show", "find", "check")],
 )
 def test_help_fits_the_width_in_a_wide_terminal_and_keeps_names_whole(capsys, monkeypatch, command):
     monkeypatch.setenv("COLUMNS", "200")
@@ -346,7 +348,8 @@ def test_a_sitting_that_stopped_is_carried_on_from_its_record(tmp_path):
     whole = tmp_path / "whole.json"
     run("debate", MOTION, "--out", str(whole), client=FakeClient(*script))
 
-    stopped = tmp_path / "stopped.json"
+    # In a folder of its own: two sittings on one motion in one second would count as one.
+    stopped = tmp_path / "again" / "stopped.json"
     cut = [*script[:4], reply(fails_during=httpx2.ReadError("the line went dead"))]
     run("debate", MOTION, "--out", str(stopped), client=FakeClient(*cut))
     code, printed = run("debate", "--resume", str(stopped), client=FakeClient(*script[4:]))
@@ -368,6 +371,10 @@ def test_carrying_on_keeps_the_settings_in_the_record(tmp_path):
         ["--effort", "high"],
         ["--chair", "user"],
         ["--no-fallbacks"],
+        ["--same", "case-001"],
+        ["--reversed", "case-001"],
+        ["--apart"],
+        ["--unseen"],
     ):
         code, printed = run("debate", "--resume", str(path), *flags, client=client)
         assert (code, flat(printed)) == (2, RESUME_KEEPS_ITS_SETTINGS)

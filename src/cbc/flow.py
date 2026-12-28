@@ -11,7 +11,7 @@ better, or whether a point was met without being pointed at.
 from typing import Any
 
 from cbc.pricing import sitting_cost
-from cbc.record import MOTION, count_checks, pins_of
+from cbc.record import MOTION, RULING, count_checks, pins_of, ruling_on_the_table
 
 # A pin over every sentence of a speech this long is a pointer at the speech as a whole,
 # not a reading back of any one sentence, so it is counted apart.
@@ -26,16 +26,21 @@ def flow(record: dict[str, Any]) -> dict[str, Any]:
 
     A pin counts as a reading back by another speaker only when it checked (exact or
     relocated), points at a speech (not the motion), and that speech was made by somebody
-    else. Whole-speech pins are counted apart and mark no sentence.
+    else. Whole-speech pins are counted apart and mark no sentence. Pins to the house's past
+    ruling, when it was on the table, are counted by the speeches that made them ("past_ruling",
+    None when no speaker was handed one).
     """
     speeches = record["speeches"]
     readers: dict[int, dict[int, set[str]]] = {speech["n"]: {} for speech in speeches}
     whole_speech_pins = 0
     speeches_reading_back = 0
+    past_ruling: dict[str, int] | None = None if ruling_on_the_table(record) is None else {}
     for speech in speeches:
         read_back_another = False
+        if past_ruling is not None and _reads_the_ruling_back(speech):
+            past_ruling[speech["seat"]] = past_ruling.get(speech["seat"], 0) + 1
         for pin in pins_of(speech):
-            if pin["check"] == "unresolved" or pin["paper"] == MOTION:
+            if pin["check"] == "unresolved" or pin["paper"] in (MOTION, RULING):
                 continue
             target = speeches[pin["paper"] - 1]
             if _covers_whole_speech(pin, target):
@@ -51,10 +56,15 @@ def flow(record: dict[str, Any]) -> dict[str, Any]:
         "checks": count_checks(record),
         "whole_speech_pins": whole_speech_pins,
         "speeches_reading_back": speeches_reading_back,
+        "past_ruling": past_ruling,
         "delivered": sum(speech["state"] == "delivered" for speech in speeches),
         "cost": cost,
         "unpriced": unpriced,
     }
+
+
+def _reads_the_ruling_back(speech: dict[str, Any]) -> bool:
+    return any(pin["paper"] == RULING and pin["check"] != "unresolved" for pin in pins_of(speech))
 
 
 def _covers_whole_speech(pin: dict[str, Any], target: dict[str, Any]) -> bool:

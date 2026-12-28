@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from cbc import judge
+from cbc import judge, precedent
 from cbc.chair import order
 from cbc.record import new_record
 from cbc.seats import SEATS
@@ -80,6 +80,22 @@ def no_real_sitting_is_judged(monkeypatch):
 
     monkeypatch.setattr(judge, "build_request", guard(judge.build_request, 0))
     monkeypatch.setattr(judge, "rule", guard(judge.rule, 1))
+
+
+REAL_BOOK = Path(__file__).resolve().parent.parent / "book"
+
+
+@pytest.fixture(autouse=True)
+def no_real_book(monkeypatch):
+    """Keep the repository's own Book of Precedent out of every test: a test that holds a
+    sitting from the repository's folder would otherwise be handed a past ruling, or be asked
+    which question it is on. A committed Book is checked in a copy (test_book_folder.py)."""
+    load = precedent.load
+
+    def elsewhere(folder):
+        return [] if Path(folder).resolve() == REAL_BOOK else load(folder)
+
+    monkeypatch.setattr(precedent, "load", elsewhere)
 
 
 @pytest.fixture(autouse=True)

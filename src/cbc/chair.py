@@ -29,6 +29,17 @@ _TASKS = {
     ),
 }
 
+# What the Chair adds in a round when the house has a past ruling on the question.
+_ON_THE_RULING = {
+    "opening": (
+        " This house has ruled on this question before, and that ruling stands until the house "
+        "overturns it. Say whether the house should follow it or overturn it, and why, and cite "
+        "the sentences of the ruling that you mean."
+    ),
+    "rebuttal": "",
+    "closing": " Say too whether the house should follow its past ruling or overturn it.",
+}
+
 
 def order() -> list[tuple[str, str]]:
     """The nine speeches of a sitting, as (seat, round), in the order they are called.
@@ -43,10 +54,12 @@ def order() -> list[tuple[str, str]]:
     ]
 
 
-def call(seat: str, round_name: str, words: int) -> str:
-    """The Chair's instruction for one speech: who is called, for what, and how long."""
+def call(seat: str, round_name: str, words: int, with_ruling: bool = False) -> str:
+    """The Chair's instruction for one speech: who is called, for what, and how long.
+    `with_ruling` says that a past ruling on the question is on the table."""
+    on_the_ruling = _ON_THE_RULING[round_name] if with_ruling else ""
     return (
-        f"The Chair calls {seat} for the {round_name}. {_TASKS[round_name]} "
+        f"The Chair calls {seat} for the {round_name}. {_TASKS[round_name]}{on_the_ruling} "
         f"Speak as {seat}, in {words} words at most, in plain text."
     )
 

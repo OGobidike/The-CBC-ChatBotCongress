@@ -21,7 +21,7 @@ PAPER = ["One fine day.", "Two came along.", "Three is a crowd.", "Four."]
 def test_a_new_record_says_what_the_sitting_is_held_with(personas):
     record = blank_record(personas)
     assert record["format"] == "cbc-record/1"
-    assert record["producer"] == {"name": "cbc", "version": "0.3.0", "runner": "local"}
+    assert record["producer"] == {"name": "cbc", "version": "0.4.0", "runner": "local"}
     assert record["provenance"] == "stand-in"
     assert record["started"] == STARTED
     assert record["motion"] == MOTION
@@ -302,9 +302,11 @@ def test_a_shifted_place_is_caught(fixed_record):
 
 def test_a_bad_format_is_caught(fixed_record):
     def change(record):
-        record["format"] = "cbc-record/2"
+        record["format"] = "cbc-record/3"
 
-    assert tampered(fixed_record, change) == ["the format is 'cbc-record/2', not 'cbc-record/1'"]
+    assert tampered(fixed_record, change) == [
+        "the format is 'cbc-record/3', not 'cbc-record/1' or 'cbc-record/2'"
+    ]
 
 
 def test_a_gap_in_the_numbering_is_caught(fixed_record):

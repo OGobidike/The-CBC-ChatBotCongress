@@ -3,10 +3,12 @@ the clerk found in them. These check each against the files it came from."""
 
 import io
 import re
+import shlex
 import tomllib
 from pathlib import Path
 
 import pytest
+from book_standin import debate
 
 from cbc import cli, exam, findings, judge, pricing, printer, ruling
 from cbc.record import load
@@ -146,6 +148,43 @@ def test_the_readme_counts_the_scores_that_moved_as_the_files_do():
         f"Two of those {len(moved[2])} cancel out in Broad's total for the Haiku sitting, so the "
         "table doesn't show them."
     ) in words
+
+
+def sides_named(sitting):
+    """Whom the three rulings on a first sitting named, and the side that speaker argued."""
+    _, rulings = first_rulings(sitting)
+    return {(made["winner"], made["seats"][made["winner"]]["stance"]) for made in rulings}
+
+
+def test_the_readme_and_the_plan_say_that_the_first_two_rulings_point_opposite_ways():
+    assert sides_named(JUDGED["Haiku sitting"]) == {("Broad", "against")}
+    assert sides_named(JUDGED["Fable sitting"]) == {("Broad", "for")}
+    assert (
+        "They argued one motion on two models, and the judge named Broad in both. But Broad "
+        "argued against the motion in the Haiku sitting and for it in the Fable one, so the two "
+        "rulings settle one question on opposite sides."
+    ) in flat_readme()
+    plan = " ".join((ROOT / "docs/book-plan.md").read_text(encoding="utf-8").split())
+    assert (
+        "The best argued case was the one against the motion on Claude Haiku 5.5, and the one "
+        "for it on Claude Fable 5.2."
+    ) in plan
+    # The plan says which of the two was judged first, and so opens the question.
+    judged = [first_rulings(JUDGED[f"{name} sitting"])[0]["judged"] for name in ("Haiku", "Fable")]
+    assert judged == sorted(judged)
+    assert "The Haiku sitting was judged first, so it opens the question" in plan
+
+
+def test_the_books_example_is_held_as_the_sitting_whose_ruling_it_meets(tmp_path, monkeypatch):
+    part = readme_part("## 📖 The Book of Precedent")
+    shown = re.findall(r"^uv run cbc debate (.*)$", part, re.MULTILINE)
+    assert len(shown) == 2 and shown[0] == f"{shown[1]} --unseen"
+    met = load(ROOT / "sittings" / f"{JUDGED['Haiku sitting']}.json")
+    monkeypatch.chdir(tmp_path)
+    motion, *flags = shlex.split(shown[1])
+    code, printed, path, _ = debate("example", motion, *flags)
+    assert code == 0, printed
+    assert load(path)["settings"] == met["settings"]
 
 
 def test_the_readme_gives_the_number_of_tests(request):

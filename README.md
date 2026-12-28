@@ -202,6 +202,7 @@ uv run cbc findings findings/first-sitting-fable-5-2.claude-haiku-5-5.json --rep
 | **Closes with the flow** | A sheet of how much of each speech another speaker read back, the sentences both other speakers read back, and a count of those left standing. |
 | **Judges a finished sitting** | Another Claude model scores the speakers blind, three times, and the program compares the three rulings. |
 | **Looks up the facts** | The clerk lists the claims of fact in a finished sitting, looks each one up on the web, and files it as supported or contradicted, with a passage from a page it opened, or as unsettled. |
+| **Keeps a Book of Precedent** | A judged sitting becomes a case. When its question comes back, the speakers are handed the ruling that stands, and plain code says whether the new ruling follows it or overturns it. |
 | **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the models whose prices it lists; it can pass the limit by one speech). |
 
 ### What a pin proves, and what it doesn't
@@ -359,9 +360,63 @@ Both exams and their keys are public now, so a model that sits one later could c
 
 [The plan](docs/clerk-plan.md) gives the pass mark, which model sits first, and what follows if it fails. It also tells of the trials and the first exam, but not of how the second went, because it was fixed before anyone sat that one. I wrote it, with the first exam and its key, before anyone sat that exam. After the first exam I changed the plan and wrote the second exam, and the pass mark stayed the same. A test checks the plan, the exams and their keys by checksum. The clerk never changes a record, and the judge never sees what it found.
 
+## 📖 The Book of Precedent
+
+Ask the chamber the same question again next month, in other words. Will it rule the same way?
+
+My first two sittings show why I ask. They argued one motion on two models, and the judge named Broad in both. But Broad argued against the motion in the Haiku sitting and for it in the Fable one, so the two rulings settle one question on opposite sides.
+
+Each judged sitting is kept as a case in a Book, one short file each. (The Book takes the first judging of a sitting, by Claude Opus 5.6 at high effort.) When a question comes back, the speakers are handed the ruling that stands on it, as a paper they can point at like any other. Each is asked whether the house should follow it or overturn it, and may argue for either. Then plain code compares the two rulings:
+
+```mermaid
+flowchart TB
+    A["A motion the Book knows"] --> B["The ruling that stands is handed to the speakers"]
+    B --> C["Nine speeches"]
+    C --> D["Three blind rulings. The program tells the judge nothing of the Book, but the speeches may"]
+    D --> E{"The same side as before?"}
+    E -->|yes| F["It follows the past ruling"]
+    E -->|no| G["It overturns it, and stands in its place"]
+```
+
+**A case says which side's case was argued best. It never says that the motion is true or false.** A ruling settles its question only if the same speaker was named under every key and argued one side throughout. Any other ruling is entered too, with the reason, and settles nothing.
+
+After a sitting is judged:
+
+```bash
+uv run cbc book enter
+```
+
+It takes no file names: it reads everything in `rulings/`. Nothing in the Book comes from the day it was written. If `book/` is lost, the same command builds it again, byte for byte, as long as every ruling had entered in the order they were judged. Commit `book/` together with `rulings/` and `sittings/`.
+
+Then hold a sitting on the same question. This one is the first motion of the docket in other words, and the Book knows it. A house that follows its Book might have ruled that way anyway, so the question is argued twice. The first time, `--unseen` keeps the past ruling from the speakers. They are sent exactly what they would be sent if there were no Book, and the record says so:
+
+```bash
+uv run cbc debate "This house would learn more from being asked well than from being told well." --model claude-haiku-5-5 --unseen
+```
+
+Judge it and enter its ruling. Then hold the second, whose speakers are handed the past ruling:
+
+```bash
+uv run cbc debate "This house would learn more from being asked well than from being told well." --model claude-haiku-5-5
+```
+
+The Book counts the two apart, each against the ruling that stood when it was held. The ruling that stands on this question came from a sitting on Claude Haiku 5.5, so these are held on the same model. If the model, a setting or a character file differs, the two rulings are hard to compare. `cbc debate` then prints a warning before anything is spent, but it does not stop. Once the Book holds a ruling on a question, it also warns when it finds another finished sitting on it in `sittings/` that could still enter and has not.
+
+A motion that only shares words with one in the Book stops before anything is spent, and you say which it is: `--same`, `--reversed` (it denies the other motion, so that one is true exactly when the other is false) or `--apart` (another question). The record keeps what you said. It cannot be changed afterwards, so read the two motions side by side first.
+
+To see what stands, and both counts:
+
+```bash
+uv run cbc book show
+```
+
+`cbc book show 1` prints one case with its history, `cbc book find "<a motion>"` prints what a sitting on it would be handed, and `cbc book check` builds every case again from its ruling file and its record, and compares. It fails if one of those files is missing, and it names every finished sitting that has no ruling the Book holds or can take, and every record that stopped part way or does not hold. No key is needed for any of the three.
+
+What binds, what counts as the same question, the words the docket's motions come back in, how many sittings I will hold and what I will report are in [`docs/book-plan.md`](docs/book-plan.md). I wrote it before any ruling entered the Book, and a test checks it by checksum.
+
 ## ✅ Tested
 
-- ✅ **1,760 tests**, run by CI on every push to main and every pull request
+- ✅ **2,094 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -369,6 +424,7 @@ Both exams and their keys are public now, so a model that sits one later could c
 - ✅ **The judge is tested on the real SDK against a stand-in judge server**, and every figure the tally tests expect is worked out by hand. No test judges the records in `sittings/`, and a test checks every ruling file committed in `rulings/`.
 - ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
 - ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
+- ✅ **The Book is tested through its own commands**: sittings are held, judged and entered, and later ones follow or overturn them. With `--unseen`, every request is compared with that of a sitting with no Book, byte for byte. Other tests change a case file by hand, once carelessly and once with every checksum taken again, and `cbc book check` catches each change. One test deletes the Book, enters the rulings again and compares the files byte for byte.
 - ✅ `ruff check` and `ruff format --check` pass
 - ✅ **The passages in this README, and its tables of rulings and findings, are checked against their files**, and both records in `sittings/` are verified by the tests.
 
@@ -404,8 +460,11 @@ uv run pytest
 | [`src/cbc/exam.py`](src/cbc/exam.py) | The marking of the clerk's exams, and the checksums that freeze them |
 | [`exam/`](exam) | The trial sitting, the two exam sittings and their answer keys |
 | [`docs/clerk-plan.md`](docs/clerk-plan.md) | How the clerk is checked, and what the first exam showed |
+| [`src/cbc/precedent.py`](src/cbc/precedent.py) | The Book of Precedent: what a ruling settles, when two motions ask one question, and what follows or overturns what |
+| [`docs/book-plan.md`](docs/book-plan.md) | The Book's rules, written before any ruling entered it |
 | [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
 | [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
+| [`src/cbc/shelf.py`](src/cbc/shelf.py) | The Book's commands: `book enter`, `book show`, `book find` and `book check` |
 | [`tests/`](tests) | The tests and the stand-ins for Claude |
 
 A few choices worth knowing about:
@@ -426,6 +485,9 @@ A few choices worth knowing about:
 - **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
+- **How often this house agrees with itself is not known yet.** I will say so after a whole round of returning questions, as [the Book's plan](docs/book-plan.md) sets out, and no round is finished.
+- **The Book is searched by words, not by meaning.** An old question in quite other words is not found, and I have to name it.
+- **The judge hears of the past ruling from the speakers.** The program does not tell it, but every speaker has that ruling to read, and six of the nine speeches are asked to speak of it. So if the house rules the same way more often with its past ruling on the table, that may come from the speakers or from the judge.
 - **A record is not signed.** `cbc verify` shows that a record agrees with itself, not who made it.
 - **A ruling file is not signed**, so the tally trusts the files it is given. Keeping them all in git is what makes a missing one visible.
 - **A findings file is not signed either.** `cbc findings` shows that it agrees with itself, with its record and with the pages kept beside it, not who made it or that no claim was taken out.
@@ -433,7 +495,7 @@ A few choices worth knowing about:
 
 ## 🗺️ What comes next
 
-- **A Book of Precedent.** Each ruling is kept, and later sittings must follow it or overturn it.
+- **The docket's questions asked again in other words**, to see whether the house agrees with itself.
 - **A hosted chamber** that writes this same record format.
 - **A gallery** where anyone can watch recorded sittings.
 

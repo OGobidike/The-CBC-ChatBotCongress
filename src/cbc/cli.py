@@ -1,11 +1,12 @@
 """The command line: hold a sitting, replay or check a record, and judge it blind.
 
-The clerk's commands are in desk.py. It uses this module's helpers, so it is imported where
-it is needed and not at the top.
+The clerk's commands are in desk.py and the Book of Precedent's in shelf.py. Both use this
+module's helpers, so they are imported where they are needed and not at the top.
 """
 
 import argparse
 import contextlib
+import errno
 import json
 import math
 import os
@@ -44,7 +45,7 @@ from cbc.pricing import (
     request_cost,
     sitting_cost,
 )
-from cbc.record import WHAT_A_PIN_PROVES, count_checks, load, new_record, verify
+from cbc.record import WHAT_A_PIN_PROVES, begin, count_checks, load, new_record, verify
 from cbc.seats import load_personas
 
 NO_KEY = (
@@ -57,7 +58,8 @@ JUDGE_NO_KEY = NO_KEY.replace("to hold a sitting", "to judge a sitting")
 NO_MOTION = 'Give the motion in quotes: cbc debate "This house would ..."'
 RESUME_KEEPS_ITS_SETTINGS = (
     "--resume carries on with the motion and settings in the record. "
-    "Leave out --model, --effort, --chair, --no-fallbacks and --out."
+    "Leave out --model, --effort, --chair, --no-fallbacks and --out, and --same, --reversed, "
+    "--apart and --unseen."
 )
 RESUME_KEEPS_ITS_RULING = (
     "--resume carries on with the record and settings in the ruling file. Leave out the "
@@ -79,6 +81,7 @@ COMMAND_LABELS = (
     "Finish it first with:",
     "Replay it with:",
     "Move it with:",
+    "Enter it with:",
 )
 # Shown when the API refuses a sitting's first request outright. These are the two parts of
 # a request's shape that can be changed from the command line.
@@ -160,7 +163,8 @@ def build_parser() -> argparse.ArgumentParser:
     debate.add_argument(
         "--out",
         metavar="PATH",
-        help="where the record is saved (default: sittings/<UTC date>-<the motion>.json)",
+        help="the .json file the record is saved in (default: sittings/<UTC date>-<the "
+        "motion>.json)",
     )
     debate.add_argument(
         "--resume",
@@ -189,6 +193,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-fallbacks",
         action="store_true",
         help="do not ask the API to run a declined request again on another model",
+    )
+
+    from cbc import desk, shelf
+
+    shelf.add_question_flags(debate)
+    debate.add_argument(
+        "--unseen",
+        action="store_true",
+        help=(
+            "keep the Book's past ruling on this question from the speakers, to compare; the "
+            "record says so"
+        ),
     )
 
     replay = commands.add_parser(
@@ -364,9 +380,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="the frozen docket the motions are checked against (default: %(default)s)",
     )
 
-    from cbc import desk
-
     desk.add_commands(commands, _Help)
+    shelf.add_commands(commands, _Help)
     return parser
 
 
@@ -446,6 +461,10 @@ def _run(
         from cbc import desk
 
         return desk.run(args, client, out, now)
+    if args.command == "book":
+        from cbc import shelf
+
+        return shelf.run(args, out)
     return _debate(args, client, out, now)
 
 
@@ -464,10 +483,74 @@ def _debate(args: argparse.Namespace, client: Any, out: TextIO, now: datetime | 
         return 2
     if out is None:  # stdout was closed when Python began: no speech could be shown, so none
         return 1  # is asked for
+    if args.resume:
+        return _hold(args, client, record, path, personas, provenance, out)
+    try:
+        _hold_a_place(record, path)
+    except ValueError as error:
+        print(_message(str(error)), file=out)
+        return 2
+    try:
+        return _hold(args, client, record, path, personas, provenance, out)
+    finally:
+        if not record["speeches"]:
+            path.unlink(missing_ok=True)
+
+
+def _hold_a_place(record: dict[str, Any], path: Path) -> None:
+    """Write the record of a sitting about to begin, so that no other sitting takes its name.
+    Raises ValueError in plain words.
+
+    A sitting is known by its motion and the second it began, so another on this motion begun
+    in the same second would later count as the same one."""
+    try:
+        begin(record, path)
+    except FileExistsError:
+        raise ValueError(_is_there_already(path)) from None
+    except OSError as error:
+        raise ValueError(f"{printer.path(path)} could not be written: {_why(error)}.") from error
+    for other in sorted(path.parent.glob("*.json")):
+        if other.name == path.name:
+            continue
+        try:
+            held = load(other)
+            same = (held["motion"], held["started"]) == (record["motion"], record["started"])
+        except (OSError, KeyError, TypeError, ValueError, RecursionError):
+            continue
+        if same:
+            path.unlink(missing_ok=True)
+            raise ValueError(
+                f"The sitting in {printer.path(other)} is on this motion and began in this very "
+                "second, so the two would count as one. Nothing was sent or spent. Run the "
+                "command again."
+            )
+
+
+def _is_there_already(path: Path) -> str:
+    return (
+        f"{printer.path(path)} already exists. Carry a stopped sitting on with --resume, "
+        "or name another file with --out."
+    )
+
+
+def _hold(
+    args: argparse.Namespace,
+    client: Any,
+    record: dict[str, Any],
+    path: Path,
+    personas: dict[str, str],
+    provenance: str,
+    out: TextIO,
+) -> int:
+    """Hold a sitting whose record is ready, and say how it ended."""
+    from cbc import shelf
+
     if client is None:
         client = anthropic.Anthropic()
 
     print(ceiling(record, args.max_cost), file=out)
+    for warning in shelf.before_it_spends(record):
+        print(_fill(warning), file=out)
     print(file=out)
     try:
         finished = run_sitting(
@@ -530,13 +613,20 @@ def _fresh_record(
                 f"The record's name given with --out {why}, so it could not be printed in a "
                 "command to copy. Name another file with --out."
             )
+        # The Book looks for sittings among the .json files directly in sittings/. One saved
+        # under another kind of name, or in a folder below it, would never be named.
+        folder, saved = _followed("sittings"), _followed(args.out)
+        if not saved.name.endswith(".json") or folder in saved.parent.parents:
+            raise ValueError(
+                "The record's name given with --out must end in .json, and one in sittings/ must "
+                "be directly in it, where cbc book check looks. Name another file with --out."
+            )
     started = datetime.now(UTC) if now is None else now
-    path = Path(args.out) if args.out else default_path(args.motion, started)
+    path = Path(args.out) if args.out else default_path(args.motion, started, args.unseen)
     if path.exists():
-        raise ValueError(
-            f"{printer.path(path)} already exists. Carry a stopped sitting on with --resume, "
-            "or name another file with --out."
-        )
+        raise ValueError(_is_there_already(path))
+    from cbc import shelf
+
     record = new_record(
         args.motion,
         personas,
@@ -547,24 +637,46 @@ def _fresh_record(
         max_tokens=DEFAULT_MAX_TOKENS,
         chair=args.chair or "system",
         fallbacks=not args.no_fallbacks,
+        book=shelf.for_a_sitting(args, provenance),
     )
     return record, path
 
 
-def default_path(motion: str, started: datetime) -> Path:
-    """Where a new sitting is saved unless --out says otherwise: named by day and motion."""
+def _followed(path: str) -> Path:
+    """Where a path leads, with its links followed. Raises ValueError when they go round in a
+    circle: Path.resolve says so in Python 3.12 and no longer does in 3.13."""
+    led = os.path.realpath(path)
+    try:
+        os.path.realpath(led, strict=True)
+    except OSError as error:
+        if error.errno == errno.ELOOP:
+            raise ValueError(
+                f"{printer.path(path)} could not be followed: it goes through a loop of links. "
+                "Name another file with --out."
+            ) from error
+    return Path(led)
+
+
+def default_path(motion: str, started: datetime, unseen: bool = False) -> Path:
+    """Where a new sitting is saved unless --out says otherwise: named by day and motion, and
+    marked when the Book's past ruling is kept from its speakers."""
     slug = re.sub(r"[^a-z0-9]+", "-", motion.lower()).strip("-")[:60].rstrip("-")
-    return Path("sittings") / f"{started:%Y-%m-%d}-{slug or 'motion'}.json"
+    mark = "-unseen" if unseen else ""
+    return Path("sittings") / f"{started:%Y-%m-%d}-{slug or 'motion'}{mark}.json"
 
 
 def _record_to_resume(args: argparse.Namespace) -> dict[str, Any]:
     """The record a stopped sitting left, checked. Raises ValueError with plain words."""
-    if args.model or args.effort or args.chair or args.no_fallbacks or args.out:
+    of_the_book = args.same or args.reversed or args.apart or args.unseen
+    if args.model or args.effort or args.chair or args.no_fallbacks or args.out or of_the_book:
         raise ValueError(RESUME_KEEPS_ITS_SETTINGS)
     _printable_path(args.resume, "with --resume", "Move or rename it, then carry it on.")
     record = _load_checked(args.resume)
     if args.motion and args.motion != record["motion"]:
         raise ValueError(f"The motion in {printer.path(args.resume)} is: {record['motion']}")
+    from cbc import shelf
+
+    shelf.to_carry_on(record)
     return record
 
 
