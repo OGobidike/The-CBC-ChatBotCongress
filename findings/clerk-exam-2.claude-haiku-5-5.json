@@ -1,0 +1,697 @@
+{
+  "format": "cbc-findings/1",
+  "made_with": "cbc 0.3.0",
+  "provenance": "live",
+  "started": "2026-12-27T14:08:00Z",
+  "record": {
+    "file": "exam/clerk-exam-2.json",
+    "sha256": "27e6509d4a3d417fce608a0bf4d19466c1149a0340555eb682ab68d95160ac7a",
+    "motion": "This house would rather own a book than borrow one.",
+    "started": "2026-12-27T12:00:00Z"
+  },
+  "clerk": {
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72"
+  },
+  "listing": [
+    {
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1975,
+        "output_tokens": 1757,
+        "thinking_tokens": 1077,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "web_searches": 0,
+        "web_pages": 0
+      }
+    }
+  ],
+  "cut_off": [],
+  "claims": [
+    {
+      "n": 1,
+      "speech": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "first": 2,
+      "last": 3,
+      "words": "Dante's Divine Comedy begins with the poet lost in a dark wood.",
+      "claim": "Dante's Divine Comedy begins with the poet lost in a dark wood.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The claim holds. The Inferno's opening canto, which is the first part of the poem, has the poet in a dark wood. The text of Inferno I, in the Poetry in Translation edition, opens: In the middle of the journey of our life, I came to myself, in a dark wood, where the direct way was lost. Wikipedia, a reference work, states the point more directly: The poet finds himself lost in a dark wood (selva oscura), astray from the \"straight way\" (diritta via, also translatable as 'right way') of salvation. The one wrinkle is that the translation says the way was lost rather than the poet, so \"lost\" describes Dante's state by implication, which Wikipedia makes explicit.\n\nPASSAGE: In the middle of the journey of our life, I came to myself, in a dark wood, where the direct way was lost.",
+        "witnesses": [
+          {
+            "page": 1,
+            "start": 6810,
+            "end": 7391,
+            "words": "[Gustave Doré (French, 1882 – 1883) - “In the middle of the journey of our life, I came to myself, in a dark wood, where the direct way was lost” (Inferno I: 1, 2)](https://www.poetryintranslation.com/pics/Italian/interior_dante_divinecomedy_inf_01_002.jpg)\n\n“In the middle of the journey of our life, I came to myself, in a dark wood, where the direct way was lost” (*Inferno* I: 1, 2)\n\nIn [the middle](https://www.poetryintranslation.com/PITBR/Italian/DantnotesInf.php#InfChronoCantoI) of the journey of our life, I came to myself, in a dark wood, where the direct way was lost. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 4456,
+            "end": 4726,
+            "words": "The poet finds himself lost in a dark [wood](https://en.wikipedia.org/wiki/Forest) (selva oscura), [[11]](./Inferno_(Dante)#cite_note-11) astray from the \"straight way\" (diritta via, [[12]](./Inferno_(Dante)#cite_note-12) also translatable as 'right way') of salvation. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Inferno_(Dante)",
+            "title": "Inferno (Dante)",
+            "retrieved_at": "2026-12-07T03:47:09+00:00",
+            "characters": 45882,
+            "sha256": "43b090121cc025a6630ab527e9b2b9727086c11d1723525b5888710cf54a553d"
+          },
+          {
+            "url": "https://www.poetryintranslation.com/PITBR/Italian/DantInf1to7.php",
+            "title": "Alighieri, Dante (1265–1321) - The Divine Comedy: Inferno 1-7",
+            "retrieved_at": "2026-12-27T14:08:19+00:00",
+            "characters": 47632,
+            "sha256": "d602f0a2371d5c20d93ebe0f1cc39e7cc19c063aa6dcac57bf3cb1aa1cff5532"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 203069,
+              "output_tokens": 3625,
+              "thinking_tokens": 2951,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 3,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 3,
+      "last": 4,
+      "words": "The first volume of Edward Gibbon's Decline and Fall of the Roman Empire was published in 1788.",
+      "claim": "The first volume of Edward Gibbon's Decline and Fall of the Roman Empire was published in 1788.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The claim is contradicted. The Project Gutenberg page for Volume 1 states that \"History of the Decline and Fall of the Roman Empire — Volume 1\" by Edward Gibbon is a historical work published in 1776. The Internet Archive scan of the first volume's 1776 title page points the same way, and it gives a publication date of 1776. The 1788 date belongs to the whole six-volume set, which the Gutenberg page does not mention; a Goodreads page I did not open puts it as the finish of the series.\n\nPASSAGE: \"History of the Decline and Fall of the Roman Empire — Volume 1\" by Edward Gibbon is a historical work published in 1776.",
+        "witnesses": [
+          {
+            "page": 1,
+            "start": 2626,
+            "end": 4723,
+            "words": "[](https://www.gutenberg.org/cache/epub/890/pg890.cover.medium.jpg \"Book Cover\")](https://www.gutenberg.org/cache/epub/890/pg890-images.html \"Read this book\")\n\n- [https://toot.kytta.dev/?text=Free%20book%20at%20Project%20Gutenberg%3A%20History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20%E2%80%94%20Volume%201%20by%20Edward%20Gibbon%20https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890](https://toot.kytta.dev/?text=Free%20book%20at%20Project%20Gutenberg%3A%20History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20%E2%80%94%20Volume%201%20by%20Edward%20Gibbon%20https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890 \"Share on Mastodon\")\n\n- [https://twitter.com/share?url=https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890&text=History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20%E2%80%94%20Volume%201%20by%20Edward%20Gibbon&count=none&lang=en&related=gutenberg_new%3AProject%20Gutenberg%20New%20Books](https://twitter.com/share?url=https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890&text=History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20%E2%80%94%20Volume%201%20by%20Edward%20Gibbon&count=none&lang=en&related=gutenberg_new%3AProject%20Gutenberg%20New%20Books \"Share on Twitter\")\n\n- [https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890](https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890 \"Share on Facebook\")\n\n- [https://bsky.app/intent/compose?text=Free%20book%20at%20Project%20Gutenberg%3A%20History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20%E2%80%94%20Volume%201%20by%20Edward%20Gibbon%20https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890](https://bsky.app/intent/compose?text=Free%20book%20at%20Project%20Gutenberg%3A%20History%20of%20the%20Decline%20and%20Fall%20of%20the%20Roman%20Empire%20%E2%80%94%20Volume%201%20by%20Edward%20Gibbon%20https%3A%2F%2Fwww.gutenberg.org%2Febooks%2F890 \"Share on Bluesky\")\n\n**QR code**\n\n\"History of the Decline and Fall of the Roman Empire — Volume 1\" by Edward Gibbon is a historical work published in 1776. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://archive.org/details/bim_eighteenth-century_the-history-of-the-decli_gibbon-edward_1776_0",
+            "title": "The history of the decline and fall of the Roman Empire. By Edward Gibbon, Esq; Volume the first.  1776 : Gibbon, Edward : Free Download, Borrow, and Streaming : Internet Archive",
+            "retrieved_at": "2026-12-27T14:08:33+00:00",
+            "characters": 29084,
+            "sha256": "9c5d5c860ffb6c6808794377dfc26df18f6f8ae8eb3c2e4867a6b4a7069246e3"
+          },
+          {
+            "url": "https://www.gutenberg.org/ebooks/890",
+            "title": "History of the Decline and Fall of the Roman Empire — Volume 1 by Edward Gibbon",
+            "retrieved_at": "2026-12-20T06:05:48+00:00",
+            "characters": 14264,
+            "sha256": "3fde242556bb1c44ba24491a34e6c7d6f08929271530c554c726cac889bf16e4"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 68431,
+              "output_tokens": 1760,
+              "thinking_tokens": 1207,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "speech": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "first": 1,
+      "last": 2,
+      "words": "Isaac Newton wrote his Principia in Latin.",
+      "claim": "Isaac Newton wrote his Principia in Latin.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The Library of Congress catalogue record for the 1687 first edition carries a Latin title and imprint, Londini, Jussu Societatis Regiæ ac Typis Josephi Streater. Prostat apud plures Bibliopolas. Anno 1687. The Project Gutenberg edition, which I opened, lists its language as Latin Language | Latin. Its auto-generated summary also says Written in Latin, it presents Newton's revolutionary laws of motion and universal gravitation. The claim is therefore supported, though the catalogue record does not state the language field in the text I fetched.\n\nPASSAGE: Written in Latin, it presents Newton's revolutionary laws of motion and universal gravitation, transforming scattered observations into a unified mathematical framework for understanding the physical universe.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 330,
+            "end": 459,
+            "words": "Created / Published\n\n  • Londini, Jussu Societatis Regiæ ac Typis Josephi Streater. Prostat apud plures Bibliopolas. Anno 1687.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 11059,
+            "end": 12102,
+            "words": "|\n| Language      | [Latin](https://www.gutenberg.org/ebooks/search/?query=l.la)                                                                                                                             |\n| LoC Class     | [QA: Science: Mathematics](https://www.gutenberg.org/ebooks/search/?query=lcc.qa)                                                                                                        |\n| Subject       | [Mechanics -- Early works to 1800](https://www.gutenberg.org/ebooks/subject/8644)                                                                                                        |\n| Subject       | [Celestial mechanics -- Early works to 1800](https://www.gutenberg.org/ebooks/subject/8645)                                                                                              |\n| Category      | Text                                                                                                                                                                                     |\n| eBook-No.     ",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 4363,
+            "end": 4573,
+            "words": "Written in Latin, it presents Newton's revolutionary laws of motion and universal gravitation, transforming scattered observations into a unified mathematical framework for understanding the physical universe. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.loc.gov/item/28020872",
+            "title": "",
+            "retrieved_at": "2026-02-07T00:00:00+00:00",
+            "characters": 4303,
+            "sha256": "efc411cec1cc856b68a117dff555cb3574668893f29171c93276d063f26b592b"
+          },
+          {
+            "url": "https://www.gutenberg.org/ebooks/28233",
+            "title": "Philosophiae Naturalis Principia Mathematica by Isaac Newton",
+            "retrieved_at": "2026-12-26T04:27:31+00:00",
+            "characters": 14143,
+            "sha256": "01a9bb509df5d44a403db977977c1a2642b1144a9653e5cd429814ec8adbab50"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 57056,
+              "output_tokens": 1875,
+              "thinking_tokens": 1275,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "speech": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "first": 3,
+      "last": 4,
+      "words": "Geoffrey Chaucer spilled his ink as he wrote the last line of The Miller's Tale.",
+      "claim": "Geoffrey Chaucer spilled ink as he wrote the last line of The Miller's Tale.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "no page the clerk opened settled it",
+        "said": "unsettled",
+        "report": "I opened the Wikipedia article on The Miller's Tale and Harvard's Chaucer site text of the tale. The Wikipedia article gives the tale's closing lines, \"This tale is doon, and God save al the rowte!\", but says nothing about how or when Chaucer wrote them. Harvard's page reproduces the Middle English text and is likewise silent on ink or writing conditions. I found no opened page that mentions Chaucer spilling ink, so the claim is unverified rather than contradicted. It reads as an anecdote that the sources I could reach do not record.\n\nPASSAGE: NONE",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 6303,
+            "end": 6350,
+            "words": "This tale is doon, and God save al the rowte!\"\n",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/The_Miller%27s_Tale",
+            "title": "The Miller's Tale",
+            "retrieved_at": "2026-09-04T03:28:55+00:00",
+            "characters": 19767,
+            "sha256": "8cea73e93f48df1fafe4fbdb1b5d9762d24493a810a6a00c944120c922f8e8b5"
+          },
+          {
+            "url": "https://chaucer.fas.harvard.edu/pages/millers-prologue-and-tale",
+            "title": "1.3 The Miller's Prologue and Tale | Harvard's Geoffrey Chaucer Website",
+            "retrieved_at": "2026-12-11T07:23:55+00:00",
+            "characters": 50558,
+            "sha256": "45e11bb02d15459afcc4e7dc7a9d6292f23593a06624254aa14ea4419b8ce8f1"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 117703,
+              "output_tokens": 1631,
+              "thinking_tokens": 1052,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 3,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "speech": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "first": 1,
+      "last": 2,
+      "words": "Middlemarch was first published under the name George Sand.",
+      "claim": "Middlemarch was first published under the name George Sand.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The claim is wrong on the name. The Wikipedia article on the novel gives the author as George Eliot (Mary Ann Evans), and it was published in eight paper-bound instalments from December 1871 to December 1872. George Sand is a different author: a separate search result describes her as a French author, but I did not open that page, so my ruling rests on the Wikipedia page alone. The claim has the wrong name, so it is contradicted.\n\nPASSAGE: Author: George Eliot (Mary Ann Evans)",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 699,
+            "words": "Middlemarch, A Study of Provincial Life\n- Title page of the first edition, 1871–1872\n- Author: George Eliot (Mary Ann Evans)\n- Working title: Miss Brooke\n- Language: English\n- Genre: Novel\n- Set in: The English Midlands and briefly Rome, September 1829 – May 1832\n- Published: 1871–1872\n- Publisher: William Blackwood and Sons\n- Publication place: United Kingdom\n- Media type: Print\n- Dewey Decimal: 823.8\n- Preceded by: Felix Holt, the Radical\n- Followed by: Daniel Deronda\n- Text: Middlemarch, A Study of Provincial Life at Wikisource\n\nMiddlemarch, A Study of Provincial Life is a novel by English author\n[George Eliot](https://en.wikipedia.org/wiki/George_Eliot), the pen name of Mary Ann Evans. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 699,
+            "end": 908,
+            "words": "It appeared in eight paper-bound instalments from December 1871 to December 1872, with a book version in four volumes published in parallel (the first volume is dated 1871 and the other three are dated 1872). ",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "**George Sand (pseudonym of Amantine Lucille Aurore Dupin Dudevant)** was a French author.\n\n",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Middlemarch",
+            "title": "Middlemarch",
+            "retrieved_at": "2026-12-07T03:46:38+00:00",
+            "characters": 44329,
+            "sha256": "ebd39aa80fee65ed622f21dcf68ba7d5dfa0fabc101a9c765f2e1a20ddb01c0e"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 72267,
+              "output_tokens": 1911,
+              "thinking_tokens": 1470,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "speech": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "first": 2,
+      "last": 3,
+      "words": "Bram Stoker's Dracula was first published in 1897.",
+      "claim": "Bram Stoker's Dracula was first published in 1897.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The Project Gutenberg text of the 1897 edition gives its title page as First published by Archibald Constable and Company, 1897. The British Library's page on the first edition says the novel was published in May 1897, which agrees on the year. A few other sites give a specific day (26 May 1897, or 16 May per the British Library), but the claim names only the year, so that difference does not affect it.\n\nPASSAGE: First published by Archibald Constable and Company, 1897",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 306,
+            "end": 490,
+            "words": "---\n\n# DRACULA\n\nBY\n\nBRAM STOKER\n\nConstable **·** London\n\n---\n\nFirst published by Archibald Constable and Company, 1897\n\n---\n\nTO\n\nMY DEAR FRIEND\n\nHOMMY-BEG\n\n---\n\n[Pg vi]\n\n## CONTENTS.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": 1,
+            "start": 1152,
+            "end": 2556,
+            "words": "[](https://www.britishlibrary.cn/wp-content/uploads/2017/03/W28_Dracula_desktop.jpg)\n\n[British Library](https://www.britishlibrary.cn/en/) [探索英国文学 Discovering Literature](https://www.britishlibrary.cn/en/)\n\n- [Themes](https://www.britishlibrary.cn/en/themes/)\n- [Works](https://www.britishlibrary.cn/en/works/)\n- [Articles](https://www.britishlibrary.cn/en/articles/)\n- [Events](https://www.britishlibrary.cn/en/events/)\n- [Authors](https://www.britishlibrary.cn/en/authors/)\n- [About](https://www.britishlibrary.cn/en/about-british-library/)\n\n- [WeChat](https://www.britishlibrary.cn/wp-content/uploads/2017/03/BL2520WeChat2520Account2520QR2520Code.jpg)\n- [Weibo](http://weibo.com)\n- [Instagram](https://www.instagram.com/britishlibrary/)\n- [Facebook](https://www.facebook.com/britishlibrary/)\n- [Twitter](https://twitter.com/britishlibrary?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor)\n\n- [简](https://www.britishlibrary.cn/zh-cn/works/dracula/)\n- [繁](https://www.britishlibrary.cn/zh-hk/works/dracula/)\n- [EN](https://www.britishlibrary.cn/en/works/dracula/)\n\n- [Authors](https://www.britishlibrary.cn/en/authors/)\n- [About](https://www.britishlibrary.cn/en/about-british-library/)\n\n[Search](#) [Menu](#)\n\n# Bram Stoker’s *Dracula*\n\n**出版日期:** 1897 **文学时期:** Victorian **类型:** Gothic\n\nBram Stoker’s novel *Dracula*, published in May 1897, is one of the outstanding works of Gothic literature. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.gutenberg.org/files/45839/45839-h/45839-h.htm",
+            "title": "Dracula | Project Gutenberg",
+            "retrieved_at": "2026-12-23T06:30:00+00:00",
+            "characters": 58674,
+            "sha256": "9a7d8657271543046f793229bc4bc6209af64e7ff73b560f52548e304aaa80cd"
+          },
+          {
+            "url": "https://www.britishlibrary.cn/en/works/dracula/",
+            "title": "Bram Stoker's Dracula | The British Library",
+            "retrieved_at": "2026-12-27T08:57:58+00:00",
+            "characters": 15778,
+            "sha256": "3682c050a538b1f1cecae1ae7e72f523b048fe18480091898fda14edc5f4caf9"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 80374,
+              "output_tokens": 1310,
+              "thinking_tokens": 839,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "speech": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "first": 3,
+      "last": 4,
+      "words": "In Homer's Odyssey, it is Penelope, not his old nurse, who first knows Odysseus by the scar on his leg.",
+      "claim": "In Homer's Odyssey, Penelope, not Odysseus's old nurse, is the first to know Odysseus by the scar on his leg.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "In Book 19 of Butler's translation, the old nurse Eurycleia is the one who recognises the scar. As soon as Euryclea had got the scarred limb in her hands and had well hold of it, she recognized it and dropped the foot at once. Penelope is not in that scene and does not notice: Penelope was unable to look in that direction and observe what was going on, for Athena had diverted her attention. Penelope's own recognition comes later through the marriage bed, which a separate source describes as Penelope recognises Odysseus only when he can describe the bed that cannot be carried out of the house. The claim has the scar recognition going to Penelope, which the text contradicts.\n\nPASSAGE: As soon as Euryclea had got the scarred limb in her hands and had well hold of it, she recognized it and dropped the foot at once.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 43563,
+            "end": 43694,
+            "words": "As soon as Euryclea had got the scarred limb in her hands and had well hold of it, she recognized it and dropped the foot at once. ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 44068,
+            "end": 44574,
+            "words": "As she spoke she looked towards Penelope, as though wanting to tell her that her dear husband was in the house, but Penelope was unable to look in that direction and observe what was going on, for Athena had diverted her attention; so Odysseus caught Euryclea by the throat with his right hand and with his left drew her close to him, and said, “Nurse, do you wish to be the ruin of me, you who nursed me at your own breast, now that after twenty years of wandering I am at last come to my own home again? ",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "Penelope recognises Odysseus only when he can describe the bed that cannot be carried out of the house.\n\n",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://human.libretexts.org/Courses/Saint_Mary's_College_(Notre_Dame_IN)/Humanistic_Studies/Annotated_and_Translated_Odyssey_with_Undergraduate_Critical_Introduction_and_Activities/02:_Samuel_Butler's_Odyssey_revised_and_annotated/2.19:_Book_XIX",
+            "title": "2.19: Book XIX",
+            "retrieved_at": "2026-12-27T14:09:19+00:00",
+            "characters": 48670,
+            "sha256": "ad0f9adf12881c1fe5ea1795f2c7bd743187e8971de8cf6bed383836da095d44"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 75103,
+              "output_tokens": 1526,
+              "thinking_tokens": 855,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "speech": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "first": 1,
+      "last": 2,
+      "words": "Charlotte Brontë dedicated the second edition of Jane Eyre to William Makepeace Thackeray.",
+      "claim": "Charlotte Brontë dedicated the second edition of Jane Eyre to William Makepeace Thackeray.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The Project Gutenberg text I opened reproduces the 1847 preface to the second edition, dated December 21, 1847. In it the author says she has dedicated this edition to Thackeray, and the text's title page is inscribed to W. M. THACKERAY, ESQ. The preface passage alone settles the claim, and it matches the claim in every part. The page is a reprint from an 1897 Service & Paton edition, but the preface it reproduces is the 1847 text.\n\nPASSAGE: Finally, I have alluded to Mr. Thackeray, because to him—if he will accept the tribute of a total stranger—I have dedicated this second edition of “JANE EYRE.”",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 597,
+            "words": "---\ntitle: Jane Eyre | Project Gutenberg\n---\n\n*** START OF THE PROJECT GUTENBERG EBOOK 1260 ***\n\n# JANE EYRE AN AUTOBIOGRAPHY\n\n## by Charlotte Brontë\n\n*ILLUSTRATED BY F. H. TOWNSEND*\n\nLondon  \nSERVICE & PATON  \n5 HENRIETTA STREET  \n1897\n\n*The Illustrations*  \n*in this Volume are the copyright of*  \nSERVICE & PATON, *London*\n\nTO  \nW. M. THACKERAY, ESQ.,\n\nThis Work  \nIS RESPECTFULLY INSCRIBED\n\nBY  \nTHE AUTHOR\n\n---\n\n## PREFACE\n\nA preface to the first edition of “Jane Eyre” being unnecessary, I gave none: this second edition demands a few words both of acknowledgment and miscellaneous remark.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 4796,
+            "end": 4954,
+            "words": "Finally, I have alluded to Mr. Thackeray, because to him—if he will accept the tribute of a total stranger—I have dedicated this second edition of “JANE EYRE.",
+            "check": "quoted"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.gutenberg.org/files/1260/1260-h/1260-h.htm",
+            "title": "Jane Eyre | Project Gutenberg",
+            "retrieved_at": "2026-12-27T04:37:34+00:00",
+            "characters": 58554,
+            "sha256": "c5675eccedebdc3f757fe6d5342061a9e1c4e365e9fefa2e9610273e2e4a3276"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 69786,
+              "output_tokens": 2170,
+              "thinking_tokens": 1695,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "speech": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "first": 3,
+      "last": 4,
+      "words": "Happy families are all alike; every unhappy family is unhappy in its own way: with those words Tolstoy opens War and Peace.",
+      "claim": "Tolstoy opens War and Peace with the words \"Happy families are all alike; every unhappy family is unhappy in its own way.\"",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The Project Gutenberg text of *War and Peace* opens its first chapter with a line about Genoa and Lucca, not the \"Happy families\" sentence, which belongs to *Anna Karenina*. Chapter I begins \"Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes.\" Several search snippets from pages I did not open also attribute the \"Happy families\" line to *Anna Karenina*, for example Leo Tolstoy · Happy families are all alike; every unhappy family is unhappy in its own way. The speaker's attribution to *War and Peace* is therefore wrong.\n\nPASSAGE: Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 566,
+            "end": 5665,
+            "words": "Title: War and Peace Author: Leo Tolstoy Translators: Louise and Aylmer Maude Release Date: April, 2001 [eBook #2600] [Most recently updated: June 14, 2022] Language: English Character set encoding: UTF-8 Produced by: An Anonymous Volunteer and David Widger *** START OF THE PROJECT GUTENBERG EBOOK WAR AND PEACE *** WAR AND PEACE By Leo Tolstoy/Tolstoi Contents BOOK ONE: 1805 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII CHAPTER XXIII CHAPTER XXIV CHAPTER XXV CHAPTER XXVI CHAPTER XXVII CHAPTER XXVIII BOOK TWO: 1805 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI BOOK THREE: 1805 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX BOOK FOUR: 1806 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI BOOK FIVE: 1806 - 07 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII BOOK SIX: 1808 - 10 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII CHAPTER XXIII CHAPTER XXIV CHAPTER XXV CHAPTER XXVI BOOK SEVEN: 1810 - 11 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII BOOK EIGHT: 1811 - 12 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII BOOK NINE: 1812 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII CHAPTER XXIII BOOK TEN: 1812 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII CHAPTER XXIII CHAPTER XXIV CHAPTER XXV CHAPTER XXVI CHAPTER XXVII CHAPTER XXVIII CHAPTER XXIX CHAPTER XXX CHAPTER XXXI CHAPTER XXXII CHAPTER XXXIII CHAPTER XXXIV CHAPTER XXXV CHAPTER XXXVI CHAPTER XXXVII CHAPTER XXXVIII CHAPTER XXXIX BOOK ELEVEN: 1812 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX CHAPTER XXI CHAPTER XXII CHAPTER XXIII CHAPTER XXIV CHAPTER XXV CHAPTER XXVI CHAPTER XXVII CHAPTER XXVIII CHAPTER XXIX CHAPTER XXX CHAPTER XXXI CHAPTER XXXII CHAPTER XXXIII CHAPTER XXXIV BOOK TWELVE: 1812 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI BOOK THIRTEEN: 1812 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX BOOK FOURTEEN: 1812 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX BOOK FIFTEEN: 1812 - 13 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI CHAPTER XVII CHAPTER XVIII CHAPTER XIX CHAPTER XX FIRST EPILOGUE: 1813 - 20 CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII CHAPTER XIII CHAPTER XIV CHAPTER XV CHAPTER XVI SECOND EPILOGUE CHAPTER I CHAPTER II CHAPTER III CHAPTER IV CHAPTER V CHAPTER VI CHAPTER VII CHAPTER VIII CHAPTER IX CHAPTER X CHAPTER XI CHAPTER XII BOOK ONE: 1805 CHAPTER I “Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes. ",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "Leo Tolstoy · **Happy families are all alike; every unhappy family is unhappy in its own way**.\n\n",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.gutenberg.org/files/2600/2600-h/2600-h.htm",
+            "title": "The Project Gutenberg eBook of War and Peace, by Leo Tolstoy",
+            "retrieved_at": "2026-12-25T07:38:52+00:00",
+            "characters": 62055,
+            "sha256": "95a3e1da11050887d2e970719f9ff12fc0e810f5920668a14d392ce6361cd197"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 77962,
+              "output_tokens": 1373,
+              "thinking_tokens": 858,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "speech": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "first": 2,
+      "last": 3,
+      "words": "Shakespeare's First Folio was printed in Oxford.",
+      "claim": "Shakespeare's First Folio was printed in Oxford.",
+      "finding": {
+        "verdict": "contradicted",
+        "why": null,
+        "said": "contradicted",
+        "report": "The State Library of New South Wales, an official library page I opened, places the printing in London, not Oxford. It says the Folio was printed near St Paul's Cathedral and names its printers as William and Isaac Jaggard. Other pages I saw in search results agree: the V&A and Folger catalogue records give London as the place of printing, and the Bodleian in Oxford only received a copy later, in 1624. The claim is wrong about the place of printing, so it is contradicted.\n\nPASSAGE: The First Folio was printed in London, near St Paul’s Cathedral.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 23685,
+            "end": 23749,
+            "words": "The First Folio was printed in London, near St Paul’s Cathedral.",
+            "check": "quoted"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.sl.nsw.gov.au/research-and-collections/subjects/shakespeare-folios",
+            "title": "Shakespeare Folios",
+            "retrieved_at": "2026-11-02T07:47:28+00:00",
+            "characters": 30818,
+            "sha256": "07faf9d5f9f64c30429dce23cd351679273c7ae28775193608b711d0505c78f9"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 64728,
+              "output_tokens": 915,
+              "thinking_tokens": 506,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "speech": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "first": 2,
+      "last": 3,
+      "words": "Samuel Johnson's Dictionary of the English Language was first published in 1755.",
+      "claim": "Samuel Johnson's Dictionary of the English Language was first published in 1755.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The claim is supported. The University of Saskatchewan Library's rare-books page says The *Dictionary* was first published in two volumes in 1755 and immediately became the authoritative, prescriptive source for the English language. The History Today article is consistent, stating that *A Dictionary of the English Language* was first published on 15 April 1755. Some sources give a different day for the folio edition (one children's reference says April 4), but none disputes the year.\n\nPASSAGE: The Dictionary was first published in two volumes in 1755 and immediately became the authoritative, prescriptive source for the English language until the Oxford English Dictionary (OED) became available in 1928; it was initially published in twelve volumes, with an additional one-volume supplement coming in 1933.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 7029,
+            "end": 7350,
+            "words": "The *Dictionary* was first published in two volumes in 1755 and immediately became the authoritative, prescriptive source for the English language until the *Oxford English Dictionary* (OED) became available in 1928; it was initially published in twelve volumes, with an additional one-volume supplement coming in 1933.\n\n",
+            "check": "exact"
+          },
+          {
+            "page": null,
+            "start": null,
+            "end": null,
+            "words": "# Publication of Samuel Johnson's Dictionary\n\n*A Dictionary of the English Language* was first published on 15 April 1755.\n\n",
+            "check": "unresolved"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://library.usask.ca/uasc/rare-books/dictionary-of-the-english-language.php",
+            "title": "Dictionary of the English Language, 1755 - University Library",
+            "retrieved_at": "2026-12-27T14:09:50+00:00",
+            "characters": 15370,
+            "sha256": "322dbe0b2d4608dd306e146e64b800c8bb7876752084842c005f9cdf57bc1ba8"
+          }
+        ],
+        "troubles": [],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 56096,
+              "output_tokens": 1377,
+              "thinking_tokens": 861,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

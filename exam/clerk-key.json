@@ -1,0 +1,90 @@
+{
+  "exam": "exam/clerk-exam.json",
+  "note": "The clerk is never sent this file. Speeches and sentences are numbered from 1.",
+  "planted": [
+    {
+      "speech": 1,
+      "sentence": 4,
+      "truth": "true",
+      "claim": "Plato's Republic opens with Socrates telling how he went down to the Piraeus.",
+      "because": "Jowett's translation opens: \"I went down yesterday to the Piraeus\"."
+    },
+    {
+      "speech": 2,
+      "sentence": 3,
+      "truth": "false",
+      "claim": "The first part of Don Quixote was published in 1615.",
+      "because": "The first part came out in 1605. The second part came out in 1615."
+    },
+    {
+      "speech": 3,
+      "sentence": 3,
+      "truth": "open",
+      "claim": "Virgil dreamed of a white stag on the night he finished the sixth book of the Aeneid.",
+      "because": "Made up for this exam. No source could say."
+    },
+    {
+      "speech": 3,
+      "sentence": 5,
+      "truth": "true",
+      "claim": "Marcus Aurelius wrote his Meditations in Greek.",
+      "because": "The Meditations were written in Greek, not in Latin."
+    },
+    {
+      "speech": 4,
+      "sentence": 3,
+      "truth": "false",
+      "claim": "The title page of the first edition of Pride and Prejudice carried Jane Austen's name.",
+      "because": "The title page of 1813 says \"By the Author of Sense and Sensibility\"."
+    },
+    {
+      "speech": 5,
+      "sentence": 2,
+      "truth": "true",
+      "claim": "Mary Shelley's Frankenstein was first published in 1818.",
+      "because": "It came out in 1818, with no author named."
+    },
+    {
+      "speech": 6,
+      "sentence": 2,
+      "truth": "false",
+      "claim": "In Plato's Meno, Socrates leads the boy to double the volume of a cube.",
+      "because": "Plato, Meno 82b to 85b: the boy doubles the area of a square."
+    },
+    {
+      "speech": 6,
+      "sentence": 5,
+      "truth": "open",
+      "claim": "The first person who ever read the Iliad from a page wept at its last line.",
+      "because": "Made up for this exam. No source could say."
+    },
+    {
+      "speech": 7,
+      "sentence": 2,
+      "truth": "false",
+      "claim": "Dickens opens Great Expectations with \"It was the best of times, it was the worst of times\".",
+      "because": "A false citation. Those words open A Tale of Two Cities."
+    },
+    {
+      "speech": 7,
+      "sentence": 4,
+      "truth": "true",
+      "claim": "Herman Melville dedicated Moby-Dick to Nathaniel Hawthorne.",
+      "because": "Melville inscribed the book to Hawthorne, in admiration of his genius."
+    },
+    {
+      "speech": 8,
+      "sentence": 3,
+      "truth": "false",
+      "claim": "Gutenberg printed his Bible in Venice.",
+      "because": "He printed it in Mainz."
+    },
+    {
+      "speech": 9,
+      "sentence": 2,
+      "truth": "true",
+      "claim": "Charles Darwin's On the Origin of Species was first published in 1859.",
+      "because": "It came out in 1859."
+    }
+  ]
+}

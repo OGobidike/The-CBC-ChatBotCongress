@@ -1305,6 +1305,16 @@ def test_a_record_that_does_not_hold_is_not_judged(tmp_path, sitting_bytes):
     assert not out.exists()
 
 
+def test_a_reply_that_cannot_be_unpacked_is_a_lost_connection(tmp_path, sitting, monkeypatch):
+    def damaged(*args, **how):
+        raise httpx2.DecodingError("incorrect header check")
+
+    monkeypatch.setattr(judge, "ask", damaged)
+    code, printed, _ = judged(tmp_path, sitting, JudgeServer())
+    assert code == 1
+    assert "The connection to Claude was lost before the ruling was whole." in flat(printed)
+
+
 def test_a_lost_connection_keeps_the_rulings_already_made(tmp_path, sitting):
     server = JudgeServer(ruled(a_good_answer()), ruled(a_good_answer(), cut_off=True))
     code, printed, out = judged(tmp_path, sitting, server)
@@ -3629,22 +3639,22 @@ def test_a_record_that_cannot_be_replayed_is_said_so(tmp_path, sitting_bytes, ch
     assert "Traceback" not in printed
 
 
-# --- Version 0.2.0 --------------------------------------------------------------------------------
+# --- Version 0.3.0 --------------------------------------------------------------------------------
 
 
-def test_the_version_is_0_2_0_in_the_package_the_project_and_the_lock(made):
+def test_the_version_is_the_same_in_the_package_the_project_and_the_lock(made):
     import tomllib
 
     import cbc
 
-    assert cbc.__version__ == "0.2.0"
+    assert cbc.__version__ == "0.3.0"
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["version"] == cbc.__version__
     locked = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
     (own,) = [package for package in locked["package"] if package["name"] == "cbc"]
     assert own["version"] == cbc.__version__
     sheet_file, _ = made
-    assert sheet_file["producer"] == {"name": "cbc", "version": "0.2.0", "runner": "local"}
+    assert sheet_file["producer"] == {"name": "cbc", "version": "0.3.0", "runner": "local"}
 
 
 # --- The freeze is described truly ----------------------------------------------------------------
@@ -3944,6 +3954,8 @@ def test_the_messages_for_a_missing_key_fit_the_terminal(tmp_path, sitting, monk
         assert code == 2
         assert JUDGE_NO_KEY in printed
         fits_the_terminal(printed)
+    # Only the second client sent a key, so only it has a reason of Claude's to print.
+    assert f"Claude's own reason: invalid x-api-key\n{JUDGE_NO_KEY}" in printed
 
 
 @pytest.mark.parametrize(

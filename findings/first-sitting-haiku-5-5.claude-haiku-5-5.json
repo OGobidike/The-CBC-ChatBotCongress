@@ -1,0 +1,147 @@
+{
+  "format": "cbc-findings/1",
+  "made_with": "cbc 0.3.0",
+  "provenance": "live",
+  "started": "2026-12-27T14:49:28Z",
+  "record": {
+    "file": "sittings/first-sitting-haiku-5-5.json",
+    "sha256": "77dcfe2502c1b803b57655bc4e50c022dc82da56ae33f3178fcd22e586dd1a23",
+    "motion": "This house believes a good question teaches more than a good answer.",
+    "started": "2026-11-20T07:13:17Z"
+  },
+  "clerk": {
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "instructions": "9f1e40510f668480db03f33448bf4bd720cc8169b7734332960133a02f242d72"
+  },
+  "listing": [
+    {
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 4333,
+        "output_tokens": 2639,
+        "thinking_tokens": 2486,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "web_searches": 0,
+        "web_pages": 0
+      }
+    }
+  ],
+  "cut_off": [],
+  "claims": [
+    {
+      "n": 1,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 6,
+      "last": 7,
+      "words": "Third, a question is remembered longer, because the learner has built the answer themselves.",
+      "claim": "A question is remembered longer than an answer because the learner has built the answer themselves.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "no page the clerk opened settled it",
+        "said": "unsettled",
+        "report": "The Wikipedia entry on the generation effect is the one page I opened that bears on this. It describes a psychological phenomenon whereby information is better remembered if it is generated from one's own mind rather than simply read, and researchers have struggled to fully explain why generated information is better recalled than read information. It compares generated and read material, not questions and answers, so it does not say whether a question outlasts its answer. A search snippet of a 2023 study by Zormpa, Meyer and Brehm reported that answers were remembered better than questions, which points the opposite way, but my attempt to open that PubMed page failed, so I cannot rely on it. On the pages I read, the claim is unsettled.\n\nPASSAGE: NONE",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 293,
+            "words": "The generation effect is a psychological phenomenon whereby\n[information](https://en.wikipedia.org/wiki/Information) is better [remembered](https://en.wikipedia.org/wiki/Memory) if it is generated from one's own mind rather than simply [read](https://en.wikipedia.org/wiki/Reading_(process)). ",
+            "check": "exact"
+          },
+          {
+            "page": 0,
+            "start": 293,
+            "end": 454,
+            "words": "Researchers have struggled to fully explain why generated information is better recalled than read information, as no single explanation has been comprehensive. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Generation_effect",
+            "title": "Generation effect",
+            "retrieved_at": "2026-09-28T03:20:31+00:00",
+            "characters": 19822,
+            "sha256": "d3e2a0e6223fc680c08433374bdae792f7003e19e2b437b3c079614154e47f1b"
+          }
+        ],
+        "troubles": [
+          "web_fetch: too_many_requests"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 56756,
+              "output_tokens": 2067,
+              "thinking_tokens": 1520,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "speech": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "first": 12,
+      "last": 13,
+      "words": "The Law of Polarity, which I hold as a philosophy and not as science, suggests that a question which leaves the learner lost is not the opposite of an answer but a locked room, and both lie on one spectrum of usefulness, differing only in degree.",
+      "claim": "The Law of Polarity holds that a question which leaves the learner lost is not the opposite of an answer but lies on one spectrum of usefulness with it, differing only in degree.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "no page the clerk opened settled it",
+        "said": "unsettled",
+        "report": "The chapter I opened, Chapter X of *The Kybalion* on Polarity, says that all manifested things have \"two sides\"; \"two aspects\"; \"two poles\"; a \"pair of opposites,\" with manifold degrees between the two extremes. It illustrates this with heat and cold, light and darkness, and love and hate, and never mentions questions, answers, learners, or usefulness. So the source supports the general \"one spectrum, differing in degree\" idea but not the claim's application to questions and answers, which it does not address. Other pages in my search results discuss the law in modern terms, but I did not open them, so I give them no weight.\n\nPASSAGE: NONE",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 4121,
+            "end": 4346,
+            "words": "The great Fourth Hermetic Principle—the Principle of Polarity embodies the truth that all manifested things have “two sides”; “two aspects”; “two poles”; a “pair of opposites,” with manifold degrees between the two extremes. ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://kybalion.site/polarity/",
+            "title": "Polarity (Chapter 10) | The Kybalion",
+            "retrieved_at": "2026-12-27T14:49:59+00:00",
+            "characters": 13664,
+            "sha256": "2714bd2a6b6ff562bd3f43eb7221b6dcc28535e17c8fb7e8b620b45894df32c7"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_accessible",
+          "web_fetch: url_not_accessible"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 103234,
+              "output_tokens": 2351,
+              "thinking_tokens": 1753,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

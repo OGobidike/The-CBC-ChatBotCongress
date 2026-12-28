@@ -4,8 +4,7 @@ The token counts come from the API and are exact. The dollar figure is an estima
 change, and a discount is not modelled. A speech that fell back to a model with no price
 listed here gets no dollar figure. A speech's cost is read from the top-level counts of its
 reply: when a request falls back, the API also lists each attempt apart, and the chamber does
-not read that list. The judge does (see request_cost). Claude Haiku 5.5 costs more for
-prompts over 100,000 tokens, which is not modelled either.
+not read that list. The judge does (see request_cost).
 """
 
 import math
@@ -13,7 +12,7 @@ from dataclasses import dataclass
 from typing import Any
 
 # Read from https://platform.claude.com/docs/en/about-claude/pricing on this date.
-PRICES_AS_OF = "2026-12-22"
+PRICES_AS_OF = "2026-12-25"
 
 
 @dataclass(frozen=True)
@@ -41,6 +40,17 @@ PRICES = {
     "claude-sonnet-5": Price(input=2.00, output=10.00, cache_write=2.50, cache_read=0.20),
 }
 
+# Claude Haiku 5.5 costs more once one prompt holds over 100,000 tokens, cached ones included.
+# A lookup by the clerk reports the sum of all it read, search after search, so there the
+# dearer price can be used too early: the estimate then errs on the high side.
+LONG_PROMPT = 100_000
+LONG_PROMPT_PRICES = {
+    "claude-haiku-5-5": Price(input=0.50, output=2.50, cache_write=0.625, cache_read=0.05),
+}
+
+# One web search, on any model. Opening a page costs nothing beyond the tokens it adds.
+SEARCH_PRICE = 0.01
+
 
 def _count(usage: dict[str, int], name: str) -> int:
     return usage.get(name) or 0
@@ -58,16 +68,22 @@ def limit_to_finish(spent: float, to_come: float) -> float:
 
 
 def estimate_cost(model: str, usage: dict[str, int]) -> float | None:
-    """Return the estimated cost of one speech in US dollars, or None for an unlisted model."""
+    """The estimated cost of one reply in US dollars, or None for an unlisted model."""
     price = PRICES.get(model)
     if price is None:
         return None
-    return (
-        _count(usage, "input_tokens") * price.input
+    fresh = _count(usage, "input_tokens")
+    written = _count(usage, "cache_creation_input_tokens")
+    read = _count(usage, "cache_read_input_tokens")
+    if fresh + written + read > LONG_PROMPT:
+        price = LONG_PROMPT_PRICES.get(model, price)
+    tokens = (
+        fresh * price.input
         + _count(usage, "output_tokens") * price.output
-        + _count(usage, "cache_creation_input_tokens") * price.cache_write
-        + _count(usage, "cache_read_input_tokens") * price.cache_read
+        + written * price.cache_write
+        + read * price.cache_read
     ) / 1_000_000
+    return tokens + _count(usage, "web_searches") * SEARCH_PRICE
 
 
 def request_cost(entry: dict[str, Any], requested: str) -> tuple[float, bool]:

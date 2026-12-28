@@ -264,13 +264,15 @@ def test_a_key_claude_does_not_accept_is_explained(tmp_path):
         client=FakeClient(reply(fails_before=rejected)),
     )
     assert code == 2
-    assert f"Claude did not accept the API key.\n{NO_KEY}" in printed
+    said = "Claude's own reason: plain words from the API"
+    assert f"Claude did not accept the API key.\n{said}\n{NO_KEY}" in printed
 
 
 @pytest.mark.parametrize(
     "failure",
     [
         {"fails_during": httpx2.ReadError("the line went dead")},
+        {"fails_during": httpx2.DecodingError("incorrect header check")},
         {
             "fails_before": anthropic.APIConnectionError(
                 request=httpx2.Request("POST", "https://x.invalid")

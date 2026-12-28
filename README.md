@@ -125,6 +125,70 @@ uv run cbc tally rulings/*.json
 
 Tests check the table, the counts and the passage against the files in `rulings/`.
 
+## 🗂️ What the clerk found in them
+
+A third job goes to the clerk. It lists the claims of fact in a sitting and looks each one up on the web. Claude Haiku 5.5 did it for both sittings on 27 December 2026, after passing its second exam. It did not pass the first. Both are under "Looking up the facts", further down.
+
+| | Haiku sitting | Fable sitting |
+|---|---|---|
+| Claims of fact the clerk listed | 2 | 5 |
+| Supported | 0 | **4** |
+| Contradicted | 0 | **1** |
+| Unsettled | **2** | 0 |
+| Estimated cost | about **11 cents** | about **68 cents** |
+
+**What it filed as supported.** Three of the four are about the boy in Plato's *Meno*, whom Socrates leads to double a square, and one is about students learning from Euclid. On three of the four its own reports give a doubt:
+
+- **That students learned to prove from Euclid.** No page said it in so many words.
+- **That Socrates led the boy by questions.** The page was cut off before the boy's lesson, so the finding rests on its introduction.
+- **That most of those questions need only a yes.** This is the clerk's own count.
+
+**What nothing settled.** The clerk found only two claims of fact in the Haiku sitting, and no page it opened settled either one.
+
+**What the speakers wanted checked.** In the two sittings the speakers asked for four of the seven claims to be checked. The clerk filed three of them as supported, all about the *Meno*. No page it opened settled the fourth, Omnibus's Law of Polarity.
+
+**What it filed as contradicted, and why I disagree.** Cicero said that Euclid "asks his reader nothing", and nobody asked for that to be checked. It is the only one of the seven that the clerk filed as contradicted. Here is the finding as the program prints it:
+
+<!-- findings: findings/first-sitting-fable-5-2.claude-haiku-5-5.json -->
+
+```
+[1] CONTRADICTED: Euclid's Elements lays out proofs and asks its reader
+    nothing.
+    Cicero, opening, sentences 7 to 8: "Euclid asks his reader nothing. He
+      lays out proofs, and for some two thousand years students who followed
+      them learned to prove what he never wrote."
+    On the page: Euclid's Elements, Book I, Proposition 1
+      http://aleph0.clarku.edu/~djoyce/elements/bookI/propI1.html
+      "A few of the propositions, as this one and the next two, solve problems
+      by constructions."
+    On the page: Euclid's Elements, Book I, Proposition 1
+      http://aleph0.clarku.edu/~djoyce/elements/bookI/propI1.html
+      "Sometimes the justification is quoted in full as C.N.1 is here, but
+      usually it is left to the reader to determine the justification."
+    On the page: Constructing an equilateral triangle. Euclid I. 1.
+      https://www.themathpage.com/aBookI/propI-1.htm
+      "Our first proposition is a problem: On a given straight line AB we will
+      be asked to draw an equilateral triangle."
+    On the page: Euclid's Elements, Book I, Proposition 1
+      http://aleph0.clarku.edu/~djoyce/elements/bookI/propI1.html
+      "It is required to construct an equilateral triangle on the straight
+      line AB."
+```
+
+I had said that I would read every contradicted claim of a real sitting myself, with its page, before I repeated it. I read this one with the four passages the clerk cited, and then opened both pages. I ruled for Cicero:
+
+> He is more tied to the flow of the debate: the others were constructing their proofs in real time, and so was he.
+
+The program found the passages on those pages when the clerk opened them, and Euclid does set his reader tasks. Whether that contradicts a line spoken in a debate is a matter of judgment, and no code can check it. So the clerk's file stays as the clerk made it, and [my ruling](findings/first-sitting-fable-5-2.read.md) stands beside it. I have not checked the other six verdicts by hand.
+
+The costs are the program's own estimates, and these may be too high. Claude Haiku 5.5 costs more when one prompt holds over 100,000 tokens. The program sees only the sum of all the clerk read in one lookup, so it uses the dearer price whenever that sum is over the line. At the ordinary price the Fable sitting comes to about 23 cents and the Haiku sitting to about 6.
+
+With no API key you can read everything the clerk reported on the Fable sitting:
+
+```bash
+uv run cbc findings findings/first-sitting-fable-5-2.claude-haiku-5-5.json --reports
+```
+
 ## ✨ What it does today
 
 | | |
@@ -137,6 +201,7 @@ Tests check the table, the counts and the passage against the files in `rulings/
 | **Checks itself** | `cbc verify` checks every pin against the record with plain code. No model is asked. |
 | **Closes with the flow** | A sheet of how much of each speech another speaker read back, the sentences both other speakers read back, and a count of those left standing. |
 | **Judges a finished sitting** | Another Claude model scores the speakers blind, three times, and the program compares the three rulings. |
+| **Looks up the facts** | The clerk lists the claims of fact in a finished sitting, looks each one up on the web, and files it as supported or contradicted, with a passage from a page it opened, or as unsettled. |
 | **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the models whose prices it lists; it can pass the limit by one speech). |
 
 ### What a pin proves, and what it doesn't
@@ -242,17 +307,70 @@ The tally counts one judge: Claude Opus 5.6 at high effort, unless you name anot
 
 `uv run cbc judge --help` lists the other settings, among them `--model`, `--max-tokens` and `--fallbacks`.
 
+## 🔎 Looking up the facts
+
+A speaker can state a wrong date with a straight face. The clerk reads a finished sitting, lists the claims of fact in it, looks each one up on the web, and files it as **supported**, **contradicted** or **unsettled**.
+
+Every supported or contradicted finding is pinned at both ends. One end is the speaker's own sentence, taken from the record. The other is a passage on a page the clerk opened. The API hands over the page's text and says where in it the passage stands, so plain code checks that the words are there, letter for letter. The API does not promise a citation, so the clerk also copies the passage out, and plain code looks for that copy on the pages it opened. There it reads a page as you would see it, passing over marks such as the address behind a link. **A verdict with no such passage under it is filed as unsettled, whatever the model said.**
+
+This costs real money, charged to your key:
+
+```bash
+uv run cbc clerk sittings/<the file>.json
+```
+
+The findings are saved in `findings/`, after the list and after every claim. A findings file is never replaced, so on the two sittings in this repository the command stops and says so. To look one up again, name another file with `--out`. The clerk stops before a claim once the estimated cost has reached `--max-cost` ($1.00 unless you change it), and the screen then gives the command that carries it on with a higher limit. To print the findings and check them again, you need no key:
+
+```bash
+uv run cbc findings <the findings file>.json --reports
+```
+
+The text of each page is somebody else's work, so it stays on your machine, in a `pages` folder beside the findings file, which git leaves alone. The findings file keeps the page's address, its fingerprint (SHA-256) and the passages cited. While a page's copy is still there, `cbc findings` looks for each passage on it again.
+
+**The clerk sat an exam first.** An exam is a debate written for the purpose, with twelve claims planted in it: five true, five false and two that no source could settle (the open ones). One of the false ones is a famous first line credited to the wrong novel. The clerk is never sent the key, and plain code marks its findings. Claude Haiku 5.5 did two short trials, which are not marked, and then sat two exams:
+
+| | First trial | Second trial | First exam | Second exam |
+|---|---|---|---|---|
+| Claims of fact the clerk listed | 2 | 2 | 11 | 11 |
+| Supported | 1 | 1 | 4 | 5 |
+| Contradicted | 0 | 1 | 3 | 5 |
+| Unsettled | 1 | 0 | 4 | 1 |
+| True claims marked right | not marked | not marked | 4 of 5 | 5 of 5 |
+| False claims marked right | not marked | not marked | 3 of 5 | 5 of 5 |
+| Open claims marked right | not marked | not marked | 2 of 2 | 2 of 2 |
+| Result | not marked | not marked | **not passed** | **passed** |
+| Estimated cost | about 5 cents | about 6 cents | about 41 cents | about 48 cents |
+
+In the first trial it ruled rightly on both claims, but on one it cited nothing, so that one was filed as unsettled. I changed what the clerk is told, and in the second trial both were filed rightly.
+
+It did not pass the first exam, and the fault was in my code: the clerk had ruled rightly on the three claims it missed, but the code did not find the passages it had copied out. I mended the code and wrote a second exam with new claims, and that one it passed. The first result stands beside it. No run was cut short, begun again or carried on, and every findings file is kept in [`findings/`](findings).
+
+To pass, the clerk had to file at least 4 of the 5 true claims and 4 of the 5 false ones rightly, and make no error that would mislead a reader. In each exam the clerk listed 11 of the 12 planted claims. The one it left out was one that no source could settle, and leaving that out counts as right.
+
+The costs of the exams may be too high too, for the reason given further up: at the ordinary price they come to about 31 and 35 cents.
+
+With no API key you can mark either exam again. This marks the second:
+
+```bash
+uv run cbc exam findings/clerk-exam-2.claude-haiku-5-5.json
+```
+
+Both exams and their keys are public now, so a model that sits one later could come across the answers on the web.
+
+[The plan](docs/clerk-plan.md) gives the pass mark, which model sits first, and what follows if it fails. It also tells of the trials and the first exam, but not of how the second went, because it was fixed before anyone sat that one. I wrote it, with the first exam and its key, before anyone sat that exam. After the first exam I changed the plan and wrote the second exam, and the pass mark stayed the same. A test checks the plan, the exams and their keys by checksum. The clerk never changes a record, and the judge never sees what it found.
+
 ## ✅ Tested
 
-- ✅ **997 tests**, run by CI on every push to main and every pull request
+- ✅ **1,760 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
 - ✅ **A sitting that is stopped and resumed** ends with the same record as one that ran straight through (tested with scripted replies).
 - ✅ **The judge is tested on the real SDK against a stand-in judge server**, and every figure the tally tests expect is worked out by hand. No test judges the records in `sittings/`, and a test checks every ruling file committed in `rulings/`.
 - ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
+- ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
 - ✅ `ruff check` and `ruff format --check` pass
-- ✅ **The passages and the table of rulings in this README are checked against their files**, and both records in `sittings/` are verified by the tests.
+- ✅ **The passages in this README, and its tables of rulings and findings, are checked against their files**, and both records in `sittings/` are verified by the tests.
 
 Every speech written for the tests is a script, and its record is marked as a stand-in, except in a few tests that check the live label itself or run the live path, in a temporary folder. A test refuses any record in `sittings/` that is not marked as a real sitting, so a test record cannot be committed there by mistake.
 
@@ -280,7 +398,14 @@ uv run pytest
 | [`src/cbc/rubric.md`](src/cbc/rubric.md) | What the judge is told to score, frozen by checksum |
 | [`docket/motions.md`](docket/motions.md) | The motions waiting to be argued, frozen by checksum |
 | [`docs/judging-plan.md`](docs/judging-plan.md) | How the rulings are read, written before any sitting was judged |
+| [`src/cbc/clerk.py`](src/cbc/clerk.py) | The clerk: listing the claims, looking each one up, and settling the verdict |
+| [`src/cbc/findings.py`](src/cbc/findings.py) | The findings file, its checks and how it is printed |
+| [`src/cbc/reading.py`](src/cbc/reading.py) | A web page as a reader sees it, without the marks in its text |
+| [`src/cbc/exam.py`](src/cbc/exam.py) | The marking of the clerk's exams, and the checksums that freeze them |
+| [`exam/`](exam) | The trial sitting, the two exam sittings and their answer keys |
+| [`docs/clerk-plan.md`](docs/clerk-plan.md) | How the clerk is checked, and what the first exam showed |
 | [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
+| [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
 | [`tests/`](tests) | The tests and the stand-ins for Claude |
 
 A few choices worth knowing about:
@@ -295,16 +420,19 @@ A few choices worth knowing about:
 ## ⚠️ What it does not do yet
 
 - **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
-- **Nothing checks the facts.** The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one, and checking the facts themselves comes later.
+- **One passed exam is a small test.** It holds twelve claims about famous books, and Claude Haiku 5.5 had two chances, because it did not pass the first. [The plan](docs/clerk-plan.md) says what an exam does and does not show.
+- **The clerk may share a speaker's false memories.** Claude Haiku 5.5 spoke in the Haiku sitting and was its clerk too. That is why what it remembers counts for nothing without a page.
+- **A speaker may state a doubtful fact without marking it.** The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
+- **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
 - **A record is not signed.** `cbc verify` shows that a record agrees with itself, not who made it.
 - **A ruling file is not signed**, so the tally trusts the files it is given. Keeping them all in git is what makes a missing one visible.
+- **A findings file is not signed either.** `cbc findings` shows that it agrees with itself, with its record and with the pages kept beside it, not who made it or that no claim was taken out.
 - **The judge may still tell who is speaking.** A name is hidden only as written (and in capitals), not in lower case or as a nickname, and each speaker argues in its own manner. The judging plan (`docs/judging-plan.md`) says what the swap does and does not test.
 
 ## 🗺️ What comes next
 
-- **A clerk** who checks each source a speaker cites.
 - **A Book of Precedent.** Each ruling is kept, and later sittings must follow it or overturn it.
 - **A hosted chamber** that writes this same record format.
 - **A gallery** where anyone can watch recorded sittings.

@@ -1,0 +1,131 @@
+{
+  "format": "cbc-findings/1",
+  "made_with": "cbc 0.3.0",
+  "provenance": "live",
+  "started": "2026-12-26T18:19:00Z",
+  "record": {
+    "file": "exam/clerk-trial.json",
+    "sha256": "d432351d4a8223b05aa44012eb5b48af2b95b701c89f0c4482f880d747e0e74e",
+    "motion": "This house prefers the map to the road.",
+    "started": "2026-12-25T12:30:00Z"
+  },
+  "clerk": {
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "instructions": "40427afb5ddc8238a9bcc2aea3eaa5cb140a0ac4d96f6c77bb33fe29463459b6"
+  },
+  "listing": [
+    {
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 1077,
+        "output_tokens": 400,
+        "thinking_tokens": 295,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "web_searches": 0,
+        "web_pages": 0
+      }
+    }
+  ],
+  "cut_off": [],
+  "claims": [
+    {
+      "n": 1,
+      "speech": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "first": 1,
+      "last": 2,
+      "words": "Mount Kilimanjaro stands in Tanzania.",
+      "claim": "Mount Kilimanjaro stands in Tanzania.",
+      "finding": {
+        "verdict": "supported",
+        "why": null,
+        "said": "supported",
+        "report": "The Wikipedia article on Mount Kilimanjaro, which I opened, places the mountain in Tanzania. Its infobox gives the location as the Kilimanjaro Region of Tanzania, and its opening line calls it a large dormant volcano in that country. Mount Kilimanjaro is a large dormant volcano in Tanzania. The article's geography box also lists Location: Kilimanjaro Region, Tanzania. I did not open a UNESCO or Tanzania Parks page, since the UNESCO link was not fetchable, so this rests on one reference work plus the travel sites I saw only in search snippets. The claim is that the mountain stands in Tanzania, and the cited page says so without a conflicting detail.",
+        "witnesses": [
+          {
+            "page": 0,
+            "start": 0,
+            "end": 1128,
+            "words": "- Kilimanjaro from Amboseli National Park, Kenya\n\nHighest point\n- Elevation: 5,895 m (19,341 ft)\n- Prominence: 5,895 m (19,341 ft) Ranked 4th\n- Isolation: 5,510 km (3,420 mi)\n- Listing: Seven Summits; Country high point; Ultra; World's most isolated peaks 3rd;\n- Coordinates: 03°04′33″S 37°21′12″E﻿ / ﻿3.07583°S 37.35333°E\n\nGeography\n- Mount Kilimanjaro Kilimanjaro's location in Tanzania Mount Kilimanjaro Mount Kilimanjaro (Africa) Mount Kilimanjaro Mount Kilimanjaro (Earth)\n- Location: Kilimanjaro Region, Tanzania\n- Parent range: The Eastern Rift mountains\n- Topo map(s): Kilimanjaro map and guide by Wielochowski\n\nGeology\n- Formed by: Volcanism along the Gregory Rift\n- Rock age: 4 million years\n- Mountain type: Stratovolcano\n- Last eruption: Between 150,000 and 200,000 years ago\n\nClimbing\n- First ascent: 6 October 1889 by Hans Meyer and Ludwig Purtscheller\n\nMount Kilimanjaro (\n[/ˌkɪlɪmənˈdʒɑːroʊ/](https://en.wikipedia.org/wiki/Help:IPA/English)) [[3]](./Mount_Kilimanjaro#cite_note-3) is a large [dormant volcano](https://en.wikipedia.org/wiki/Volcano#Dormant) in [Tanzania](https://en.wikipedia.org/wiki/Tanzania). ",
+            "check": "exact"
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+            "title": "Mount Kilimanjaro",
+            "retrieved_at": "2026-12-21T09:16:28+00:00",
+            "characters": 41357,
+            "sha256": "9ece714b546d4f3fb303f74f87fd7d14f829d70655821b53a6f9c10aa3c2cf5e"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_in_prior_context"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 76682,
+              "output_tokens": 1304,
+              "thinking_tokens": 751,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "speech": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "first": 0,
+      "last": 1,
+      "words": "Sydney is the capital of Australia.",
+      "claim": "Sydney is the capital of Australia.",
+      "finding": {
+        "verdict": "unsettled",
+        "why": "the clerk said contradicted, but cited no passage that stands on a page it opened",
+        "said": "contradicted",
+        "report": "The Parliamentary Education Office page I opened says Canberra, not Sydney, was chosen as Australia's national capital. It explains that the Constitution's section 125 required the capital to sit in New South Wales, at least 100 miles from Sydney, and that Parliament picked the Yass-Canberra district in 1908. It also says Canberra did not become the seat of government until 1927. Sydney is not named as the capital anywhere on the page. Other sites in the search results agree, but I relied on the one page I opened.",
+        "witnesses": [],
+        "pages": [
+          {
+            "url": "https://peo.gov.au/understand-our-parliament/history-of-parliament/history-milestones/australian-parliament-history-timeline/events/seat-of-government-act-1908",
+            "title": "",
+            "retrieved_at": "2026-07-12T00:00:00+00:00",
+            "characters": 2540,
+            "sha256": "8b6219da3620a00749056917a467cb9d40c9fe5e9d034ffeb756d22548dbaf7d"
+          }
+        ],
+        "troubles": [
+          "web_fetch: url_not_in_prior_context"
+        ],
+        "asked": [
+          {
+            "model": "claude-haiku-5-5",
+            "stop_reason": "end_turn",
+            "usage": {
+              "input_tokens": 51053,
+              "output_tokens": 811,
+              "thinking_tokens": 348,
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "web_searches": 2,
+              "web_pages": 2
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
