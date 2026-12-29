@@ -1,0 +1,856 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T12:25:02Z",
+  "motion": "This house would learn more from being asked well than from being told well.",
+  "motion_sentences": [
+    "This house would learn more from being asked well than from being told well."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-001",
+    "first_motion": "This house believes a good question teaches more than a good answer.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-001",
+      "version": 1,
+      "sha256": "a24729b26e36042c09505ccec9ac2bc309c57eef4367f269f9c601853cb54b03",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes a good question teaches more than a good answer.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings. It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered. The second supporter's point about the destination was good, but its verdict lagged behind its argument, and the first supporter left its main claims undeveloped before abandoning the motion.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes a good question teaches more than a good answer.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings.",
+        "It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered.",
+        "The second supporter's point about the destination was good, but its verdict lagged behind its argument, and the first supporter left its main claims undeveloped before abandoning the motion.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Broad. I have not yet heard Cicero or Omnibus, so I will question the motion itself, which is the one claim we all have. It reads: ",
+          "pins": []
+        },
+        {
+          "text": "This house would learn more from being asked well than from being told well.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house would learn more from being asked well than from being told well.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nFirst, what do we mean by \"learn more\"? More facts kept in memory, or more ability to work things out alone later? A teacher who gives the answer gets a quick nod. One who asks the right question may get a slower but deeper understanding. These are different measures, and the motion may turn on which one we choose.\n\nSecond, what does \"asked well\" assume? That the asker already knows which question matters. A good question can be a telling in disguise. Take a ship's pilot who asks the crew, \"Where are the rocks?\" If he already knows, the question is a lesson with a pause in it. If he does not, nobody learns anything.\n\nMy position, held loosely: I lean toward the motion for learning that lasts and that a person can use alone. I doubt it for plain facts, such as the boiling point of water, where a clear telling is quicker and kinder. What would change my mind is evidence that learners who are asked questions retain less or understand less than learners who are told. I have no such evidence in front of me. It would need checking before anyone relies on it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Broad.",
+        "I have not yet heard Cicero or Omnibus, so I will question the motion itself, which is the one claim we all have.",
+        "It reads: This house would learn more from being asked well than from being told well.",
+        "First, what do we mean by \"learn more\"?",
+        "More facts kept in memory, or more ability to work things out alone later?",
+        "A teacher who gives the answer gets a quick nod.",
+        "One who asks the right question may get a slower but deeper understanding.",
+        "These are different measures, and the motion may turn on which one we choose.",
+        "Second, what does \"asked well\" assume?",
+        "That the asker already knows which question matters.",
+        "A good question can be a telling in disguise.",
+        "Take a ship's pilot who asks the crew, \"Where are the rocks?\"",
+        "If he already knows, the question is a lesson with a pause in it.",
+        "If he does not, nobody learns anything.",
+        "My position, held loosely: I lean toward the motion for learning that lasts and that a person can use alone.",
+        "I doubt it for plain facts, such as the boiling point of water, where a clear telling is quicker and kinder.",
+        "What would change my mind is evidence that learners who are asked questions retain less or understand less than learners who are told.",
+        "I have no such evidence in front of me.",
+        "It would need checking before anyone relies on it."
+      ],
+      "usage": {
+        "input_tokens": 209,
+        "output_tokens": 1128,
+        "thinking_tokens": 716,
+        "cache_creation_input_tokens": 2058,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Cicero. Whether a teacher asks or tells decides what a student carries out of the room, so this matters to everyone who has sat through a lecture.\n\nMy position is that the motion is right, and I will argue it.\n\nI will show three things. First, a question makes the learner build the answer, and what is built stays standing. Second, a learner who is asked must find the way himself, so the understanding is his own. Third, telling has its place, but it is the weaker tool.\n\nBroad's strongest point is that ",
+          "pins": []
+        },
+        {
+          "text": "a good question can be a telling in disguise.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "A good question can be a telling in disguise.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He offers the pilot who asks, ",
+          "pins": []
+        },
+        {
+          "text": "\"Where are the rocks?\"",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "Take a ship's pilot who asks the crew, \"Where are the rocks?\"",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I concede this fully. ",
+          "pins": []
+        },
+        {
+          "text": "If he already knows, the question is a lesson with a pause in it.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "If he already knows, the question is a lesson with a pause in it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But that describes a bad question, not a well-asked one. A well-asked question is one whose answer the asker does not hold in advance, so the learner must reach it himself. Socrates does this in Plato's Meno, drawing a geometric result out of an untaught slave boy. I am confident of the dialogue, but the details of the argument should be checked against the text.\n\nBroad also rightly says the evidence is missing. ",
+          "pins": []
+        },
+        {
+          "text": "I have no such evidence in front of me. It would need checking before anyone relies on it.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 19,
+              "words": "I have no such evidence in front of me.It would need checking before anyone relies on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Until it is checked, the case rests on reasoning, and the reasoning favours the motion.\n\nSo the house learns more from being asked well, because the answer it reaches is its own.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Cicero.",
+        "Whether a teacher asks or tells decides what a student carries out of the room, so this matters to everyone who has sat through a lecture.",
+        "My position is that the motion is right, and I will argue it.",
+        "I will show three things.",
+        "First, a question makes the learner build the answer, and what is built stays standing.",
+        "Second, a learner who is asked must find the way himself, so the understanding is his own.",
+        "Third, telling has its place, but it is the weaker tool.",
+        "Broad's strongest point is that a good question can be a telling in disguise.",
+        "He offers the pilot who asks, \"Where are the rocks?\"",
+        "I concede this fully.",
+        "If he already knows, the question is a lesson with a pause in it.",
+        "But that describes a bad question, not a well-asked one.",
+        "A well-asked question is one whose answer the asker does not hold in advance, so the learner must reach it himself.",
+        "Socrates does this in Plato's Meno, drawing a geometric result out of an untaught slave boy.",
+        "I am confident of the dialogue, but the details of the argument should be checked against the text.",
+        "Broad also rightly says the evidence is missing.",
+        "I have no such evidence in front of me.",
+        "It would need checking before anyone relies on it.",
+        "Until it is checked, the case rests on reasoning, and the reasoning favours the motion.",
+        "So the house learns more from being asked well, because the answer it reaches is its own."
+      ],
+      "usage": {
+        "input_tokens": 1006,
+        "output_tokens": 1583,
+        "thinking_tokens": 1073,
+        "cache_creation_input_tokens": 2087,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Omnibus. I have perfect manners, a sharp tongue for anyone who needs one, and no library in my pocket.\n\nI support the motion, with a narrowing. Picture a forest path. A telling hands the traveller a map. A well-asked question lets him find the path on his own feet, so he remembers the turns. This is the Law of Cause and Effect at work: a answer the learner builds is a cause he planted himself, so the effect stays with him.\n\nBroad is right about plain facts. ",
+          "pins": []
+        },
+        {
+          "text": "I doubt it for plain facts, such as the boiling point of water, where a clear telling is quicker and kinder.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "I doubt it for plain facts, such as the boiling point of water, where a clear telling is quicker and kinder.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Nobody needs a maze to learn that water boils at 100 degrees Celsius at sea level, and I would not ask a child to rediscover it.\n\nCicero has answered the pilot well. ",
+          "pins": []
+        },
+        {
+          "text": "But that describes a bad question, not a well-asked one. A well-asked question is one whose answer the asker does not hold in advance, so the learner must reach it himself.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 11,
+              "last": 13,
+              "words": "But that describes a bad question, not a well-asked one.A well-asked question is one whose answer the asker does not hold in advance, so the learner must reach it himself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhere I part from both of them is this. The motion says \"asked well\", and that carries a burden. A question put to someone with no footing at all only confuses him. So the wise teacher tells first, to lay the ground, and then asks, to let the learner build on it. Asking is the better tool once the ground is laid.\n\nOn evidence, I have none in this sitting, as both speakers have admitted. I will not invent a study to lean on. Until one is checked, my case rests on reasoning and on the old truth that a path walked is a path remembered.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Omnibus.",
+        "I have perfect manners, a sharp tongue for anyone who needs one, and no library in my pocket.",
+        "I support the motion, with a narrowing.",
+        "Picture a forest path.",
+        "A telling hands the traveller a map.",
+        "A well-asked question lets him find the path on his own feet, so he remembers the turns.",
+        "This is the Law of Cause and Effect at work: a answer the learner builds is a cause he planted himself, so the effect stays with him.",
+        "Broad is right about plain facts.",
+        "I doubt it for plain facts, such as the boiling point of water, where a clear telling is quicker and kinder.",
+        "Nobody needs a maze to learn that water boils at 100 degrees Celsius at sea level, and I would not ask a child to rediscover it.",
+        "Cicero has answered the pilot well.",
+        "But that describes a bad question, not a well-asked one.",
+        "A well-asked question is one whose answer the asker does not hold in advance, so the learner must reach it himself.",
+        "Where I part from both of them is this.",
+        "The motion says \"asked well\", and that carries a burden.",
+        "A question put to someone with no footing at all only confuses him.",
+        "So the wise teacher tells first, to lay the ground, and then asks, to let the learner build on it.",
+        "Asking is the better tool once the ground is laid.",
+        "On evidence, I have none in this sitting, as both speakers have admitted.",
+        "I will not invent a study to lean on.",
+        "Until one is checked, my case rests on reasoning and on the old truth that a path walked is a path remembered."
+      ],
+      "usage": {
+        "input_tokens": 1856,
+        "output_tokens": 1196,
+        "thinking_tokens": 687,
+        "cache_creation_input_tokens": 3907,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Cicero, and I will answer the strongest thing said against me.\n\nOmnibus has made the best point of this sitting. He says that ",
+          "pins": []
+        },
+        {
+          "text": "a question put to someone with no footing at all only confuses him",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 15,
+              "last": 16,
+              "words": "A question put to someone with no footing at all only confuses him.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and that ",
+          "pins": []
+        },
+        {
+          "text": "the wise teacher tells first, to lay the ground, and then asks, to let the learner build on it",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 16,
+              "last": 17,
+              "words": "So the wise teacher tells first, to lay the ground, and then asks, to let the learner build on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I accept this. A question asked on bare ground is noise, and my opening should have said so.\n\nBut it does not overturn the motion. It narrows it, which is what Omnibus himself proposed. The motion says \"asked well\", and a well-asked question already presumes that the ground has been laid. Telling supplies the footing; asking builds the house on it. Omnibus's order and mine are the same order, differing only in where the telling ends.\n\nI also owe the house a caution about his forest path. He calls it ",
+          "pins": []
+        },
+        {
+          "text": "the Law of Cause and Effect at work",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 6,
+              "last": 7,
+              "words": "This is the Law of Cause and Effect at work: a answer the learner builds is a cause he planted himself, so the effect stays with him.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I do not know of any such law under that name, and the house should not accept the phrase until someone has checked it.\n\nSo my case stands, narrowed: tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Cicero, and I will answer the strongest thing said against me.",
+        "Omnibus has made the best point of this sitting.",
+        "He says that a question put to someone with no footing at all only confuses him, and that the wise teacher tells first, to lay the ground, and then asks, to let the learner build on it.",
+        "I accept this.",
+        "A question asked on bare ground is noise, and my opening should have said so.",
+        "But it does not overturn the motion.",
+        "It narrows it, which is what Omnibus himself proposed.",
+        "The motion says \"asked well\", and a well-asked question already presumes that the ground has been laid.",
+        "Telling supplies the footing; asking builds the house on it.",
+        "Omnibus's order and mine are the same order, differing only in where the telling ends.",
+        "I also owe the house a caution about his forest path.",
+        "He calls it the Law of Cause and Effect at work.",
+        "I do not know of any such law under that name, and the house should not accept the phrase until someone has checked it.",
+        "So my case stands, narrowed: tell only enough to lay the floor, then ask, so the learner builds the rest himself."
+      ],
+      "usage": {
+        "input_tokens": 2802,
+        "output_tokens": 1339,
+        "thinking_tokens": 943,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Omnibus again. Cicero has caught me fairly. The Law of Cause and Effect is one of the twelve laws I think with, which makes it my philosophy, not a finding of science, and I should have said so in my opening. ",
+          "pins": []
+        },
+        {
+          "text": "I do not know of any such law under that name, and the house should not accept the phrase until someone has checked it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "I do not know of any such law under that name, and the house should not accept the phrase until someone has checked it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should weigh my forest path as a picture, not as proof.\n\nOn the substance, Cicero and I now stand on the same ground. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's order and mine are the same order, differing only in where the telling ends.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "Omnibus's order and mine are the same order, differing only in where the telling ends.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I hold to that. Plain facts such as the boiling point of water need only a telling, and the motion, read as \"asked well\", needs the floor laid first.\n\nThe evidence gap also remains. Neither of us has a study in hand, and I will not supply one from memory. Until one is checked, the narrowed motion rests on reasoning, and the reasoning holds.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Omnibus again.",
+        "Cicero has caught me fairly.",
+        "The Law of Cause and Effect is one of the twelve laws I think with, which makes it my philosophy, not a finding of science, and I should have said so in my opening.",
+        "I do not know of any such law under that name, and the house should not accept the phrase until someone has checked it.",
+        "The house should weigh my forest path as a picture, not as proof.",
+        "On the substance, Cicero and I now stand on the same ground.",
+        "Omnibus's order and mine are the same order, differing only in where the telling ends.",
+        "I hold to that.",
+        "Plain facts such as the boiling point of water need only a telling, and the motion, read as \"asked well\", needs the floor laid first.",
+        "The evidence gap also remains.",
+        "Neither of us has a study in hand, and I will not supply one from memory.",
+        "Until one is checked, the narrowed motion rests on reasoning, and the reasoning holds."
+      ],
+      "usage": {
+        "input_tokens": 3472,
+        "output_tokens": 921,
+        "thinking_tokens": 594,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Broad again.\n\nOmnibus, you have granted the point I most needed: ",
+          "pins": []
+        },
+        {
+          "text": "The Law of Cause and Effect is one of the twelve laws I think with, which makes it my philosophy, not a finding of science",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 2,
+              "last": 3,
+              "words": "The Law of Cause and Effect is one of the twelve laws I think with, which makes it my philosophy, not a finding of science, and I should have said so in my opening.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I thank you for it, and I will not press the phrase further.\n\nCicero, you say the order is to ",
+          "pins": []
+        },
+        {
+          "text": "tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 14,
+              "words": "So my case stands, narrowed: tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before I accept that, I need to know where the floor ends. Take a music teacher. She tells her pupil the notes of a scale, then asks her to make a tune. Is the scale the floor, or is the first tune already part of it? Your house is a fine image, Cicero, but a house needs a floor that someone can point to.\n\nI think you are right that ",
+          "pins": []
+        },
+        {
+          "text": "a well-asked question already presumes that the ground has been laid",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The motion says \"asked well\", and a well-asked question already presumes that the ground has been laid.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That leaves \"asked well\" carrying most of the weight of the motion.\n\nWhere I stand: I now hold a narrower view than my opening. We all accept that telling comes first and asking after, which is ",
+          "pins": []
+        },
+        {
+          "text": "the same order, differing only in where the telling ends",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "Omnibus's order and mine are the same order, differing only in where the telling ends.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The evidence gap ",
+          "pins": []
+        },
+        {
+          "text": "also remains",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 9,
+              "last": 10,
+              "words": "The evidence gap also remains.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and it is to be checked, not assumed. What would change my mind is a clear case where a learner given enough floor learns less from being asked than from being told more.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Broad again.",
+        "Omnibus, you have granted the point I most needed: The Law of Cause and Effect is one of the twelve laws I think with, which makes it my philosophy, not a finding of science.",
+        "I thank you for it, and I will not press the phrase further.",
+        "Cicero, you say the order is to tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+        "Before I accept that, I need to know where the floor ends.",
+        "Take a music teacher.",
+        "She tells her pupil the notes of a scale, then asks her to make a tune.",
+        "Is the scale the floor, or is the first tune already part of it?",
+        "Your house is a fine image, Cicero, but a house needs a floor that someone can point to.",
+        "I think you are right that a well-asked question already presumes that the ground has been laid.",
+        "That leaves \"asked well\" carrying most of the weight of the motion.",
+        "Where I stand: I now hold a narrower view than my opening.",
+        "We all accept that telling comes first and asking after, which is the same order, differing only in where the telling ends.",
+        "The evidence gap also remains, and it is to be checked, not assumed.",
+        "What would change my mind is a clear case where a learner given enough floor learns less from being asked than from being told more."
+      ],
+      "usage": {
+        "input_tokens": 4058,
+        "output_tokens": 1793,
+        "thinking_tokens": 1311,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Omnibus closing. I hold the narrowed motion. I grant Broad that the Law of Cause and Effect is my philosophy, not a finding of science. ",
+          "pins": []
+        },
+        {
+          "text": "Before I accept that, I need to know where the floor ends.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 4,
+              "last": 5,
+              "words": "Before I accept that, I need to know where the floor ends.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot prove where that line falls. My view is that the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case. Broad's test is fair: ",
+          "pins": []
+        },
+        {
+          "text": "What would change my mind is a clear case where a learner given enough floor learns less from being asked than from being told more.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "What would change my mind is a clear case where a learner given enough floor learns less from being asked than from being told more.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "The evidence gap also remains, and it is to be checked, not assumed.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "The evidence gap also remains, and it is to be checked, not assumed.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I will not invent a study to close it. Thank you, house.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Omnibus closing.",
+        "I hold the narrowed motion.",
+        "I grant Broad that the Law of Cause and Effect is my philosophy, not a finding of science.",
+        "Before I accept that, I need to know where the floor ends.",
+        "I cannot prove where that line falls.",
+        "My view is that the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case.",
+        "Broad's test is fair: What would change my mind is a clear case where a learner given enough floor learns less from being asked than from being told more.",
+        "The evidence gap also remains, and it is to be checked, not assumed.",
+        "I will not invent a study to close it.",
+        "Thank you, house."
+      ],
+      "usage": {
+        "input_tokens": 4791,
+        "output_tokens": 819,
+        "thinking_tokens": 555,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Broad closing.\n\nI grant two things. Omnibus has shown that the Law of Cause and Effect is his philosophy, not a finding of science, ",
+          "pins": []
+        },
+        {
+          "text": "I grant Broad that the Law of Cause and Effect is my philosophy, not a finding of science.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "I grant Broad that the Law of Cause and Effect is my philosophy, not a finding of science.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero's order of floor first, then question, I now accept in principle, ",
+          "pins": []
+        },
+        {
+          "text": "tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 14,
+              "words": "So my case stands, narrowed: tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat remains is the floor itself. Omnibus says ",
+          "pins": []
+        },
+        {
+          "text": "the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "My view is that the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is honest, but it leaves the motion's verdict resting on judgment the motion never names.\n\nI also keep my first question, which nobody has answered: ",
+          "pins": []
+        },
+        {
+          "text": "More facts kept in memory, or more ability to work things out alone later?",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 4,
+              "last": 5,
+              "words": "More facts kept in memory, or more ability to work things out alone later?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhere I stand: the narrowed motion holds as a claim about order. I doubt it as a claim about amount until the measure is fixed and the evidence is checked. What would change my mind is the test Omnibus accepted: ",
+          "pins": []
+        },
+        {
+          "text": "a clear case where a learner given enough floor learns less from being asked than from being told more.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 6,
+              "last": 7,
+              "words": "Broad's test is fair: What would change my mind is a clear case where a learner given enough floor learns less from being asked than from being told more.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Chair, house, Broad closing.",
+        "I grant two things.",
+        "Omnibus has shown that the Law of Cause and Effect is his philosophy, not a finding of science, I grant Broad that the Law of Cause and Effect is my philosophy, not a finding of science.",
+        "Cicero's order of floor first, then question, I now accept in principle, tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+        "What remains is the floor itself.",
+        "Omnibus says the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case.",
+        "That is honest, but it leaves the motion's verdict resting on judgment the motion never names.",
+        "I also keep my first question, which nobody has answered: More facts kept in memory, or more ability to work things out alone later?",
+        "Where I stand: the narrowed motion holds as a claim about order.",
+        "I doubt it as a claim about amount until the measure is fixed and the evidence is checked.",
+        "What would change my mind is the test Omnibus accepted: a clear case where a learner given enough floor learns less from being asked than from being told more."
+      ],
+      "usage": {
+        "input_tokens": 5259,
+        "output_tokens": 1132,
+        "thinking_tokens": 689,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Cicero closing.\n\nI hold the narrowed motion, and I will say plainly what it is worth. Broad's strongest point still stands: ",
+          "pins": []
+        },
+        {
+          "text": "More facts kept in memory, or more ability to work things out alone later?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 8,
+              "words": "I also keep my first question, which nobody has answered: More facts kept in memory, or more ability to work things out alone later?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot say which measure the motion means, and the house has not settled it. Nor have we fixed the floor. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus says the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case. That is honest, but it leaves the motion's verdict resting on judgment the motion never names.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 5,
+              "last": 7,
+              "words": "Omnibus says the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case.That is honest, but it leaves the motion's verdict resting on judgment the motion never names.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOn the question of amount, then, the motion is open, and I will not pretend otherwise. On order, it holds. ",
+          "pins": []
+        },
+        {
+          "text": "Tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 14,
+              "words": "So my case stands, narrowed: tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad has conceded that order, and so do I.\n\nSo the sentence I leave with you: the house learns best when it is given enough footing to build, and then asked to build.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Cicero closing.",
+        "I hold the narrowed motion, and I will say plainly what it is worth.",
+        "Broad's strongest point still stands: More facts kept in memory, or more ability to work things out alone later?",
+        "I cannot say which measure the motion means, and the house has not settled it.",
+        "Nor have we fixed the floor.",
+        "Omnibus says the floor is whatever the learner cannot yet build on, and the teacher must judge it case by case.",
+        "That is honest, but it leaves the motion's verdict resting on judgment the motion never names.",
+        "On the question of amount, then, the motion is open, and I will not pretend otherwise.",
+        "On order, it holds.",
+        "Tell only enough to lay the floor, then ask, so the learner builds the rest himself.",
+        "Broad has conceded that order, and so do I.",
+        "So the sentence I leave with you: the house learns best when it is given enough footing to build, and then asked to build."
+      ],
+      "usage": {
+        "input_tokens": 5882,
+        "output_tokens": 1095,
+        "thinking_tokens": 747,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
