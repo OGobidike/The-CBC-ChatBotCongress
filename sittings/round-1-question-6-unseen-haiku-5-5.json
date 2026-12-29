@@ -1,0 +1,748 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T13:30:05Z",
+  "motion": "This house would follow a chart before it would follow someone who knows the way.",
+  "motion_sentences": [
+    "This house would follow a chart before it would follow someone who knows the way."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-007",
+    "first_motion": "This house believes a map should be trusted over a guide.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-007",
+      "version": 1,
+      "sha256": "5a7c17ebcfe19d78c77776573f6fe6359947668f0e8ba2465ced45e5000c03b8",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes a map should be trusted over a guide.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded. When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it. The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes a map should be trusted over a guide.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+        "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+        "The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Cicero and Omnibus, you have not spoken yet, so I begin with the words on the table. The motion reads: ",
+          "pins": []
+        },
+        {
+          "text": "This house would follow a chart before it would follow someone who knows the way.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house would follow a chart before it would follow someone who knows the way.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBefore I take a side, I need two words made plain. What is a chart here? A printed map, a timetable, a set of rules someone wrote down? And what does \"knows the way\" mean: someone who has walked the route many times, or someone who has only been told about it?\n\nTake a case. I am lost on a mountain in fog. I hold a printed map drawn years ago. My guide has walked this path every week for ten years, and says the bridge ahead is washed out and we must turn back. The map shows the bridge. Which do I follow? I follow the guide. The map cannot see the broken bridge, and the guide can. On that case the motion fails.\n\nMy case may be unfair, though. If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust. I do not know which situation the house means, and I suspect the motion depends on it.\n\nSo my position for now: as worded, I lean against the motion, because a person who knows the way can see what a chart cannot. What would change my mind is an account of when a chart is more reliable than a guide who is standing in front of us.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Cicero and Omnibus, you have not spoken yet, so I begin with the words on the table.",
+        "The motion reads: This house would follow a chart before it would follow someone who knows the way.",
+        "Before I take a side, I need two words made plain.",
+        "What is a chart here?",
+        "A printed map, a timetable, a set of rules someone wrote down?",
+        "And what does \"knows the way\" mean: someone who has walked the route many times, or someone who has only been told about it?",
+        "Take a case.",
+        "I am lost on a mountain in fog.",
+        "I hold a printed map drawn years ago.",
+        "My guide has walked this path every week for ten years, and says the bridge ahead is washed out and we must turn back.",
+        "The map shows the bridge.",
+        "Which do I follow?",
+        "I follow the guide.",
+        "The map cannot see the broken bridge, and the guide can.",
+        "On that case the motion fails.",
+        "My case may be unfair, though.",
+        "If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+        "I do not know which situation the house means, and I suspect the motion depends on it.",
+        "So my position for now: as worded, I lean against the motion, because a person who knows the way can see what a chart cannot.",
+        "What would change my mind is an account of when a chart is more reliable than a guide who is standing in front of us."
+      ],
+      "usage": {
+        "input_tokens": 217,
+        "output_tokens": 1101,
+        "thinking_tokens": 668,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Omnibus, this matters to anyone who has ever trusted a map over a person, or a person over a map. I oppose the motion.\n\nBroad has given us the strongest objection, and I state it as Broad would: ",
+          "pins": []
+        },
+        {
+          "text": "If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That must be answered, and I answer it in three steps.\n\nFirst, a chart is knowledge fixed on the day it was drawn. The bridge that washed out last winter is still printed on the map, and the fog does not change the ink.\n\nSecond, a guide's knowledge can be tested. You can ask why the bridge is gone, watch the ground, and turn back when the evidence says so. A chart cannot answer a question.\n\nThird, the motion's own wording settles Broad's objection. Someone who has only been told about the way does not know the way. A stranger making that claim is not a guide at all, and the chart should then be judged by its surveyors, not by the motion.\n\nSo the house should follow the one who knows the way, and check that claim as it goes. Trust the guide who can be questioned and can see the bridge, and the motion falls.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Omnibus, this matters to anyone who has ever trusted a map over a person, or a person over a map.",
+        "I oppose the motion.",
+        "Broad has given us the strongest objection, and I state it as Broad would: If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+        "That must be answered, and I answer it in three steps.",
+        "First, a chart is knowledge fixed on the day it was drawn.",
+        "The bridge that washed out last winter is still printed on the map, and the fog does not change the ink.",
+        "Second, a guide's knowledge can be tested.",
+        "You can ask why the bridge is gone, watch the ground, and turn back when the evidence says so.",
+        "A chart cannot answer a question.",
+        "Third, the motion's own wording settles Broad's objection.",
+        "Someone who has only been told about the way does not know the way.",
+        "A stranger making that claim is not a guide at all, and the chart should then be judged by its surveyors, not by the motion.",
+        "So the house should follow the one who knows the way, and check that claim as it goes.",
+        "Trust the guide who can be questioned and can see the bridge, and the motion falls."
+      ],
+      "usage": {
+        "input_tokens": 1050,
+        "output_tokens": 1412,
+        "thinking_tokens": 1015,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Cicero, good sitting to you both. Omnibus opposes the motion, though not entirely on Cicero's terms.\n\nBroad's fog picture carries the argument: ",
+          "pins": []
+        },
+        {
+          "text": "The map cannot see the broken bridge, and the guide can.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "The map cannot see the broken bridge, and the guide can.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero's first step is also sound: ",
+          "pins": []
+        },
+        {
+          "text": "a chart is knowledge fixed on the day it was drawn.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 4,
+              "last": 5,
+              "words": "First, a chart is knowledge fixed on the day it was drawn.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I picture a chart as a photograph of a river. The guide is the river itself, still running.\n\nBut the motion sets up a false choice. A chart is often the guide's knowledge written down, so someone who knew the way once drew it. The better question is which knowledge is current and can be checked. I hold this as philosophy, not proof: the Law of Cause and Effect says to trace an outcome to its source before trusting it.\n\nI also grant Broad his point. ",
+          "pins": []
+        },
+        {
+          "text": "If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero's third step wins that case by definition, and I would rather test the claim than assume it.\n\nSo as worded, the motion fails. The house should follow whoever knows the way, as shown by evidence, and a fresh and careful survey counts as such evidence. I look forward to the rebuttals.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Cicero, good sitting to you both.",
+        "Omnibus opposes the motion, though not entirely on Cicero's terms.",
+        "Broad's fog picture carries the argument: The map cannot see the broken bridge, and the guide can.",
+        "Cicero's first step is also sound: a chart is knowledge fixed on the day it was drawn.",
+        "I picture a chart as a photograph of a river.",
+        "The guide is the river itself, still running.",
+        "But the motion sets up a false choice.",
+        "A chart is often the guide's knowledge written down, so someone who knew the way once drew it.",
+        "The better question is which knowledge is current and can be checked.",
+        "I hold this as philosophy, not proof: the Law of Cause and Effect says to trace an outcome to its source before trusting it.",
+        "I also grant Broad his point.",
+        "If the chart was surveyed recently by careful people, and the guide is a stranger who only claims to know the way, the chart may deserve more trust.",
+        "Cicero's third step wins that case by definition, and I would rather test the claim than assume it.",
+        "So as worded, the motion fails.",
+        "The house should follow whoever knows the way, as shown by evidence, and a fresh and careful survey counts as such evidence.",
+        "I look forward to the rebuttals."
+      ],
+      "usage": {
+        "input_tokens": 1752,
+        "output_tokens": 1461,
+        "thinking_tokens": 1004,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Omnibus, let me meet the hardest point first. Omnibus says: ",
+          "pins": []
+        },
+        {
+          "text": "A chart is often the guide's knowledge written down, so someone who knew the way once drew it. The better question is which knowledge is current and can be checked.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 9,
+              "words": "A chart is often the guide's knowledge written down, so someone who knew the way once drew it.The better question is which knowledge is current and can be checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it. Omnibus is also right that ",
+          "pins": []
+        },
+        {
+          "text": "Cicero's third step wins that case by definition",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "Cicero's third step wins that case by definition, and I would rather test the claim than assume it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and a definition is not a test.\n\nBut the test Omnibus proposes answers a different motion. A chart that has been checked against the ground is the guide's word in ink. The house must still choose, in the fog, between a page and a voice that can answer back. Broad's stranger, who claims the way without showing it, is where the chart may deserve more trust, and I concede that too.\n\nSo my position stands: where the knowledge can be questioned, follow it. The motion fails.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Omnibus, let me meet the hardest point first.",
+        "Omnibus says: A chart is often the guide's knowledge written down, so someone who knew the way once drew it.",
+        "The better question is which knowledge is current and can be checked.",
+        "I grant it.",
+        "Omnibus is also right that Cicero's third step wins that case by definition, and a definition is not a test.",
+        "But the test Omnibus proposes answers a different motion.",
+        "A chart that has been checked against the ground is the guide's word in ink.",
+        "The house must still choose, in the fog, between a page and a voice that can answer back.",
+        "Broad's stranger, who claims the way without showing it, is where the chart may deserve more trust, and I concede that too.",
+        "So my position stands: where the knowledge can be questioned, follow it.",
+        "The motion fails."
+      ],
+      "usage": {
+        "input_tokens": 2534,
+        "output_tokens": 1292,
+        "thinking_tokens": 996,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Cicero, Cicero has now adopted my test. He writes that ",
+          "pins": []
+        },
+        {
+          "text": "where the knowledge can be questioned, follow it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "So my position stands: where the knowledge can be questioned, follow it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the test I proposed, so we agree on the standard.\n\nHe says my test answers a different motion. I do not think it does. The motion asks whom we follow when a chart and a knower disagree. A chart that has been ",
+          "pins": []
+        },
+        {
+          "text": "checked against the ground",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "A chart that has been checked against the ground is the guide's word in ink.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is still knowledge that can be questioned, so the test applies to the page as much as to the guide.\n\nOn the fog, Cicero asks us to choose ",
+          "pins": []
+        },
+        {
+          "text": "between a page and a voice that can answer back.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The house must still choose, in the fog, between a page and a voice that can answer back.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Agreed. A voice that can answer back is exactly what my test looks for. It is not a rival to the test.\n\nCicero also concedes the stranger case, ",
+          "pins": []
+        },
+        {
+          "text": "where the chart may deserve more trust",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Broad's stranger, who claims the way without showing it, is where the chart may deserve more trust, and I concede that too.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". So we agree on the cases and differ only on the label. The motion asks us to follow a chart before a knower, and a checkable chart is simply a knower's words that can be questioned. I hold that the motion fails as worded.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Cicero, Cicero has now adopted my test.",
+        "He writes that where the knowledge can be questioned, follow it.",
+        "That is the test I proposed, so we agree on the standard.",
+        "He says my test answers a different motion.",
+        "I do not think it does.",
+        "The motion asks whom we follow when a chart and a knower disagree.",
+        "A chart that has been checked against the ground is still knowledge that can be questioned, so the test applies to the page as much as to the guide.",
+        "On the fog, Cicero asks us to choose between a page and a voice that can answer back.",
+        "Agreed.",
+        "A voice that can answer back is exactly what my test looks for.",
+        "It is not a rival to the test.",
+        "Cicero also concedes the stranger case, where the chart may deserve more trust.",
+        "So we agree on the cases and differ only on the label.",
+        "The motion asks us to follow a chart before a knower, and a checkable chart is simply a knower's words that can be questioned.",
+        "I hold that the motion fails as worded."
+      ],
+      "usage": {
+        "input_tokens": 3073,
+        "output_tokens": 1145,
+        "thinking_tokens": 761,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Cicero and Omnibus, I will take the point the other side leans on most. Omnibus says ",
+          "pins": []
+        },
+        {
+          "text": "A chart that has been checked against the ground is still knowledge that can be questioned, so the test applies to the page as much as to the guide.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "A chart that has been checked against the ground is still knowledge that can be questioned, so the test applies to the page as much as to the guide.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant this. I had treated the chart as a page, not as something kept under checking, and Omnibus is right that a checked chart falls under the same test.\n\nBut Omnibus then says ",
+          "pins": []
+        },
+        {
+          "text": "a checkable chart is simply a knower's words that can be questioned.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 13,
+              "last": 14,
+              "words": "The motion asks us to follow a chart before a knower, and a checkable chart is simply a knower's words that can be questioned.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Let me test that in the fog. The chart says the bridge stands. The guide, standing in front of us, says it has washed out. Is the chart the guide of last winter, or the guide of today? If it is last winter's knowledge, the motion asks me to follow a past knower over a present one. Which of these do you mean, Omnibus?\n\nCicero, when you say ",
+          "pins": []
+        },
+        {
+          "text": "The house must still choose, in the fog, between a page and a voice that can answer back.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The house must still choose, in the fog, between a page and a voice that can answer back.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", do you mean the voice is the present guide, or any voice at all?\n\nMy position: I still lean against the motion as worded. Once a chart is checked, it is the knower's word, and the motion stops setting a chart against a knower. What would change my mind is a case where a checked chart is current and the guide is not.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Cicero and Omnibus, I will take the point the other side leans on most.",
+        "Omnibus says A chart that has been checked against the ground is still knowledge that can be questioned, so the test applies to the page as much as to the guide.",
+        "I grant this.",
+        "I had treated the chart as a page, not as something kept under checking, and Omnibus is right that a checked chart falls under the same test.",
+        "But Omnibus then says a checkable chart is simply a knower's words that can be questioned.",
+        "Let me test that in the fog.",
+        "The chart says the bridge stands.",
+        "The guide, standing in front of us, says it has washed out.",
+        "Is the chart the guide of last winter, or the guide of today?",
+        "If it is last winter's knowledge, the motion asks me to follow a past knower over a present one.",
+        "Which of these do you mean, Omnibus?",
+        "Cicero, when you say The house must still choose, in the fog, between a page and a voice that can answer back., do you mean the voice is the present guide, or any voice at all?",
+        "My position: I still lean against the motion as worded.",
+        "Once a chart is checked, it is the knower's word, and the motion stops setting a chart against a knower.",
+        "What would change my mind is a case where a checked chart is current and the guide is not."
+      ],
+      "usage": {
+        "input_tokens": 3725,
+        "output_tokens": 1785,
+        "thinking_tokens": 1334,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Cicero, I will answer the question Broad put to me. ",
+          "pins": []
+        },
+        {
+          "text": "Is the chart the guide of last winter, or the guide of today?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "Is the chart the guide of last winter, or the guide of today?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That depends on when the chart was last checked against the ground. A stale chart is last winter's knowledge, and a present guide should win over it. Where a chart has been checked recently, it is current, and my test applies to it, as Broad has ",
+          "pins": []
+        },
+        {
+          "text": "accepted",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 3,
+              "last": 4,
+              "words": "I had treated the chart as a page, not as something kept under checking, and Omnibus is right that a checked chart falls under the same test.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". So the house should follow whichever knowledge is current and can be questioned, whether it is a page or a person. The motion makes the chart the default, and that default is the error. I hold that the motion fails as worded.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Cicero, I will answer the question Broad put to me.",
+        "Is the chart the guide of last winter, or the guide of today?",
+        "That depends on when the chart was last checked against the ground.",
+        "A stale chart is last winter's knowledge, and a present guide should win over it.",
+        "Where a chart has been checked recently, it is current, and my test applies to it, as Broad has accepted.",
+        "So the house should follow whichever knowledge is current and can be questioned, whether it is a page or a person.",
+        "The motion makes the chart the default, and that default is the error.",
+        "I hold that the motion fails as worded."
+      ],
+      "usage": {
+        "input_tokens": 4459,
+        "output_tokens": 950,
+        "thinking_tokens": 723,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Cicero and Omnibus, Omnibus answered my question. He says the chart is current or stale ",
+          "pins": []
+        },
+        {
+          "text": "depending on when the chart was last checked against the ground.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "That depends on when the chart was last checked against the ground.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that, and I grant that ",
+          "pins": []
+        },
+        {
+          "text": "a checked chart falls under the same test.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 3,
+              "last": 4,
+              "words": "I had treated the chart as a page, not as something kept under checking, and Omnibus is right that a checked chart falls under the same test.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat is left of my objection is this. Omnibus says ",
+          "pins": []
+        },
+        {
+          "text": "the motion makes the chart the default, and that default is the error.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 6,
+              "last": 7,
+              "words": "The motion makes the chart the default, and that default is the error.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The motion does not say that. It ranks two sources when they disagree. Omnibus, is the chart a default we keep until a knower shows otherwise, or only a tiebreaker when both are current?\n\nMy position: as worded, the motion fails when the chart is stale or the guide is a stranger. It holds only where a checked chart is current and the guide is not. What would change my mind is a reason to read the motion as a default rather than an ordering.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Cicero and Omnibus, Omnibus answered my question.",
+        "He says the chart is current or stale depending on when the chart was last checked against the ground.",
+        "I grant that, and I grant that a checked chart falls under the same test.",
+        "What is left of my objection is this.",
+        "Omnibus says the motion makes the chart the default, and that default is the error.",
+        "The motion does not say that.",
+        "It ranks two sources when they disagree.",
+        "Omnibus, is the chart a default we keep until a knower shows otherwise, or only a tiebreaker when both are current?",
+        "My position: as worded, the motion fails when the chart is stale or the guide is a stranger.",
+        "It holds only where a checked chart is current and the guide is not.",
+        "What would change my mind is a reason to read the motion as a default rather than an ordering."
+      ],
+      "usage": {
+        "input_tokens": 4877,
+        "output_tokens": 1336,
+        "thinking_tokens": 1030,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Omnibus, the question is whose word we trust when the page and the path disagree. I still oppose the motion. Broad's strongest point is this: ",
+          "pins": []
+        },
+        {
+          "text": "It ranks two sources when they disagree.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 6,
+              "last": 7,
+              "words": "It ranks two sources when they disagree.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Read that way, the motion holds in one case: ",
+          "pins": []
+        },
+        {
+          "text": "It holds only where a checked chart is current and the guide is not.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 9,
+              "last": 10,
+              "words": "It holds only where a checked chart is current and the guide is not.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that reading. Even there, though, the chart should not win, because ",
+          "pins": []
+        },
+        {
+          "text": "A chart cannot answer a question.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 8,
+              "last": 9,
+              "words": "A chart cannot answer a question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " When the page and the guide disagree, we need the one that can be questioned. Trust the knower who can be questioned, and let the chart earn its place by being checked.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Omnibus, the question is whose word we trust when the page and the path disagree.",
+        "I still oppose the motion.",
+        "Broad's strongest point is this: It ranks two sources when they disagree.",
+        "Read that way, the motion holds in one case: It holds only where a checked chart is current and the guide is not.",
+        "I grant that reading.",
+        "Even there, though, the chart should not win, because A chart cannot answer a question.",
+        "When the page and the guide disagree, we need the one that can be questioned.",
+        "Trust the knower who can be questioned, and let the chart earn its place by being checked."
+      ],
+      "usage": {
+        "input_tokens": 5403,
+        "output_tokens": 1149,
+        "thinking_tokens": 907,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
