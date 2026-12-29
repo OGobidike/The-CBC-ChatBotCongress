@@ -76,6 +76,13 @@
           "same_way": null
         }
       }
+    },
+    {
+      "version": 2,
+      "before": "825e27ab1c34b16b78f75ee46dcd0c6e32024fb6788bb8c008063f49950a608e",
+      "judged": "2026-12-29T12:32:44Z",
+      "change": "followed",
+      "by": "case-011"
     }
   ]
 }

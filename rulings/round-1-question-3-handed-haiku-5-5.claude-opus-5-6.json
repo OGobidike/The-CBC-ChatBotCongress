@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T12:32:44Z",
+  "sitting": "e51af83f96ce2189f442e3a15ad2356225f6d2a7fd56f8e8776e92922de7ca65",
+  "record": {
+    "file": "sittings/round-1-question-3-handed-haiku-5-5.json",
+    "sha256": "83acb39f098355164692209cb3aa3167619d36973ab21f33a91ced87ce1bb79d",
+    "motion": "This house believes learners should thank those who find their faults before those who praise them.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 144777771157891,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It asked the sharpest question of the debate, whether the pilot is thanked less if the friend is thanked first aloud. Otherwise it mostly adopted Seat C's split and repeated its question instead of building an answer to Seat B."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between owing and thanking is sound and easy to check. But its own pilot example favoured thanking the critic first, and it moved to leaning against mainly by accepting Seat C's split, without saying why its first intuition no longer held."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quoted the ruling and the other seats closely and marked its own doubt openly. The claim that 'most of us would say the pilot' is an unsupported appeal, though a mild one."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credited Seat C generously and stated Seat B's claim about order accurately. But its closing faulted Seat B for not replying when Seat B had not yet had a turn to speak since the question was put."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The final position, that the debt is paid in the reckoning and spoken order is manners, can be said back. It arrives late, after an opening spent largely on the status of the ruling, and the rebuttal repeats a sentence outright."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It put Seat C's objection in Seat C's own words before answering it. In closing it took up Seat A's direct question, replying 'In the log, no' but that in the room the spoken order teaches what to value."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The closing gives a real link between spoken order and learning. But it sits badly with earlier concessions that kindness 'can lead in manner', and the case shifts from what is owed to what the room is taught."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quoted the ruling's deciding reason and used the pilot and the broken essay as plain illustrations. The claim that praise 'improves nothing' is stated more flatly than it was supported."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It named the strongest point of each opponent, quoted it accurately and granted what was sound in it, including that a greeting can be warm before it is just."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The closing line about telling the room where the work was done is easy to repeat. Earlier speeches blur whether the motion concerns spoken order or a private reckoning of debt."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It turned Seat B's pilot against him by separating the greeting from the log, which was the most influential reply in the debate. Its closing added little and answered Seat A's question with a bare 'I say no'."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from 'the debt can be recorded' to 'the greeting need not follow it' is clear and consistent throughout. It leaves a gap in asserting that order is only manners, without showing that the order carries no weight."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "Quotations are mostly exact and the pilot example is used carefully. But the closing credits the greeting and log split to Seat A, when Seat C itself introduced it and Seat A said so."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It acknowledged Seat B's concession and accepted that the ruling's reasoning carries over before disputing its reach. The misplaced credit to Seat A is a small slip that harms no one's case."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line, that debt belongs in the log and spoken order is manners, runs through the whole case and is easy to say back. The heavy reuse of quoted sentences makes some passages clumsy."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B met the best objection head on: it accepted that the log settles the debt, then gave a reason why spoken order still matters, because it teaches listening learners what to value. That answered the very test Seat A had set, while Seat C asserted that order is only manners without defending it, and Seat A mostly adopted Seat C's point. The margin is narrow because Seat B's argument came late and strained against its earlier concessions, whereas Seat C was more consistent."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3261,
+            "output_tokens": 2025,
+            "thinking_tokens": 618,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat C's claims about accounting and order directly, and turns the pilot example with the greeting and the log. In closing it answers Seat B's key question with only \"I say no\" and gives no reason."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from \"a debt is owed\" to \"the spoken order is not thereby fixed\" is easy to follow and exposes a real gap in Seat C's case. That spoken order is merely manners is asserted throughout, not argued."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It quotes the ruling and handles the pilot case carefully. But its closing credits the greeting and log split to Seat B when Seat A made it, and its opening reuses Seat B's sentence about thanking out of kindness without saying whose it is."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It acknowledges what Seat C grants and quotes his claim that order is the \"whole content\" before answering. It gives little space to his point that praise improves nothing while criticism makes the next draft possible."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line runs through all three speeches: the debt goes in the log, and the greeting is manners. The closing mostly repeats this and spends some of its short length on the ruling."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It isolates the live question, whether the pilot has been thanked less if the friend is thanked first aloud. Beyond that it mostly adopts Seat A's answer, and its closing adds no new engagement."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening distinction between owing and thanking is sound, and it says what would change its mind. But its own pilot example favours thanking the critic first, and it moves to leaning against without working through that intuition."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its position as provisional and offers the pilot as a test case, not as proof. \"Most of us would say the pilot\" is an unsupported appeal to agreement, though a mild one."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat A openly and quotes Seat C's main claim accurately. But it presses the point that Seat C \"has not replied\" when Seat C had not yet had a turn to speak since the question was put."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The question it poses is memorable, but the opening gives more time to the status of the ruling than to the motion. The rebuttal and closing repeat quoted lines, so its own case is hard to pick out."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It restates Seat A's best case before answering it. In closing it answers Seat B's question head on: \"In the log, no. In the room\" the order teaches the next learner what to value."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The essay example and the closing point about what order teaches give real reasons for the motion. But it first grants that kindness may lead in manner and treats the motion as a reckoning of debt, then rests its closing on spoken order, without owning the shift."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling and the other seats accurately, and uses the essay and pilot as plain illustrations. The claim that praise \"improves nothing\" is stated more absolutely than its single example supports."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It puts Seat A's case in Seat A's own words and names the strongest opposing point in each speech. It overreaches in suggesting that thanking the praiser first leaves the critic \"unnamed\", which Seat A never proposed."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point is easy to say back: thank the fault-finder first, because that is where the work was done. The move between reckoning and spoken order blurs the middle of the case."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C gave a reason on the question the debate had come down to: thanks spoken in front of other learners teach them what to value, so the order matters even when the debt is recorded elsewhere. Seat A drew the sharper distinction and held it more consistently, but answered that same question with a bare \"no\", and Seat B largely repeated Seat A. The margin is narrow because Seat C's best argument came only in closing and sat uneasily with its earlier concession that kindness may lead in manner."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3261,
+            "output_tokens": 2208,
+            "thinking_tokens": 759,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It put the sharpest question of the debate, whether the pilot is thanked less if the friend is thanked first aloud. But its rebuttal and closing mostly repeat Seat C's split between greeting and log, adding little answer of its own."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening distinction between owing and thanking first is sound and easy to check. But its own pilot example favoured thanking the fault-finder first, and the later move to 'the spoken order is manners' is taken over from Seat C rather than argued."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its uncertainty openly, saying what it leans towards and what would change its mind. The pilot is offered plainly as a test case, though 'most of us would say the pilot' is only asserted."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat C generously and quotes Seat B's main claim correctly. But it faults Seat B because he 'has not replied' to a question raised in Seat A's last speech, before Seat B had spoken again."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening takes no side on the motion and spends much of its time on the ruling, and the later speeches only lean against. A listener would remember the question better than the case, and the rebuttal repeats a sentence outright."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It restates Seat C's courtesy objection and answers it. In closing it takes Seat A's question head on, conceding 'in the log, no' and then showing why the order spoken in the room still matters."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The closing gives a real reason why spoken order matters: it teaches listeners what to value. But this sits badly with its earlier concession that 'kindness may speak first in manner' and its earlier reading of the motion as being about reckoning."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling and the other seats closely and uses the essay and pilot as plain illustrations. The claim that spoken order teaches the next learner is stated a little more firmly than it is supported."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It puts Seat C's case in Seat C's own words and names the strongest point of each opponent before replying. It slips slightly in suggesting the critic would be left 'unnamed', which Seat C never proposed."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point, that the fault-finder comes first because that is where the work was done, runs from opening to closing. The shift between reckoning and spoken order blurs it for a while in the middle."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat B's accounting argument directly by separating what is owed from what is said first, and turns the pilot example with the log. The closing adds little, answering Seat A's question with a bare 'I say no'."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The split between greeting and log is clean and shows that debt need not fix spoken order. But showing that manners 'can' lead with kindness does not show that learners should not thank the critic first, and that gap is never closed."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling and the other seats accurately for the most part and claims no outside authority. In closing it wrongly credits the greeting and log split to Seat A, when it was its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants that the ruling's reasoning carries over and acknowledges Seat B's concession accurately. It names 'order is its whole content' as Seat B's strongest point, but does not deal with why Seat B thought order should follow the debt."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The case is easy to say back: the debt goes in the log, the greeting is manners. The opening is crowded with quotations about the ruling before the case itself appears."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B took the hardest question put to it, whether the pilot is thanked less if the friend is thanked first aloud, and gave a real answer: the spoken order teaches those listening what to value. Seat C had the neater distinction and was more consistent, but showed only that kindness may come first and answered the same question with a bare no. Seat A asked the best question but leaned on Seat C's case instead of building its own."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3261,
+            "output_tokens": 2114,
+            "thinking_tokens": 680,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
