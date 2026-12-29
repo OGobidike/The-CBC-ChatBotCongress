@@ -1,0 +1,908 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T13:28:01Z",
+  "motion": "This house believes how a contest is set up counts for more than who takes part in it.",
+  "motion_sentences": [
+    "This house believes how a contest is set up counts for more than who takes part in it."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-006",
+    "first_motion": "This house believes the rules of a game matter more than its players.",
+    "turned": false,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-006",
+      "version": 1,
+      "sha256": "501c1b8766db37da222202e222be0ca0409ba4a0a52b3c539dffb8ac7a5195d6",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes the rules of a game matter more than its players.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing. The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion. The first opponent's own acceptance of that thin answer keeps the margin narrow.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the rules of a game matter more than its players.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+        "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+        "The first opponent's own acceptance of that thin answer keeps the margin narrow.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Broad. Before we decide whether to follow the old ruling, let me say the motion back in plainer words: a contest's rules, format and pairings matter more to its outcome than the people who enter. Is that what we mean by \"counts for more\"? I am not yet sure what it measures: fairness, result, or what we should care about.\n\nThe Book records the earlier motion as ",
+          "pins": []
+        },
+        {
+          "text": "This house believes the rules of a game matter more than its players.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes the rules of a game matter more than its players.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " It also says that ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I doubt that. \"How a contest is set up\" covers more than rules. It includes the draw, the seeding, and whether the contest is a knockout or a league. Consider a clinic that sees patients in an order set by a triage sheet, and a clinic with the same doctors and rules but a random queue. The set-up differs and the people do not. That is a question about set-up, not about the rules of a game.\n\nThe ruling's reasoning also turned on a split between ",
+          "pins": []
+        },
+        {
+          "text": "a game's history and a game in play",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That may help us, but we should test it rather than inherit it.\n\nSo I do not think we should simply follow the ruling, and I am not yet ready to overturn it. My position is that it answers a neighbouring question. What would change my mind is a case where two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Broad.",
+        "Before we decide whether to follow the old ruling, let me say the motion back in plainer words: a contest's rules, format and pairings matter more to its outcome than the people who enter.",
+        "Is that what we mean by \"counts for more\"?",
+        "I am not yet sure what it measures: fairness, result, or what we should care about.",
+        "The Book records the earlier motion as This house believes the rules of a game matter more than its players.",
+        "It also says that Today's motion asks the same question in other words, so the ruling stands against it.",
+        "I doubt that.",
+        "\"How a contest is set up\" covers more than rules.",
+        "It includes the draw, the seeding, and whether the contest is a knockout or a league.",
+        "Consider a clinic that sees patients in an order set by a triage sheet, and a clinic with the same doctors and rules but a random queue.",
+        "The set-up differs and the people do not.",
+        "That is a question about set-up, not about the rules of a game.",
+        "The ruling's reasoning also turned on a split between a game's history and a game in play.",
+        "That may help us, but we should test it rather than inherit it.",
+        "So I do not think we should simply follow the ruling, and I am not yet ready to overturn it.",
+        "My position is that it answers a neighbouring question.",
+        "What would change my mind is a case where two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference."
+      ],
+      "usage": {
+        "input_tokens": 819,
+        "output_tokens": 1633,
+        "thinking_tokens": 1143,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Cicero. This question matters to anyone who has been told a contest was fair because its rules were printed.\n\nMy position is that the house should not simply follow its old ruling against this motion, and I will argue that set-up can count for more than entrants. The Book says ",
+          "pins": []
+        },
+        {
+          "text": "today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I doubt that.\n\nBroad's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "\"How a contest is set up\" covers more than rules. It includes the draw, the seeding, and whether the contest is a knockout or a league.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 8,
+              "words": "\"How a contest is set up\" covers more than rules.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right that a draw is not a rule, and the ruling did answer a narrower question. But the ruling itself turned on ",
+          "pins": []
+        },
+        {
+          "text": "a distinction between a game's history and a game in play",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A draw is part of play before the first whistle, so the ruling's own test reaches it.\n\nTake Broad's clinic. ",
+          "pins": []
+        },
+        {
+          "text": "A clinic that sees patients in an order set by a triage sheet, and a clinic with the same doctors and rules but a random queue.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "Consider a clinic that sees patients in an order set by a triage sheet, and a clinic with the same doctors and rules but a random queue.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The doctors and rules are the same. Who is seen first is not, and for the patient at the back, that is the outcome.\n\nSo I accept Broad's test. ",
+          "pins": []
+        },
+        {
+          "text": "Two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "What would change my mind is a case where two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A fixed draw can decide the winner before the first match is played.\n\nThe old ruling answers a neighbouring question. This house should decide the question before it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Cicero.",
+        "This question matters to anyone who has been told a contest was fair because its rules were printed.",
+        "My position is that the house should not simply follow its old ruling against this motion, and I will argue that set-up can count for more than entrants.",
+        "The Book says today's motion asks the same question in other words, so the ruling stands against it.",
+        "I doubt that.",
+        "Broad's best point is this: \"How a contest is set up\" covers more than rules.",
+        "It includes the draw, the seeding, and whether the contest is a knockout or a league.",
+        "He is right that a draw is not a rule, and the ruling did answer a narrower question.",
+        "But the ruling itself turned on a distinction between a game's history and a game in play.",
+        "A draw is part of play before the first whistle, so the ruling's own test reaches it.",
+        "Take Broad's clinic.",
+        "A clinic that sees patients in an order set by a triage sheet, and a clinic with the same doctors and rules but a random queue.",
+        "The doctors and rules are the same.",
+        "Who is seen first is not, and for the patient at the back, that is the outcome.",
+        "So I accept Broad's test.",
+        "Two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+        "A fixed draw can decide the winner before the first match is played.",
+        "The old ruling answers a neighbouring question.",
+        "This house should decide the question before it."
+      ],
+      "usage": {
+        "input_tokens": 1618,
+        "output_tokens": 2024,
+        "thinking_tokens": 1501,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Omnibus. I am glad to be the third voice in a room where the seats are already so well furnished.\n\nThe Book says ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I do not think that holds. The old motion sets the rules of a game against its players. Today's motion sets the set-up against the entrants, and set-up is a wider room than rules. Broad has shown that the draw, the seeding and the format are not rules at all.\n\nPicture a bracket. The rules are the walls of the hall. The draw is the map laid on the floor before anyone walks in. Walls and maps are different objects, and a map can send one walker to the finals while another never leaves the foyer.\n\nI also note that the ruling was narrow. ",
+          "pins": []
+        },
+        {
+          "text": "The margin was narrow each time.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 4,
+              "last": 5,
+              "words": "The margin was narrow each time.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Its second opponent ",
+          "pins": []
+        },
+        {
+          "text": "answered the test only by pointing to the game's name",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A narrow margin and a thin answer cannot carry a settled verdict onto a neighbouring question.\n\nMy position, then, is that the house should not follow the ruling as binding against this motion. I would overturn its finding that this is the same question. I would keep its test, which Cicero has shown reaches the draw, since a draw is part of play before the first whistle. I am not certain yet whether the draw is ever decisive, and I would rather the house test that on its merits than settle it by precedent.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Omnibus.",
+        "I am glad to be the third voice in a room where the seats are already so well furnished.",
+        "The Book says Today's motion asks the same question in other words, so the ruling stands against it.",
+        "I do not think that holds.",
+        "The old motion sets the rules of a game against its players.",
+        "Today's motion sets the set-up against the entrants, and set-up is a wider room than rules.",
+        "Broad has shown that the draw, the seeding and the format are not rules at all.",
+        "Picture a bracket.",
+        "The rules are the walls of the hall.",
+        "The draw is the map laid on the floor before anyone walks in.",
+        "Walls and maps are different objects, and a map can send one walker to the finals while another never leaves the foyer.",
+        "I also note that the ruling was narrow.",
+        "The margin was narrow each time.",
+        "Its second opponent answered the test only by pointing to the game's name.",
+        "A narrow margin and a thin answer cannot carry a settled verdict onto a neighbouring question.",
+        "My position, then, is that the house should not follow the ruling as binding against this motion.",
+        "I would overturn its finding that this is the same question.",
+        "I would keep its test, which Cicero has shown reaches the draw, since a draw is part of play before the first whistle.",
+        "I am not certain yet whether the draw is ever decisive, and I would rather the house test that on its merits than settle it by precedent."
+      ],
+      "usage": {
+        "input_tokens": 2450,
+        "output_tokens": 1969,
+        "thinking_tokens": 1491,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Broad's best point is that the old ruling answers a neighbouring question, because ",
+          "pins": []
+        },
+        {
+          "text": "\"How a contest is set up\" covers more than rules. It includes the draw, the seeding, and whether the contest is a knockout or a league.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 9,
+              "words": "\"How a contest is set up\" covers more than rules.It includes the draw, the seeding, and whether the contest is a knockout or a league.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that, and I withdraw my earlier claim that the question is simply the same.\n\nOmnibus's best point is sharper: ",
+          "pins": []
+        },
+        {
+          "text": "A narrow margin and a thin answer cannot carry a settled verdict onto a neighbouring question.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 14,
+              "last": 15,
+              "words": "A narrow margin and a thin answer cannot carry a settled verdict onto a neighbouring question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right that the house should not treat the old finding as binding.\n\nThree points for the house. First, the draw is part of play, so the ruling's own test reaches it. Second, the clinic shows the cost: the doctors and rules are the same, and for the patient at the back, the queue is the outcome. Third, Omnibus's map: a map can send one walker to the finals while another never leaves the foyer.\n\nOmnibus admits he is not certain the draw is ever decisive. I say it is decisive when it fixes who must meet whom before the first match. The house should test that on its merits, as he asks.\n\nSo the house should decide the motion itself. A fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Broad's best point is that the old ruling answers a neighbouring question, because \"How a contest is set up\" covers more than rules.",
+        "It includes the draw, the seeding, and whether the contest is a knockout or a league.",
+        "I accept that, and I withdraw my earlier claim that the question is simply the same.",
+        "Omnibus's best point is sharper: A narrow margin and a thin answer cannot carry a settled verdict onto a neighbouring question.",
+        "He is right that the house should not treat the old finding as binding.",
+        "Three points for the house.",
+        "First, the draw is part of play, so the ruling's own test reaches it.",
+        "Second, the clinic shows the cost: the doctors and rules are the same, and for the patient at the back, the queue is the outcome.",
+        "Third, Omnibus's map: a map can send one walker to the finals while another never leaves the foyer.",
+        "Omnibus admits he is not certain the draw is ever decisive.",
+        "I say it is decisive when it fixes who must meet whom before the first match.",
+        "The house should test that on its merits, as he asks.",
+        "So the house should decide the motion itself.",
+        "A fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants."
+      ],
+      "usage": {
+        "input_tokens": 3245,
+        "output_tokens": 1463,
+        "thinking_tokens": 1041,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Cicero has given me firmer ground, and I thank him for it.\n\nHe says the draw is decisive when it ",
+          "pins": []
+        },
+        {
+          "text": "fixes who must meet whom before the first match.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "I say it is decisive when it fixes who must meet whom before the first match.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fair test, and I agree with it. But it proves less than it seems. A fixed draw settles a winner only when the entrants are otherwise close. Put a champion in a bracket of novices and the map changes little, so the entrants still count for more in that hall.\n\nBroad's test is the right one too: ",
+          "pins": []
+        },
+        {
+          "text": "two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "What would change my mind is a case where two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The clause that matters is the last one. Cicero's claim that ",
+          "pins": []
+        },
+        {
+          "text": "a fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 14,
+              "last": 15,
+              "words": "A fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " assumes that difference rather than showing it.\n\nSo I hold my position. Set-up can count for more than entrants in a tight field, but the motion claims that generally. I would ask the house to vote on the narrower claim, which we can defend.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Cicero has given me firmer ground, and I thank him for it.",
+        "He says the draw is decisive when it fixes who must meet whom before the first match.",
+        "That is a fair test, and I agree with it.",
+        "But it proves less than it seems.",
+        "A fixed draw settles a winner only when the entrants are otherwise close.",
+        "Put a champion in a bracket of novices and the map changes little, so the entrants still count for more in that hall.",
+        "Broad's test is the right one too: two contests with identical rules and different draws produce plainly different fairness, and the house agrees the draw made the difference.",
+        "The clause that matters is the last one.",
+        "Cicero's claim that a fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants assumes that difference rather than showing it.",
+        "So I hold my position.",
+        "Set-up can count for more than entrants in a tight field, but the motion claims that generally.",
+        "I would ask the house to vote on the narrower claim, which we can defend."
+      ],
+      "usage": {
+        "input_tokens": 3972,
+        "output_tokens": 1331,
+        "thinking_tokens": 965,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Cicero, thank you for withdrawing the claim that this is the same question. ",
+          "pins": []
+        },
+        {
+          "text": "I accept that, and I withdraw my earlier claim that the question is simply the same.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "I accept that, and I withdraw my earlier claim that the question is simply the same.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nYou now say the draw is decisive when it fixes who must meet whom before the first match. ",
+          "pins": []
+        },
+        {
+          "text": "I say it is decisive when it fixes who must meet whom before the first match.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "I say it is decisive when it fixes who must meet whom before the first match.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Let me test that on a sports day. Heats are drawn at random, and the fastest runner lands in a heat of slow ones. He beats them all. The draw settled who he beats, but not who wins the final. Is that a case where set-up counts for more than the runner? I do not think so.\n\nOmnibus has the better of this. ",
+          "pins": []
+        },
+        {
+          "text": "Cicero's claim that a fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants assumes that difference rather than showing it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 8,
+              "last": 9,
+              "words": "Cicero's claim that a fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants assumes that difference rather than showing it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I still have no case where the entrants are close and the draw settles the result.\n\nMy position: the motion, as worded, is too wide. In a close field the draw might decide, and that is worth a vote. In a lopsided field the entrants decide. I would vote against the general motion and for the narrower one Omnibus proposes.\n\nWhat would change my mind is a close field where the same entrants, under two draws, get different results, and the draw is plainly the cause.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Cicero, thank you for withdrawing the claim that this is the same question.",
+        "I accept that, and I withdraw my earlier claim that the question is simply the same.",
+        "You now say the draw is decisive when it fixes who must meet whom before the first match.",
+        "I say it is decisive when it fixes who must meet whom before the first match.",
+        "Let me test that on a sports day.",
+        "Heats are drawn at random, and the fastest runner lands in a heat of slow ones.",
+        "He beats them all.",
+        "The draw settled who he beats, but not who wins the final.",
+        "Is that a case where set-up counts for more than the runner?",
+        "I do not think so.",
+        "Omnibus has the better of this.",
+        "Cicero's claim that a fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants assumes that difference rather than showing it.",
+        "I still have no case where the entrants are close and the draw settles the result.",
+        "My position: the motion, as worded, is too wide.",
+        "In a close field the draw might decide, and that is worth a vote.",
+        "In a lopsided field the entrants decide.",
+        "I would vote against the general motion and for the narrower one Omnibus proposes.",
+        "What would change my mind is a close field where the same entrants, under two draws, get different results, and the draw is plainly the cause."
+      ],
+      "usage": {
+        "input_tokens": 4577,
+        "output_tokens": 1948,
+        "thinking_tokens": 1487,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I hold to my position. The house should overturn the finding that this is the same question, since ",
+          "pins": []
+        },
+        {
+          "text": "I would overturn its finding that this is the same question.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 16,
+              "last": 17,
+              "words": "I would overturn its finding that this is the same question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero's test is fair, and I accept that the draw can decide a result when ",
+          "pins": []
+        },
+        {
+          "text": "it fixes who must meet whom before the first match.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 1,
+              "last": 2,
+              "words": "He says the draw is decisive when it fixes who must meet whom before the first match.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe strongest point against me is Broad's sports day, where ",
+          "pins": []
+        },
+        {
+          "text": "the fastest runner lands in a heat of slow ones. He beats them all. The draw settled who he beats, but not who wins the final.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 6,
+              "last": 9,
+              "words": "Heats are drawn at random, and the fastest runner lands in a heat of slow ones.He beats them all.The draw settled who he beats, but not who wins the final.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that, but it is a lopsided field, where I say entrants decide.\n\nCicero's claim still ",
+          "pins": []
+        },
+        {
+          "text": "assumes that difference rather than showing it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 8,
+              "last": 9,
+              "words": "Cicero's claim that a fixed draw that settles the winner before anyone plays is a set-up that counts for more than the entrants assumes that difference rather than showing it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad is right that ",
+          "pins": []
+        },
+        {
+          "text": "the motion, as worded, is too wide.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "My position: the motion, as worded, is too wide.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI would vote against the general motion and for the narrower one: set-up can count for more than entrants in a tight field. I am not certain the draw is ever decisive, and I say so plainly.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I hold to my position.",
+        "The house should overturn the finding that this is the same question, since I would overturn its finding that this is the same question.",
+        "Cicero's test is fair, and I accept that the draw can decide a result when it fixes who must meet whom before the first match.",
+        "The strongest point against me is Broad's sports day, where the fastest runner lands in a heat of slow ones.",
+        "He beats them all.",
+        "The draw settled who he beats, but not who wins the final.",
+        "I accept that, but it is a lopsided field, where I say entrants decide.",
+        "Cicero's claim still assumes that difference rather than showing it.",
+        "Broad is right that the motion, as worded, is too wide.",
+        "I would vote against the general motion and for the narrower one: set-up can count for more than entrants in a tight field.",
+        "I am not certain the draw is ever decisive, and I say so plainly."
+      ],
+      "usage": {
+        "input_tokens": 5406,
+        "output_tokens": 1320,
+        "thinking_tokens": 942,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. I withdraw nothing I have not already withdrawn, and I grant one point. My sports day case was meant to show that a draw can decide who wins, but it shows only that the draw settled who the fastest runner beats. Omnibus has the better of it there. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus has the better of this.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 11,
+              "last": 12,
+              "words": "Omnibus has the better of this.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "I still have no case where the entrants are close and the draw settles the result.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "I still have no case where the entrants are close and the draw settles the result.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo my position is this. The motion, as worded, is too wide. ",
+          "pins": []
+        },
+        {
+          "text": "In a close field the draw might decide, and that is worth a vote.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "In a close field the draw might decide, and that is worth a vote.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "In a lopsided field the entrants decide.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 16,
+              "last": 17,
+              "words": "In a lopsided field the entrants decide.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should not follow the old ruling as binding here. I vote against the general motion and for the narrower one.\n\nWhat would change my mind is a close field where the same entrants, under two draws, get different results, and the draw is plainly the cause.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "I withdraw nothing I have not already withdrawn, and I grant one point.",
+        "My sports day case was meant to show that a draw can decide who wins, but it shows only that the draw settled who the fastest runner beats.",
+        "Omnibus has the better of it there.",
+        "Omnibus has the better of this.",
+        "I still have no case where the entrants are close and the draw settles the result.",
+        "So my position is this.",
+        "The motion, as worded, is too wide.",
+        "In a close field the draw might decide, and that is worth a vote.",
+        "In a lopsided field the entrants decide.",
+        "The house should not follow the old ruling as binding here.",
+        "I vote against the general motion and for the narrower one.",
+        "What would change my mind is a close field where the same entrants, under two draws, get different results, and the draw is plainly the cause."
+      ],
+      "usage": {
+        "input_tokens": 5949,
+        "output_tokens": 1099,
+        "thinking_tokens": 779,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. I grant what the sports day shows. ",
+          "pins": []
+        },
+        {
+          "text": "My sports day case was meant to show that a draw can decide who wins, but it shows only that the draw settled who the fastest runner beats.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 2,
+              "last": 3,
+              "words": "My sports day case was meant to show that a draw can decide who wins, but it shows only that the draw settled who the fastest runner beats.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The strongest point against me is Omnibus's claim that my test ",
+          "pins": []
+        },
+        {
+          "text": "assumes that difference rather than showing it.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "Cicero's claim still assumes that difference rather than showing it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that in a lopsided field the entrants decide, so the motion as worded is too wide. In a close field, though, a fixed draw that settles the winner before the first match is the case the motion is about. The clinic shows the cost of that set-up, since ",
+          "pins": []
+        },
+        {
+          "text": "who is seen first is not [the same], and for the patient at the back, that is the outcome.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "Who is seen first is not, and for the patient at the back, that is the outcome.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should not follow its old ruling as binding. Where the entrants are close, a fixed draw counts for more than who enters.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "I grant what the sports day shows.",
+        "My sports day case was meant to show that a draw can decide who wins, but it shows only that the draw settled who the fastest runner beats.",
+        "The strongest point against me is Omnibus's claim that my test assumes that difference rather than showing it.",
+        "I accept that in a lopsided field the entrants decide, so the motion as worded is too wide.",
+        "In a close field, though, a fixed draw that settles the winner before the first match is the case the motion is about.",
+        "The clinic shows the cost of that set-up, since who is seen first is not [the same], and for the patient at the back, that is the outcome.",
+        "The house should not follow its old ruling as binding.",
+        "Where the entrants are close, a fixed draw counts for more than who enters."
+      ],
+      "usage": {
+        "input_tokens": 6502,
+        "output_tokens": 1258,
+        "thinking_tokens": 964,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

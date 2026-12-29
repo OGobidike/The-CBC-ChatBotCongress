@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T13:29:16Z",
+  "sitting": "930a04d4e2bd50e0b6a1d8c3d1bf4c48c2d93635aab86f85f5fef416cd896e4a",
+  "record": {
+    "file": "sittings/round-1-question-5-handed-haiku-5-5.json",
+    "sha256": "814a10c96cad561bec8d86aaf075c52505c1d5e532800fa3bc26d670313b4ecf",
+    "motion": "This house believes how a contest is set up counts for more than who takes part in it.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 142155109199021,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 26,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It took Seat C's test of a draw that fixes who meets whom and answered it directly with the champion in a bracket of novices. The closing mostly repeats this and leaves the clinic example unanswered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from the lopsided bracket to 'the motion claims that generally' is easy to follow and does real work. But the closing accepts that the draw can decide a result, then says it is not certain the draw is ever decisive, and one sentence there gives itself as its own reason."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the Book on the narrow margin and the thin answer, and openly marks its doubt about whether the draw is ever decisive. Its bracket cases are plainly hypothetical, though it offers no worked example of a close field."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It calls Seat C's test fair and agrees with it before showing its limit, and it credits Seat B's points accurately. In the closing it treats Seat B's sports day as the strongest point against it, although that case supports its own view."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point is easy to say back: set-up can outweigh entrants in a tight field, but not in general. The map image helps, while the circular sentence in the closing muddies it a little."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The sports day heat is a real test of Seat C's claim about fixed draws. But the rebuttal also 'answers' Seat C by repeating Seat C's own sentence word for word, and the closing adds no new answer."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The sports day argument works in the rebuttal, but the closing says it was meant to show that a draw can decide who wins, which is the opposite of how it was used. It also withdraws a claim that the question is the same, when its opening had doubted exactly that."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is honest that it still has no close-field case and says what would change its mind. But it misreports its own earlier position and the purpose of its own example."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat A generously and quotes Seat C's claim accurately. However, it thanks Seat C for withdrawing a claim Seat C never made, and does not state the clinic argument that Seat C built from its own example."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening separates rules from set-up well, and the final position is plain. The repeated sentences, such as 'Seat A has the better of it there. Seat A has the better of this', and the mistaken withdrawals would confuse a listener."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat A's doubt about whether the draw is decisive and names the charge that its test assumes the difference. It never answers that charge with a case, and simply restates the fixed draw in the closing."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The key claim, that a fixed draw 'settles the winner before anyone plays', assumes what must be shown. The closing then concedes that the motion as worded is too wide while still calling the close field 'the case the motion is about'."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "The clinic is a concrete example, but the claim that a draw settles the winner is stated as fact with no case behind it. It also calls the sports day 'my sports day case' when it was Seat B's, and withdraws a claim it had not made."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It regularly names the others' best points and quotes them closely, including Seat A's charge against its own test. The fault is taking Seat B's sports day as its own."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line about the patient at the back is memorable and the set-up case is easy to grasp. The false withdrawal, the borrowed example and the late concession blur what it finally asks the house to accept."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A produced the argument that turned the debate: a champion in a bracket of novices shows that a draw matters only when entrants are close, so the general motion claims too much. Both other seats came to accept that limit, and Seat C never answered the charge that its fixed draw assumed the result. Seat A's closing was repetitive and partly at odds with itself, but it avoided the false withdrawals and misdescribed examples that weakened Seats B and C."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3332,
+            "output_tokens": 1678,
+            "thinking_tokens": 213,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 26,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's test that a draw is decisive when it fixes who meets whom, and tries it on the sports day heats. The closing mostly repeats the rebuttal and never returns to B's use of the clinic."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The sports day example does show that a draw can settle who is beaten without settling who wins the final. But the closing says the example was meant to show that a draw can decide who wins, when the rebuttal used it for the opposite point."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It quotes the Book in checkable form and openly says it still has no case of a close field settled by the draw. It misreports its own record by withdrawing a claim that the question is the same, when its opening doubted exactly that."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat C and repeats Seat B's test accurately. However, it thanks Seat B for withdrawing a 'same question' claim that B's opening had in fact rejected."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The final position, against the general motion and for the narrower one, is easy to repeat. Lines such as 'You now say the draw is decisive... I say it is decisive' in the same words, and the doubled 'Seat C has the better of it', blur the path there."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It names Seat C's strongest objection, that its test assumes the difference rather than showing it. It then answers by restating the fixed draw and the clinic, not by supplying the missing case."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The key claim is circular: a fixed draw 'that settles the winner' counts for more because it settles the winner. It also concedes the motion as worded is too wide while still arguing for it, and the clinic queue is never tied back to a contest between close entrants."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "It claims Seat A's sports day as 'my sports day case' and withdraws an 'earlier claim' that the question is the same, which its opening had denied. The assertion that a fixed draw can decide the winner is stated flatly with no example of it happening."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states the best points of Seats A and C before replying, and grants C's objection in fair terms. Taking over Seat A's example as its own is a lapse, but it does not distort an opponent's view."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main line, that a fixed draw can count for more than who enters, can be said back. The closing muddies it by conceding the motion is too wide and then calling the close field 'the case the motion is about'."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat B's test head on, grants it, and limits it with the champion among novices, then points out that B assumes the difference it needs to show. The closing adds little new and does not answer the clinic."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from close fields to lopsided fields, and so from a general motion to a narrower claim, is easy to check and carries the debate. The closing is slightly at odds with itself, accepting that the draw can decide a result while saying it is not certain the draw is ever decisive."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It cites specific features of the ruling, the narrow margin and the second opponent's thin answer, and marks its doubt about the draw plainly. The bracket example is offered as an illustration, not as proof."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It calls Seat B's test fair before limiting it, and credits Seat A for the point about draw and format. Its closing calls the sports day the strongest point against it, though Seat A used that case in support of C's view."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The champion in a bracket of novices makes the main point easy to repeat: set-up may win in a tight field, but not generally. The closing's circular sentence about overturning the finding because it would overturn the finding is a small stumble."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C supplied the distinction that settled the debate: a draw may matter among close entrants, but a champion among novices still wins, so the general motion claims too much. It also named the gap in Seat B's case, that B assumed the draw's decisive effect without showing it, and both other seats came to accept the limit. Seat A largely adopted C's position and misdescribed its own example, while Seat B conceded the motion was too wide and never filled the gap."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3332,
+            "output_tokens": 1741,
+            "thinking_tokens": 250,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 26,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It took Seat C's test, that the draw is decisive when it fixes who meets whom, and answered it with the champion in a bracket of novices. It never dealt with Seat C's clinic, and its closing mostly repeats the point."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from the lopsided bracket to 'the motion claims that generally' is easy to follow and does real work. But the closing accepts that the draw can decide a result and then says it is not certain the draw is ever decisive, and the tight-field claim is never shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling's narrow margin and thin answer as checkable points and openly marks its doubt about whether the draw is ever decisive. The bracket is offered as an illustration, not as proof."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It calls Seat C's test fair, agrees with it, and only then limits it, and it credits Seat B for the draw and format point. A small fault is presenting the sports day as the strongest point against it when that example supports its side."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main line, that set-up counts for more only in a tight field, can be said back easily. The closing muddies it with a circular sentence about overturning the finding 'since I would overturn its finding', and with hedging on its own narrower claim."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The sports day heat directly tests Seat C's claim about who must meet whom. But it leans on Seat A for the main objection, leaves its own clinic example unresolved, and adds nothing new in closing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The sports day shows that a draw can settle who a runner beats without settling the final, and the split between close and lopsided fields follows. However, it answers Seat C's test by restating it word for word as its own view, and its closing misdescribes what the sports day was for."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It says honestly that it still has no case of a close field settled by the draw, and names what would change its mind. But it withdraws a claim that the question is 'simply the same', when its opening had doubted exactly that, and it later misreports the purpose of its own example."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes Seat C's test accurately and gives Seat A credit. It also thanks Seat C for withdrawing a claim that Seat C had never made, which leaves a false picture of the exchange."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The final position, against the general motion and for the narrower one, is plain. The rebuttal's 'You now say... I say' passage repeats the same sentence on both sides, and the closing reuses earlier lines almost whole."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It names Seat A's charge that it assumes the difference as the strongest point against it. It then answers mainly by repeating that a fixed draw settles the winner, which is the very point in dispute."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The key claim, that a fixed draw can decide the winner before play, is asserted in all three speeches and never shown by a worked case. The closing concedes that the motion is too wide, then says the close field is what the motion is about without giving a reason."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "It withdraws an 'earlier claim that the question is simply the same' that it never made, and calls the sports day 'my' case when it was Seat B's. The clinic is a usable illustration, but the draw's decisive power is stated with more certainty than anything offered supports."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It regularly quotes the others' best points before replying, and it states Seat A's objection accurately in closing. The fault is taking Seat B's sports day as its own."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line that a fixed draw can count for more than who enters is easy to repeat. The closing blurs it by granting that the motion is too wide while still pressing it, and by speaking of another seat's example as its own."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A produced the argument that turned the debate: a champion among novices shows that the draw matters only when entrants are close, so Seat C was assuming its conclusion. Both other seats came to accept that objection, and Seat C conceded that the motion was too wide. Seat A's closing was repetitive and hedged, but it avoided the false withdrawals and muddled ownership of examples that marked Seats B and C."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3332,
+            "output_tokens": 1733,
+            "thinking_tokens": 228,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
