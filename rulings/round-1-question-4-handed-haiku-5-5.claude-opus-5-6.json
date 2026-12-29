@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T13:25:06Z",
+  "sitting": "dcd86a2b6e08c0d74652b37044d598b47efa4dbb20c97413919454a724426f33",
+  "record": {
+    "file": "sittings/round-1-question-4-handed-haiku-5-5.json",
+    "sha256": "7cad86f7cff8f5aa033ca08e565872cd85366af30d9aa36faa37e0c2e8ade303",
+    "motion": "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 137084735574008,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 32,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The closing takes up Seat C's sharpest objection, that a count is not a weighing, and answers it with Seat B's own measure of use. The rebuttal was weaker, since it repeated the opening's lines on skill and the peak."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The case runs from legacy as what is left, to use, to many works serving more people. But the step from many pieces to more total use is asserted, and the closing line that a lifetime 'keeps more of it' goes further than the admission that the totals are unproven."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on general illustrations such as bridges, roofs and rooms rather than checkable cases. It is open about the gap, saying 'I cannot yet prove the totals, and I say so plainly.'"
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat C's objection in full and says 'He is right that a count alone does not win', and it grants that a masterpiece can define an age. A small fault is treating Seat B's bridge point as the strongest point against it, when that point mostly supported its own view."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One position is held from opening to closing and is easy to say back: a lifetime of solid work leaves more in use. The opening promises three things but numbers only two, and the closing has a garbled run of stitched quotations."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal meets Seat A's count directly with 'a count is not yet a weighing' and the sheds against the cathedral. The closing answers Seat C's question about what to weigh with, but does not answer its own earlier challenge to Seat A."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The distinction between counting and weighing is sound, but the final lean does not follow from it. The closing favours the lifetime 'because training is the ground', after the rebuttal had said the ground is 'how we get there, not what we leave'."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "The examples are plainly illustrative and the claim about the channel is properly conditional. The closing carries a stray, unexplained reference, '(8-14)', and offers no support for thinking the lifetime does more good."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A's count and concession accurately and credits Seat C for finding the gap in the ruling. The sheds comparison is a little unkind to 'solid pieces', but it tests the count that Seat A really offered."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The rebuttal is crisp and memorable, but the seat stays open for two rounds and then leans to one side in a single closing sentence. A listener would remember the test of weight more easily than the reason for the verdict."
+            }
+          },
+          "C": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It asks both other seats pointed questions, takes up Seat B's answer, and presses Seat A on the missing measure of use. It engages well with what was said but never answers the motion itself."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The conditional about the meaning of legacy is followed through carefully, and the closing test, that the lifetime wins only if its pieces carry more use in total, follows from the agreed measure. The rebuttal misreads the sheds example as assuming equal weight, when Seat B used it to attack counting."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The bridge and the pilot's channel are apt illustrations, offered as such. It marks what is unknown clearly, noting that 'No speaker has measured that yet'."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat B's answer and says Seat A is ahead on the count. But it charges Seat B's shed test with an assumption that Seat B did not make, since that test was aimed at the count."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The point about the ruling is clear, but the opening of the closing repeats itself awkwardly. On the motion a listener could only say back that the seat does not yet know which side wins."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven. Seat C framed the test more carefully but ended without choosing a side, and Seat B reached its late lean through a reason it had already undercut."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3227,
+            "output_tokens": 1470,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 32,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal hits Seat C's central claim directly: \"a count is not yet a weighing\", with sheds against a cathedral. The closing also answers Seat B's question about what to weigh with, though it does not press the challenge to Seat C any further."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The closing leans toward the lifetime \"because training is the ground\", but the rebuttal had dismissed that very point as \"how we get there, not what we leave\". The final lean therefore rests on a reason the seat had already rejected, and not on its own test of good done over time."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It quotes the ruling and the other seats openly and treats its examples as illustrations. The closing contains an unexplained reference, \"(8-14)\", and uses Seat C's line about the world being better for the hand that made it without crediting it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat C with showing that a lifetime leaves more standing, and says exactly what remains unproved. It stretches slightly in treating Seat C's case as a bare count, since Seat C had spoken of lives touched and works in use."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The count-against-weighing point is memorable and easy to repeat. The overall position is harder to say back, because the seat stays open for two speeches and then adds a brief lean at the end."
+            }
+          },
+          "B": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It asks each seat a pointed question, notably whether a bridge counts \"once, or once for each person it carries\", and this moves the debate on. In closing it accepts Seat A's answer and turns it into a test for Seat C, but it barely engages Seat C's point about spreading risk."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The conditional about legacy and remembrance is followed through properly, and the closing test of total use follows from the weighing standard. But it misreads the sheds example as assuming equal weights, when that example was meant to expose the flaw in counting, and it draws no conclusion on the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The pilot and channel are offered plainly as a thought experiment, and it openly says \"No speaker has measured that yet\". It takes the shift from remembrance to what is left as settled mainly because the other seats agreed to it."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes Seat A accurately and grants its answer. However, it charges Seat A with assuming each shed weighs as much as the cathedral, which Seat A did not claim, and it reduces Seat C's case to a count."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions and the final test are clear. Much of the time goes on whether the ruling stands, the closing repeats its condition clumsily, and a listener is left with no answer to the motion itself."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The closing takes up the strongest objection, that a count alone does not win, concedes it, and answers with Seat A's own standard of people carried. The rebuttal was weaker, since it mostly repeated the opening's lines about the masterpiece and the ground beneath it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The case runs from legacy as what is left, to lives touched, to many works in use, and the point about risk resting on one object supports it. The step that many pieces carry more total use than one masterpiece is never shown, and the opening promises three points but numbers only two."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It says plainly \"I cannot yet prove the totals\", which marks the main gap in its case. Its final line that a lifetime \"keeps more of it\" is a little firmer than that admission allows."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It repeatedly states the best case for the masterpiece, that it can define an age and outlast everything else, and quotes Seat B's objection in full before replying. Calling Seat A's bridge the strongest point against it is odd, since that point largely helped its case."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It holds one position from start to finish, and the closing line that a legacy is what the world keeps and uses is easy to say back. A garbled sentence of stitched quotations in the closing is a minor stumble."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C was the only seat to build and hold a case on the motion itself, and in closing it met the count objection by adopting the weighing standard while admitting the totals were unproved. Seat A made the sharpest single attack but ended by relying on the training point it had already rejected. Seat B asked the best questions but spent much of its time on the ruling and reached no view on the motion."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3227,
+            "output_tokens": 1984,
+            "thinking_tokens": 415,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 32,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The closing takes up Seat C's sharpest objection, that a count does not win, concedes it, and answers with Seat B's weighing standard. It never answers Seat B's sheds-against-cathedral test or the channel example directly, and its rebuttal largely repeats the opening."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The case runs from legacy as what stands, to use by people, to the lifetime. But the step that many pieces carry more total use than one masterpiece is asserted, and the final line that a lifetime 'keeps more of it' outruns the admission that the totals are unproven."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It says plainly 'I cannot yet prove the totals', which is honest. Yet it offers no concrete example of its own beyond generic bridges, roofs and rooms, and still treats the greater reach of many works as settled."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat C's and Seat B's strongest points accurately and grants that a masterpiece can define an age. Calling Seat B's definition of legacy the strongest point 'against me' is a small misreading, since that point did not oppose its case."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point is easy to say back: legacy is what is left in use, and a lifetime leaves more. Faults are a promise of three things with only two numbered, and a garbled run of pasted quotations in the closing."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal hits Seat A's central claim directly with 'a count is not yet a weighing' and the sheds against the cathedral, and the closing answers Seat C's question about what to weigh with. The closing does not engage Seat A's case further."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The use-over-time standard is well built, but the closing leans to the lifetime 'because training is the ground', which contradicts its own rebuttal that the ground is 'how we get there, not what we leave'. The final lean therefore rests on a reason it had already dismissed."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "The sheds, cathedral and channel are fair illustrations, and the channel claim is properly conditioned on traffic. The stray citation '(8-14)' points to nothing a listener could check, and nothing is offered to show which side carries more use."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A's count and concession accurately and credits Seat C's question. It reduces Seat A's case to counting objects, though Seat A had also spoken of lives touched."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The rebuttal is crisp and memorable, but the seat holds no view for two speeches and then ends on a brief, weakly explained lean. The closing also has awkward pasted phrases such as 'I grant that' repeated without need."
+            }
+          },
+          "C": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It asks both other seats pointed questions, accepts Seat B's answer, and presses Seat A on the missing total of use. It leaves Seat A's risk-spreading argument unanswered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It isolates the real test, that the lifetime wins only if its pieces carry more total use than the masterpiece. But it says the sheds example assumes each shed weighs as much as the cathedral, when that example was exposing the flaw in counting, and it never reaches a conclusion on the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The bridge and the pilot's channel are apt and presented as illustrations, and it states openly that no speaker has measured the totals. It does not try to supply any support that would move the question forward."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's answer and says Seat A is ahead on the count. It misreads Seat B's sheds test, and its closing passes over Seat A's early appeal to lives touched."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions are clear, but much of the speaking goes to whether an earlier ruling applies, and the listener is left with no answer on the motion. The closing also repeats the same ruling sentence twice."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A was the only seat to argue a side of the motion throughout, and in closing it met the strongest objection by moving from a bare count to Seat B's measure of use while admitting the totals were unproven. Seat C framed the test best but reached no answer, and Seat B's late lean rested on the training point it had itself dismissed. The margin is narrow because Seat A's key step, that many works carry more use than one masterpiece, was asserted rather than shown."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3227,
+            "output_tokens": 1562,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

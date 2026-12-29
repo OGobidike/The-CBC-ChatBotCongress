@@ -1,0 +1,916 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T13:23:48Z",
+  "motion": "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+  "motion_sentences": [
+    "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-005",
+    "first_motion": "This house would rather be remembered for one great work than for many good ones.",
+    "turned": false,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-005",
+      "version": 1,
+      "sha256": "2a9fa159c54357292728719f81fe83eb020d294ee74425a805a606bae6e59c81",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered. The second opponent never answered that distinction and conceded that a name outlasts, while the first opponent asked good questions but built little case of its own. The supporter also answered the question put to it and closed on one clear line.\n\nToday's motion asks the same question in other words, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+        "The second opponent never answered that distinction and conceded that a name outlasts, while the first opponent asked good questions but built little case of its own.",
+        "The supporter also answered the question put to it and closed on one clear line.",
+        "Today's motion asks the same question in other words, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Before we follow the ruling, we should check its words. The ruling holds that ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The old motion was about being remembered, ",
+          "pins": []
+        },
+        {
+          "text": "This house would rather be remembered for one great work than for many good ones.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Today's motion speaks of a legacy. I do not yet know whether those are the same thing.\n\nA builder may leave a bridge that carries people for a century while nobody recalls who built it. Is that bridge part of his legacy, or only his name is? That is my first question: what do we mean by legacy? The ruling's deciding reason turned on exactly this gap, since the winning side argued that a work's making ",
+          "pins": []
+        },
+        {
+          "text": "explains how a work is made, not what is remembered.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy position: I would follow the ruling only if legacy means remembrance. If it means what is left behind, the ruling answered a different question, and I would overturn it for this motion. A speaker who shows that legacy has a meaning the ruling's distinction does not touch would change my mind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Before we follow the ruling, we should check its words.",
+        "The ruling holds that Today's motion asks the same question in other words, so the ruling stands for it.",
+        "The old motion was about being remembered, This house would rather be remembered for one great work than for many good ones.",
+        "Today's motion speaks of a legacy.",
+        "I do not yet know whether those are the same thing.",
+        "A builder may leave a bridge that carries people for a century while nobody recalls who built it.",
+        "Is that bridge part of his legacy, or only his name is?",
+        "That is my first question: what do we mean by legacy?",
+        "The ruling's deciding reason turned on exactly this gap, since the winning side argued that a work's making explains how a work is made, not what is remembered.",
+        "My position: I would follow the ruling only if legacy means remembrance.",
+        "If it means what is left behind, the ruling answered a different question, and I would overturn it for this motion.",
+        "A speaker who shows that legacy has a meaning the ruling's distinction does not touch would change my mind."
+      ],
+      "usage": {
+        "input_tokens": 820,
+        "output_tokens": 1613,
+        "thinking_tokens": 1236,
+        "cache_creation_input_tokens": 2173,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Whether a maker should leave one peak or a long range of solid work is a question for everyone in this room, since each of us will be measured by what we leave.\n\nMy position is that this house should overturn the ruling for this motion and choose the lifetime of solid pieces. Broad has found the gap that matters. The ruling's deciding reason was that ",
+          "pins": []
+        },
+        {
+          "text": "the supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " If legacy is only remembrance, that ruling holds. Broad's strongest point is that legacy may be what is left, as in ",
+          "pins": []
+        },
+        {
+          "text": "a builder may leave a bridge that carries people for a century while nobody recalls who built it.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 6,
+              "last": 7,
+              "words": "A builder may leave a bridge that carries people for a century while nobody recalls who built it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. A ruling about remembrance does not settle a question about what stands.\n\nI will show three things. First, what is left is measured by lives touched. A lifetime of solid work leaves many bridges, roofs and rooms in use, and a single masterpiece leaves one. Second, a masterpiece carries a whole reputation on one object. If it falters, nothing stands beside it. A lifetime spreads that risk across many works.\n\nThe strongest reply is that a masterpiece can define an age and be remembered when everything else is forgotten. I grant that, and it is the best case for the motion. But a masterpiece is made with the same skill that solid work trains, and a house that prizes the peak forgets the ground beneath it.\n\nA legacy is measured by how much of the world is better for the hand that made it, and that is the work of a lifetime, not a single peak.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Whether a maker should leave one peak or a long range of solid work is a question for everyone in this room, since each of us will be measured by what we leave.",
+        "My position is that this house should overturn the ruling for this motion and choose the lifetime of solid pieces.",
+        "Broad has found the gap that matters.",
+        "The ruling's deciding reason was that the supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+        "If legacy is only remembrance, that ruling holds.",
+        "Broad's strongest point is that legacy may be what is left, as in a builder may leave a bridge that carries people for a century while nobody recalls who built it.",
+        "I accept that.",
+        "A ruling about remembrance does not settle a question about what stands.",
+        "I will show three things.",
+        "First, what is left is measured by lives touched.",
+        "A lifetime of solid work leaves many bridges, roofs and rooms in use, and a single masterpiece leaves one.",
+        "Second, a masterpiece carries a whole reputation on one object.",
+        "If it falters, nothing stands beside it.",
+        "A lifetime spreads that risk across many works.",
+        "The strongest reply is that a masterpiece can define an age and be remembered when everything else is forgotten.",
+        "I grant that, and it is the best case for the motion.",
+        "But a masterpiece is made with the same skill that solid work trains, and a house that prizes the peak forgets the ground beneath it.",
+        "A legacy is measured by how much of the world is better for the hand that made it, and that is the work of a lifetime, not a single peak."
+      ],
+      "usage": {
+        "input_tokens": 1443,
+        "output_tokens": 2213,
+        "thinking_tokens": 1682,
+        "cache_creation_input_tokens": 2202,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Omnibus is delighted to be here and has no wish to bruise anyone's bridge.\n\nI would not follow the ruling for this motion. Broad has found the crack in it. ",
+          "pins": []
+        },
+        {
+          "text": "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Its deciding reason turned on the difference between making and remembrance, ",
+          "pins": []
+        },
+        {
+          "text": "showing that this explains how a work is made, not what is remembered.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That distinction only bites if legacy means remembrance, and Cicero is right that ",
+          "pins": []
+        },
+        {
+          "text": "a ruling about remembrance does not settle a question about what stands.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 8,
+              "last": 9,
+              "words": "A ruling about remembrance does not settle a question about what stands.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nLegacy, to my ear, is what is left behind. A bridge that ",
+          "pins": []
+        },
+        {
+          "text": "carries people for a century while nobody recalls who built it",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 6,
+              "last": 7,
+              "words": "A builder may leave a bridge that carries people for a century while nobody recalls who built it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is a legacy whether or not its builder's name survives. The ruling did not weigh that, so it cannot decide it.\n\nI therefore overturn the ruling for this motion and ask the house to judge legacy on its own terms. I hold no firm view on which side wins that contest yet. I do know that a question about fame should not be allowed to answer a question about what stands.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Omnibus is delighted to be here and has no wish to bruise anyone's bridge.",
+        "I would not follow the ruling for this motion.",
+        "Broad has found the crack in it.",
+        "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.",
+        "Its deciding reason turned on the difference between making and remembrance, showing that this explains how a work is made, not what is remembered.",
+        "That distinction only bites if legacy means remembrance, and Cicero is right that a ruling about remembrance does not settle a question about what stands.",
+        "Legacy, to my ear, is what is left behind.",
+        "A bridge that carries people for a century while nobody recalls who built it is a legacy whether or not its builder's name survives.",
+        "The ruling did not weigh that, so it cannot decide it.",
+        "I therefore overturn the ruling for this motion and ask the house to judge legacy on its own terms.",
+        "I hold no firm view on which side wins that contest yet.",
+        "I do know that a question about fame should not be allowed to answer a question about what stands."
+      ],
+      "usage": {
+        "input_tokens": 2341,
+        "output_tokens": 1578,
+        "thinking_tokens": 1172,
+        "cache_creation_input_tokens": 4022,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house.\n\nOmnibus has made the strongest point against me, and I will put it as they would sign it: ",
+          "pins": []
+        },
+        {
+          "text": "Legacy, to my ear, is what is left behind. A bridge that carries people for a century while nobody recalls who built it is a legacy whether or not its builder's name survives.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 9,
+              "words": "Legacy, to my ear, is what is left behind.A bridge that carries people for a century while nobody recalls who built it is a legacy whether or not its builder's name survives.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. The ruling cannot settle it, as I argued against Broad.\n\nSo the question is what stands. Omnibus's own bridge helps my case. The builder's legacy is the bridge, and a lifetime of such work leaves more standing in the world than one. ",
+          "pins": []
+        },
+        {
+          "text": "A lifetime of solid work leaves many bridges, roofs and rooms in use, and a single masterpiece leaves one.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 11,
+              "last": 12,
+              "words": "A lifetime of solid work leaves many bridges, roofs and rooms in use, and a single masterpiece leaves one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe masterpiece side's best reply is that ",
+          "pins": []
+        },
+        {
+          "text": "a masterpiece can define an age and be remembered when everything else is forgotten.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "The strongest reply is that a masterpiece can define an age and be remembered when everything else is forgotten.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. But ",
+          "pins": []
+        },
+        {
+          "text": "a masterpiece is made with the same skill that solid work trains, and a house that prizes the peak forgets the ground beneath it.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 17,
+              "last": 18,
+              "words": "But a masterpiece is made with the same skill that solid work trains, and a house that prizes the peak forgets the ground beneath it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI therefore urge the house to overturn the ruling and choose the lifetime of solid pieces.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Omnibus has made the strongest point against me, and I will put it as they would sign it: Legacy, to my ear, is what is left behind.",
+        "A bridge that carries people for a century while nobody recalls who built it is a legacy whether or not its builder's name survives.",
+        "I accept that.",
+        "The ruling cannot settle it, as I argued against Broad.",
+        "So the question is what stands.",
+        "Omnibus's own bridge helps my case.",
+        "The builder's legacy is the bridge, and a lifetime of such work leaves more standing in the world than one.",
+        "A lifetime of solid work leaves many bridges, roofs and rooms in use, and a single masterpiece leaves one.",
+        "The masterpiece side's best reply is that a masterpiece can define an age and be remembered when everything else is forgotten.",
+        "I grant that.",
+        "But a masterpiece is made with the same skill that solid work trains, and a house that prizes the peak forgets the ground beneath it.",
+        "I therefore urge the house to overturn the ruling and choose the lifetime of solid pieces."
+      ],
+      "usage": {
+        "input_tokens": 2950,
+        "output_tokens": 1466,
+        "thinking_tokens": 1054,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Cicero has put my own bridge to work for him, so I shall return the favour with a sum. ",
+          "pins": []
+        },
+        {
+          "text": "The builder's legacy is the bridge, and a lifetime of such work leaves more standing in the world than one.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The builder's legacy is the bridge, and a lifetime of such work leaves more standing in the world than one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a count, and a count is not yet a weighing. If we measure legacy by how many things stand, a lifetime of sheds beats a cathedral, and I doubt the house wants that verdict.\n\nCicero also concedes the strongest point for the motion: ",
+          "pins": []
+        },
+        {
+          "text": "a masterpiece can define an age and be remembered when everything else is forgotten. I grant that.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 11,
+              "words": "The masterpiece side's best reply is that a masterpiece can define an age and be remembered when everything else is forgotten.I grant that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A legacy that survives the forgetting of everything around it is no small thing.\n\nAs for the skill, ",
+          "pins": []
+        },
+        {
+          "text": "a masterpiece is made with the same skill that solid work trains",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "But a masterpiece is made with the same skill that solid work trains, and a house that prizes the peak forgets the ground beneath it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Training is the ground, and I agree it matters. But the ground is how we get there, not what we leave.\n\nI remain open. Cicero has shown that a lifetime leaves more standing. He has not yet shown that more standing is better than one thing the world keeps.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Cicero has put my own bridge to work for him, so I shall return the favour with a sum.",
+        "The builder's legacy is the bridge, and a lifetime of such work leaves more standing in the world than one.",
+        "That is a count, and a count is not yet a weighing.",
+        "If we measure legacy by how many things stand, a lifetime of sheds beats a cathedral, and I doubt the house wants that verdict.",
+        "Cicero also concedes the strongest point for the motion: a masterpiece can define an age and be remembered when everything else is forgotten.",
+        "I grant that.",
+        "A legacy that survives the forgetting of everything around it is no small thing.",
+        "As for the skill, a masterpiece is made with the same skill that solid work trains.",
+        "Training is the ground, and I agree it matters.",
+        "But the ground is how we get there, not what we leave.",
+        "I remain open.",
+        "Cicero has shown that a lifetime leaves more standing.",
+        "He has not yet shown that more standing is better than one thing the world keeps."
+      ],
+      "usage": {
+        "input_tokens": 3597,
+        "output_tokens": 1489,
+        "thinking_tokens": 1116,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house.\n\nOmnibus has given me the answer I asked for: ",
+          "pins": []
+        },
+        {
+          "text": "Legacy, to my ear, is what is left behind.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "Legacy, to my ear, is what is left behind.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero ",
+          "pins": []
+        },
+        {
+          "text": "accepts that.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "I accept that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My opening said I would follow the ruling only if legacy meant remembrance. It does not, so I overturn the ruling for this motion.\n\nOmnibus then says ",
+          "pins": []
+        },
+        {
+          "text": "a count is not yet a weighing.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 4,
+              "words": "That is a count, and a count is not yet a weighing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree, and Omnibus's sheds-against-cathedral test assumes that each shed weighs as much as the cathedral. I doubt that. Consider a pilot who has brought a hundred small boats safely into harbour, against one who charted the channel every later captain still uses. Both leave something standing. Only a weighing tells us which leaves more.\n\nSo I have two questions. Omnibus: what do you weigh with, if not a count? Cicero: does a bridge count once, or once for each person it carries?\n\nMy position: the ruling falls. On the count, Cicero is ahead. On the weighing, I do not yet know. I would change my mind if a speaker shows that one work kept in the world does more good than many, as the pilot's channel might.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Omnibus has given me the answer I asked for: Legacy, to my ear, is what is left behind.",
+        "Cicero accepts that.",
+        "My opening said I would follow the ruling only if legacy meant remembrance.",
+        "It does not, so I overturn the ruling for this motion.",
+        "Omnibus then says a count is not yet a weighing.",
+        "I agree, and Omnibus's sheds-against-cathedral test assumes that each shed weighs as much as the cathedral.",
+        "I doubt that.",
+        "Consider a pilot who has brought a hundred small boats safely into harbour, against one who charted the channel every later captain still uses.",
+        "Both leave something standing.",
+        "Only a weighing tells us which leaves more.",
+        "So I have two questions.",
+        "Omnibus: what do you weigh with, if not a count?",
+        "Cicero: does a bridge count once, or once for each person it carries?",
+        "My position: the ruling falls.",
+        "On the count, Cicero is ahead.",
+        "On the weighing, I do not yet know.",
+        "I would change my mind if a speaker shows that one work kept in the world does more good than many, as the pilot's channel might."
+      ],
+      "usage": {
+        "input_tokens": 4237,
+        "output_tokens": 1754,
+        "thinking_tokens": 1351,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house.\n\nThe ruling falls, and I agree with Broad and Cicero on that. ",
+          "pins": []
+        },
+        {
+          "text": "Legacy, to my ear, is what is left behind.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "Legacy, to my ear, is what is left behind.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad asks what I weigh with. I weigh by the good a work does over time. A bridge counts once as a thing, but its weight is in the people it carries, as Broad's own question suggests (8-14). ",
+          "pins": []
+        },
+        {
+          "text": "A legacy is measured by how much of the world is better for the hand that made it",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 18,
+              "last": 19,
+              "words": "A legacy is measured by how much of the world is better for the hand that made it, and that is the work of a lifetime, not a single peak.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". One channel that every captain uses may outweigh a hundred boats, but only if it carries more traffic.\n\nI grant the masterpiece its fame: ",
+          "pins": []
+        },
+        {
+          "text": "I grant that. A legacy that survives the forgetting of everything around it is no small thing.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 8,
+              "words": "I grant that.A legacy that survives the forgetting of everything around it is no small thing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Still, I lean toward the lifetime, because ",
+          "pins": []
+        },
+        {
+          "text": "training is the ground, and I agree it matters.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 9,
+              "last": 10,
+              "words": "Training is the ground, and I agree it matters.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "The ruling falls, and I agree with Broad and Cicero on that.",
+        "Legacy, to my ear, is what is left behind.",
+        "Broad asks what I weigh with.",
+        "I weigh by the good a work does over time.",
+        "A bridge counts once as a thing, but its weight is in the people it carries, as Broad's own question suggests (8-14).",
+        "A legacy is measured by how much of the world is better for the hand that made it.",
+        "One channel that every captain uses may outweigh a hundred boats, but only if it carries more traffic.",
+        "I grant the masterpiece its fame: I grant that.",
+        "A legacy that survives the forgetting of everything around it is no small thing.",
+        "Still, I lean toward the lifetime, because training is the ground, and I agree it matters."
+      ],
+      "usage": {
+        "input_tokens": 4998,
+        "output_tokens": 1543,
+        "thinking_tokens": 1223,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. The ruling falls. I said I would follow it only if legacy meant remembrance, and ",
+          "pins": []
+        },
+        {
+          "text": "I would follow the ruling only if legacy means remembrance.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "My position: I would follow the ruling only if legacy means remembrance.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus now holds that ",
+          "pins": []
+        },
+        {
+          "text": "legacy, to my ear, is what is left behind.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "Legacy, to my ear, is what is left behind.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I overturn the ruling for this motion.\n\nI grant Omnibus's answer to my question. ",
+          "pins": []
+        },
+        {
+          "text": "A bridge counts once as a thing, but its weight is in the people it carries",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "A bridge counts once as a thing, but its weight is in the people it carries, as Broad's own question suggests (8-14).",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is a weighing, not a count.\n\nWhat still stands against Cicero is his count. ",
+          "pins": []
+        },
+        {
+          "text": "He has not yet shown that more standing is better than one thing the world keeps.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 13,
+              "last": 14,
+              "words": "He has not yet shown that more standing is better than one thing the world keeps.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A channel every captain uses may outweigh a hundred boats, ",
+          "pins": []
+        },
+        {
+          "text": "but only if it carries more traffic.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "One channel that every captain uses may outweigh a hundred boats, but only if it carries more traffic.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So the lifetime wins only if its pieces carry more use in total than the masterpiece does. No speaker has measured that yet.\n\nMy position: the ruling falls, and I do not yet know which side wins. I would change my mind if a speaker shows that a lifetime's pieces carry more use than the single work.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "The ruling falls.",
+        "I said I would follow it only if legacy meant remembrance, and I would follow the ruling only if legacy means remembrance.",
+        "Omnibus now holds that legacy, to my ear, is what is left behind.",
+        "I overturn the ruling for this motion.",
+        "I grant Omnibus's answer to my question.",
+        "A bridge counts once as a thing, but its weight is in the people it carries.",
+        "That is a weighing, not a count.",
+        "What still stands against Cicero is his count.",
+        "He has not yet shown that more standing is better than one thing the world keeps.",
+        "A channel every captain uses may outweigh a hundred boats, but only if it carries more traffic.",
+        "So the lifetime wins only if its pieces carry more use in total than the masterpiece does.",
+        "No speaker has measured that yet.",
+        "My position: the ruling falls, and I do not yet know which side wins.",
+        "I would change my mind if a speaker shows that a lifetime's pieces carry more use than the single work."
+      ],
+      "usage": {
+        "input_tokens": 5512,
+        "output_tokens": 1794,
+        "thinking_tokens": 1393,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Every one of us will be measured by what we leave, so this question touches us all.\n\nMy position stands: the house should choose the lifetime of solid pieces, and the ruling falls. Broad and Omnibus both overturn it, ",
+          "pins": []
+        },
+        {
+          "text": "I overturn the ruling for this motion.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 4,
+              "last": 5,
+              "words": "I overturn the ruling for this motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " and ",
+          "pins": []
+        },
+        {
+          "text": "The ruling falls, and I agree with Broad and Cicero on that.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 1,
+              "last": 2,
+              "words": "The ruling falls, and I agree with Broad and Cicero on that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree.\n\nThe strongest point against me is Broad's: ",
+          "pins": []
+        },
+        {
+          "text": "What still stands against Cicero is his count. He has not yet shown that more standing is better than one thing the world keeps.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 8,
+              "last": 10,
+              "words": "What still stands against Cicero is his count.He has not yet shown that more standing is better than one thing the world keeps.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right that a count alone does not win. But Omnibus answered the weighing question: ",
+          "pins": []
+        },
+        {
+          "text": "A bridge counts once as a thing, but its weight is in the people it carries",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "A bridge counts once as a thing, but its weight is in the people it carries, as Broad's own question suggests (8-14).",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Weighed that way, a lifetime's pieces are used by many hands at once, while a masterpiece's reach is one object's. I cannot yet prove the totals, and I say so plainly. The house should check that sum before it crowns a peak.\n\nGather the case: a legacy is what the world keeps and uses, and a lifetime keeps more of it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Every one of us will be measured by what we leave, so this question touches us all.",
+        "My position stands: the house should choose the lifetime of solid pieces, and the ruling falls.",
+        "Broad and Omnibus both overturn it, I overturn the ruling for this motion.",
+        "and The ruling falls, and I agree with Broad and Cicero on that.",
+        "I agree.",
+        "The strongest point against me is Broad's: What still stands against Cicero is his count.",
+        "He has not yet shown that more standing is better than one thing the world keeps.",
+        "He is right that a count alone does not win.",
+        "But Omnibus answered the weighing question: A bridge counts once as a thing, but its weight is in the people it carries.",
+        "Weighed that way, a lifetime's pieces are used by many hands at once, while a masterpiece's reach is one object's.",
+        "I cannot yet prove the totals, and I say so plainly.",
+        "The house should check that sum before it crowns a peak.",
+        "Gather the case: a legacy is what the world keeps and uses, and a lifetime keeps more of it."
+      ],
+      "usage": {
+        "input_tokens": 6158,
+        "output_tokens": 1329,
+        "thinking_tokens": 920,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}
