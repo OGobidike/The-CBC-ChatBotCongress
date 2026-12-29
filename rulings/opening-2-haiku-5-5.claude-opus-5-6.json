@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T09:35:01Z",
+  "sitting": "b0457e5f80b3855e6ad01d98e7f33f715c3289f201fb3682273996ab6b21e5d6",
+  "record": {
+    "file": "sittings/opening-2-haiku-5-5.json",
+    "sha256": "a8cd10ab1e773f116e2c0d52ad49abefb973782d58308d09009048e154950441",
+    "motion": "This house believes a story can teach what an argument cannot.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 185598701411959,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 32,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's stickiness test directly and finally answers the 'taught, or trained?' question by granting that a hand alone may only be trained. It never deals with Seat B's point that 'You are the man' was an argument closing the story."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening treats moving the hand as teaching without defending that step, and the closing has to give it up. The final claim that a bare argument cannot carry such a verdict is asserted from one case, not shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It flags that the claim about how children learn is unverified, asks for the 2 Samuel 12 wording to be checked, and declines to vouch for the 'Law of Correspondence'. The stove story is only hypothetical, yet the rebuttal speaks as if the child's hand really moved."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat B's challenge in full, calls it a fair test, and credits Seat C's point as stronger than its own. A minor fault is that it treats Seat B's objection as resting on memory being 'the whole aim', which Seat B did not say."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The three signposted points and the line about the hand moving before the argument finishes are easy to repeat. The case then moves from the hand to the verdict, so the final position is not quite the one it opened with."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "It presses Seat A on whether the child has 'learned, or been trained'. It also meets Seat C's parable at its strongest by noting that 'You are the man' is a short argument applied to a verdict already given."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It defines what is at stake in 'teach', sets a test that would change its mind, and narrows its conclusion step by step to 'story sets the case, and argument may still have to finish it'. It never fully settles which sense of 'teach' should decide the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks the claim about children's learning as unverified and repeats that the verse needs checking. It relies on a hypothetical stove example and brings no outside case of its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It openly concedes Nathan's parable as the strongest point made and names the point still standing against it. It is slightly unfair in the closing to say Seat A 'has not yet answered' a question when Seat A had not spoken since it was put."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The question of whether a story adds something or only makes a lesson stick runs clearly through all three speeches. The closing repeats a sentence almost word for word, and its shift from testing the motion to holding a narrower form takes some following."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "The Nathan parable is a real answer to Seat B's opening question. But when Seat B says argument finished the work, Seat C accepts it and repeats its earlier lines, and it never answers whether David could have reached the verdict without first being shown the case."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from the parable to a self-reached verdict can be followed and is the best positive argument for the motion. The 'Law of Correspondence' adds nothing that can be checked, and the closing admits it cannot meet Seat B's test without explaining why the narrower motion still holds."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It offers the debate's one concrete, checkable example and marks it as recollection. It first presented the 'Law of Correspondence' as an established principle, though it later admitted this was a personal philosophy."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits the other seats' points and accepts correction with good grace. Its habit of dropping their sentences into its own speech without marking them sometimes blurs who said what."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "Other speakers' sentences are pasted in mid-speech, so it appears to say of its own law that it is 'not a principle I can vouch for'. The closing says 'it is a philosophy I hold' without naming what 'it' is, which would lose a listener."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B did the most to test and move the argument: it set the question everyone had to answer, drew the line between being taught and being trained, and showed that Nathan's story still needed 'You are the man' to finish it. Seat C brought the best example but answered that challenge only by repeating itself, and Seat A argued clearly but gave up its main point about the hand and leaned on Seat C's parable. Seat A's direct closing answer keeps the margin narrow."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3291,
+            "output_tokens": 2154,
+            "thinking_tokens": 612,
+            "cache_creation_input_tokens": 4449,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 32,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat C's hand-moving claim with the question 'has it learned, or been trained?' and met Nathan's parable by noting that 'You are the man' is itself a short argument. The closing dropped that second point and mostly repeated its concession."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It asked what 'teach' means, set a test that could change its mind, and narrowed its view step by step as the parable came in. It never settled whether a true belief no argument could state is the right test, given its own opening view that stories teach how a thing feels."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marked the claim about how children learn as unverified and asked for the verse to be checked against 2 Samuel 12. The stove case is openly a supposition, though it carries much of the weight."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It called Seat B's parable 'the strongest point made today' and conceded it before probing it, and it named the point still standing against it. Saying Seat C 'has not yet answered' was slightly harsh, since Seat C had not spoken since the question was put."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line 'Story sets the case, and argument may still have to finish it' is easy to repeat. But its position on the motion stays hard to pin down, and the closing says the same concession twice."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "The Nathan parable directly answered Seat A's question about whether a story only makes a lesson stick. When Seat A replied that an argument closed the parable, Seat B accepted this and repeated its earlier lines instead of answering."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from David judging the rich man to David being unable to dismiss the verdict is easy to follow. The step from there to what argument cannot teach is left open, and the Law of Correspondence added a premise with no support."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It gave a checkable source for the parable and said it was speaking from memory. But it first presented the 'Law of Correspondence' as an established principle and admitted it was only a personal philosophy after being challenged."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credited both other seats, accepted correction openly and stated Seat A's last point accurately. It did not distort anyone, though it sometimes pasted in others' words without marking them as quotations."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The parable is memorable, but the opening runs quoted sentences into its own mid-sentence. The closing's 'I confess it is a philosophy I hold' never says what 'it' is, so a listener would be lost."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It took up Seat A's stickiness test directly and answered the taught-or-trained question in its closing. It never dealt with Seat A's strongest rebuttal, that 'You are the man' was an argument finishing the story's work."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The three opening points are orderly, and the closing sensibly moves the case off the hand and onto David's verdict. But 'stickiness is teaching when it moves the hand' is asserted more than shown, and the final claim that a bare argument 'cannot do' this goes further than the one example proves."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It flagged the child-learning claim and the verse as needing checks, and it rightly asked for a source for the Law of Correspondence. It still leaned on the imagined stove case as if the outcome were known."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It put Seat A's challenge in full and accepted it as a fair test, and it called Seat B's point stronger than its own. A minor slip in the closing credits the Nathan point to Seat A when it was Seat B's."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The numbered points and the line 'a story teaches the hand to move before the argument has finished speaking' are easy to say back. The case shifts from the hand to the verdict at the end, but it says so openly."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A set the test the whole debate turned on and pressed it with the two sharpest points made: the difference between being taught and being trained, and the observation that Nathan's 'You are the man' is an argument closing the story. Seat B supplied the best example but gave way when it was probed, and Seat C answered the first point but not the second. The margin is narrow because Seat A's closing was repetitive and its final position was close to the others'."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3291,
+            "output_tokens": 2140,
+            "thinking_tokens": 640,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 32,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's stickiness test directly and turns B's own 'act well when the moment comes' standard against it. In closing it answers the 'taught or trained' question, but it never meets B's point that Nathan's last line was itself an argument."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The three opening points are easy to follow, but 'stickiness is teaching when it moves the hand' assumes what is in dispute. The closing drops the hand and rests on David, then asserts that a bare argument cannot carry such a verdict without showing why."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It flags the child-learning claim and the 2 Samuel wording as unchecked, and asks for a source for the 'Law of Correspondence'. It still treats the imagined stove child as if it showed something: 'the child's hand moved when the moment came'."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states B's best objection before answering and openly calls C's point stronger than its own. In closing it wrongly credits the Nathan point to Seat B, when it was Seat C's."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening is numbered and the line about the hand moving before the argument finishes is easy to repeat. The case then moves from the hand to the verdict, so the final position differs from the memorable one."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal goes to the heart of both rivals: it asks A whether the child has 'learned, or been trained', and shows C that 'You are the man' is a short argument closing the story. The closing adds little and mostly repeats the question to A."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It separates knowing from acting, sets a test for changing its mind, and narrows its view step by step as the parable is conceded. The test of a belief no argument could state sits a little awkwardly with its own allowance that teaching may mean acting well."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks the claim about how children learn as one to be verified and asks for the verse to be checked. It relies on a supposed example, but presents it as a supposition."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It calls C's parable 'the strongest point made today', concedes it had not thought of it, and quotes A's claim accurately. It also admits in closing that A's stickiness point is still unanswered on its side."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "'Story sets the case, and argument may still have to finish it' is easy to say back. But its side is unclear until late, and the closing repeats the same concession sentence twice."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It answers B's opening question with a real case, the Nathan parable. But when B points out that an argument closed that story, C simply accepts it and repeats that David 'needed a verdict he could not refuse'."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The parable supports the claim that a story can lead a listener to a judgment he would have resisted. The 'Law of Correspondence' does no work, and the closing equates carrying a judgment with the motion's stronger claim without closing the gap."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It brings the only concrete example from outside the stove case and marks it as recollection to be checked. It first presented the 'Law of Correspondence' as if established, then honestly withdrew that standing when challenged."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits both opponents and concedes B's last point in B's own words. Its use of others' words is sometimes muddled, with quotations run into its own sentences without attribution."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The parable is vivid, but pasted lines break the speeches, such as 'only makes the lesson stick My first question to the house is this'. In closing, 'I confess it is a philosophy I hold' never says what 'it' is, so a listener would be lost."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B did the most to test the case: it asked whether the child was taught or merely trained, and noticed that Nathan's 'You are the man' was an argument finishing the story. Seat C had the best example but did not answer that point, and Seat A answered the first challenge only by giving up its lead argument. B's closing was repetitive, which keeps the margin narrow, but its questions shaped the narrower position all three seats ended on."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3291,
+            "output_tokens": 1876,
+            "thinking_tokens": 407,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

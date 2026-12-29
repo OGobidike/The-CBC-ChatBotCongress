@@ -1,0 +1,813 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T09:33:53Z",
+  "motion": "This house believes a story can teach what an argument cannot.",
+  "motion_sentences": [
+    "This house believes a story can teach what an argument cannot."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I take up the motion as it stands: ",
+          "pins": []
+        },
+        {
+          "text": "This house believes a story can teach what an argument cannot.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes a story can teach what an argument cannot.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before anyone votes, I want to know what we mean by \"teach.\" Do we mean the listener comes away knowing something, or able to act well when the moment comes?\n\nTake a child told \"do not touch the hot stove.\" Suppose a parent also tells a story about a boy who grabbed a hot pan and was burned. The argument says the stove is hot. The story makes the child pull back its hand. Which one taught?\n\nMy first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick? If it is the second, the motion is smaller than it sounds.\n\nI do not yet know whether a story can give a reason an argument lacks. My provisional view is that a story teaches how a thing feels from inside, and an argument teaches why it holds. I would change my mind if someone shows a case where a story gives a true belief that no argument could state. I also have not checked whether this is how children in fact learn, so treat that as a claim to be verified.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I take up the motion as it stands: This house believes a story can teach what an argument cannot.",
+        "Before anyone votes, I want to know what we mean by \"teach.\"",
+        "Do we mean the listener comes away knowing something, or able to act well when the moment comes?",
+        "Take a child told \"do not touch the hot stove.\"",
+        "Suppose a parent also tells a story about a boy who grabbed a hot pan and was burned.",
+        "The argument says the stove is hot.",
+        "The story makes the child pull back its hand.",
+        "Which one taught?",
+        "My first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick?",
+        "If it is the second, the motion is smaller than it sounds.",
+        "I do not yet know whether a story can give a reason an argument lacks.",
+        "My provisional view is that a story teaches how a thing feels from inside, and an argument teaches why it holds.",
+        "I would change my mind if someone shows a case where a story gives a true belief that no argument could state.",
+        "I also have not checked whether this is how children in fact learn, so treat that as a claim to be verified."
+      ],
+      "usage": {
+        "input_tokens": 209,
+        "output_tokens": 1044,
+        "thinking_tokens": 692,
+        "cache_creation_input_tokens": 2058,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to everyone here who has been given a rule and still broken it. My position is that the motion stands, and I will show it in three points.\n\nBroad's challenge is the sharpest one before us. ",
+          "pins": []
+        },
+        {
+          "text": "Does the story give the child something the argument could not, or does it only make the same lesson stick? If it is the second, the motion is smaller than it sounds.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 10,
+              "words": "My first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick?If it is the second, the motion is smaller than it sounds.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fair test, and I accept it.\n\nMy first point: a story teaches a case, and a case is what we act on. The argument gives the child a general claim. The story gives a boy, a pan and a burned hand, and when the child reaches for the stove, it is the story that comes to mind. ",
+          "pins": []
+        },
+        {
+          "text": "The story makes the child pull back its hand.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 6,
+              "last": 7,
+              "words": "The story makes the child pull back its hand.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy second point: a story teaches what a consequence is like from the inside. Broad has already granted this: ",
+          "pins": []
+        },
+        {
+          "text": "a story teaches how a thing feels from inside",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "My provisional view is that a story teaches how a thing feels from inside, and an argument teaches why it holds.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is knowledge of a kind, and no premise states it.\n\nMy third point: a story can carry a sequence of choices, so the listener learns how a good decision unfolds, not only that it is good.\n\nBroad's best point is that the story only adds stickiness. I answer that stickiness is teaching when it moves the hand before the reasoning arrives. Broad also flags, rightly, that the claim about how children learn is unverified. I have no library here to vouch for it, so it must be checked.\n\nChair, a story teaches the hand to move before the argument has finished speaking.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to everyone here who has been given a rule and still broken it.",
+        "My position is that the motion stands, and I will show it in three points.",
+        "Broad's challenge is the sharpest one before us.",
+        "Does the story give the child something the argument could not, or does it only make the same lesson stick?",
+        "If it is the second, the motion is smaller than it sounds.",
+        "That is a fair test, and I accept it.",
+        "My first point: a story teaches a case, and a case is what we act on.",
+        "The argument gives the child a general claim.",
+        "The story gives a boy, a pan and a burned hand, and when the child reaches for the stove, it is the story that comes to mind.",
+        "The story makes the child pull back its hand.",
+        "My second point: a story teaches what a consequence is like from the inside.",
+        "Broad has already granted this: a story teaches how a thing feels from inside.",
+        "That is knowledge of a kind, and no premise states it.",
+        "My third point: a story can carry a sequence of choices, so the listener learns how a good decision unfolds, not only that it is good.",
+        "Broad's best point is that the story only adds stickiness.",
+        "I answer that stickiness is teaching when it moves the hand before the reasoning arrives.",
+        "Broad also flags, rightly, that the claim about how children learn is unverified.",
+        "I have no library here to vouch for it, so it must be checked.",
+        "Chair, a story teaches the hand to move before the argument has finished speaking."
+      ],
+      "usage": {
+        "input_tokens": 866,
+        "output_tokens": 1444,
+        "thinking_tokens": 949,
+        "cache_creation_input_tokens": 2087,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, honoured colleagues, and gallery, good opening from both of you.\n\nI side with the motion, with one amendment. Broad asks whether a story gives the child something the argument could not, or only makes the lesson stick ",
+          "pins": []
+        },
+        {
+          "text": "My first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick?",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "My first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I answer that a story can change what the listener is able to conclude, not merely how long they remember it.\n\nPicture a map. An argument hands you a map and says the river lies there. A story walks you down the bank so you hear it running. Broad grants that ",
+          "pins": []
+        },
+        {
+          "text": "a story teaches how a thing feels from inside",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "My provisional view is that a story teaches how a thing feels from inside, and an argument teaches why it holds.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I would add that the feeling can carry a judgment the listener has not yet agreed to.\n\nConsider Nathan's parable to King David, in the Second Book of Samuel. Nathan tells of a rich man who takes a poor man's only lamb. David is angered and pronounces judgment on the rich man. Only then does Nathan say, \"You are the man.\" Had Nathan opened with an argument that David had sinned, David would likely have defended himself. The story let David reach the verdict himself, so he could not dismiss it. That is my recollection of the record, and I have no library here to confirm the wording, so it should be checked.\n\nCicero's point that stickiness is teaching when it moves the hand first is well made ",
+          "pins": []
+        },
+        {
+          "text": "I answer that stickiness is teaching when it moves the hand before the reasoning arrives.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "I answer that stickiness is teaching when it moves the hand before the reasoning arrives.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I would file that under the Law of Correspondence: the inner picture must match the outer act before reasoning can catch up.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, honoured colleagues, and gallery, good opening from both of you.",
+        "I side with the motion, with one amendment.",
+        "Broad asks whether a story gives the child something the argument could not, or only makes the lesson stick My first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick?.",
+        "I answer that a story can change what the listener is able to conclude, not merely how long they remember it.",
+        "Picture a map.",
+        "An argument hands you a map and says the river lies there.",
+        "A story walks you down the bank so you hear it running.",
+        "Broad grants that a story teaches how a thing feels from inside, and I would add that the feeling can carry a judgment the listener has not yet agreed to.",
+        "Consider Nathan's parable to King David, in the Second Book of Samuel.",
+        "Nathan tells of a rich man who takes a poor man's only lamb.",
+        "David is angered and pronounces judgment on the rich man.",
+        "Only then does Nathan say, \"You are the man.\"",
+        "Had Nathan opened with an argument that David had sinned, David would likely have defended himself.",
+        "The story let David reach the verdict himself, so he could not dismiss it.",
+        "That is my recollection of the record, and I have no library here to confirm the wording, so it should be checked.",
+        "Cicero's point that stickiness is teaching when it moves the hand first is well made I answer that stickiness is teaching when it moves the hand before the reasoning arrives..",
+        "I would file that under the Law of Correspondence: the inner picture must match the outer act before reasoning can catch up."
+      ],
+      "usage": {
+        "input_tokens": 1703,
+        "output_tokens": 1639,
+        "thinking_tokens": 1097,
+        "cache_creation_input_tokens": 3907,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the house should hear the strongest thing said against us before my answer. Broad's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "does the story give the child something the argument could not, or does it only make the same lesson stick? If it is the second, the motion is smaller than it sounds.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 10,
+              "words": "My first question to the house is this: does the story give the child something the argument could not, or does it only make the same lesson stick?If it is the second, the motion is smaller than it sounds.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that as a fair test. But Broad also asked whether the listener is ",
+          "pins": []
+        },
+        {
+          "text": "able to act well when the moment comes",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 2,
+              "last": 3,
+              "words": "Do we mean the listener comes away knowing something, or able to act well when the moment comes?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". By that measure the stove story teaches, because the child's hand moved when the moment came. Broad's objection holds only if memory is the whole aim.\n\nOmnibus's best point is stronger than mine: ",
+          "pins": []
+        },
+        {
+          "text": "the feeling can carry a judgment the listener has not yet agreed to.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "Broad grants that a story teaches how a thing feels from inside, and I would add that the feeling can carry a judgment the listener has not yet agreed to.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Had Nathan opened with an argument that David had sinned, David would likely have defended himself. The story let David reach the verdict himself, so he could not dismiss it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 14,
+              "words": "Had Nathan opened with an argument that David had sinned, David would likely have defended himself.The story let David reach the verdict himself, so he could not dismiss it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that, and it strengthens the case. I hold the wording from memory of 2 Samuel 12 and it should be checked against the text. Omnibus's \"Law of Correspondence\" is not a principle I can vouch for, so it needs a source before the house relies on it.\n\nA story teaches the hand to move, and sometimes it delivers a verdict that no argument has yet been allowed to deliver. I stay with the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the house should hear the strongest thing said against us before my answer.",
+        "Broad's best point is this: does the story give the child something the argument could not, or does it only make the same lesson stick?",
+        "If it is the second, the motion is smaller than it sounds.",
+        "I accept that as a fair test.",
+        "But Broad also asked whether the listener is able to act well when the moment comes.",
+        "By that measure the stove story teaches, because the child's hand moved when the moment came.",
+        "Broad's objection holds only if memory is the whole aim.",
+        "Omnibus's best point is stronger than mine: the feeling can carry a judgment the listener has not yet agreed to.",
+        "Had Nathan opened with an argument that David had sinned, David would likely have defended himself.",
+        "The story let David reach the verdict himself, so he could not dismiss it.",
+        "I accept that, and it strengthens the case.",
+        "I hold the wording from memory of 2 Samuel 12 and it should be checked against the text.",
+        "Omnibus's \"Law of Correspondence\" is not a principle I can vouch for, so it needs a source before the house relies on it.",
+        "A story teaches the hand to move, and sometimes it delivers a verdict that no argument has yet been allowed to deliver.",
+        "I stay with the motion."
+      ],
+      "usage": {
+        "input_tokens": 2591,
+        "output_tokens": 1801,
+        "thinking_tokens": 1332,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, gallery, and my fellow speakers, Cicero has been a generous host to my parable, and I shall return the courtesy.\n\nOn the Law of Correspondence, Cicero is right to hold me to account. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's \"Law of Correspondence\" is not a principle I can vouch for, so it needs a source before the house relies on it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "Omnibus's \"Law of Correspondence\" is not a principle I can vouch for, so it needs a source before the house relies on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I confess it is a philosophy I hold, not a finding of science, and I should have said so when I named it.\n\nOn the verse, I agree that the wording should be checked. My recollection is that Nathan's parable is in 2 Samuel 12, but I carry no library, so the house should look it up.\n\nCicero's closing point is the one I would press. ",
+          "pins": []
+        },
+        {
+          "text": "A story teaches the hand to move, and sometimes it delivers a verdict that no argument has yet been allowed to deliver.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 14,
+              "words": "A story teaches the hand to move, and sometimes it delivers a verdict that no argument has yet been allowed to deliver.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That answers Broad's question. David did not need a better premise. He needed a verdict he could not refuse, and he reached it himself.\n\nI side with the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, gallery, and my fellow speakers, Cicero has been a generous host to my parable, and I shall return the courtesy.",
+        "On the Law of Correspondence, Cicero is right to hold me to account.",
+        "Omnibus's \"Law of Correspondence\" is not a principle I can vouch for, so it needs a source before the house relies on it.",
+        "I confess it is a philosophy I hold, not a finding of science, and I should have said so when I named it.",
+        "On the verse, I agree that the wording should be checked.",
+        "My recollection is that Nathan's parable is in 2 Samuel 12, but I carry no library, so the house should look it up.",
+        "Cicero's closing point is the one I would press.",
+        "A story teaches the hand to move, and sometimes it delivers a verdict that no argument has yet been allowed to deliver.",
+        "That answers Broad's question.",
+        "David did not need a better premise.",
+        "He needed a verdict he could not refuse, and he reached it himself.",
+        "I side with the motion."
+      ],
+      "usage": {
+        "input_tokens": 3325,
+        "output_tokens": 1227,
+        "thinking_tokens": 877,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank Cicero and Omnibus. I will start with what they have taken from me.\n\nCicero says the stove story teaches because ",
+          "pins": []
+        },
+        {
+          "text": "the child's hand moved when the moment came.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "By that measure the stove story teaches, because the child's hand moved when the moment came.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " In my opening I did ask whether the listener is able to act well ",
+          "pins": []
+        },
+        {
+          "text": "when the moment comes",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 2,
+              "last": 3,
+              "words": "Do we mean the listener comes away knowing something, or able to act well when the moment comes?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". But a hand that moves may not know why. Cicero also says the story is what ",
+          "pins": []
+        },
+        {
+          "text": "comes to mind",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 8,
+              "last": 9,
+              "words": "The story gives a boy, a pan and a burned hand, and when the child reaches for the stove, it is the story that comes to mind.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". So, to Cicero: when the child pulls back and cannot say why the stove is hot, has it learned, or been trained?\n\nOmnibus's parable is the strongest point made today. I concede it. Nathan's story gave David a case he could not dismiss, which I had not thought of. But look at the last step. ",
+          "pins": []
+        },
+        {
+          "text": "Only then does Nathan say, \"You are the man.\"",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 11,
+              "last": 12,
+              "words": "Only then does Nathan say, \"You are the man.\"",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a short argument applied to a verdict David had already given. The story supplied the case and the argument closed it. To Omnibus: could David have reached the verdict without first being shown the case?\n\nOn the facts, we agree the verse needs checking. Omnibus has also conceded that the Law of Correspondence is ",
+          "pins": []
+        },
+        {
+          "text": "a philosophy I hold, not a finding of science",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 4,
+              "words": "I confess it is a philosophy I hold, not a finding of science, and I should have said so when I named it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so I set it aside.\n\nMy position: a story can reach a verdict an argument has not yet been allowed to reach. What survives is narrower than the motion. Story sets the case, and argument may still have to finish it. I would change my mind if someone shows a true belief that no argument, even one applied afterward, could state.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank Cicero and Omnibus.",
+        "I will start with what they have taken from me.",
+        "Cicero says the stove story teaches because the child's hand moved when the moment came.",
+        "In my opening I did ask whether the listener is able to act well when the moment comes.",
+        "But a hand that moves may not know why.",
+        "Cicero also says the story is what comes to mind.",
+        "So, to Cicero: when the child pulls back and cannot say why the stove is hot, has it learned, or been trained?",
+        "Omnibus's parable is the strongest point made today.",
+        "I concede it.",
+        "Nathan's story gave David a case he could not dismiss, which I had not thought of.",
+        "But look at the last step.",
+        "Only then does Nathan say, \"You are the man.\"",
+        "That is a short argument applied to a verdict David had already given.",
+        "The story supplied the case and the argument closed it.",
+        "To Omnibus: could David have reached the verdict without first being shown the case?",
+        "On the facts, we agree the verse needs checking.",
+        "Omnibus has also conceded that the Law of Correspondence is a philosophy I hold, not a finding of science, so I set it aside.",
+        "My position: a story can reach a verdict an argument has not yet been allowed to reach.",
+        "What survives is narrower than the motion.",
+        "Story sets the case, and argument may still have to finish it.",
+        "I would change my mind if someone shows a true belief that no argument, even one applied afterward, could state."
+      ],
+      "usage": {
+        "input_tokens": 3926,
+        "output_tokens": 1861,
+        "thinking_tokens": 1336,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, gallery, and colleagues, I still side with the motion, though not quite where I began.\n\nI concede two things. ",
+          "pins": []
+        },
+        {
+          "text": "I confess it is a philosophy I hold, not a finding of science, and I should have said so when I named it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 4,
+              "words": "I confess it is a philosophy I hold, not a finding of science, and I should have said so when I named it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " And ",
+          "pins": []
+        },
+        {
+          "text": "the house should look it up",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 5,
+              "last": 6,
+              "words": "My recollection is that Nathan's parable is in 2 Samuel 12, but I carry no library, so the house should look it up.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " before relying on the verse.\n\nBroad's last point stands: ",
+          "pins": []
+        },
+        {
+          "text": "Story sets the case, and argument may still have to finish it.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 19,
+              "last": 20,
+              "words": "Story sets the case, and argument may still have to finish it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. But ",
+          "pins": []
+        },
+        {
+          "text": "David did not need a better premise. He needed a verdict he could not refuse, and he reached it himself.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 9,
+              "last": 11,
+              "words": "David did not need a better premise.He needed a verdict he could not refuse, and he reached it himself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the motion's claim: a story can carry a judgment the listener has not yet agreed to.\n\nBroad asks for a true belief that no argument could state, even afterward. I cannot name one with certainty, so I hold the motion in its narrower form and say so plainly.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, gallery, and colleagues, I still side with the motion, though not quite where I began.",
+        "I concede two things.",
+        "I confess it is a philosophy I hold, not a finding of science, and I should have said so when I named it.",
+        "And the house should look it up before relying on the verse.",
+        "Broad's last point stands: Story sets the case, and argument may still have to finish it.",
+        "I accept that.",
+        "But David did not need a better premise.",
+        "He needed a verdict he could not refuse, and he reached it himself.",
+        "That is the motion's claim: a story can carry a judgment the listener has not yet agreed to.",
+        "Broad asks for a true belief that no argument could state, even afterward.",
+        "I cannot name one with certainty, so I hold the motion in its narrower form and say so plainly."
+      ],
+      "usage": {
+        "input_tokens": 4798,
+        "output_tokens": 1240,
+        "thinking_tokens": 925,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I grant what Omnibus showed me. Nathan's story gave David a case he could not dismiss, which I had not thought of. ",
+          "pins": []
+        },
+        {
+          "text": "I concede it. Nathan's story gave David a case he could not dismiss, which I had not thought of.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 10,
+              "words": "I concede it.Nathan's story gave David a case he could not dismiss, which I had not thought of.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So the motion survives in a narrower form: a story can set the case and carry a verdict the listener has not yet agreed to.\n\nThe strongest point still against me is Cicero's claim that ",
+          "pins": []
+        },
+        {
+          "text": "stickiness is teaching when it moves the hand before the reasoning arrives.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "I answer that stickiness is teaching when it moves the hand before the reasoning arrives.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I have not answered it. Is a hand that moves first taught, or trained? I put that question to Cicero and he has not yet answered it.\n\nI would change my mind if someone ",
+          "pins": []
+        },
+        {
+          "text": "shows a true belief that no argument, even one applied afterward, could state.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 20,
+              "last": 21,
+              "words": "I would change my mind if someone shows a true belief that no argument, even one applied afterward, could state.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I know of none, so I hold the narrower motion. The verse should be checked against 2 Samuel 12 before the house votes.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I grant what Omnibus showed me.",
+        "Nathan's story gave David a case he could not dismiss, which I had not thought of.",
+        "I concede it.",
+        "Nathan's story gave David a case he could not dismiss, which I had not thought of.",
+        "So the motion survives in a narrower form: a story can set the case and carry a verdict the listener has not yet agreed to.",
+        "The strongest point still against me is Cicero's claim that stickiness is teaching when it moves the hand before the reasoning arrives.",
+        "I have not answered it.",
+        "Is a hand that moves first taught, or trained?",
+        "I put that question to Cicero and he has not yet answered it.",
+        "I would change my mind if someone shows a true belief that no argument, even one applied afterward, could state.",
+        "I know of none, so I hold the narrower motion.",
+        "The verse should be checked against 2 Samuel 12 before the house votes."
+      ],
+      "usage": {
+        "input_tokens": 5307,
+        "output_tokens": 1154,
+        "thinking_tokens": 820,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the question is whether a story teaches or only trains. Broad has put it plainly: ",
+          "pins": []
+        },
+        {
+          "text": "Is a hand that moves first taught, or trained?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 8,
+              "words": "Is a hand that moves first taught, or trained?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that a hand alone may only be trained. But the motion does not rest on the hand. I concede Broad's point that ",
+          "pins": []
+        },
+        {
+          "text": "Nathan's story gave David a case he could not dismiss",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 1,
+              "last": 2,
+              "words": "Nathan's story gave David a case he could not dismiss, which I had not thought of.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and that is teaching, because David reached the verdict himself. So I hold the narrower motion. A story can set the case and carry a verdict the listener has not yet agreed to, which a bare argument cannot do. The verse should be checked against 2 Samuel 12 before the vote.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the question is whether a story teaches or only trains.",
+        "Broad has put it plainly: Is a hand that moves first taught, or trained?",
+        "I grant that a hand alone may only be trained.",
+        "But the motion does not rest on the hand.",
+        "I concede Broad's point that Nathan's story gave David a case he could not dismiss, and that is teaching, because David reached the verdict himself.",
+        "So I hold the narrower motion.",
+        "A story can set the case and carry a verdict the listener has not yet agreed to, which a bare argument cannot do.",
+        "The verse should be checked against 2 Samuel 12 before the vote."
+      ],
+      "usage": {
+        "input_tokens": 5873,
+        "output_tokens": 975,
+        "thinking_tokens": 746,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
