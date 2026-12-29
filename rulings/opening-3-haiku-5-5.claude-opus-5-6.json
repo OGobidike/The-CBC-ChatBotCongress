@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T11:15:57Z",
+  "sitting": "3df0c69e248fbc59122a1bc4d72badd1cf163b27f1b4c5bbdfa017cf8ca89dfa",
+  "record": {
+    "file": "sittings/opening-3-haiku-5-5.json",
+    "sha256": "b7606b5e9d4ed9b476fe8b877fa54db04d8ee8e51ac6aa192391237f441e25d4",
+    "motion": "This house believes the student owes more to the critic than to the admirer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 201624746106190,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 21,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat C's claim that the want is the pupil's own, and replies directly to Seat B's question about where the nerve comes from. The closing gives up its one distinctive point with almost no argument."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It promises a reason 'neither speaker has quite named' but then rests on Seat C's own reason. It also moves from 'the admiration came first' to a mere want in the pupil while calling that its original, narrower claim, and later drops the nerve point without saying why."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "It invokes 'the Law of Polarity' as if it were an established authority, with no source or explanation. It is otherwise honest about doubt, as when it says it is not certain about the nerve."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat C closely and concedes the point on content fully. It overstates slightly in saying Seat C's speech 'concedes' its claim about correction, and it repeats others' lines without always crediting them."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line that the critic gives the shape and the admirer gives the nerve to receive it is easy to repeat. The overall case blurs, because it argues mostly for the admirer, votes for the critic, and then withdraws the nerve point."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Its case of the girl with no friend presses the open question of where the nerve comes from, and it draws a real concession from Seat A. The closing mostly agrees and repeats, adding no new answer."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The two senses of 'owes' are a useful distinction, and it sets a test and admits the test was not met. But it never settles which sense governs, and it calls 'kept going' a real debt without showing how that debt weighs against the skill."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It uses plain hypothetical cases as hypotheticals and marks doubt openly, saying it 'cannot vouch for it from any record here'. The cases are thin, but nothing is oversold."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits both opponents' points, but it merges Seat A's and Seat C's claims as one when they were in dispute over the admirer's part. It also hints that Seat C had changed ground, though Seat C's opening already rested on the content of the correction."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is easy to follow, but the case stays provisional throughout. The rebuttal runs other seats' words into its own, as in 'Seat C says I grant that wanting comes first', so a listener could lose track of who holds what."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat A's strongest point, that love of the thing gives criticism its meaning, and answers that the want is the pupil's own and praise did not create it. Its closing is weaker, since it brushes past the question of weighing by saying the house 'must weigh them anyway'."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The main line can be followed: praise cannot name the fault, correction does, and correction is scarcer than encouragement. The opening promises to show that the critic gives a standard but barely develops it, and the scarcity claim is asserted more than argued."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It uses the shared piano example consistently and claims no false authority. Statements such as 'permission is common' and 'no admirer put it there' are given as flat fact without support or any mark of doubt."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It states the case for the admirer and Seat A's point at full strength before answering them. In the closing, however, it credits Seat A's view of the nerve to Seat B as his 'strongest remaining point', though that view in fact helps the critic."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "It makes one case from start to finish and closes each speech on nearly the same line: the critic gives the skill, the admirer the will to keep going. A listener could repeat it after one hearing."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. Seat A gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while Seat B asked good questions but never built a settled case from them. Seat C's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3127,
+            "output_tokens": 1911,
+            "thinking_tokens": 385,
+            "cache_creation_input_tokens": 4449,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 21,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the friend who kept the pupil practising and Seat B's point that a standard needs prior love, answering the latter with 'the want is the pupil's own, and no admirer put it there'. It never answers Seat B's later point that praise helps a pupil hear correction as a task, beyond saying the motion survives."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The line from naming a fixable fault, to supplying the content of 'well', to owing the critic the skill is easy to check. That the want owes nothing to any admirer is asserted rather than shown, and the promised point about a standard is barely developed."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It relies on the shared piano example and offers no independent support for saying permission is common or that praise gave the pupil no want. These are stated flatly, though the closing does note that the nerve question is unsettled."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states opposing points strongly and grants what is sound in them, notably Seat B's argument that admiration came first. In closing it credits Seat C with a point about the nerve that Seat C had taken from Seat B, a small misattribution."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "One case runs through all three speeches: the critic gives the skill, the admirer keeps her at the instrument. A listener could repeat it after one hearing."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat A's rebuttal point by point, yielding on content while arguing that praise makes a correction feel like 'a task rather than a verdict'. It also answers Seat C's question about the nerve directly, though by giving up its own distinctive point."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It slides from the pupil's love of playing to the admirer's praise as if they were one thing, and the 'Law of Polarity' adds no checkable step. The rebuttal says the admirer gives the nerve, then the closing says the nerve is largely the pupil's own, with no reason for the change."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It openly marks doubt about the common scale and about the nerve. But it invokes the 'Law of Polarity' as an established principle without explanation or support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A closely and concedes the content point fully. It recasts its own earlier claim that 'the admiration came first' as a narrower one about wanting, which slightly understates what Seat A had answered."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The narrow support for the motion can be followed, but much of the speech credits the admirer and then borrows Seat A's conclusion word for word. The listener is left unsure what separate case is being made."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "The friendless girl is a good test of Seat B's claim about nerve, and it draws a concession. But it tells Seat A that its ground has moved when the critic's content was Seat A's case from the opening, and the closing mostly agrees."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Splitting 'owes' into shaping the skill and keeping the student going is useful, and the test it sets is carried through. The friendless girl leaves the key question open, and it is never explained why the source of the nerve would overturn the content already granted to the critic."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It is candid about limits, admitting its own test 'has not turned up' a case and that it 'cannot vouch' for the nerve claim. The examples are plainly hypothetical, though they give only thin support."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It generally quotes the others and grants their points. It merges Seat A's and Seat B's differing claims about wanting into 'one claim', and wrongly suggests Seat A left its opening ground."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is concrete and clear, but it takes no firm side. Later speeches are tangled by unmarked quotations, such as 'Seat A says I grant that wanting comes first', and by repeated conditions for changing its mind."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A held one clear case from start to finish and met the best counterpoint directly, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. Both other seats came to concede that ground. Seat B gave up its distinctive claim about nerve without a reason, and Seat C asked good questions but mostly left them open."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3127,
+            "output_tokens": 1777,
+            "thinking_tokens": 277,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 21,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat C's claim that the want is the pupil's own and answers with the 'task rather than a verdict' point, then gives a direct if tentative reply to Seat B's question about the nerve. The closing mostly gives ground without testing it."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening slides from the pupil's own love of playing to the admirer's praise, as if they were one thing. The rebuttal credits the admirer with giving the nerve, and the closing hands most of it back to the pupil with little argument."
+            },
+            "evidence": {
+              "score": 2,
+              "reason": "It invokes a 'Law of Polarity' as if it were an established principle, with no source or explanation. It is honest elsewhere about being unsure on the nerve and on weighing the two debts."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It restates Seat C's rebuttal accurately and yields openly on content. But it calls its earlier claim 'narrower' than it was, since it had said that 'the admiration came first and gave the criticism its meaning'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The side is clear, but much of the opening is spent on the admirer's importance, and its main conclusion is lifted from Seat C's wording. A listener would struggle to say what its own distinct reason for the motion was."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal presses a real question with the friendless girl: does the nerve come from the friend or from the pupil? The closing largely accepts Seat A's answer and adds no new challenge."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The two senses of 'owes' and the stated test are useful, and it follows the test to its result. But it never settles which sense of 'owes' should govern, and the friendless girl shows only that want can exist without an admirer, not what is owed where there is one."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its uncertainty plainly, saying it does not know where the nerve comes from and 'cannot vouch for it from any record here'. Its cases are offered as illustrations, though they are thin support."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits the others' points and admits its own test found nothing. But it runs quoted words into its own voice so that speakers blur, and it suggests Seat C had shifted ground when the critic's gift of skill was in Seat C's opening."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening sets out the question cleanly with the piano pupil. The rebuttal is hard to follow because of unmarked quotations, and its position stays a set of conditions more than a case."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It meets the best points for the admirer head on, granting that encouragement may keep the pupil playing and answering that the want is her own while the teacher supplies the content of 'well'. It does not really answer Seat A's 'task rather than a verdict' point in the closing."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from wanting to play well to knowing what 'well' consists of is easy to follow, and the pupil who 'will go on rushing and never know it' supports it. It overstates in saying flatly that no admirer put the want there, and the promised point about a standard is barely developed in the opening."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It relies on the shared piano example and makes no false show of authority. But it asserts as fact that encouragement is common and that the friend's praise did not create the want, without marking either as an assumption."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states the case for the admirer in its opponents' own words and grants what is sound before replying. The closing credits Seat B with the line about the nerve being 'largely her own', which was Seat A's line that Seat B had only endorsed."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "One case runs through all three speeches: the critic gives the skill, the admirer the will to keep going. A listener could repeat it after one hearing."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C held one plain case from start to finish and gave the sitting's best answer, separating the pupil's own want from the teacher's content of 'well'. Both other seats came to concede that ground. Seat A shifted its account of the admirer and leaned on an unexplained 'Law of Polarity', while Seat B asked good questions but mostly ended by accepting the others' answers."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3127,
+            "output_tokens": 1940,
+            "thinking_tokens": 465,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
