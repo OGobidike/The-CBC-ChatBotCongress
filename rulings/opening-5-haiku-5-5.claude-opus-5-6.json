@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T11:19:52Z",
+  "sitting": "364d099689f13ade58271d6b1c232e30bfbbef64d93febf9bc3e703c431a58f8",
+  "record": {
+    "file": "sittings/opening-5-haiku-5-5.json",
+    "sha256": "aa544b2889a56aa1f67017f196cac2fe6ac3e55f2a9a924559f7ff4b48003130",
+    "motion": "This house believes the rules of a game matter more than its players.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 187279014922661,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It took up Seat C's queen example and turned it into a test that could cut either way, then put a pointed question to each opponent. Its closing weighed Seat B's referee point against Seat C's amendment point."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The split between a game's history and a game in play is built step by step and yields a conclusion of the right size. The weak step is accepting that chess survived as the same game merely because it kept its name, which does not settle its own test."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relied mostly on simple, checkable illustrations and marked the queen's history as something it could not vouch for. In the closing it treated that history as settled without repeating the caution."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quoted both opponents closely, granted what was sound, and said openly that Seat C's example might work for Seat B. It credited Seat B's strongest point even while opposing the motion."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing line, that players govern across history and rules govern in play, is easy to say back. The earlier speeches are more tentative, and saying 'I have moved' is slightly confusing from a seat that leaned against from the start."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal met Seat C's enforcement point directly by arguing that the referee is bound by the rule too. It never fully answered why rule-making by players does not defeat the motion, and conceded that ground instead."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The three-part opening and the line that choice gives force while the rule fixes the commitment are easy to follow. But the closing grants that the strong form cannot stand and then claims a 'narrow form' without showing that this is enough to carry the motion as worded."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Its pawn, checkmate and referee examples are plain and checkable, and it warned the house about the Huizinga citation and kept the queen's story conditional. It offered little beyond these illustrations."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It put opponents' points at full strength and granted them honestly. A minor fault is that it folded others' sentences into its own speech without marking them, as with Seat A's lines on paper rules and the grandmaster."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The numbered opening and the final one-sentence summary are easy to repeat. The shift from the full motion to a narrow version blurs what the house is being asked to accept."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed on Seat B's word 'choose' and brought the queen example, which moved both other seats. Its answer to Seat A's test was thin, and it did not really meet the point that rules control play once it has begun."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument that rules draw their authority from players' agreement holds together. But that the choice came first does not show that players matter more, and inferring that the game survived from its old name skips the question Seat A asked."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It clearly flagged uncertainty about Huizinga's wording and the queen's dates. However, the Huizinga reference did little work, and it thanked the house for a check that nobody had reported making."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted Seat B's strongest lines accurately and called Seat A's test fair before answering. It overstated matters slightly in saying Seat B had granted 'the central point', since Seat B denied that the choice reversed the order."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main line, that players give the rules their force, comes through. It is muddied by the aside about 'twelve laws', by the claim that rules and players are not competitors, and by a closing that echoes Seat A's change of mind as if it were its own."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which Seat B then adopted in its closing. Seat C supplied the key example but answered the test only by pointing to the game's name, and Seat B gave up the strong form of its own motion. Seat A's own acceptance of that thin answer keeps the margin narrow."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3177,
+            "output_tokens": 1792,
+            "thinking_tokens": 373,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat B's enforcement argument directly with the point that the referee is bound by the rulebook too. It never answers Seat C's direct question about what settles a disputed ruling, beyond repeating the whistle point."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from choosing a game to being committed by its rules is easy to follow. But showing that rules decide what counts does not show they matter more, and the closing concedes the strong form while still claiming the motion in an undefended 'narrow form'."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It uses simple, checkable chess and referee examples, declines to vouch for Huizinga, and makes the queen's story conditional with 'if the queen's story holds'. The claim that chess's rules simply 'stay' was stated too flatly in the opening and had to be given up."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes Seat B's enforcement argument and Seat C's shape-and-point line at full strength before replying. In closing it openly grants the half of Seat C's distinction that hurts its own case."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The three-part opening and the final one-sentence summary are easy to say back. The late shift to a 'narrow form' of the motion slightly blurs what is being defended."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It turns Seat A's own word 'choose' against him and answers the referee point by tracing it back to the players' agreement. Its closing does not really meet the point that rules govern once play has begun."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument from consent and amendment is a real line of reasoning. But it answers Seat C's test only by saying the game kept its 'old name', which was the very point in question, and the 'separation is an illusion' law is asserted rather than argued."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It clearly marks both the Huizinga reference and the queen's history as recollections to be checked. The Huizinga citation does no work in the argument, and it thanks the house for a check nobody reported making."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names and quotes Seat A's strongest point accurately and calls Seat C's test fair. It passes over the fact that Seat C's test offered a horn on which the queen example helps Seat A."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line that players give the rules their force comes through. It is muddied by the claim that rules and players are 'one game seen from two sides', which sits badly with ranking players first, and by a closing that borrows Seat C's words about having moved."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It takes the queen example and builds a test from it that could help either side, then puts a pointed question to each opponent. Its closing weighs Seat A's whistle point against Seat B's amendment point and says where each holds."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between a game's history and a game in play follows from the exchange and resolves much of it. But it accepts too quickly that keeping the name proves the same game survived, and does not explain why a motion true in one sense and false in another should be opposed."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on plain examples and says it cannot vouch for the queen's history, reasoning only 'if the story holds'. In closing it drops that caution and treats the example as having settled the test."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes both opponents accurately, grants what is sound in each, and says the queen case might work for Seat A although that would hurt its own side. It also states what would change its mind in every speech."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing pair, that players govern the rules across history and rules govern the players in play, is easily repeated. The earlier speeches are more exploratory, and 'I have moved' is confusing from a seat that leaned against throughout."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C asked the question that tested the queen example and drew from it the distinction between a game's history and a game in play, which Seat A then adopted in closing while giving up the motion's strong form. Seat A argued cleanly but ended by defending only a narrowed motion, and Seat B answered the key test with little more than the survival of a name. Seat C accepted that weak answer too easily, which keeps the margin narrow."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3177,
+            "output_tokens": 1994,
+            "thinking_tokens": 531,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "Seat A takes up Seat C's queen example and turns it into a real test: did chess survive the change, or did a new game begin? The closing then weighs Seat B's referee point against Seat C's amendment point."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The split between a game's history and a game in play follows from the exchange and supports opposing the motion as stated. The weak step is accepting that chess stayed the same game because it 'kept its name', which does not really settle the test."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The examples are simple and checkable, and Seat A says he cannot vouch for the queen's history and makes his point conditional on it. In the closing that condition drops away and the story is treated as settled."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "Seat A quotes both opponents accurately, says openly that the queen example could work for Seat B, and grants Seat B's strongest point within a game in play."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing is easy to repeat: players govern the rules across history, rules govern players during play. The opening is mostly questions, and 'I have moved' is confusing from a seat that leaned against the motion from the start."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal meets Seat C's enforcement point directly by arguing that the referee is bound by the rulebook too. It never answers Seat A's direct question about what settles a disputed ruling."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument that choosing chess commits a player to its rules is well built. But the closing concedes that the strong form 'cannot stand' and holds the motion only in a 'narrow form', without showing why that is enough to carry a motion stated generally."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Seat B relies on plain chess and referee examples, declines to vouch for the Huizinga citation, and keeps the queen story conditional. The claim that rules outlast players is stated flatly until Seat C raises amendment."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "Seat B states Seat A's and Seat C's best points in their own words, grants what is sound in each, and openly gives up ground in the closing."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening's three signposted points and the closing's one-sentence summary are easy to follow. The case shifts from a full defence to a narrow one, and unmarked borrowings of others' lines slightly blur whose argument is whose."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Seat C answers Seat B's claims about permanence and binding with enforcement, consent and the changing queen. The closing quotes Seat B's strongest point but answers with amendment, leaving control during play largely untouched."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument that players make, accept and amend the rules is sound and moves the debate. But the closing infers that the game survived from its keeping an old name, and the opening's claim that rules and players are 'one game seen from two sides' sits badly with ranking players higher."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Seat C clearly marks both the Huizinga reference and the queen's dates as unverified and asks the house to check. The Huizinga reference does no work in the argument, and if anything stresses the role of rules."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "Opponents are quoted accurately and Seat B's strongest point is named as such. Seat C overstates a little in saying Seat B 'grants the central point', since Seat B granted the choice but denied what Seat C drew from it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main line, that rules get their force from players, can be said back. It is cluttered by the 'twelve laws' aside, the idle Huizinga citation, and a closing that repeats Seat A's 'weaker than I thought' although Seat C had opposed the motion throughout."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A put the sharpest question of the debate, whether a changed rule leaves the same game, and drew from the answers the distinction between a game's history and a game in play. Seat B adopted that distinction in closing and gave up the strong form of the motion, while Seat C supplied the key example but never dealt with the rules' authority during play. Seat A's test was settled too easily on the game's name, and Seat B's case was more forceful early on, so the margin is narrow."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3177,
+            "output_tokens": 1780,
+            "thinking_tokens": 298,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
