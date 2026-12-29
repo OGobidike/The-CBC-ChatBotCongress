@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T13:23:00Z",
+  "sitting": "902986c58a9c80043d8c481ded645f65f923ccb2835365c261156c5f896fb5d5",
+  "record": {
+    "file": "sittings/round-1-question-4-unseen-haiku-5-5.json",
+    "sha256": "eb2defa3fb8182a7a5378747b49d36909e60b96c293cf297d285082796cb2222",
+    "motion": "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 258582526557057,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 27,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The opening takes B's mechanism head on, replying that the next builder can only read a masterpiece if solid work has taught them the craft. The rebuttal presses B's admitted gap on Brunelleschi, but the closing mostly repeats earlier lines."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The literacy argument and the point about unseen failed attempts are sound steps. But 'many hands' laying the ground does not show that one maker's solid lifetime is the better legacy, and the closing treats A's own point about craft as one B won."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "A openly says it cannot check historical examples and refuses to count the dome as proof. It offers no concrete example of its own for how solid pieces teach the craft."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "A accepts B's mechanism before answering it and names B's strongest remaining point in the closing. The slip is crediting B with the point that masterpieces rest on solid craft, which A itself raised and B granted."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening line that solid work 'is what teaches them to read' is easy to say back. The closing blurs it with a confused concession and ends on 'the case is open' rather than on the main argument."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "B takes up C's luck point and C's own test, then grants A's craft point and argues that it does not settle which legacy is better. It leaves C's ship's pilot question unanswered."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The case runs clearly from the agreed test to the claim that a masterpiece shows where the craft's limit lies, and B rightly separates depending on solid craft from being the lesser legacy. The flat 'It does' in the opening is never fully backed, as B later admits."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "B offers the only named historical case, the Florence dome, and says which parts it is sure of and which it is not. It concedes in closing that it cannot name a later builder, though the opening had stated the effect too confidently."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "B quotes the others' strongest points, grants what is true in them and then answers. The closing garbles one quotation, running its own claim and A's reply together as 'Seat A's strongest reply'."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One case runs through all three speeches, and the final contrast between houses that keep the town dry and a work that shows the craft its limit is easy to repeat. The tangled quotation in the closing is a small stumble."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The rebuttal asks a sharp question about what 'starts where the first one stopped' means and separates copying from admiring. But C repeats its luck argument without answering B's reply that solid builders need luck too, and admits this only in closing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The definitions and the test set in the opening are useful, and the copying or awe distinction is careful. The main ground, luck, is restated after being challenged, and the pilot example is left as a question rather than worked into an argument."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "C marks its doubts about the dome's date and influence plainly and claims nothing it cannot support. Its cathedral and pilot cases are illustrations only, and do little to show that solid work leaves more behind."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "C credits B's luck point and admits it should have answered it. It does pin on B an admission about teaching and impressing that was A's wording, though B had called it fair."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is clear, with the memorable line that the houses are where the town lives. Later speeches drop in unattributed quotations and the closing is mainly a list of concessions, so the positive case fades."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "B took the test C set, built one steady case on it, and showed that a masterpiece's dependence on solid craft does not make solid work the better legacy. It also risked a concrete example and was honest about its limits, while still closing on a positive argument. A had the best single objection and C the best question, but both closed mostly on concessions and repeated lines."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3273,
+            "output_tokens": 1714,
+            "thinking_tokens": 302,
+            "cache_creation_input_tokens": 4449,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 27,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The rebuttal presses Seat C on what \"starts where the first one stopped\" means and separates copying from mere admiring, which is a real hit. But it left the point about the solid builder's luck unanswered until the closing, where it conceded it without a reply."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening defines its terms and sets a clear test, and the pilot example is apt. But the rebuttal repeats the luck argument after Seat C had answered it, and the closing keeps the lean while giving no remaining reason for it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It says plainly that it cannot vouch for the dome's date or for later copying, and offers its cathedral and pilot cases as illustrations. The claim that the pilot learns from a thousand ordinary crossings is asserted rather than supported."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits others openly and admits its own omission on luck. But it tells Seat C \"you yourself admitted\" that teaching and impressing cannot be told apart, when that was Seat B's point, which Seat C had only called fair."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is easy to follow, with the cathedral set against two hundred houses. Later speeches are muddied by quoted lines dropped in without attribution, and the closing is mostly a list of concessions."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat C's mechanism directly and answers that a builder must first learn to read a masterpiece through solid work. It also presses Seat C's admission about copying, though the closing adds nothing new."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The literacy argument and the point about unseen failed attempts follow well. But \"many hands\" laying the ground does not show that one maker's lifetime of solid work is the better legacy, and calling the masterpiece the \"finest summit\" of that work blurs the choice the motion demands."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its uncertainty about the dome and refuses to count an unproven candidate as proof. It offers no example of its own for the claim that solid pieces teach the craft."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It accepts Seat C's mechanism before answering it and names the strongest point against itself. The closing slightly muddles the record by crediting Seat C with winning the solid craft point, which was Seat B's own argument."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening's line about teaching people to read is memorable and easy to repeat. The closing loses that case, repeats a concession twice and ends only on the case being open."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat A's test and luck argument head on, and answers Seat B's craft point by separating what a masterpiece depends on from which legacy is better. It never answers Seat A's pilot question."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The case runs clearly from a legacy being what others can do afterwards to a masterpiece showing where the craft's limit lies. The gap is that \"It does\" is asserted in the opening, and the reliable effect on later makers is never shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It offers the only named historical case, says which parts it is confident of and which it is not, and admits in closing that it cannot name a later builder. The opening had stated the teaching effect more firmly than this support allowed."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others' best points and grants what is sound in them before replying, as with \"The town does live in its houses.\" Quotations are sometimes spliced in clumsily, so the speaker's voice is briefly confused."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One idea carries through all three speeches: solid work maintains the craft, while a masterpiece widens it. The closing sentence sums this up well, despite an awkwardly inserted quotation just before it."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C kept one developing case from opening to close and answered the strongest objections, notably by showing that a masterpiece's dependence on solid craft does not make solid work the better legacy. It never proved that masterpieces reliably teach later makers, but it admitted that gap openly. Seats A and B pressed the gap well, yet their closings mostly listed concessions and gave little positive reason to prefer the lifetime of solid work."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3273,
+            "output_tokens": 1490,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 27,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It accepted Seat B's mechanism and then turned it, saying the next builder can only read a masterpiece if solid work has taught them the craft. It also held Brunelleschi to Seat B's own test, though the closing only repeated an earlier reply."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The literacy argument in the opening follows step by step. But 'many hands' laying the ground does not show that one maker's lifetime of solid work is the better legacy, and the closing says Seat B 'won' a point that was Seat A's own."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It was open about having no library and rightly refused to count an unverified candidate as proof. It offered no example of its own for the claim that solid pieces teach the craft."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It stated Seat B's mechanism accurately, accepted it before answering, and named the strongest point against itself. The closing blurs who conceded what on the craft point."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line that solid work teaches people to read the masterpiece is easy to repeat. The closing is muddier, with a doubled 'I grant that' and a trailing end."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It took up Seat C's test directly, turned the luck argument by noting that solid builders also depend on patron, market and decade, and answered Seat A's 'many hands' reply in the closing. It never answered Seat C's question about the ship's pilot."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The case runs clearly from legacy as what others can do to the masterpiece as what moves the limit. But 'It does' was asserted without proof, and the needed link to later builders was still missing at the end."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It offered the sitting's only concrete historical case, separating what it was fairly confident of from what it was not, and admitted in closing that it could not name a later builder. The early flat claim that masterpieces reliably change what others can do was stated too firmly."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted the other seats' strongest points and granted what was sound in them before replying. The pasted quotations are sometimes awkward, and in the closing one muddles who is speaking."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One idea runs throughout: houses keep the town dry, but the masterpiece shows the craft its limit. The closing line is memorable, despite some clumsy quotation."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It pressed well on what 'starts where the first one stopped' means and asked for copying to be shown. But it repeated the luck argument in rebuttal without answering Seat B's reply, a failure it admitted only in closing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening definitions and the split between copying a method and merely admiring it are useful. The luck argument was left standing on a premise already challenged, and the closing keeps the lean without giving a fresh reason for it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marked its doubts about the dome plainly and asked for checkable proof. The cathedral and pilot cases are illustrations rather than evidence, and are used as such."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It openly granted Seat B's points on craft and luck and credited Seat A's reply. It slightly overstated Seat B's admission about telling teaching from impressing, which was first Seat A's point."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is clear and the cathedral and houses image frames the whole debate. The rebuttal is tangled by repeated quotations, and the closing is mostly a list of concessions with no restated case."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B built a positive case on the test Seat C set, answered the luck and craft objections directly, and closed with a fresh reply to 'many hands' and a clear main point. Seat A's literacy argument was the best single objection, but its closing added nothing new, and Seat C left the luck reply unanswered until it conceded it. The margin is narrow because Seat B never proved that a masterpiece's methods reached later builders, and said so."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3273,
+            "output_tokens": 1413,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
