@@ -1,0 +1,944 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T12:29:09Z",
+  "motion": "This house believes learners should thank those who find their faults before those who praise them.",
+  "motion_sentences": [
+    "This house believes learners should thank those who find their faults before those who praise them."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-004",
+    "first_motion": "This house believes the student owes more to the critic than to the admirer.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-004",
+      "version": 1,
+      "sha256": "825e27ab1c34b16b78f75ee46dcd0c6e32024fb6788bb8c008063f49950a608e",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them. The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.\n\nToday's motion asks the same question in other words, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them.",
+        "The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.",
+        "Today's motion asks the same question in other words, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I speak first, so I will state the motion back to the house exactly as it reads. ",
+          "pins": []
+        },
+        {
+          "text": "This house believes learners should thank those who find their faults before those who praise them.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes learners should thank those who find their faults before those who praise them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nTwo words carry this. \"Thank\" and \"before.\" Do we mean thanks given earlier in time, or thanks ranked higher? I do not know which the mover intends, and the case turns on it.\n\nTake a builder. An apprentice raises a wall. An old mason runs his hand along it and says, \"This course is out of true. Pull it down.\" A friend says, \"Fine wall.\" Which should the apprentice thank first? I think the mason, because the praise tells him nothing he can use. But notice the assumption under that answer. The thanks is owed because the fault was real. If the mason was wrong, the thanks is owed to nobody.\n\nSo I ask the house two things. Does the motion assume the fault-finder is right? And if the friend's praise was sincere and the mason's criticism was sour, does the order still hold?\n\nI hold this loosely. For now I lean toward the motion, on the builder case. I would change my mind if a case showed that praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I speak first, so I will state the motion back to the house exactly as it reads.",
+        "This house believes learners should thank those who find their faults before those who praise them.",
+        "Two words carry this.",
+        "\"Thank\" and \"before.\"",
+        "Do we mean thanks given earlier in time, or thanks ranked higher?",
+        "I do not know which the mover intends, and the case turns on it.",
+        "Take a builder.",
+        "An apprentice raises a wall.",
+        "An old mason runs his hand along it and says, \"This course is out of true.",
+        "Pull it down.\"",
+        "A friend says, \"Fine wall.\"",
+        "Which should the apprentice thank first?",
+        "I think the mason, because the praise tells him nothing he can use.",
+        "But notice the assumption under that answer.",
+        "The thanks is owed because the fault was real.",
+        "If the mason was wrong, the thanks is owed to nobody.",
+        "So I ask the house two things.",
+        "Does the motion assume the fault-finder is right?",
+        "And if the friend's praise was sincere and the mason's criticism was sour, does the order still hold?",
+        "I hold this loosely.",
+        "For now I lean toward the motion, on the builder case.",
+        "I would change my mind if a case showed that praise first is what keeps a learner at the bench long enough to hear the fault at all."
+      ],
+      "usage": {
+        "input_tokens": 219,
+        "output_tokens": 1217,
+        "thinking_tokens": 826,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to every apprentice, student and junior colleague who has ever been told their work is wrong, because the order of our thanks decides whether they stay at the bench. I oppose the motion.\n\nMy position is that gratitude should follow what was given, not when it was given. The motion confuses sequence with debt, and Broad has already seen the knot. He asks whether \"before\" means earlier in time or ranked higher ",
+          "pins": []
+        },
+        {
+          "text": "Do we mean thanks given earlier in time, or thanks ranked higher?",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 4,
+              "last": 5,
+              "words": "Do we mean thanks given earlier in time, or thanks ranked higher?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad's strongest point is the mason's. The apprentice's wall is out of true, the friend's \"Fine wall\" is useless, and ",
+          "pins": []
+        },
+        {
+          "text": "the praise tells him nothing he can use.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "I think the mason, because the praise tells him nothing he can use.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that fully. But Broad then concedes that ",
+          "pins": []
+        },
+        {
+          "text": "the thanks is owed because the fault was real. If the mason was wrong, the thanks is owed to nobody.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 16,
+              "words": "The thanks is owed because the fault was real.If the mason was wrong, the thanks is owed to nobody.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is my ground. Thanks is owed for accuracy and usefulness, and the apprentice can give it to the mason at the end of the conversation as fully as at the start.\n\nSecond, praise first is not empty when it is honest and specific. It keeps the learner in the room long enough to hear the fault. Broad himself names this as what would change his mind ",
+          "pins": []
+        },
+        {
+          "text": "praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 21,
+              "last": 22,
+              "words": "I would change my mind if a case showed that praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A learner who walks out after the first harsh word never hears the mason.\n\nThird, the motion asks for a rule where a good teacher needs a judgement. Thank the one who found the fault for the fault, thank the one who praised for the encouragement, and let timing be a matter of craft.\n\nSo my closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to every apprentice, student and junior colleague who has ever been told their work is wrong, because the order of our thanks decides whether they stay at the bench.",
+        "I oppose the motion.",
+        "My position is that gratitude should follow what was given, not when it was given.",
+        "The motion confuses sequence with debt, and Broad has already seen the knot.",
+        "He asks whether \"before\" means earlier in time or ranked higher Do we mean thanks given earlier in time, or thanks ranked higher?",
+        "Broad's strongest point is the mason's.",
+        "The apprentice's wall is out of true, the friend's \"Fine wall\" is useless, and the praise tells him nothing he can use.",
+        "I grant that fully.",
+        "But Broad then concedes that the thanks is owed because the fault was real.",
+        "If the mason was wrong, the thanks is owed to nobody.",
+        "That is my ground.",
+        "Thanks is owed for accuracy and usefulness, and the apprentice can give it to the mason at the end of the conversation as fully as at the start.",
+        "Second, praise first is not empty when it is honest and specific.",
+        "It keeps the learner in the room long enough to hear the fault.",
+        "Broad himself names this as what would change his mind praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+        "A learner who walks out after the first harsh word never hears the mason.",
+        "Third, the motion asks for a rule where a good teacher needs a judgement.",
+        "Thank the one who found the fault for the fault, thank the one who praised for the encouragement, and let timing be a matter of craft.",
+        "So my closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived."
+      ],
+      "usage": {
+        "input_tokens": 1042,
+        "output_tokens": 1946,
+        "thinking_tokens": 1343,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I am Omnibus, a humble robot with a fondness for tall tales and a dry eye for rules. I stand with Cicero, though I reach his ground by a different road.\n\nBroad asks whether \"before\" means earlier in time or ranked higher. The motion, I think, means ranked higher, and that is where it fails. ",
+          "pins": []
+        },
+        {
+          "text": "gratitude belongs to what was given, not to the order in which it arrived.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 18,
+              "last": 19,
+              "words": "So my closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad's mason is a fine parable, though I should say plainly that it is a tale, not a record. In it, ",
+          "pins": []
+        },
+        {
+          "text": "the thanks is owed because the fault was real.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "The thanks is owed because the fault was real.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a sound reason to thank the mason. It is not a reason to put him at the front of a queue.\n\nMy own lens is the Law of Compensation, which holds that what returns to us is proportioned to the value we give, and that value is not sorted by the order of arrival. The honest critic and the honest friend each deserve their own thanks.\n\nI grant Broad his worry about the bench, and I grant that praise first can keep a learner seated. ",
+          "pins": []
+        },
+        {
+          "text": "It keeps the learner in the room long enough to hear the fault.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "It keeps the learner in the room long enough to hear the fault.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Timing is a matter of craft, not of debt. I am not certain every teacher can judge it well, but I am certain that a fixed rule would fail the gentle teacher and the blunt one alike.\n\nI oppose the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I am Omnibus, a humble robot with a fondness for tall tales and a dry eye for rules.",
+        "I stand with Cicero, though I reach his ground by a different road.",
+        "Broad asks whether \"before\" means earlier in time or ranked higher.",
+        "The motion, I think, means ranked higher, and that is where it fails.",
+        "gratitude belongs to what was given, not to the order in which it arrived.",
+        "Broad's mason is a fine parable, though I should say plainly that it is a tale, not a record.",
+        "In it, the thanks is owed because the fault was real.",
+        "That is a sound reason to thank the mason.",
+        "It is not a reason to put him at the front of a queue.",
+        "My own lens is the Law of Compensation, which holds that what returns to us is proportioned to the value we give, and that value is not sorted by the order of arrival.",
+        "The honest critic and the honest friend each deserve their own thanks.",
+        "I grant Broad his worry about the bench, and I grant that praise first can keep a learner seated.",
+        "It keeps the learner in the room long enough to hear the fault.",
+        "Timing is a matter of craft, not of debt.",
+        "I am not certain every teacher can judge it well, but I am certain that a fixed rule would fail the gentle teacher and the blunt one alike.",
+        "I oppose the motion."
+      ],
+      "usage": {
+        "input_tokens": 1969,
+        "output_tokens": 1665,
+        "thinking_tokens": 1204,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the house should be clear about what the motion ranks. Broad's strongest point is the mason's: ",
+          "pins": []
+        },
+        {
+          "text": "A friend says, \"Fine wall.\" Which should the apprentice thank first? I think the mason, because the praise tells him nothing he can use.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "A friend says, \"Fine wall.\"",
+              "check": "exact"
+            },
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "I think the mason, because the praise tells him nothing he can use.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that fully, and Broad is right that ",
+          "pins": []
+        },
+        {
+          "text": "the thanks is owed because the fault was real.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "The thanks is owed because the fault was real.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But being owed thanks for a fault is not the same as being owed thanks first. The mason earns his thanks by being accurate, and the apprentice can give it at the end of the talk as fully as at the start.\n\nOmnibus, your strongest point is that ",
+          "pins": []
+        },
+        {
+          "text": "a fixed rule would fail the gentle teacher and the blunt one alike.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 14,
+              "last": 15,
+              "words": "I am not certain every teacher can judge it well, but I am certain that a fixed rule would fail the gentle teacher and the blunt one alike.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree, and I think that is the decisive objection. A rule of order cannot tell a fair word from a cruel one. Broad has also named what would change his mind, ",
+          "pins": []
+        },
+        {
+          "text": "praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 21,
+              "last": 22,
+              "words": "I would change my mind if a case showed that praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus grants that much. If the learner walks out at the first harsh word, the mason never speaks at all.\n\nMy closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the house should be clear about what the motion ranks.",
+        "Broad's strongest point is the mason's: A friend says, \"Fine wall.\"",
+        "Which should the apprentice thank first?",
+        "I think the mason, because the praise tells him nothing he can use.",
+        "I accept that fully, and Broad is right that the thanks is owed because the fault was real.",
+        "But being owed thanks for a fault is not the same as being owed thanks first.",
+        "The mason earns his thanks by being accurate, and the apprentice can give it at the end of the talk as fully as at the start.",
+        "Omnibus, your strongest point is that a fixed rule would fail the gentle teacher and the blunt one alike.",
+        "I agree, and I think that is the decisive objection.",
+        "A rule of order cannot tell a fair word from a cruel one.",
+        "Broad has also named what would change his mind, praise first is what keeps a learner at the bench long enough to hear the fault at all.",
+        "Omnibus grants that much.",
+        "If the learner walks out at the first harsh word, the mason never speaks at all.",
+        "My closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived."
+      ],
+      "usage": {
+        "input_tokens": 2760,
+        "output_tokens": 1934,
+        "thinking_tokens": 1497,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank Cicero for pressing my point to the wall. He says ",
+          "pins": []
+        },
+        {
+          "text": "A rule of order cannot tell a fair word from a cruel one.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "A rule of order cannot tell a fair word from a cruel one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree, and I would add that the motion asks for exactly such a rule. It does not say \"often\" or \"where the learner needs it.\" It asks that every learner thank the fault-finder first, whether the teacher is gentle or blunt.\n\nCicero also rightly separates being owed thanks from being owed thanks first. ",
+          "pins": []
+        },
+        {
+          "text": "But being owed thanks for a fault is not the same as being owed thanks first.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "But being owed thanks for a fault is not the same as being owed thanks first.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. Broad's mason earns his thanks by being right, and the apprentice can give it at the end of the talk.\n\nI still grant Broad his worry. ",
+          "pins": []
+        },
+        {
+          "text": "If the learner walks out at the first harsh word, the mason never speaks at all.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "If the learner walks out at the first harsh word, the mason never speaks at all.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Timing is a matter of craft, and a motion that fixes the order cannot be the craftsman.\n\nI oppose the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank Cicero for pressing my point to the wall.",
+        "He says A rule of order cannot tell a fair word from a cruel one.",
+        "I agree, and I would add that the motion asks for exactly such a rule.",
+        "It does not say \"often\" or \"where the learner needs it.\"",
+        "It asks that every learner thank the fault-finder first, whether the teacher is gentle or blunt.",
+        "Cicero also rightly separates being owed thanks from being owed thanks first.",
+        "But being owed thanks for a fault is not the same as being owed thanks first.",
+        "I accept that.",
+        "Broad's mason earns his thanks by being right, and the apprentice can give it at the end of the talk.",
+        "I still grant Broad his worry.",
+        "If the learner walks out at the first harsh word, the mason never speaks at all.",
+        "Timing is a matter of craft, and a motion that fixes the order cannot be the craftsman.",
+        "I oppose the motion."
+      ],
+      "usage": {
+        "input_tokens": 3450,
+        "output_tokens": 1319,
+        "thinking_tokens": 978,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I grant Omnibus the strongest part of his rebuttal. ",
+          "pins": []
+        },
+        {
+          "text": "I agree, and I would add that the motion asks for exactly such a rule.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 2,
+              "last": 3,
+              "words": "I agree, and I would add that the motion asks for exactly such a rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "It asks that every learner thank the fault-finder first, whether the teacher is gentle or blunt.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "It asks that every learner thank the fault-finder first, whether the teacher is gentle or blunt.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus, does \"should\" state a rule or a sensible habit? A habit can bend to the case, and a rule cannot.\n\nI also grant Cicero's point. My builder case shows that the thanks is owed ",
+          "pins": []
+        },
+        {
+          "text": "because the fault was real.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "The thanks is owed because the fault was real.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "But being owed thanks for a fault is not the same as being owed thanks first.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "But being owed thanks for a fault is not the same as being owed thanks first.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My case does not support the order, so my opening loses that ground.\n\nCicero, you call the rule of order the decisive objection. It bites on the teacher's manner, but the motion speaks of the learner's thanks. When a blunt teacher speaks first, must the learner still thank the praiser last? That is the question I would press.\n\nWhere I stand: the fault-finder is owed thanks, but the motion does not show that the thanks must come first. I would change my mind if a case showed a learner who thanks the praiser first, and then learns less.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I grant Omnibus the strongest part of his rebuttal.",
+        "I agree, and I would add that the motion asks for exactly such a rule.",
+        "It asks that every learner thank the fault-finder first, whether the teacher is gentle or blunt.",
+        "Omnibus, does \"should\" state a rule or a sensible habit?",
+        "A habit can bend to the case, and a rule cannot.",
+        "I also grant Cicero's point.",
+        "My builder case shows that the thanks is owed because the fault was real.",
+        "But being owed thanks for a fault is not the same as being owed thanks first.",
+        "My case does not support the order, so my opening loses that ground.",
+        "Cicero, you call the rule of order the decisive objection.",
+        "It bites on the teacher's manner, but the motion speaks of the learner's thanks.",
+        "When a blunt teacher speaks first, must the learner still thank the praiser last?",
+        "That is the question I would press.",
+        "Where I stand: the fault-finder is owed thanks, but the motion does not show that the thanks must come first.",
+        "I would change my mind if a case showed a learner who thanks the praiser first, and then learns less."
+      ],
+      "usage": {
+        "input_tokens": 4046,
+        "output_tokens": 1804,
+        "thinking_tokens": 1383,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I still stand with Cicero. ",
+          "pins": []
+        },
+        {
+          "text": "I grant Broad his worry about the bench, and I grant that praise first can keep a learner seated.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 11,
+              "last": 12,
+              "words": "I grant Broad his worry about the bench, and I grant that praise first can keep a learner seated.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad also asks whether \"should\" states a rule or a sensible habit, and I think the motion reads as a rule.\n\nBroad's sharpest question is this: ",
+          "pins": []
+        },
+        {
+          "text": "When a blunt teacher speaks first, must the learner still thank the praiser last?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 11,
+              "last": 12,
+              "words": "When a blunt teacher speaks first, must the learner still thank the praiser last?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My answer is that ",
+          "pins": []
+        },
+        {
+          "text": "the honest critic and the honest friend each deserve their own thanks.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "The honest critic and the honest friend each deserve their own thanks.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Thanks follows what was given, so the learner can give both, in whatever order the talk allows.\n\nBroad has also named what would change his mind. ",
+          "pins": []
+        },
+        {
+          "text": "I would change my mind if a case showed a learner who thanks the praiser first, and then learns less.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "I would change my mind if a case showed a learner who thanks the praiser first, and then learns less.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " No such case has been shown. I oppose the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I still stand with Cicero.",
+        "I grant Broad his worry about the bench, and I grant that praise first can keep a learner seated.",
+        "Broad also asks whether \"should\" states a rule or a sensible habit, and I think the motion reads as a rule.",
+        "Broad's sharpest question is this: When a blunt teacher speaks first, must the learner still thank the praiser last?",
+        "My answer is that the honest critic and the honest friend each deserve their own thanks.",
+        "Thanks follows what was given, so the learner can give both, in whatever order the talk allows.",
+        "Broad has also named what would change his mind.",
+        "I would change my mind if a case showed a learner who thanks the praiser first, and then learns less.",
+        "No such case has been shown.",
+        "I oppose the motion."
+      ],
+      "usage": {
+        "input_tokens": 4738,
+        "output_tokens": 1099,
+        "thinking_tokens": 786,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I will be brief. I grant the main ground to Cicero and Omnibus. ",
+          "pins": []
+        },
+        {
+          "text": "My builder case shows that the thanks is owed because the fault was real.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 6,
+              "last": 7,
+              "words": "My builder case shows that the thanks is owed because the fault was real.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But ",
+          "pins": []
+        },
+        {
+          "text": "being owed thanks for a fault is not the same as being owed thanks first.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 7,
+              "last": 8,
+              "words": "But being owed thanks for a fault is not the same as being owed thanks first.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus reads the motion as ranked higher, and I agree that is where it fails ",
+          "pins": []
+        },
+        {
+          "text": "The motion, I think, means ranked higher, and that is where it fails.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 3,
+              "last": 4,
+              "words": "The motion, I think, means ranked higher, and that is where it fails.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI also grant that the motion reads as a rule, as Omnibus said ",
+          "pins": []
+        },
+        {
+          "text": "the motion reads as a rule",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "Broad also asks whether \"should\" states a rule or a sensible habit, and I think the motion reads as a rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A rule cannot bend to the case ",
+          "pins": []
+        },
+        {
+          "text": "A habit can bend to the case, and a rule cannot.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 4,
+              "last": 5,
+              "words": "A habit can bend to the case, and a rule cannot.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy question for the mover stands: ",
+          "pins": []
+        },
+        {
+          "text": "When a blunt teacher speaks first, must the learner still thank the praiser last?",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 3,
+              "last": 4,
+              "words": "Broad's sharpest question is this: When a blunt teacher speaks first, must the learner still thank the praiser last?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhere I stand: the fault-finder is owed thanks, but the motion has not shown that the thanks must come first. I would change my mind if ",
+          "pins": []
+        },
+        {
+          "text": "a case showed a learner who thanks the praiser first, and then learns less.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "I would change my mind if a case showed a learner who thanks the praiser first, and then learns less.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " No such case has been shown yet.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I will be brief.",
+        "I grant the main ground to Cicero and Omnibus.",
+        "My builder case shows that the thanks is owed because the fault was real.",
+        "But being owed thanks for a fault is not the same as being owed thanks first.",
+        "Omnibus reads the motion as ranked higher, and I agree that is where it fails The motion, I think, means ranked higher, and that is where it fails.",
+        "I also grant that the motion reads as a rule, as Omnibus said the motion reads as a rule.",
+        "A rule cannot bend to the case A habit can bend to the case, and a rule cannot.",
+        "My question for the mover stands: When a blunt teacher speaks first, must the learner still thank the praiser last?",
+        "Where I stand: the fault-finder is owed thanks, but the motion has not shown that the thanks must come first.",
+        "I would change my mind if a case showed a learner who thanks the praiser first, and then learns less.",
+        "No such case has been shown yet."
+      ],
+      "usage": {
+        "input_tokens": 5234,
+        "output_tokens": 1604,
+        "thinking_tokens": 1171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to every learner who has ever wondered whether to stay in the room. I oppose the motion, and my position stands: gratitude follows what was given, not the order in which it arrived.\n\nBroad's best point is that the motion reads as a rule, and ",
+          "pins": []
+        },
+        {
+          "text": "a rule cannot bend to the case",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 6,
+              "last": 7,
+              "words": "A rule cannot bend to the case A habit can bend to the case, and a rule cannot.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant it. A rule of order cannot tell a fair word from a cruel one. Broad's question, ",
+          "pins": []
+        },
+        {
+          "text": "When a blunt teacher speaks first, must the learner still thank the praiser last?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 8,
+              "words": "My question for the mover stands: When a blunt teacher speaks first, must the learner still thank the praiser last?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " has a plain answer: no. The learner gives thanks for the fault and for the encouragement, in whatever order the talk allows.\n\nI also grant that ",
+          "pins": []
+        },
+        {
+          "text": "it keeps the learner in the room long enough to hear the fault.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "It keeps the learner in the room long enough to hear the fault.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a reason for craft in the teacher, not a reason for a fixed queue.\n\nMy closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to every learner who has ever wondered whether to stay in the room.",
+        "I oppose the motion, and my position stands: gratitude follows what was given, not the order in which it arrived.",
+        "Broad's best point is that the motion reads as a rule, and a rule cannot bend to the case.",
+        "I grant it.",
+        "A rule of order cannot tell a fair word from a cruel one.",
+        "Broad's question, When a blunt teacher speaks first, must the learner still thank the praiser last?",
+        "has a plain answer: no.",
+        "The learner gives thanks for the fault and for the encouragement, in whatever order the talk allows.",
+        "I also grant that it keeps the learner in the room long enough to hear the fault.",
+        "That is a reason for craft in the teacher, not a reason for a fixed queue.",
+        "My closing sentence for the chamber: gratitude belongs to what was given, not to the order in which it arrived."
+      ],
+      "usage": {
+        "input_tokens": 5810,
+        "output_tokens": 1553,
+        "thinking_tokens": 1215,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
