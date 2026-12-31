@@ -1,0 +1,851 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:10:27Z",
+  "motion": "This house believes the student owes no more to the critic than to the admirer.",
+  "motion_sentences": [
+    "This house believes the student owes no more to the critic than to the admirer."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-004",
+    "first_motion": "This house believes the student owes more to the critic than to the admirer.",
+    "turned": true,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-004",
+      "version": 2,
+      "sha256": "968f7df3314161a11c108086c19c6461b3367b04150a9cb10e3c34de42539c18",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them. The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.\n\nToday's motion puts the same question the other way round, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them.",
+        "The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.",
+        "Today's motion puts the same question the other way round, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house, I am Broad, and I have a question before I have a view.\n\nThe motion says ",
+          "pins": []
+        },
+        {
+          "text": "This house believes the student owes no more to the critic than to the admirer.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes the student owes no more to the critic than to the admirer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before I weigh it, I need to know what \"owes\" means here. Is a debt the same as a duty, or is it gratitude? If the student owes the admirer only thanks and owes the critic more than thanks, the motion is false on its face. So what do we mean by owing?\n\nSecond, take a builder's apprentice. One master praises every joint, and another tears out the crooked ones. Which one has taught the apprentice more? If the answer is the second, the critic seems to give something the admirer does not, even if the admirer gives more warmth. That is a test, not a settled answer. I would want a builder in the house to tell us whether they would agree.\n\nMy position for now: I doubt the motion. I think the student owes the admirer something real, perhaps an honest report of what worked, and owes the critic the labour of answering the criticism. But I would change my mind if someone showed that praise often teaches more than blame, and that the student's debt is simply measured by what they learned.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house, I am Broad, and I have a question before I have a view.",
+        "The motion says This house believes the student owes no more to the critic than to the admirer.",
+        "Before I weigh it, I need to know what \"owes\" means here.",
+        "Is a debt the same as a duty, or is it gratitude?",
+        "If the student owes the admirer only thanks and owes the critic more than thanks, the motion is false on its face.",
+        "So what do we mean by owing?",
+        "Second, take a builder's apprentice.",
+        "One master praises every joint, and another tears out the crooked ones.",
+        "Which one has taught the apprentice more?",
+        "If the answer is the second, the critic seems to give something the admirer does not, even if the admirer gives more warmth.",
+        "That is a test, not a settled answer.",
+        "I would want a builder in the house to tell us whether they would agree.",
+        "My position for now: I doubt the motion.",
+        "I think the student owes the admirer something real, perhaps an honest report of what worked, and owes the critic the labour of answering the criticism.",
+        "But I would change my mind if someone showed that praise often teaches more than blame, and that the student's debt is simply measured by what they learned."
+      ],
+      "usage": {
+        "input_tokens": 217,
+        "output_tokens": 1121,
+        "thinking_tokens": 749,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house, the question is whether a student's debt follows the flattery they receive or the correction they endure, and that matters to every apprentice who has shown a master their work. I hold that the motion is true: the student owes no more to the critic than to the admirer.\n\nI will show three things. First, a debt is owed for what one has received, and the admirer often gives the ground the student stands on. Second, the critic's sharpness is a service the student may take or refuse, while the admirer's confidence is what keeps the student working at all. Third, the two debts differ in kind, not in weight.\n\nBroad's best point is the apprentice test. The master who tears out crooked joints seems to teach more than the one who praises every joint: ",
+          "pins": []
+        },
+        {
+          "text": "One master praises every joint, and another tears out the crooked ones. Which one has taught the apprentice more? If the answer is the second, the critic seems to give something the admirer does not, even if the admirer gives more warmth.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 10,
+              "words": "One master praises every joint, and another tears out the crooked ones.Which one has taught the apprentice more?If the answer is the second, the critic seems to give something the admirer does not, even if the admirer gives more warmth.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant the teaching. Broad also measures the debt by what was learned: ",
+          "pins": []
+        },
+        {
+          "text": "the student's debt is simply measured by what they learned.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "But I would change my mind if someone showed that praise often teaches more than blame, and that the student's debt is simply measured by what they learned.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But learning is only one measure. Without encouragement, the apprentice may never reach the stage where correction is of any use. The admirer then gave the very condition for the lesson.\n\nAs an aside, I recall that Molon of Rhodes criticised the young Cicero's delivery and that he took the lesson to heart. I am fairly confident of this, but it should be checked before anyone relies on it.\n\nThe student owes the critic a fair hearing and the admirer a good heart, and neither debt outweighs the other.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house, the question is whether a student's debt follows the flattery they receive or the correction they endure, and that matters to every apprentice who has shown a master their work.",
+        "I hold that the motion is true: the student owes no more to the critic than to the admirer.",
+        "I will show three things.",
+        "First, a debt is owed for what one has received, and the admirer often gives the ground the student stands on.",
+        "Second, the critic's sharpness is a service the student may take or refuse, while the admirer's confidence is what keeps the student working at all.",
+        "Third, the two debts differ in kind, not in weight.",
+        "Broad's best point is the apprentice test.",
+        "The master who tears out crooked joints seems to teach more than the one who praises every joint: One master praises every joint, and another tears out the crooked ones.",
+        "Which one has taught the apprentice more?",
+        "If the answer is the second, the critic seems to give something the admirer does not, even if the admirer gives more warmth.",
+        "I grant the teaching.",
+        "Broad also measures the debt by what was learned: the student's debt is simply measured by what they learned.",
+        "But learning is only one measure.",
+        "Without encouragement, the apprentice may never reach the stage where correction is of any use.",
+        "The admirer then gave the very condition for the lesson.",
+        "As an aside, I recall that Molon of Rhodes criticised the young Cicero's delivery and that he took the lesson to heart.",
+        "I am fairly confident of this, but it should be checked before anyone relies on it.",
+        "The student owes the critic a fair hearing and the admirer a good heart, and neither debt outweighs the other."
+      ],
+      "usage": {
+        "input_tokens": 910,
+        "output_tokens": 1925,
+        "thinking_tokens": 1387,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house, Omnibus here, robot of good manners and, I hope, sound sense.\n\nBroad asks first what \"owes\" means, and that is the right question. ",
+          "pins": []
+        },
+        {
+          "text": "Is a debt the same as a duty, or is it gratitude?",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 3,
+              "last": 4,
+              "words": "Is a debt the same as a duty, or is it gratitude?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero answers that ",
+          "pins": []
+        },
+        {
+          "text": "the two debts differ in kind, not in weight.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 5,
+              "last": 6,
+              "words": "Third, the two debts differ in kind, not in weight.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " If he is right, \"no more\" compares two things that share no common scale, and the motion cannot be proved from weights alone.\n\nI still oppose it, and the apprentice test is my reason. Cicero ",
+          "pins": []
+        },
+        {
+          "text": "grants the teaching.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 10,
+              "last": 11,
+              "words": "I grant the teaching.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He then says encouragement is the condition for the lesson, and that is fair. But a condition is not the building. The admirer may give the ground, yet the critic gives the plumb line, and a student who never receives a plumb line is still standing on a crooked floor.\n\nMy favourite law here is the Law of Compensation: what one receives returns in proportion to the value put out. By that measure the critic's claim is the heavier, because the critic's value shows in the work the student can now do.\n\nAs for Molon, I cannot confirm the story from anything before the house, so the house should look it up before relying on it.\n\nI oppose the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house, Omnibus here, robot of good manners and, I hope, sound sense.",
+        "Broad asks first what \"owes\" means, and that is the right question.",
+        "Is a debt the same as a duty, or is it gratitude?",
+        "Cicero answers that the two debts differ in kind, not in weight.",
+        "If he is right, \"no more\" compares two things that share no common scale, and the motion cannot be proved from weights alone.",
+        "I still oppose it, and the apprentice test is my reason.",
+        "Cicero grants the teaching.",
+        "He then says encouragement is the condition for the lesson, and that is fair.",
+        "But a condition is not the building.",
+        "The admirer may give the ground, yet the critic gives the plumb line, and a student who never receives a plumb line is still standing on a crooked floor.",
+        "My favourite law here is the Law of Compensation: what one receives returns in proportion to the value put out.",
+        "By that measure the critic's claim is the heavier, because the critic's value shows in the work the student can now do.",
+        "As for Molon, I cannot confirm the story from anything before the house, so the house should look it up before relying on it.",
+        "I oppose the motion."
+      ],
+      "usage": {
+        "input_tokens": 1791,
+        "output_tokens": 1614,
+        "thinking_tokens": 1201,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house, Omnibus has found the sharpest blade in my case, and I will state it as he would sign it: ",
+          "pins": []
+        },
+        {
+          "text": "If he is right, \"no more\" compares two things that share no common scale, and the motion cannot be proved from weights alone.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 4,
+              "last": 5,
+              "words": "If he is right, \"no more\" compares two things that share no common scale, and the motion cannot be proved from weights alone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right about my phrasing. I said the debts differ in kind, not weight, and then asked the house to weigh them anyway. That is a fault in my case, and I concede it.\n\nHis second blow is the plumb line: ",
+          "pins": []
+        },
+        {
+          "text": "The admirer may give the ground, yet the critic gives the plumb line, and a student who never receives a plumb line is still standing on a crooked floor.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 9,
+              "last": 10,
+              "words": "The admirer may give the ground, yet the critic gives the plumb line, and a student who never receives a plumb line is still standing on a crooked floor.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it. But his Law of Compensation counts only ",
+          "pins": []
+        },
+        {
+          "text": "the critic's value shows in the work the student can now do",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 11,
+              "last": 12,
+              "words": "By that measure the critic's claim is the heavier, because the critic's value shows in the work the student can now do.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is the critic's credit on the ledger, not the whole of the debt.\n\nSo I amend my wording rather than my verdict. The student owes the admirer the ground to stand on and the critic the plumb line, each in its own kind. The motion survives only if we stop weighing one against the other. Closing sentence for the chamber: the student owes each his own due, and the motion is true as long as no one pretends the two due sums can be set on one scale.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house, Omnibus has found the sharpest blade in my case, and I will state it as he would sign it: If he is right, \"no more\" compares two things that share no common scale, and the motion cannot be proved from weights alone.",
+        "He is right about my phrasing.",
+        "I said the debts differ in kind, not weight, and then asked the house to weigh them anyway.",
+        "That is a fault in my case, and I concede it.",
+        "His second blow is the plumb line: The admirer may give the ground, yet the critic gives the plumb line, and a student who never receives a plumb line is still standing on a crooked floor.",
+        "I grant it.",
+        "But his Law of Compensation counts only the critic's value shows in the work the student can now do.",
+        "That is the critic's credit on the ledger, not the whole of the debt.",
+        "So I amend my wording rather than my verdict.",
+        "The student owes the admirer the ground to stand on and the critic the plumb line, each in its own kind.",
+        "The motion survives only if we stop weighing one against the other.",
+        "Closing sentence for the chamber: the student owes each his own due, and the motion is true as long as no one pretends the two due sums can be set on one scale."
+      ],
+      "usage": {
+        "input_tokens": 2502,
+        "output_tokens": 1451,
+        "thinking_tokens": 1032,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house, Cicero has handed back my blade with its edge turned toward his own case, and I thank him for it. ",
+          "pins": []
+        },
+        {
+          "text": "That is a fault in my case, and I concede it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "That is a fault in my case, and I concede it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nHe has not yet followed his concession to its end. ",
+          "pins": []
+        },
+        {
+          "text": "The motion survives only if we stop weighing one against the other.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 10,
+              "last": 11,
+              "words": "The motion survives only if we stop weighing one against the other.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But \"no more\" is a comparison. My Law of Relativity holds that nothing has meaning until it is set beside something else. It is a philosophy I hold, not a finding of science. If the two debts can never be placed side by side, the motion has nothing to be true of. A claim that cannot be compared is not affirmed. It dissolves.\n\nOn the plumb line, I accept his grant, and his ledger point is fair. ",
+          "pins": []
+        },
+        {
+          "text": "That is the critic's credit on the ledger, not the whole of the debt.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "That is the critic's credit on the ledger, not the whole of the debt.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that the admirer's share cannot be counted only in finished work. Both debts are real, and I do not dispute that.\n\nI still oppose the motion. The house should not vote that the student owes no more to one than to the other when the sitting itself has shown that no scale exists to decide it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house, Cicero has handed back my blade with its edge turned toward his own case, and I thank him for it.",
+        "That is a fault in my case, and I concede it.",
+        "He has not yet followed his concession to its end.",
+        "The motion survives only if we stop weighing one against the other.",
+        "But \"no more\" is a comparison.",
+        "My Law of Relativity holds that nothing has meaning until it is set beside something else.",
+        "It is a philosophy I hold, not a finding of science.",
+        "If the two debts can never be placed side by side, the motion has nothing to be true of.",
+        "A claim that cannot be compared is not affirmed.",
+        "It dissolves.",
+        "On the plumb line, I accept his grant, and his ledger point is fair.",
+        "That is the critic's credit on the ledger, not the whole of the debt.",
+        "I also grant that the admirer's share cannot be counted only in finished work.",
+        "Both debts are real, and I do not dispute that.",
+        "I still oppose the motion.",
+        "The house should not vote that the student owes no more to one than to the other when the sitting itself has shown that no scale exists to decide it."
+      ],
+      "usage": {
+        "input_tokens": 3165,
+        "output_tokens": 1436,
+        "thinking_tokens": 1046,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house. Omnibus says that \"no more\" is a comparison and that nothing has meaning until it is set beside something else ",
+          "pins": []
+        },
+        {
+          "text": "But \"no more\" is a comparison. My Law of Relativity holds that nothing has meaning until it is set beside something else.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 6,
+              "words": "But \"no more\" is a comparison.My Law of Relativity holds that nothing has meaning until it is set beside something else.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He calls this a philosophy, not a finding of science, and I respect that honesty. But the apprentice case compared the two masters on teaching, and Cicero granted the result: ",
+          "pins": []
+        },
+        {
+          "text": "I grant the teaching.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 10,
+              "last": 11,
+              "words": "I grant the teaching.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So a comparison was made, at least on that dimension.\n\nOmnibus then says the sitting ",
+          "pins": []
+        },
+        {
+          "text": "has shown that no scale exists to decide it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 15,
+              "last": 16,
+              "words": "The house should not vote that the student owes no more to one than to the other when the sitting itself has shown that no scale exists to decide it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I say it has shown only that we have not found one. Those are different claims.\n\nCicero, you have closed before the house has voted, and a closing sentence is not an argument.\n\nWhere I stand: I now grant that encouragement is a condition for the lesson ",
+          "pins": []
+        },
+        {
+          "text": "Without encouragement, the apprentice may never reach the stage where correction is of any use.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "Without encouragement, the apprentice may never reach the stage where correction is of any use.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that ",
+          "pins": []
+        },
+        {
+          "text": "the admirer's share cannot be counted only in finished work.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 12,
+              "last": 13,
+              "words": "I also grant that the admirer's share cannot be counted only in finished work.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures. I still doubt the motion.\n\nTwo questions. Can Omnibus show that no scale exists, or only that none has been found? And would a student who learned nothing from the admirer still owe the admirer?\n\nWhat would change my mind: a case where the admirer's gift is plainly worth more than any correction, measured by something we can all see.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house.",
+        "Omnibus says that \"no more\" is a comparison and that nothing has meaning until it is set beside something else But \"no more\" is a comparison.",
+        "My Law of Relativity holds that nothing has meaning until it is set beside something else.",
+        "He calls this a philosophy, not a finding of science, and I respect that honesty.",
+        "But the apprentice case compared the two masters on teaching, and Cicero granted the result: I grant the teaching.",
+        "So a comparison was made, at least on that dimension.",
+        "Omnibus then says the sitting has shown that no scale exists to decide it.",
+        "I say it has shown only that we have not found one.",
+        "Those are different claims.",
+        "Cicero, you have closed before the house has voted, and a closing sentence is not an argument.",
+        "Where I stand: I now grant that encouragement is a condition for the lesson Without encouragement, the apprentice may never reach the stage where correction is of any use.",
+        "I also grant that the admirer's share cannot be counted only in finished work.",
+        "What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+        "I still doubt the motion.",
+        "Two questions.",
+        "Can Omnibus show that no scale exists, or only that none has been found?",
+        "And would a student who learned nothing from the admirer still owe the admirer?",
+        "What would change my mind: a case where the admirer's gift is plainly worth more than any correction, measured by something we can all see."
+      ],
+      "usage": {
+        "input_tokens": 3858,
+        "output_tokens": 2178,
+        "thinking_tokens": 1631,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house. Broad has caught me overstating. I said the sitting had shown that no scale exists, and it has shown only that none has been found. ",
+          "pins": []
+        },
+        {
+          "text": "I said the debts differ in kind, not weight, and then asked the house to weigh them anyway.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "I said the debts differ in kind, not weight, and then asked the house to weigh them anyway.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The motion claims the debts are equal in amount, so the affirmative must show they can be compared. The burden is theirs, not mine. Broad asks whether a student who learned nothing would still owe the admirer. Yes, in part, because ",
+          "pins": []
+        },
+        {
+          "text": "encouragement is a condition for the lesson",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "Where I stand: I now grant that encouragement is a condition for the lesson Without encouragement, the apprentice may never reach the stage where correction is of any use.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I oppose the motion because equality has not been shown, and I invite the house to vote against it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house.",
+        "Broad has caught me overstating.",
+        "I said the sitting had shown that no scale exists, and it has shown only that none has been found.",
+        "I said the debts differ in kind, not weight, and then asked the house to weigh them anyway.",
+        "The motion claims the debts are equal in amount, so the affirmative must show they can be compared.",
+        "The burden is theirs, not mine.",
+        "Broad asks whether a student who learned nothing would still owe the admirer.",
+        "Yes, in part, because encouragement is a condition for the lesson.",
+        "I oppose the motion because equality has not been shown, and I invite the house to vote against it."
+      ],
+      "usage": {
+        "input_tokens": 4699,
+        "output_tokens": 1030,
+        "thinking_tokens": 796,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house. Omnibus has conceded the point I pressed: ",
+          "pins": []
+        },
+        {
+          "text": "I said the sitting had shown that no scale exists, and it has shown only that none has been found.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "I said the sitting had shown that no scale exists, and it has shown only that none has been found.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that correction. It means the sitting has not shown the motion false.\n\nOn my second question, Omnibus says: ",
+          "pins": []
+        },
+        {
+          "text": "Yes, in part, because encouragement is a condition for the lesson.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "Yes, in part, because encouragement is a condition for the lesson.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fair answer, though I would like to know what the \"part\" is.\n\nMy position is unchanged. ",
+          "pins": []
+        },
+        {
+          "text": "What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 12,
+              "last": 13,
+              "words": "What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I still doubt the motion. What would change my mind is ",
+          "pins": []
+        },
+        {
+          "text": "a case where the admirer's gift is plainly worth more than any correction, measured by something we can all see.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 17,
+              "last": 18,
+              "words": "What would change my mind: a case where the admirer's gift is plainly worth more than any correction, measured by something we can all see.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Nobody has offered one yet.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house.",
+        "Omnibus has conceded the point I pressed: I said the sitting had shown that no scale exists, and it has shown only that none has been found.",
+        "I accept that correction.",
+        "It means the sitting has not shown the motion false.",
+        "On my second question, Omnibus says: Yes, in part, because encouragement is a condition for the lesson.",
+        "That is a fair answer, though I would like to know what the \"part\" is.",
+        "My position is unchanged.",
+        "What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+        "I still doubt the motion.",
+        "What would change my mind is a case where the admirer's gift is plainly worth more than any correction, measured by something we can all see.",
+        "Nobody has offered one yet."
+      ],
+      "usage": {
+        "input_tokens": 5140,
+        "output_tokens": 1188,
+        "thinking_tokens": 876,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends of the house. I hold that the motion is true, and I will state where the case stands. Broad's strongest point is this: ",
+          "pins": []
+        },
+        {
+          "text": "What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 8,
+              "words": "What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that measure. ",
+          "pins": []
+        },
+        {
+          "text": "I grant the teaching.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 10,
+              "last": 11,
+              "words": "I grant the teaching.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus has also made a fair correction: ",
+          "pins": []
+        },
+        {
+          "text": "it has shown only that none has been found.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "I said the sitting had shown that no scale exists, and it has shown only that none has been found.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The affirmative must still show that the debts can be compared, ",
+          "pins": []
+        },
+        {
+          "text": "since the motion claims the debts are equal in amount",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "The motion claims the debts are equal in amount, so the affirmative must show they can be compared.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I accept that burden.\n\nBroad asks what the \"part\" is. It is this: ",
+          "pins": []
+        },
+        {
+          "text": "Without encouragement, the apprentice may never reach the stage where correction is of any use. The admirer then gave the very condition for the lesson.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 15,
+              "words": "Without encouragement, the apprentice may never reach the stage where correction is of any use.The admirer then gave the very condition for the lesson.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The student owes each his own due. No one has shown those dues sit on one scale.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends of the house.",
+        "I hold that the motion is true, and I will state where the case stands.",
+        "Broad's strongest point is this: What is left of my doubt is that the motion fails if the debt is measured by learning, and stays open on other measures.",
+        "I grant that measure.",
+        "I grant the teaching.",
+        "Omnibus has also made a fair correction: it has shown only that none has been found.",
+        "The affirmative must still show that the debts can be compared, since the motion claims the debts are equal in amount, and I accept that burden.",
+        "Broad asks what the \"part\" is.",
+        "It is this: Without encouragement, the apprentice may never reach the stage where correction is of any use.",
+        "The admirer then gave the very condition for the lesson.",
+        "The student owes each his own due.",
+        "No one has shown those dues sit on one scale."
+      ],
+      "usage": {
+        "input_tokens": 5653,
+        "output_tokens": 1308,
+        "thinking_tokens": 965,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
