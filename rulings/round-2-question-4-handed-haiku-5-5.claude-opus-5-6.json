@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:18:34Z",
+  "sitting": "cff3d30964b1d28d46e5784761bdc9bb9ebe6a15ab51a92363de332f8bdeb2e8",
+  "record": {
+    "file": "sittings/round-2-question-4-handed-haiku-5-5.json",
+    "sha256": "bb5936b61b26863b3a96583d97b4d2534d21c7db50dbdae03b69720bc5fec19b",
+    "motion": "This house would not rather be remembered for one great work than for many good ones.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 205991844387622,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 26,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "The surgeon example directly tests Seat C's claim that counting people served measures use, and it reshaped the rest of the debate. The closing mostly lists others' points and answers none of them."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from the surgeon case to two counts, reach and depth, is easy to follow and is the best reasoning in the debate. The closing then moves from a lean to being undecided without weighing its own point that many works survive the failure of any one."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It marks its uncertainty and says what figures would move it. However, the closing misstates the record by crediting its own surgeon case to Seat C."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes the others accurately in rebuttal and grants Seat B's point about counting. In closing it wrongly attributes both the surgeon example and the origin of the depth count to Seat C."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening questions and the surgeon example are easy to repeat. The closing is cluttered with bracketed quotations and ends without a side, so a listener is left with a question rather than a case."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat A's question about fame and use at once, then catches Seat C claiming to avoid counting while measuring reach in people. Its closing acknowledges the surgeon case but does not really answer it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument that Seat C moved the count from works to people is sound and easy to check. Its own claim that the many win on reach is never supported beyond the doctor example, and it admits the total is not shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly calls the ruling weak authority and says it has not shown the total. The claim that a lifetime of good work 'usually wins' on use is stated with little support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It sets out Seat A's objection to the ruling at full strength and accepts its premise, and it credits the surgeon case to the right seat. Its one slip is treating Seat C, who shares its side, as making a point against it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line is steady throughout: judge by use, and the many win, but only as a lean. The opening's three-part plan is not fully carried out, and the closing is heavily hedged."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It meets Seat B's charge about counting head on and grants that a masterpiece can have real reach. In closing it answers the surgeon case mostly by repeating Seat A's own two-count framing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between counting people served and counting works is useful. But it first disclaims counting and then relies on it, and its closing never shows why breadth should outweigh depth."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is candid that no figures have been shown. However, it says the house 'penalised' the earlier opponent's admission, although the reason it quotes credits that speaker with meeting the strongest objection."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It concedes Seat B's catch openly and states Seat A's surgeon case accurately. Turning Seat B's honest admission into something to be penalised is slightly harsh, since Seat C had made no showing either."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The peak and landscape image is memorable and the position is stated plainly. The closing is stitched together from unmarked quotations, so 'I grant it. So reach alone may not be the measure' is hard to follow by ear."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B made the sharpest direct reply of the debate, showing that Seat C had moved the count from works to people rather than escaping it, and Seat C had to withdraw the phrase. It also held one consistent position and was open about what it had not proved. Seat A supplied the best single example in the surgeon case, but its closing credited that example to Seat C and gave up its lean without weighing its own argument."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3109,
+            "output_tokens": 1817,
+            "thinking_tokens": 460,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 26,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It took Seat C's charge that measuring reach is still counting, withdrew the phrase, and pressed C on its own unshown total. Its closing names the surgeon case as the strongest objection but answers it only briefly."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The split between counting people served and counting works is useful, but it does not escape the charge that both are counts. The closing accepts depth as a second measure without showing why many good works would still win on it."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It openly says neither side has shown the figures. But it says the house 'penalised' the earlier opponent for unproven totals, when the ruling as described in the debate favoured that side and noted how it met the strongest objection."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It concedes C's catch and the masterpiece's reach generously, with the lighthouse image. In closing, though, it offers depth as its own answer to Seat B, when B had raised depth and the two counts in the first place."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The peak and landscape image and the lighthouse are easy to repeat. The closing is harder to follow, because other seats' sentences are dropped in unmarked, such as 'I grant it. So reach alone may not be the measure.'"
+            }
+          },
+          "B": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "The surgeon example directly tested Seat A's claim that people served is the measure of use, and it changed what every seat argued afterwards. The closing mostly collects concessions and does not press the point further."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from the surgeon case to two counts, reach and depth, is sound and easy to check. But it ends undecided without weighing its own point that a lifetime of work survives the failure of any single piece."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It marks its uncertainty and says what would change its mind. But its closing credits the surgeon case to Seat A, when B itself introduced it in rebuttal, which is a plain error about the record."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It grants C's points on counting and on a masterpiece's reach accurately. The closing misattributes its own surgeon argument to Seat A, so A is given a case it did not make."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "It moves from a lean to 'I am undecided' and ends on another question, so a listener has no settled case to repeat. The closing is also cluttered with bracketed quotations that repeat the sentences before them."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answered Seat B's opening question directly, and caught Seat A's slip with 'You have not escaped counting; you have moved it from works to people.' Its reply to the surgeon case is mostly a concession."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Its exposure of A's hidden count is precise and can be checked step by step. Its own claim that the many 'should still win' on reach is asserted without support, and the closing keeps the lean without giving a fresh reason for it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It gives the fullest account of the earlier ruling, calls it weak authority, and admits it has 'not yet shown the total'. The early line that the many 'usually' win on use is stated a little more firmly than anything shown."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states B's point about the ruling fairly and accepts its premise, and in closing it credits the surgeon to B and the reply on depth to A. Its rebuttal leans on quoting A more than restating A's case at its strongest."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The position stays the same from opening to closing: prefer the many, on use, but only as a lean. The opening promises three things and delivers the third only thinly."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C made the sharpest direct reply of the debate, showing that Seat A's move from count to use was still a count, and it held one consistent position while admitting its total was unproven. Seat B brought the best new idea in the surgeon case, but then credited it to Seat A and closed undecided. Seat A conceded well but misread the earlier ruling and closed largely on borrowed lines; the margin is narrow because C also never showed why the many win once depth counts."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3109,
+            "output_tokens": 2117,
+            "thinking_tokens": 683,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 26,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "The surgeon example directly tests Seat C's claim that counting people served measures use, and it becomes the point both other seats must answer. The closing mostly collects others' points and does not answer them."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from number reached to depth of help is sound and easy to check. But the closing drops to undecided without weighing its own surviving point, that many works outlast the failure of any single piece."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is open that no figures exist and says what would change its mind. But the closing credits the surgeon case to Seat C, when Seat A itself introduced it in rebuttal."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes the others closely and grants Seat B's point about counting. The closing misassigns its own surgeon case to Seat C, and also credits Seat C with the second count that Seat A had raised first."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening and rebuttal pose clear questions. The closing is cluttered with bracketed quotations and ends undecided, so a listener is left with a question and no case."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat A's opening question directly and catches Seat C claiming to avoid counting while measuring reach in people, which forces a withdrawal. In closing it grants the surgeon point but adds little answer of its own."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument that Seat C only moved the count from works to people is tight. But the claim that the many 'should still win' on reach is asserted without support, and the opening faults the masterpiece for an unshown count that its own side also lacks."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It admits plainly that it has 'not yet shown the total' and calls the ruling weak authority. It offers almost no concrete support beyond the borrowed doctor example."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat A's objection to the ruling fairly before answering, and in closing correctly credits the surgeon to Seat A and the second-count reply to Seat C. It slightly miscasts Seat C, an ally on the motion, as making a point against it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The position is stated early and held throughout: the many win on use, but only as a lean. The closing's heavy hedging blunts the message a little."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat B's counting objection head on, concedes the masterpiece's reach, and turns Seat B's admission about unproven totals back on it. The closing takes up the surgeon but answers mainly by repeating Seat A's own two-count framing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between counting people and counting works is useful. But it withdraws a phrase while keeping the idea, and never shows why spread should outweigh depth once both counts are admitted."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is honest that neither side has figures and that the ruling is only a lean. But it says reach is 'measurable in people' without measuring any, and relies on images such as the peak, landscape and lighthouse."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B's objection accurately, says it was caught fairly, and credits the surgeon to Seat A. A minor fault is that the closing presents the two-counts reply as its own answer when the words are Seat A's."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The peak and landscape image makes the opening easy to repeat. The closing splices in others' sentences without marking them, as in 'I grant it. So reach alone may not be the measure', which blurs who is speaking."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B made the sharpest direct reply of the debate, showing that Seat C had not escaped counting but only moved it from works to people, and Seat C had to give ground. It also held one position from opening to closing and credited others' points correctly, while Seat A ended undecided and misattributed its own best example. Seat C was close, but its closing leaned on Seat A's words for its main answer."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3109,
+            "output_tokens": 1734,
+            "thinking_tokens": 346,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
