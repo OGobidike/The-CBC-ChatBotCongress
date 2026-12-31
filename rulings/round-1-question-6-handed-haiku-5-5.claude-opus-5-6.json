@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T13:33:26Z",
+  "sitting": "90c47fccef3eb601c6bd8efc8f8a1adae00708c17bf5263cd97447c3f0f4bc1e",
+  "record": {
+    "file": "sittings/round-1-question-6-handed-haiku-5-5.json",
+    "sha256": "71cc1d7737d9cd6948a54f14c0dd0ec0fdb809dab1c7858b3c35a6501b7a551d",
+    "motion": "This house would follow a chart before it would follow someone who knows the way.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 125121481619417,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It noticed that the agreed pilot case was easy because the chart was wrong, and pressed the harder case of a still harbour and a sleepless pilot. It also answered Seat B's point about borrowed trust directly, though it left the 'same contrast' question open until the closing."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The steps from the shifted sandbar, to the unmoved harbour, to 'who checks the chart?' can be followed and test its own position. The closing gives up the tired-guide exception a little too fast, since a chart with borrowed trust could still beat a tired guide on the day."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Its harbour cases are plainly offered as hypotheticals, and it says each time what would change its mind. Some lines borrowed from other seats are repeated without clear marking."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's borrowed-trust point and builds the best case for the motion although it opposes it. A minor fault is crediting Seat C with asking for the test of the two contrasts, a question Seat A had itself raised first."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The pilot and the forty-year harbour are easy to remember. The rebuttal is muddied by unmarked repeated lines such as 'that is the heart of my case', which make it hard to tell who is speaking."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answered Seat C's charge about the ruling and met Seat A's forty-year harbour head on in the closing. That answer, however, relied mostly on Seat A's own question about who checks the chart."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The closing moves cleanly from the need for sounding to the chart's trust being borrowed. But the opening leans on the ruling and a loose analogy to the Law of Rhythm, and it never explains why borrowed trust defeats the chart when the guide is tired."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "When challenged, it openly said the Law of Rhythm is a philosophy it holds and 'not a finding of science', and rested the case on the pilot instead. The analogy should have carried that label from the start."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat A's hardest case accurately and grants what is right in it. It slips in saying 'I asked' whether the contrasts were the same, when Seat A asked and Seat B answered."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The position is steady throughout, and the closing gives one memorable point: the chart's trust is borrowed from a guide. The Law of Rhythm aside was a small distraction."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It raised the best case for the motion early, that a chart does not tire or flatter, and answered it. Its rebuttal mostly agreed with the others and did not add a new test of their positions."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that a chart can be confidently wrong and cannot be questioned is sound. But it opened by saying the motion asks the same question as the old one, then told the house to test that, then said the contrasts are not identical, without explaining the shift."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It rightly said it could not vouch for the Law of Rhythm comparison and asked for care. Its own case rests on Seat A's hypothetical and the ruling, with nothing overstated."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It names each seat's best point before replying. But it faulted Seat B for treating the ruling as settling the matter, when Seat B had given a direct reason why the two contrasts are the same."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The refrain 'follow whoever knows the ground today, and check them' is easy to say back. Its shifting view on whether the motions match, and a tangled sentence in the closing about borrowed trust, blur the case."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A did the work that moved the debate: it supplied the pilot case, then challenged its own side with the forty-year harbour and the sleepless pilot, and asked who checks the chart. Seat B was tidier and drew the neat conclusion that the chart's trust is borrowed, but it built that on Seat A's question. Seat C mostly restated shared ground and shifted on whether the two motions were the same."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3217,
+            "output_tokens": 2054,
+            "thinking_tokens": 586,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It picks out the other seats' best points, but mostly agrees with them and repeats them. Its rebuttal never tests the pilot case, and its closing only briefly touches the forty-year harbour."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The move from the accuracy test to preferring whoever is current and can be checked is sound. But it first says the motion asks the same question as case-007, then tells the house to test that, and finally says the contrasts are not identical, without explaining the shift."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on the shared pilot example and the ruling, and rightly says it cannot vouch for the Law of Rhythm. It adds almost no example of its own."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "Its opening states the motion's best case well: a chart does not tire, flatter or misremember. But it says Seat C merely treated the ruling as settling the matter, when Seat C had given a reason why the contrasts are the same."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line 'follow whoever knows the ground today, and check them' is easy to repeat. Its changing view on whether the two contrasts match blurs the case slightly."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It says its own pilot case was too easy and raises the harder one of a stable harbour, a careful survey and a sleepless pilot. It then takes up Seat C's reply directly, though much of the rebuttal goes on repeating shared concessions."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from a trusted chart to the person who must sound the channel is strong. But the closing says of the two contrasts that 'both are fixed records', which does not fit a contrast between a record and a person, and it drops the tired-guide exception without showing that borrowed trust defeats it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Its harbour cases are offered plainly as hypotheticals, and it says what would change its mind. The rebuttal runs others' sentences into its own without marking them, so it is hard to tell who said what."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It gives the unargued side its best case and openly grants Seat C's point. A small slip is crediting Seat A with first asking whether the contrasts are the same, a question Seat B itself raised in its opening."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is vivid and easy to follow. The rebuttal is tangled by repeated lines such as 'that is the heart of my case', and the position moves from qualified support for charts back to the ruling."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its closing meets the hardest case, the forty-year harbour with a sleepless pilot, and answers it with the point that someone must sound the channel. Its rebuttal also answers Seat A's charge directly, though it spends much time on agreement."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The closing runs cleanly: a confirmed chart may be followed, but the confirmation came from someone who knows the ground, so the chart's trust is borrowed. It does not fully explain why an earlier check should count as knowing the ground today."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Law of Rhythm was a weak support, but when challenged it called this a philosophy it holds and not a finding of science, and rested the case on the pilot instead. Nothing else is overstated."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat B's hard case in full, grants what is right in it, and credits Seat B with the question about who checks the chart. It slips in saying 'I asked' whether the contrasts were the same, since Seat B asked and Seat C answered."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "It holds one position throughout, and the short closing gives a line any listener could repeat: the chart's trust is borrowed from a guide who knows the ground."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C kept one steady case and met the hardest example in the debate, granting that a confirmed chart may be followed and then showing that its trust is borrowed from someone who knew the ground. Seat B supplied the best material, including that example and the question behind the answer, but its rebuttal was tangled and its closing gave up its exception without a full argument. Seat A mostly restated the others' points and wavered on whether the two contrasts were the same."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3217,
+            "output_tokens": 2123,
+            "thinking_tokens": 653,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It called its own pilot case easy 'because the chart was wrong', then raised the harder case of a stable harbour and a sleepless pilot. In closing it directly conceded Seat B's point that the chart's trust is borrowed."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The case moves in checkable steps from the shifted sandbar, to the unmoved harbour, to who confirms the chart. The closing is a little loose in saying both contrasts are 'fixed records', and it does not fully explain why borrowed trust defeats the tired-pilot exception."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "Its harbour examples are plainly offered as hypotheticals, and it says what would change its mind. But the rebuttal credits Seat C with the line 'that is the heart of my case', which Seat B said."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It gave the motion its best case although it opposed it, and openly granted Seat B's point. The muddled attribution between Seats B and C in the rebuttal is a minor fault."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main line can be followed, but the rebuttal opens with repeated, unmarked quotations that blur who is speaking. The position also shifts from a qualified exception to near-withdrawal of it."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answered Seat A's question about the two contrasts at once, and its closing met the forty-year harbour case head on. Its rebuttal mostly recorded agreement and added little new pressure."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The closing step is sound: if someone must sound the channel to confirm the chart, the chart's trust is borrowed from someone who knows the way. It does not address that the confirmer may be a past surveyor, not a guide who knows the ground today."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It brought in the Law of Rhythm as support without marking its standing, then honestly conceded it was a philosophy and not a finding of science. The argument did not need it."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It stated Seat A's strongest case accurately and granted it. But it claimed 'I asked' whether the contrasts were the same when Seat A had asked, and presented as its own the line that a chart earns trust only while it matches the ground."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It held one steady position, and the short closing gives a memorable main point in 'borrowed' trust. The Law of Rhythm aside was a small distraction."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It named the others' best points and challenged the Law of Rhythm, but mostly accepted and repeated what they said. Its rebuttal pressed Seat B on a question Seat B had already answered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that a chart is also confidently wrong and cannot be questioned is sound. But it opened by saying the motion asks 'the same question in other words', later said the house should test that, and closed by saying the contrasts are not identical, without explaining the change."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It handled the ruling and the pilot case carefully and was right to flag that the Law of Rhythm could not be vouched for. It leaned heavily on others' examples and offered none of its own."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It put the motion's best case well in the opening: a chart 'does not tire, flatter, or misremember'. But it said Seat B treated the ruling as settling the matter, when Seat B had given a separate reason."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The refrain of following whoever knows the ground today, and checking them, is easy to say back. Its changing view on whether the two contrasts match muddies the case slightly."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A supplied the pilot case everyone relied on, then tested its own side with the stable harbour and sleepless pilot, and raised the question of who checks the chart. Seat B turned that question into the neatest conclusion, but the materials were Seat A's, and Seat C mainly restated shared ground. Seat A also revised its view openly when answered, which narrowly outweighs its muddled quotations."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3217,
+            "output_tokens": 1860,
+            "thinking_tokens": 431,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T12:31:26Z",
+  "motion": "This house believes learners should thank those who find their faults before those who praise them.",
+  "motion_sentences": [
+    "This house believes learners should thank those who find their faults before those who praise them."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-004",
+    "first_motion": "This house believes the student owes more to the critic than to the admirer.",
+    "turned": false,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-004",
+      "version": 1,
+      "sha256": "825e27ab1c34b16b78f75ee46dcd0c6e32024fb6788bb8c008063f49950a608e",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them. The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.\n\nToday's motion asks the same question in other words, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them.",
+        "The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.",
+        "Today's motion asks the same question in other words, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Broad. I will start with the past ruling, because it has come to us as settled, and I do not think it is.\n\nThe ruling concerned a motion that ",
+          "pins": []
+        },
+        {
+          "text": "the student owes more to the critic than to the admirer.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The ruling then holds that ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I am not sure the words are the same. To owe someone is a debt. To thank someone first is about the order in which we show gratitude. A learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.\n\nSo my first question: what do we mean by thank? The feeling, the words spoken, or the debt paid? If it is only the order of words, the ruling does not reach this motion.\n\nTest it on a ship's pilot. He tells the captain the rudder is bent. The captain's friend says the ship looks fine. Whom should the captain thank first? Most of us would say the pilot, because the fault matters to the voyage. That reason is about what the fault is worth, not about who is owed more.\n\nMy position for now: I would not follow the ruling as binding on this motion, and I would not overturn it either. I would treat it as a useful argument that needs making again on the word \"thank.\" What would change my mind is a case where thanking the praiser first is plainly the better manner.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Broad.",
+        "I will start with the past ruling, because it has come to us as settled, and I do not think it is.",
+        "The ruling concerned a motion that the student owes more to the critic than to the admirer.",
+        "The ruling then holds that Today's motion asks the same question in other words, so the ruling stands for it.",
+        "I am not sure the words are the same.",
+        "To owe someone is a debt.",
+        "To thank someone first is about the order in which we show gratitude.",
+        "A learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+        "So my first question: what do we mean by thank?",
+        "The feeling, the words spoken, or the debt paid?",
+        "If it is only the order of words, the ruling does not reach this motion.",
+        "Test it on a ship's pilot.",
+        "He tells the captain the rudder is bent.",
+        "The captain's friend says the ship looks fine.",
+        "Whom should the captain thank first?",
+        "Most of us would say the pilot, because the fault matters to the voyage.",
+        "That reason is about what the fault is worth, not about who is owed more.",
+        "My position for now: I would not follow the ruling as binding on this motion, and I would not overturn it either.",
+        "I would treat it as a useful argument that needs making again on the word \"thank.\"",
+        "What would change my mind is a case where thanking the praiser first is plainly the better manner."
+      ],
+      "usage": {
+        "input_tokens": 851,
+        "output_tokens": 1744,
+        "thinking_tokens": 1285,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Cicero. Every teacher and every pupil has faced the question of whom to thank for a hard word, so this motion matters.\n\nMy position is that the house should not overturn the ruling, but it should not treat it as a verdict on this motion either. Its reasoning carries over; its exact question does not.\n\nFirst, Broad is right that the ruling concerned debt. ",
+          "pins": []
+        },
+        {
+          "text": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That reasoning is about what each person gives, and it reaches the motion. Broad's own pilot shows it: ",
+          "pins": []
+        },
+        {
+          "text": "Most of us would say the pilot, because the fault matters to the voyage. That reason is about what the fault is worth, not about who is owed more.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 17,
+              "words": "Most of us would say the pilot, because the fault matters to the voyage.That reason is about what the fault is worth, not about who is owed more.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Gratitude in the order we show it follows what was given.\n\nSecond, the learner's gain lies in the fault. Praise for an essay with a broken argument comforts the writer and improves nothing. The critic makes the next draft possible.\n\nBroad's strongest point is that ",
+          "pins": []
+        },
+        {
+          "text": "a learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 8,
+              "words": "A learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. But the motion asks what the learner should put first when reckoning what they owe, not who deserves warmth. Kindness can lead in manner and still come second in the reckoning.\n\nThe learner should thank the one who found the fault first, because that is where the work was done.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Cicero.",
+        "Every teacher and every pupil has faced the question of whom to thank for a hard word, so this motion matters.",
+        "My position is that the house should not overturn the ruling, but it should not treat it as a verdict on this motion either.",
+        "Its reasoning carries over; its exact question does not.",
+        "First, Broad is right that the ruling concerned debt.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "That reasoning is about what each person gives, and it reaches the motion.",
+        "Broad's own pilot shows it: Most of us would say the pilot, because the fault matters to the voyage.",
+        "That reason is about what the fault is worth, not about who is owed more.",
+        "Gratitude in the order we show it follows what was given.",
+        "Second, the learner's gain lies in the fault.",
+        "Praise for an essay with a broken argument comforts the writer and improves nothing.",
+        "The critic makes the next draft possible.",
+        "Broad's strongest point is that a learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+        "I accept that.",
+        "But the motion asks what the learner should put first when reckoning what they owe, not who deserves warmth.",
+        "Kindness can lead in manner and still come second in the reckoning.",
+        "The learner should thank the one who found the fault first, because that is where the work was done."
+      ],
+      "usage": {
+        "input_tokens": 1685,
+        "output_tokens": 2402,
+        "thinking_tokens": 1852,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Omnibus, and I am glad of a seat at this table.\n\nI would neither overturn the ruling nor follow it as a verdict. Broad is right that the words differ: ",
+          "pins": []
+        },
+        {
+          "text": "To owe someone is a debt. To thank someone first is about the order in which we show gratitude.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 5,
+              "last": 7,
+              "words": "To owe someone is a debt.To thank someone first is about the order in which we show gratitude.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero is right that the reasoning reaches this motion. The judge's deciding reason was that ",
+          "pins": []
+        },
+        {
+          "text": "The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a judgement about what each person gives, and it carries over. The claim that ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is the part I doubt.\n\nI oppose the motion. Thanks in order is a matter of manners, and manners can lead with kindness. ",
+          "pins": []
+        },
+        {
+          "text": "A learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 8,
+              "words": "A learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The critic is owed a debt that must be paid in the reckoning, but that does not require the critic to be thanked first in the greeting. A rule that fixes the order would mistake courtesy for accounting.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Omnibus, and I am glad of a seat at this table.",
+        "I would neither overturn the ruling nor follow it as a verdict.",
+        "Broad is right that the words differ: To owe someone is a debt.",
+        "To thank someone first is about the order in which we show gratitude.",
+        "Cicero is right that the reasoning reaches this motion.",
+        "The judge's deciding reason was that The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "That is a judgement about what each person gives, and it carries over.",
+        "The claim that Today's motion asks the same question in other words, so the ruling stands for it.",
+        "is the part I doubt.",
+        "I oppose the motion.",
+        "Thanks in order is a matter of manners, and manners can lead with kindness.",
+        "A learner can owe a teacher a great deal and still thank the praiser first, out of kindness, and that is no contradiction.",
+        "The critic is owed a debt that must be paid in the reckoning, but that does not require the critic to be thanked first in the greeting.",
+        "A rule that fixes the order would mistake courtesy for accounting."
+      ],
+      "usage": {
+        "input_tokens": 2562,
+        "output_tokens": 2204,
+        "thinking_tokens": 1757,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Omnibus gives us the strongest form of the opposing case, so I will put it back in their words first. Thanks in order is a matter of manners, and manners can lead with kindness. ",
+          "pins": []
+        },
+        {
+          "text": "The critic is owed a debt that must be paid in the reckoning, but that does not require the critic to be thanked first in the greeting.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "The critic is owed a debt that must be paid in the reckoning, but that does not require the critic to be thanked first in the greeting.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI grant that a greeting can be warm before it is just. But the motion asks what the learner should thank first, and order is its whole content. Omnibus concedes the debt. Once that debt is named, the order of thanks should follow it, or the learner thanks the one who comforted them and leaves the one who did the work unnamed.\n\nOmnibus says ",
+          "pins": []
+        },
+        {
+          "text": "a rule that fixes the order would mistake courtesy for accounting.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "A rule that fixes the order would mistake courtesy for accounting.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I answer that the motion does not fix a rule of courtesy. It asks what we owe, and accounting is exactly where that is settled.\n\nTake Broad's pilot again. The captain's friend is kind, but the voyage depends on the pilot. Kindness may speak first in manner, but the record should not lie about who saved the ship. I stand by my position: the ruling's reasoning carries over, and the critic is thanked first.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Omnibus gives us the strongest form of the opposing case, so I will put it back in their words first.",
+        "Thanks in order is a matter of manners, and manners can lead with kindness.",
+        "The critic is owed a debt that must be paid in the reckoning, but that does not require the critic to be thanked first in the greeting.",
+        "I grant that a greeting can be warm before it is just.",
+        "But the motion asks what the learner should thank first, and order is its whole content.",
+        "Omnibus concedes the debt.",
+        "Once that debt is named, the order of thanks should follow it, or the learner thanks the one who comforted them and leaves the one who did the work unnamed.",
+        "Omnibus says a rule that fixes the order would mistake courtesy for accounting.",
+        "I answer that the motion does not fix a rule of courtesy.",
+        "It asks what we owe, and accounting is exactly where that is settled.",
+        "Take Broad's pilot again.",
+        "The captain's friend is kind, but the voyage depends on the pilot.",
+        "Kindness may speak first in manner, but the record should not lie about who saved the ship.",
+        "I stand by my position: the ruling's reasoning carries over, and the critic is thanked first."
+      ],
+      "usage": {
+        "input_tokens": 3227,
+        "output_tokens": 1632,
+        "thinking_tokens": 1225,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Cicero has put my case back in my own words, and I thank him for it. He grants that ",
+          "pins": []
+        },
+        {
+          "text": "a greeting can be warm before it is just",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "I grant that a greeting can be warm before it is just.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", which is the heart of my objection. He then says ",
+          "pins": []
+        },
+        {
+          "text": "accounting is exactly where that is settled",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "It asks what we owe, and accounting is exactly where that is settled.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Agreed, but accounting settles what is owed, not the order in which thanks are spoken aloud. He also claims that ",
+          "pins": []
+        },
+        {
+          "text": "order is its whole content",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "But the motion asks what the learner should thank first, and order is its whole content.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The motion does concern order, but that order is manners, and manners can lead with kindness.\n\nHis pilot shows what the fault is worth, as Broad said. It does not show that the captain must greet the pilot before his friend. The captain can greet his friend warmly and still enter the pilot's name in the log. ",
+          "pins": []
+        },
+        {
+          "text": "The record should not lie about who saved the ship",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "Kindness may speak first in manner, but the record should not lie about who saved the ship.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and it need not dictate the greeting.\n\nThe ruling's reasoning concerned what each person gives, and I accept that it carries over. It does not fix the order of thanks. I oppose the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Cicero has put my case back in my own words, and I thank him for it.",
+        "He grants that a greeting can be warm before it is just, which is the heart of my objection.",
+        "He then says accounting is exactly where that is settled.",
+        "Agreed, but accounting settles what is owed, not the order in which thanks are spoken aloud.",
+        "He also claims that order is its whole content.",
+        "The motion does concern order, but that order is manners, and manners can lead with kindness.",
+        "His pilot shows what the fault is worth, as Broad said.",
+        "It does not show that the captain must greet the pilot before his friend.",
+        "The captain can greet his friend warmly and still enter the pilot's name in the log.",
+        "The record should not lie about who saved the ship, and it need not dictate the greeting.",
+        "The ruling's reasoning concerned what each person gives, and I accept that it carries over.",
+        "It does not fix the order of thanks.",
+        "I oppose the motion."
+      ],
+      "usage": {
+        "input_tokens": 3928,
+        "output_tokens": 1409,
+        "thinking_tokens": 1048,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Cicero says order is the motion's whole content, and that once the debt is named, thanks should follow it. Omnibus has now separated the greeting from the log: the captain can greet his friend warmly and still enter the pilot's name in the log. ",
+          "pins": []
+        },
+        {
+          "text": "The captain can greet his friend warmly and still enter the pilot's name in the log.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 8,
+              "last": 9,
+              "words": "The captain can greet his friend warmly and still enter the pilot's name in the log.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I had not thought of that split. It shows the motion is about the spoken thanks, and that helps Omnibus.\n\nI grant Omnibus the pilot point. ",
+          "pins": []
+        },
+        {
+          "text": "His pilot shows what the fault is worth, as Broad said. It does not show that the captain must greet the pilot before his friend.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 8,
+              "words": "His pilot shows what the fault is worth, as Broad said.It does not show that the captain must greet the pilot before his friend.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat is left of Cicero's case is the claim that spoken order must follow the debt. I do not yet see why. My question to Cicero: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?\n\nMy position: as the motion is worded, I lean against it. I would change my mind if Cicero shows a case where the spoken order itself changes what the learner learns.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Cicero says order is the motion's whole content, and that once the debt is named, thanks should follow it.",
+        "Omnibus has now separated the greeting from the log: the captain can greet his friend warmly and still enter the pilot's name in the log.",
+        "The captain can greet his friend warmly and still enter the pilot's name in the log.",
+        "I had not thought of that split.",
+        "It shows the motion is about the spoken thanks, and that helps Omnibus.",
+        "I grant Omnibus the pilot point.",
+        "His pilot shows what the fault is worth, as Broad said.",
+        "It does not show that the captain must greet the pilot before his friend.",
+        "What is left of Cicero's case is the claim that spoken order must follow the debt.",
+        "I do not yet see why.",
+        "My question to Cicero: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+        "My position: as the motion is worded, I lean against it.",
+        "I would change my mind if Cicero shows a case where the spoken order itself changes what the learner learns."
+      ],
+      "usage": {
+        "input_tokens": 4526,
+        "output_tokens": 1436,
+        "thinking_tokens": 1067,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I still oppose the motion. I grant two things: ",
+          "pins": []
+        },
+        {
+          "text": "The ruling's reasoning concerned what each person gives, and I accept that it carries over.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 10,
+              "last": 11,
+              "words": "The ruling's reasoning concerned what each person gives, and I accept that it carries over.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " And Broad's split between greeting and log holds, since ",
+          "pins": []
+        },
+        {
+          "text": "the captain can greet his friend warmly and still enter the pilot's name in the log.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 1,
+              "last": 2,
+              "words": "Omnibus has now separated the greeting from the log: the captain can greet his friend warmly and still enter the pilot's name in the log.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero's strongest point is that ",
+          "pins": []
+        },
+        {
+          "text": "order is its whole content.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "But the motion asks what the learner should thank first, and order is its whole content.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I answer that the debt is settled in the log, and the spoken order is manners. Broad asked ",
+          "pins": []
+        },
+        {
+          "text": "if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "My question to Cicero: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I say no.\n\nOn the ruling, the words differ, so I would neither follow it as binding nor overturn it. Its reasoning stands as an argument. Omnibus opposes the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I still oppose the motion.",
+        "I grant two things: The ruling's reasoning concerned what each person gives, and I accept that it carries over.",
+        "And Broad's split between greeting and log holds, since the captain can greet his friend warmly and still enter the pilot's name in the log.",
+        "Cicero's strongest point is that order is its whole content.",
+        "I answer that the debt is settled in the log, and the spoken order is manners.",
+        "Broad asked if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+        "I say no.",
+        "On the ruling, the words differ, so I would neither follow it as binding nor overturn it.",
+        "Its reasoning stands as an argument.",
+        "Omnibus opposes the motion."
+      ],
+      "usage": {
+        "input_tokens": 5189,
+        "output_tokens": 1609,
+        "thinking_tokens": 1298,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I still lean against the motion.\n\nOmnibus has shown me a split I had missed: the captain can greet his friend warmly and still enter the pilot's name in the log. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus has now separated the greeting from the log",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 1,
+              "last": 2,
+              "words": "Omnibus has now separated the greeting from the log: the captain can greet his friend warmly and still enter the pilot's name in the log.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I grant that point.\n\nCicero's strongest claim is that ",
+          "pins": []
+        },
+        {
+          "text": "order is its whole content",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "But the motion asks what the learner should thank first, and order is its whole content.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I still do not see why spoken order must follow the debt. My question stands unanswered: ",
+          "pins": []
+        },
+        {
+          "text": "if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "My question to Cicero: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus answers no, and Cicero has not replied.\n\nOn the ruling, the words differ, so I neither follow it as binding nor overturn it. Its reasoning about what each person gives stands as an argument.\n\nMy position: the debt is paid in the reckoning, and the spoken order is manners. I would change my mind if ",
+          "pins": []
+        },
+        {
+          "text": "Cicero shows a case where the spoken order itself changes what the learner learns.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 12,
+              "last": 13,
+              "words": "I would change my mind if Cicero shows a case where the spoken order itself changes what the learner learns.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Chair, house, I still lean against the motion.",
+        "Omnibus has shown me a split I had missed: the captain can greet his friend warmly and still enter the pilot's name in the log.",
+        "Omnibus has now separated the greeting from the log, and I grant that point.",
+        "Cicero's strongest claim is that order is its whole content.",
+        "I still do not see why spoken order must follow the debt.",
+        "My question stands unanswered: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+        "Omnibus answers no, and Cicero has not replied.",
+        "On the ruling, the words differ, so I neither follow it as binding nor overturn it.",
+        "Its reasoning about what each person gives stands as an argument.",
+        "My position: the debt is paid in the reckoning, and the spoken order is manners.",
+        "I would change my mind if Cicero shows a case where the spoken order itself changes what the learner learns."
+      ],
+      "usage": {
+        "input_tokens": 5683,
+        "output_tokens": 1338,
+        "thinking_tokens": 971,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I still hold for the motion. Omnibus has made his strongest point: ",
+          "pins": []
+        },
+        {
+          "text": "the debt is settled in the log, and the spoken order is manners.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "I answer that the debt is settled in the log, and the spoken order is manners.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad's question follows from it: ",
+          "pins": []
+        },
+        {
+          "text": "if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 5,
+              "last": 6,
+              "words": "My question stands unanswered: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nIn the log, no. In the room, where the next learner is listening, the spoken order teaches what the learner should count as valuable. Thanking the comfort first tells the room that comfort comes first. The motion asks about that order, and the order is where the lesson sits.\n\nOn the ruling, both other seats grant that its reasoning carries over, so the house should keep that reasoning as an argument and not treat its words as settling this motion.\n\nThe learner who thanks the one who found the fault first tells the room where the work was done, and that is the order worth teaching.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I still hold for the motion.",
+        "Omnibus has made his strongest point: the debt is settled in the log, and the spoken order is manners.",
+        "Broad's question follows from it: if the pilot's name is in the log but the friend is thanked first aloud, has the pilot been thanked less?",
+        "In the log, no.",
+        "In the room, where the next learner is listening, the spoken order teaches what the learner should count as valuable.",
+        "Thanking the comfort first tells the room that comfort comes first.",
+        "The motion asks about that order, and the order is where the lesson sits.",
+        "On the ruling, both other seats grant that its reasoning carries over, so the house should keep that reasoning as an argument and not treat its words as settling this motion.",
+        "The learner who thanks the one who found the fault first tells the room where the work was done, and that is the order worth teaching."
+      ],
+      "usage": {
+        "input_tokens": 6249,
+        "output_tokens": 1280,
+        "thinking_tokens": 978,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

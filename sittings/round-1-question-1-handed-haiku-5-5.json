@@ -1,0 +1,942 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T12:27:01Z",
+  "motion": "This house would learn more from being asked well than from being told well.",
+  "motion_sentences": [
+    "This house would learn more from being asked well than from being told well."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-001",
+    "first_motion": "This house believes a good question teaches more than a good answer.",
+    "turned": false,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-001",
+      "version": 1,
+      "sha256": "a24729b26e36042c09505ccec9ac2bc309c57eef4367f269f9c601853cb54b03",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes a good question teaches more than a good answer.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings. It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered. The second supporter's point about the destination was good, but its verdict lagged behind its argument, and the first supporter left its main claims undeveloped before abandoning the motion.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes a good question teaches more than a good answer.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings.",
+        "It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered.",
+        "The second supporter's point about the destination was good, but its verdict lagged behind its argument, and the first supporter left its main claims undeveloped before abandoning the motion.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I have read the record. I want to start with the past ruling, because the house may be tempted to treat it as settled.\n\nThe ruling says ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before I accept that, I need to know what the words mean. The ruling was about ",
+          "pins": []
+        },
+        {
+          "text": "a good question teaches more than a good answer",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes a good question teaches more than a good answer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Today's motion is about being asked well and being told well. Are these the same? I do not think so. A good answer can be told badly, and a question can be asked clumsily. The motion is about how a thing is delivered. The ruling was about the thing itself.\n\nSo my first question for the house is this: when we say \"learn more\", do we mean remember more, understand more, or be moved to keep learning? A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years. I do not know which the motion means, and the answer changes the debate.\n\nMy position is that the house should not simply follow the ruling. Its verdict turned on a concrete test, ",
+          "pins": []
+        },
+        {
+          "text": "the one concrete test that moved the debate, the pilot and the reef",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and that test was about the question-and-answer pair, not about delivery. I would overturn the ruling's reach to this motion unless the house can show the test applies to delivery too. I lean towards thinking good questions teach more when they aim at a gap the learner can feel. I would change my mind if the house shows that being told well builds understanding as reliably as being asked well.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I have read the record.",
+        "I want to start with the past ruling, because the house may be tempted to treat it as settled.",
+        "The ruling says Today's motion asks the same question in other words, so the ruling stands against it.",
+        "Before I accept that, I need to know what the words mean.",
+        "The ruling was about a good question teaches more than a good answer.",
+        "Today's motion is about being asked well and being told well.",
+        "Are these the same?",
+        "I do not think so.",
+        "A good answer can be told badly, and a question can be asked clumsily.",
+        "The motion is about how a thing is delivered.",
+        "The ruling was about the thing itself.",
+        "So my first question for the house is this: when we say \"learn more\", do we mean remember more, understand more, or be moved to keep learning?",
+        "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+        "I do not know which the motion means, and the answer changes the debate.",
+        "My position is that the house should not simply follow the ruling.",
+        "Its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+        "I would overturn the ruling's reach to this motion unless the house can show the test applies to delivery too.",
+        "I lean towards thinking good questions teach more when they aim at a gap the learner can feel.",
+        "I would change my mind if the house shows that being told well builds understanding as reliably as being asked well."
+      ],
+      "usage": {
+        "input_tokens": 813,
+        "output_tokens": 1626,
+        "thinking_tokens": 1123,
+        "cache_creation_input_tokens": 2173,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to every teacher in this room and to every student who has sat through a lecture waiting for it to end. My position is that the house should not carry the old ruling across to this motion, and that the motion holds when the question is aimed at a gap the learner can feel.\n\nI will make three points. First, the ruling was about a different pair. ",
+          "pins": []
+        },
+        {
+          "text": "Its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "Its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Second, a question makes the learner build the answer, while a told answer is received and may be filed away. Third, the ruling itself conceded that ",
+          "pins": []
+        },
+        {
+          "text": "an open door alone does not teach",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so the word \"well\" carries the weight in both halves of the motion.\n\nBroad's best point is that retention matters: ",
+          "pins": []
+        },
+        {
+          "text": "a teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I will not wave that away. But the motion says \"learn more,\" and a learner who can rebuild an answer and wants to keep asking has gained something a remembered lecture does not give. I hold that as my view, not as a cited fact. Its support, such as the teaching tradition of the Socratic question, is one to be checked.\n\nSo: overturn the ruling's reach to this motion, and judge the motion on its merits. A well-built question teaches more than a well-delivered telling.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to every teacher in this room and to every student who has sat through a lecture waiting for it to end.",
+        "My position is that the house should not carry the old ruling across to this motion, and that the motion holds when the question is aimed at a gap the learner can feel.",
+        "I will make three points.",
+        "First, the ruling was about a different pair.",
+        "Its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+        "Second, a question makes the learner build the answer, while a told answer is received and may be filed away.",
+        "Third, the ruling itself conceded that an open door alone does not teach, so the word \"well\" carries the weight in both halves of the motion.",
+        "Broad's best point is that retention matters: a teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+        "I will not wave that away.",
+        "But the motion says \"learn more,\" and a learner who can rebuild an answer and wants to keep asking has gained something a remembered lecture does not give.",
+        "I hold that as my view, not as a cited fact.",
+        "Its support, such as the teaching tradition of the Socratic question, is one to be checked.",
+        "So: overturn the ruling's reach to this motion, and judge the motion on its merits.",
+        "A well-built question teaches more than a well-delivered telling."
+      ],
+      "usage": {
+        "input_tokens": 1663,
+        "output_tokens": 2211,
+        "thinking_tokens": 1723,
+        "cache_creation_input_tokens": 2202,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, good evening to the house. I have read the record with pleasure.\n\nI say the house should overturn the ruling's reach to this motion, while keeping one of its lessons. The ruling judged a different motion: ",
+          "pins": []
+        },
+        {
+          "text": "This house believes a good question teaches more than a good answer.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes a good question teaches more than a good answer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Its deciding reason rested on ",
+          "pins": []
+        },
+        {
+          "text": "the pilot and the reef",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The opponent brought the one concrete test that moved the debate, the pilot and the reef, and both other seats adopted it in their closings.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and Broad rightly points out that ",
+          "pins": []
+        },
+        {
+          "text": "that test was about the question-and-answer pair, not about delivery.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "Its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A ruling should not be stretched to cover a motion it never heard.\n\nThe lesson I would keep is that ",
+          "pins": []
+        },
+        {
+          "text": "an open door alone does not teach.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "It also used the first supporter's own concession to show that an open door alone does not teach, a point the first supporter never answered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is why the word \"well\" carries the whole motion. A badly asked question teaches as little as a badly told answer.\n\nBroad's worry about retention is fair: ",
+          "pins": []
+        },
+        {
+          "text": "a teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My answer is that a question makes the learner do the building. Think of a signpost against a path the traveller must walk. The signpost is quicker to read, but the walked path is the one remembered. That is my picture, not a cited fact.\n\nI therefore ask the house to overturn the ruling's reach and judge the motion on its merits.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, good evening to the house.",
+        "I have read the record with pleasure.",
+        "I say the house should overturn the ruling's reach to this motion, while keeping one of its lessons.",
+        "The ruling judged a different motion: This house believes a good question teaches more than a good answer.",
+        "Its deciding reason rested on the pilot and the reef, and Broad rightly points out that that test was about the question-and-answer pair, not about delivery.",
+        "A ruling should not be stretched to cover a motion it never heard.",
+        "The lesson I would keep is that an open door alone does not teach.",
+        "That is why the word \"well\" carries the whole motion.",
+        "A badly asked question teaches as little as a badly told answer.",
+        "Broad's worry about retention is fair: a teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+        "My answer is that a question makes the learner do the building.",
+        "Think of a signpost against a path the traveller must walk.",
+        "The signpost is quicker to read, but the walked path is the one remembered.",
+        "That is my picture, not a cited fact.",
+        "I therefore ask the house to overturn the ruling's reach and judge the motion on its merits."
+      ],
+      "usage": {
+        "input_tokens": 2420,
+        "output_tokens": 1819,
+        "thinking_tokens": 1361,
+        "cache_creation_input_tokens": 4022,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I will concede where the house has pressed me, and then say why the case still stands.\n\nBroad's strongest point concerns time. ",
+          "pins": []
+        },
+        {
+          "text": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I said in my opening that I would not wave this away, and I will not. Broad also rightly asked which sense of \"learn more\" we mean. I choose understanding that can be used, not recall alone, and the house should say so openly.\n\nOmnibus's best point is that ",
+          "pins": []
+        },
+        {
+          "text": "a badly asked question teaches as little as a badly told answer.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 8,
+              "last": 9,
+              "words": "A badly asked question teaches as little as a badly told answer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is true, and it shows my closing sentence was too easy. A well-built question beats a well-delivered telling only when both are built well, and I should have said so.\n\nI must also be honest that my support for the Socratic tradition is ",
+          "pins": []
+        },
+        {
+          "text": "one to be checked.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 11,
+              "last": 12,
+              "words": "Its support, such as the teaching tradition of the Socratic question, is one to be checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOmnibus is right that ",
+          "pins": []
+        },
+        {
+          "text": "the walked path is the one remembered.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "The signpost is quicker to read, but the walked path is the one remembered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should overturn the ruling's reach and judge the motion on whether the question was built to be walked.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I will concede where the house has pressed me, and then say why the case still stands.",
+        "Broad's strongest point concerns time.",
+        "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+        "I said in my opening that I would not wave this away, and I will not.",
+        "Broad also rightly asked which sense of \"learn more\" we mean.",
+        "I choose understanding that can be used, not recall alone, and the house should say so openly.",
+        "Omnibus's best point is that a badly asked question teaches as little as a badly told answer.",
+        "That is true, and it shows my closing sentence was too easy.",
+        "A well-built question beats a well-delivered telling only when both are built well, and I should have said so.",
+        "I must also be honest that my support for the Socratic tradition is one to be checked.",
+        "Omnibus is right that the walked path is the one remembered.",
+        "The house should overturn the ruling's reach and judge the motion on whether the question was built to be walked."
+      ],
+      "usage": {
+        "input_tokens": 3093,
+        "output_tokens": 1714,
+        "thinking_tokens": 1334,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero has made three concessions, and I thank him for each.\n\nHe accepts that ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's best point is that a badly asked question teaches as little as a badly told answer",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "Omnibus's best point is that a badly asked question teaches as little as a badly told answer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and he admits that ",
+          "pins": []
+        },
+        {
+          "text": "a well-built question beats a well-delivered telling only when both are built well",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "A well-built question beats a well-delivered telling only when both are built well, and I should have said so.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is my whole case, so I am glad to hear it.\n\nHe also chooses a sense of \"learn more\" that we can test: ",
+          "pins": []
+        },
+        {
+          "text": "understanding that can be used, not recall alone",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "I choose understanding that can be used, not recall alone, and the house should say so openly.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nMy one challenge is to his test. He asks us to judge ",
+          "pins": []
+        },
+        {
+          "text": "whether the question was built to be walked",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "The house should overturn the ruling's reach and judge the motion on whether the question was built to be walked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A telling can be built to be walked too. If walking is the test, it must be applied to both halves of the motion, or we are judging only the question.\n\nOn retention, I cannot answer Broad's point from any study I can name, so I will not pretend to. The house should look up the evidence before it assumes either side.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero has made three concessions, and I thank him for each.",
+        "He accepts that Omnibus's best point is that a badly asked question teaches as little as a badly told answer, and he admits that a well-built question beats a well-delivered telling only when both are built well.",
+        "That is my whole case, so I am glad to hear it.",
+        "He also chooses a sense of \"learn more\" that we can test: understanding that can be used, not recall alone.",
+        "My one challenge is to his test.",
+        "He asks us to judge whether the question was built to be walked.",
+        "A telling can be built to be walked too.",
+        "If walking is the test, it must be applied to both halves of the motion, or we are judging only the question.",
+        "On retention, I cannot answer Broad's point from any study I can name, so I will not pretend to.",
+        "The house should look up the evidence before it assumes either side."
+      ],
+      "usage": {
+        "input_tokens": 3696,
+        "output_tokens": 1275,
+        "thinking_tokens": 941,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Omnibus has met my condition. I said I would overturn the ruling's reach unless the house could show the test applied to delivery too. ",
+          "pins": []
+        },
+        {
+          "text": "A telling can be built to be walked too.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "A telling can be built to be walked too.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. The pilot and the reef were about the question-and-answer pair, but the walking test does not belong to questions alone.\n\nCicero's test is the right one to apply, and it cuts both ways. He asks whether ",
+          "pins": []
+        },
+        {
+          "text": "the question was built to be walked",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "The house should overturn the ruling's reach and judge the motion on whether the question was built to be walked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Omnibus adds that the same test must apply to both halves of the motion (",
+          "pins": []
+        },
+        {
+          "text": "it must be applied to both halves of the motion, or we are judging only the question",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 7,
+              "last": 8,
+              "words": "If walking is the test, it must be applied to both halves of the motion, or we are judging only the question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "). I agree.\n\nSo here is my question for Cicero. Take a worked example where the answer is printed on the page but the last step is left blank for the learner. Is that a question or a telling? If it is a telling built to be walked, then the line between asking and telling is blurred, and the motion may turn on whether the learner must do the work at all.\n\nOn retention, I cannot vouch for my Friday example, and I do not know the evidence either. ",
+          "pins": []
+        },
+        {
+          "text": "The house should look up the evidence before it assumes either side.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 9,
+              "last": 10,
+              "words": "The house should look up the evidence before it assumes either side.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fact to be checked, not a point to be won.\n\nMy position: the ruling should not bind this motion. I now lean towards thinking the word \"well\" means the learner must do the walking, whether the material arrives as a question or as a telling. I would change my mind if the house can show that tellings built so the learner must walk them leave no usable understanding behind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Omnibus has met my condition.",
+        "I said I would overturn the ruling's reach unless the house could show the test applied to delivery too.",
+        "A telling can be built to be walked too.",
+        "I grant that.",
+        "The pilot and the reef were about the question-and-answer pair, but the walking test does not belong to questions alone.",
+        "Cicero's test is the right one to apply, and it cuts both ways.",
+        "He asks whether the question was built to be walked.",
+        "Omnibus adds that the same test must apply to both halves of the motion (it must be applied to both halves of the motion, or we are judging only the question).",
+        "I agree.",
+        "So here is my question for Cicero.",
+        "Take a worked example where the answer is printed on the page but the last step is left blank for the learner.",
+        "Is that a question or a telling?",
+        "If it is a telling built to be walked, then the line between asking and telling is blurred, and the motion may turn on whether the learner must do the work at all.",
+        "On retention, I cannot vouch for my Friday example, and I do not know the evidence either.",
+        "The house should look up the evidence before it assumes either side.",
+        "That is a fact to be checked, not a point to be won.",
+        "My position: the ruling should not bind this motion.",
+        "I now lean towards thinking the word \"well\" means the learner must do the walking, whether the material arrives as a question or as a telling.",
+        "I would change my mind if the house can show that tellings built so the learner must walk them leave no usable understanding behind."
+      ],
+      "usage": {
+        "input_tokens": 4217,
+        "output_tokens": 1247,
+        "thinking_tokens": 732,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank both benches. I now hold a narrower view. The ruling should be overturned, because ",
+          "pins": []
+        },
+        {
+          "text": "its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "Its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad has accepted that. I also hold that ",
+          "pins": []
+        },
+        {
+          "text": "a badly asked question teaches as little as a badly told answer",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 1,
+              "last": 2,
+              "words": "He accepts that Omnibus's best point is that a badly asked question teaches as little as a badly told answer, and he admits that a well-built question beats a well-delivered telling only when both are built well.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so \"well\" carries the motion on both sides.\n\nThe strongest point still standing against me is Broad's blank-step example, ",
+          "pins": []
+        },
+        {
+          "text": "the answer is printed on the page but the last step is left blank for the learner.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "Take a worked example where the answer is printed on the page but the last step is left blank for the learner.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That blurs the line between asking and telling. My answer is that the learner must walk the path, and a blank step is a question wearing a telling's clothes.\n\nBroad's retention point, ",
+          "pins": []
+        },
+        {
+          "text": "a teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot settle from memory, so the house should look up the evidence before it votes.\n\nOverturn the ruling's reach. The motion holds only when the learner must walk.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank both benches.",
+        "I now hold a narrower view.",
+        "The ruling should be overturned, because its verdict turned on a concrete test, the one concrete test that moved the debate, the pilot and the reef, and that test was about the question-and-answer pair, not about delivery.",
+        "Broad has accepted that.",
+        "I also hold that a badly asked question teaches as little as a badly told answer, so \"well\" carries the motion on both sides.",
+        "The strongest point still standing against me is Broad's blank-step example, the answer is printed on the page but the last step is left blank for the learner.",
+        "That blurs the line between asking and telling.",
+        "My answer is that the learner must walk the path, and a blank step is a question wearing a telling's clothes.",
+        "Broad's retention point, a teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+        "I cannot settle from memory, so the house should look up the evidence before it votes.",
+        "Overturn the ruling's reach.",
+        "The motion holds only when the learner must walk."
+      ],
+      "usage": {
+        "input_tokens": 5087,
+        "output_tokens": 1441,
+        "thinking_tokens": 1039,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I have moved in this sitting, and I will say where. I grant that ",
+          "pins": []
+        },
+        {
+          "text": "a telling can be built to be walked too",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 2,
+              "last": 3,
+              "words": "A telling can be built to be walked too.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so the test cannot belong to questions alone. I agree with Omnibus that ",
+          "pins": []
+        },
+        {
+          "text": "the motion holds only when the learner must walk",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 11,
+              "last": 12,
+              "words": "The motion holds only when the learner must walk.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". On the blank step I asked about, Omnibus's answer, that ",
+          "pins": []
+        },
+        {
+          "text": "a blank step is a question wearing a telling's clothes",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "My answer is that the learner must walk the path, and a blank step is a question wearing a telling's clothes.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", is a fair account, and I accept it.\n\nRetention remains open. ",
+          "pins": []
+        },
+        {
+          "text": "I cannot vouch for my Friday example, and I do not know the evidence either.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "On retention, I cannot vouch for my Friday example, and I do not know the evidence either.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fact for the house to check before it votes.\n\nMy position is that the ruling's reach should be overturned, and the motion holds where the learner must do the walking. I would change my mind if the house shows that tellings built so the learner must walk leave no usable understanding behind. My one question for the house: must the learner do the work, or is it enough that the work is offered?",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I have moved in this sitting, and I will say where.",
+        "I grant that a telling can be built to be walked too, so the test cannot belong to questions alone.",
+        "I agree with Omnibus that the motion holds only when the learner must walk.",
+        "On the blank step I asked about, Omnibus's answer, that a blank step is a question wearing a telling's clothes, is a fair account, and I accept it.",
+        "Retention remains open.",
+        "I cannot vouch for my Friday example, and I do not know the evidence either.",
+        "That is a fact for the house to check before it votes.",
+        "My position is that the ruling's reach should be overturned, and the motion holds where the learner must do the walking.",
+        "I would change my mind if the house shows that tellings built so the learner must walk leave no usable understanding behind.",
+        "My one question for the house: must the learner do the work, or is it enough that the work is offered?"
+      ],
+      "usage": {
+        "input_tokens": 5703,
+        "output_tokens": 1140,
+        "thinking_tokens": 792,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this question matters to every teacher who has watched a class nod along and learn nothing. My position is that the ruling's reach should be overturned, and that the motion holds where the learner must do the walking.\n\nThe strongest point still standing against me is Broad's worry about retention: ",
+          "pins": []
+        },
+        {
+          "text": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot answer it from evidence. I must also admit that ",
+          "pins": []
+        },
+        {
+          "text": "my support for the Socratic tradition is one to be checked.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "I must also be honest that my support for the Socratic tradition is one to be checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad's final question was whether the learner must do the work, or whether it is enough that the work is offered. The work must be done. ",
+          "pins": []
+        },
+        {
+          "text": "The ruling itself conceded that an open door alone does not teach",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 6,
+              "last": 7,
+              "words": "Third, the ruling itself conceded that an open door alone does not teach, so the word \"well\" carries the weight in both halves of the motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and an offer of work that no one does is only an open door.\n\nSo the motion holds when the learner must walk the path, whether the material arrives as a question or as a telling.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this question matters to every teacher who has watched a class nod along and learn nothing.",
+        "My position is that the ruling's reach should be overturned, and that the motion holds where the learner must do the walking.",
+        "The strongest point still standing against me is Broad's worry about retention: A teacher who asks well may produce understanding that fades by Friday, while a lecture given well may stay with a student for years.",
+        "I cannot answer it from evidence.",
+        "I must also admit that my support for the Socratic tradition is one to be checked.",
+        "Broad's final question was whether the learner must do the work, or whether it is enough that the work is offered.",
+        "The work must be done.",
+        "The ruling itself conceded that an open door alone does not teach, and an offer of work that no one does is only an open door.",
+        "So the motion holds when the learner must walk the path, whether the material arrives as a question or as a telling."
+      ],
+      "usage": {
+        "input_tokens": 6233,
+        "output_tokens": 1162,
+        "thinking_tokens": 837,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

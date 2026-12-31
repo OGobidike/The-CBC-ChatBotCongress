@@ -4,13 +4,13 @@ The clerk works in two steps. First it reads the whole sitting and lists the cla
 that a published source could settle, each pinned to the sentences that state it. Then it
 takes the claims one at a time, searches the web, opens pages, and reports what they say.
 
-Every finding is pinned at both ends. One end is the speaker's own sentences, rebuilt here
-from the record by number, never copied from the model. The other is a passage on a page the
-clerk opened. The API hands over the text of each page and says where in it a cited passage
-stands, so plain code can check that the words are there, letter for letter. The API does not
-promise a citation, so the clerk also copies the passage out, and plain code looks for it on
-the pages. A verdict that rests on no such passage is filed as unsettled, whatever the model
-said.
+Every supported or contradicted finding is pinned at both ends. One end is the speaker's own
+sentences, rebuilt here from the record by number, never copied from the model. The other is a
+passage on a page the clerk opened. The API hands over the text of each page and says where in
+it a cited passage stands, so plain code can check that the words are there, letter for letter.
+The API does not promise a citation, so the clerk also copies the passage out, and plain code
+looks for it on the pages. A verdict that rests on no such passage is filed as unsettled,
+whatever the model said.
 
 The clerk never changes a record, and the judge never sees what the clerk found.
 """

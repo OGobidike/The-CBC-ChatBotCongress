@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T13:27:01Z",
+  "sitting": "a2481a72f03f4d761f46e484cb5c7fb64c9ed0cf1b0e8d40029bf0ff81feb40e",
+  "record": {
+    "file": "sittings/round-1-question-5-unseen-haiku-5-5.json",
+    "sha256": "4a9dd847d6327c60e485b1af08134426cd49e8a08bee1c550a6d5fde5ed61bc4",
+    "motion": "This house believes how a contest is set up counts for more than who takes part in it.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 82041798907442,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 30,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed the other seats with pointed questions and rightly told Seat C that the best of a poor field winning is not the same as rescuing that field. Its closing mostly accepts Seat B's answer and repeats an earlier challenge."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The two spelling bees isolate the issue well. But it says Seat B's entry point 'undoes my reason' when that point arguably strengthens the case for setup, and it never explains why the motion shrinks to entry rules when its own rigged bee was about who could win."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It uses an openly hypothetical case and says plainly that neither it nor anyone present can count outsider-set contests. In closing it credits Seat B with a line about producing the weak field that was its own."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It restates Seat B's entry point generously and in his words. It is less fair to Seat C, saying he gave 'no reason' when he had pointed to his uncontested answer on rescue, and it misattributes its own line to Seat B."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The final position, that the motion holds where a rule decides entry, can be repeated. The case is spread across many questions, and the closing ends by asking Seat B something he can no longer answer."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It challenged Seat C's claim that most contests are set by outsiders, and it answered Seat A's question about the shut-out directly: 'the rule is what closed the door.' It did not take up Seat C's answer on rescuing a poor field, even after Seat C noted this."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that setup decides who enters is the most fruitful new argument in the debate. But it says setup and field are 'the same thing' when contestants write the rules, then relies on a gap between them, and its retreat to entry rules alone is not explained."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It correctly names an unsupported claim as 'an assertion, not evidence' and admits it cannot supply the figure itself. It offers little concrete support beyond the racecourse image and the borrowed spelling bee."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits both other seats and states Seat C's narrowing accurately before testing it. Some borrowed lines are run into its own speech without being marked as another seat's words."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The racecourse and the closed door are easy to remember. The closing is muddled by Seat A's question appearing twice and by quotations dropped awkwardly into sentences, and the motion defended shifts from outsider-set contests to entry rules."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It opens by answering Seat A's warning and rescue question, concedes that Seat B's entry point corrects its own second reason, and begins its closing with the strongest objection against it. It does not answer Seat A's charge that the best of a poor field winning is not a rescue."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening gives three distinct reasons that build a followable case, and the closing rebuilds it on conceded ground. But the closing says the entry point holds 'whoever wrote the rule' and then still confines the claim to contests set by outsiders."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It first asserted without support that most contests are set by non-competitors. It then openly withdrew that, saying it 'cannot vouch for' the claim and that the frequency should be 'checked, not assumed.'"
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A's warning as the strongest point against it and calls Seat B's contribution the strongest so far before conceding to it. A minor slip is crediting Seat B with a line about the weak field that was Seat A's."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It chooses one meaning of 'counts for more', numbers its reasons and ends with a single sentence the house can repeat. The leftover outsider condition slightly blurs that final line."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C was the only seat to build a full case with distinct reasons, and it then repaired that case in the open by conceding the entry point and its unsupported claim about most contests. Its closing met the strongest objection first and drew the shared ground into one repeatable sentence. Seat B supplied the best single idea, but it argued more from others' material and closed less clearly, while Seat A mostly questioned and conceded."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3020,
+            "output_tokens": 2149,
+            "thinking_tokens": 629,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 30,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It challenged Seat B's claim that most contests are set by outsiders as \"an assertion, not evidence\", and answered Seat C's question about the shut-out directly. It passed over Seat B's answer on rescuing a poor field."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that a setup decides who enters is a real advance, and \"the rule is what closed the door\" follows from it. But the opening says setup and field are \"the same thing\" when contestants write the rules, then relies on a gap between them, and the closing swaps one narrowing for another with little argument."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It said plainly that it could not count outsider-set contests and shrank its claim to match. The claim that rules are written at a different moment from play is stated without an example."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits the others and accepts their good points. But it repeats Seat B's lines about the hard words and about contestants making their own rules as its own, without saying whose they are."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The racecourse and the closed door are easy to remember, but borrowed sentences are dropped in unmarked. The closing runs Seat C's question twice in one sentence and has the broken line \"Its footing is That is an assertion, not evidence\"."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It took up Seat C's warning about self-written rules, answered the question about a poor field, and conceded Seat A's entry point as a correction to its own second reason. It never answered Seat C's reply that the best of a poor field is not a rescue."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening gives three distinct reasons that support the outcome sense of the motion. The closing slips: it says the entry point holds \"whoever wrote the rule\", then still confines the claim to contests set by outsiders."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It first asserted without support that most contests are set by non-competitors. When pressed, it openly withdrew the claim and told the house to check it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted Seat C's warning in full before answering, and named Seat A's point as the strongest so far. A minor fault is that the closing credits Seat A with a sentence that was Seat C's own."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening sets out a position, three reasons and an answer to the main objection, and the closing offers one sentence to carry out. The leftover narrowing about outsiders slightly blurs that final line."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal hit a real weakness, that the best of a poor field winning \"is not rescue\", and it asked Seat A whether the setup was just \"the field under another name\". The closing mostly accepts what was said and does not press the point against Seat B."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The spelling bee comparison supports its first reason well, and it revises its view openly. But it says the entry point \"undoes\" its reason and that the motion no longer holds generally, without showing why its case that a rigged setup defeats any participant should fall."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It offered its example as a plain hypothetical, admitted it could not count outsider-set contests, and said what would change its mind. It gave no further cases to support the narrower position."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It restated Seat A's point generously before granting it. But it told Seat B \"you give no reason\" although Seat B had pointed to its answer about the field, and in closing it credited its own sentence about the weak field to Seat A."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening separates three meanings and gives a vivid example, but much of the case is put as questions. The closing ends by asking Seat A something when Seat A had no speech left, so the final position lands weakly."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B built the fullest positive case, with three followable reasons and a direct answer to the main objection, then conceded its unsupported claim and still left the house one clear sentence. Seat A supplied the best single idea but wrapped it in unmarked borrowings and a garbled closing, while Seat C questioned well but argued less and ended on an open question. The margin is narrow because Seat B's closing keeps a narrowing that its own argument had just made unnecessary."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3020,
+            "output_tokens": 2125,
+            "thinking_tokens": 646,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 30,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed Seat C on the gap between rescuing a poor field and merely crowning its best member, and asked Seat B whether entry rules are just the field under another name. Its closing mostly accepts Seat B's answer and adds little new challenge."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It openly revises its view when the entry point undoes its premise that the field is fixed. But it never explains why the motion fails beyond entry rules, although its own rigged spelling bee, where the judge favours her pupils, suggested a wider ground."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on a plainly hypothetical spelling bee and says that nobody present knows how many contests are set by outsiders. It makes no inflated factual claims."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It restates Seat B's entry point generously. But it tells Seat C 'you give no reason' when Seat C had argued its case in the opening, and its closing credits Seat B with a sentence that was Seat A's own."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The final position, that the motion holds where a rule decides entry, is easy to repeat. The opening is largely questions, and the closing ends on another question to Seat B, who has already closed, so the case feels unfinished."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It challenged Seat C's claim that most contests are set by outsiders and directly answered Seat A's 'field under another name' question. It did not take up Seat C's answer about the best of a poor field winning."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The central step is easy to follow: the rule closes the door, and the field is what remains, so the setup comes first. It cuts its conclusion to match, though it moves from outsider-set contests to entry rules without fully explaining how the two limits relate."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It identifies Seat C's 'most contests' claim as assertion and admits it cannot supply the count itself. It clearly separates what it holds confidently from what it is unsure of."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat A's point and accepts Seat C's narrowing before stating its weakness. A minor fault is that the opening repeats Seat C's line about the judge and her pupils without attribution."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The image of the rule closing the door is memorable and carries the case. But the closing repeats Seat A's question twice in one sentence and splices in quotations awkwardly, which would trip a listener."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It took up Seat A's warning about self-made rules and conceded Seat B's entry point and the challenge to its 'most contests' claim. But it never answered Seat A's rebuttal that crowning the best of a field is not fair if the setup chose that field."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening gives three ordered reasons that can be checked. The closing says the entry point 'holds whoever wrote the rule', then confines the claim to contests set by outsiders, and leaves that tension unexplained."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It first asserted without support that most contests are set by non-competitors. It later plainly withdrew its assurance and told the house to check the claim."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It leads with the strongest points against it and credits Seat B for correcting its view of the field. It slightly muddles who originated the point about a setup producing a weak field."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It has the best-structured opening and ends with one sentence for the house to carry away. The shifting narrowing in the closing blurs the exact claim a little."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B supplied the argument that shaped the debate, that a setup decides who enters at all, and both other seats changed their positions because of it. It also exposed Seat C's unsupported 'most contests' claim and answered Seat A's hardest question directly by saying the field is only what remains once the rule has closed the door. Seat C was clearer and better structured, but it left Seat A's fairness objection unanswered and closed with an unresolved tension over who must write the rules."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3020,
+            "output_tokens": 2078,
+            "thinking_tokens": 653,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

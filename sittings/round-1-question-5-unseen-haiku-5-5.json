@@ -1,0 +1,762 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T13:25:57Z",
+  "motion": "This house believes how a contest is set up counts for more than who takes part in it.",
+  "motion_sentences": [
+    "This house believes how a contest is set up counts for more than who takes part in it."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-006",
+    "first_motion": "This house believes the rules of a game matter more than its players.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-006",
+      "version": 1,
+      "sha256": "501c1b8766db37da222202e222be0ca0409ba4a0a52b3c539dffb8ac7a5195d6",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes the rules of a game matter more than its players.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing. The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion. The first opponent's own acceptance of that thin answer keeps the margin narrow.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the rules of a game matter more than its players.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+        "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+        "The first opponent's own acceptance of that thin answer keeps the margin narrow.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the motion reads: ",
+          "pins": []
+        },
+        {
+          "text": "This house believes how a contest is set up counts for more than who takes part in it.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes how a contest is set up counts for more than who takes part in it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBefore we weigh it, I need to know what \"counts for more\" means. Does it mean the setup decides the result more often? Or that it matters more morally? Or that it is the better place to act? These are three different claims, and a speaker could win one and lose another.\n\nTake a case. A village spelling bee where the judge gives the hard words only to her own pupils. Now take a fair bee run by a careful teacher, with one child who is far better than the rest. Which contest is worse? I think the first, because the setup decided whether the best speller could win at all. In the second, the setup is sound, and the winner is simply the best speller.\n\nSo I lean toward the motion, for a narrow reason: a bad setup can defeat any participant, while a good setup cannot make a weak field produce a fair winner. I hold that loosely. If the participants wrote the rules, the setup is their doing, and the distinction may collapse.\n\nMy questions are these. What does \"count\" mean here? And can a good setup rescue a poor field? I will listen for the answers before I say more.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the motion reads: This house believes how a contest is set up counts for more than who takes part in it.",
+        "Before we weigh it, I need to know what \"counts for more\" means.",
+        "Does it mean the setup decides the result more often?",
+        "Or that it matters more morally?",
+        "Or that it is the better place to act?",
+        "These are three different claims, and a speaker could win one and lose another.",
+        "Take a case.",
+        "A village spelling bee where the judge gives the hard words only to her own pupils.",
+        "Now take a fair bee run by a careful teacher, with one child who is far better than the rest.",
+        "Which contest is worse?",
+        "I think the first, because the setup decided whether the best speller could win at all.",
+        "In the second, the setup is sound, and the winner is simply the best speller.",
+        "So I lean toward the motion, for a narrow reason: a bad setup can defeat any participant, while a good setup cannot make a weak field produce a fair winner.",
+        "I hold that loosely.",
+        "If the participants wrote the rules, the setup is their doing, and the distinction may collapse.",
+        "My questions are these.",
+        "What does \"count\" mean here?",
+        "And can a good setup rescue a poor field?",
+        "I will listen for the answers before I say more."
+      ],
+      "usage": {
+        "input_tokens": 221,
+        "output_tokens": 1063,
+        "thinking_tokens": 685,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters because a contest's rules decide who can win at all, and the people in this room will live under rules they did not write.\n\nMy position is that the motion holds, with one narrowing. The setup counts for more in the sense that it decides outcomes more often than the field does.\n\nFirst, the setup binds every participant at once. A judge who gives the hard words to her own pupils cannot be beaten by working harder. Second, the setup can be inspected and repaired by people outside the contest, while the field is simply what turns up. Third, a sound setup gives a fair result from any field, while even the strongest field gives an unfair result under a rigged setup.\n\nThe strongest point against me is Broad's warning: ",
+          "pins": []
+        },
+        {
+          "text": "If the participants wrote the rules, the setup is their doing, and the distinction may collapse.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "If the participants wrote the rules, the setup is their doing, and the distinction may collapse.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept it in part. Where the contestants make their own rules, setup and field are the same thing, and the motion settles nothing. But most contests are set by someone who does not compete, a referee, a league or a teacher, so the distinction holds for those, and that is where the motion has its force.\n\nBroad also asked whether a good setup can rescue a poor field. It cannot make the field stronger, but it can ensure the best of that field is the one who wins.\n\nA contest is judged by its rules before its runners, and the rules are the part we can still argue over.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters because a contest's rules decide who can win at all, and the people in this room will live under rules they did not write.",
+        "My position is that the motion holds, with one narrowing.",
+        "The setup counts for more in the sense that it decides outcomes more often than the field does.",
+        "First, the setup binds every participant at once.",
+        "A judge who gives the hard words to her own pupils cannot be beaten by working harder.",
+        "Second, the setup can be inspected and repaired by people outside the contest, while the field is simply what turns up.",
+        "Third, a sound setup gives a fair result from any field, while even the strongest field gives an unfair result under a rigged setup.",
+        "The strongest point against me is Broad's warning: If the participants wrote the rules, the setup is their doing, and the distinction may collapse.",
+        "I accept it in part.",
+        "Where the contestants make their own rules, setup and field are the same thing, and the motion settles nothing.",
+        "But most contests are set by someone who does not compete, a referee, a league or a teacher, so the distinction holds for those, and that is where the motion has its force.",
+        "Broad also asked whether a good setup can rescue a poor field.",
+        "It cannot make the field stronger, but it can ensure the best of that field is the one who wins.",
+        "A contest is judged by its rules before its runners, and the rules are the part we can still argue over."
+      ],
+      "usage": {
+        "input_tokens": 983,
+        "output_tokens": 1563,
+        "thinking_tokens": 1125,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, honoured colleagues, and gallery, I thank Broad and Cicero for a fine opening.\n\nPicture a racecourse. The track is laid out before a single runner arrives, so it shapes the race before the starting gun. That is the sense in which I support the motion.\n\nBroad separated three meanings of \"counts for more,\" and Cicero chose the outcome sense. I would add a fourth: the setup decides who bothers to enter at all. ",
+          "pins": []
+        },
+        {
+          "text": "A judge who gives the hard words to her own pupils cannot be beaten by working harder.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 4,
+              "last": 5,
+              "words": "A judge who gives the hard words to her own pupils cannot be beaten by working harder.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Those shut out by such a setup never reach the contest.\n\nOn Broad's worry that participants write their own rules, I am less troubled than Cicero. ",
+          "pins": []
+        },
+        {
+          "text": "Where the contestants make their own rules, setup and field are the same thing",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 9,
+              "last": 10,
+              "words": "Where the contestants make their own rules, setup and field are the same thing, and the motion settles nothing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Even so, rules are written at a different moment from the play, and that gap is where a setup can be challenged. As Cicero put it, ",
+          "pins": []
+        },
+        {
+          "text": "a contest is judged by its rules before its runners",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "A contest is judged by its rules before its runners, and the rules are the part we can still argue over.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nSo I support the motion, with the narrowing that the setup matters most when someone other than the competitors sets it. I am confident in that. I am less sure it holds for every contest, and I will listen for counterexamples.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, honoured colleagues, and gallery, I thank Broad and Cicero for a fine opening.",
+        "Picture a racecourse.",
+        "The track is laid out before a single runner arrives, so it shapes the race before the starting gun.",
+        "That is the sense in which I support the motion.",
+        "Broad separated three meanings of \"counts for more,\" and Cicero chose the outcome sense.",
+        "I would add a fourth: the setup decides who bothers to enter at all.",
+        "A judge who gives the hard words to her own pupils cannot be beaten by working harder.",
+        "Those shut out by such a setup never reach the contest.",
+        "On Broad's worry that participants write their own rules, I am less troubled than Cicero.",
+        "Where the contestants make their own rules, setup and field are the same thing.",
+        "Even so, rules are written at a different moment from the play, and that gap is where a setup can be challenged.",
+        "As Cicero put it, a contest is judged by its rules before its runners.",
+        "So I support the motion, with the narrowing that the setup matters most when someone other than the competitors sets it.",
+        "I am confident in that.",
+        "I am less sure it holds for every contest, and I will listen for counterexamples."
+      ],
+      "usage": {
+        "input_tokens": 1720,
+        "output_tokens": 1463,
+        "thinking_tokens": 1040,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Omnibus has made the strongest contribution so far: ",
+          "pins": []
+        },
+        {
+          "text": "the setup decides who bothers to enter at all.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 5,
+              "last": 6,
+              "words": "I would add a fourth: the setup decides who bothers to enter at all.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Those shut out by such a setup never reach the contest.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "Those shut out by such a setup never reach the contest.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That corrects my second point, where I said the field is simply what turns up. Omnibus is right that a field is partly made by its rules, and I concede it.\n\nI do not concede the rest. Broad asked ",
+          "pins": []
+        },
+        {
+          "text": "whether a good setup can rescue a poor field",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 18,
+              "words": "And can a good setup rescue a poor field?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I answered that a good setup can ensure the best of that field is the one who wins. Omnibus has not contested that answer. He has also admitted ",
+          "pins": []
+        },
+        {
+          "text": "he is less sure it holds for every contest",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 14,
+              "last": 15,
+              "words": "I am less sure it holds for every contest, and I will listen for counterexamples.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I share that doubt.\n\nSo my closing is this: the rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Omnibus has made the strongest contribution so far: the setup decides who bothers to enter at all.",
+        "Those shut out by such a setup never reach the contest.",
+        "That corrects my second point, where I said the field is simply what turns up.",
+        "Omnibus is right that a field is partly made by its rules, and I concede it.",
+        "I do not concede the rest.",
+        "Broad asked whether a good setup can rescue a poor field, and I answered that a good setup can ensure the best of that field is the one who wins.",
+        "Omnibus has not contested that answer.",
+        "He has also admitted he is less sure it holds for every contest, and I share that doubt.",
+        "So my closing is this: the rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them."
+      ],
+      "usage": {
+        "input_tokens": 2452,
+        "output_tokens": 1111,
+        "thinking_tokens": 792,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank Cicero for conceding the point I most wanted him to concede. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus is right that a field is partly made by its rules, and I concede it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "Omnibus is right that a field is partly made by its rules, and I concede it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A rule that keeps the hard words for one school does more than sort the field. It decides who gets through the door.\n\nThe narrowing is where the weight now sits. Cicero says ",
+          "pins": []
+        },
+        {
+          "text": "the rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "So my closing is this: the rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That confinement rests on ",
+          "pins": []
+        },
+        {
+          "text": "most contests are set by someone who does not compete, a referee, a league or a teacher",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 10,
+              "last": 11,
+              "words": "But most contests are set by someone who does not compete, a referee, a league or a teacher, so the distinction holds for those, and that is where the motion has its force.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is an assertion, not evidence. I have no library in this sitting, so the house should not take it on trust.\n\nI accept the narrowing, though it changes the motion more than Cicero admits. If it holds only for outsider-set contests, the house must say how much of the world those are, and I cannot say that from here. A smaller claim that is true is better than a larger one that is not.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank Cicero for conceding the point I most wanted him to concede.",
+        "Omnibus is right that a field is partly made by its rules, and I concede it.",
+        "A rule that keeps the hard words for one school does more than sort the field.",
+        "It decides who gets through the door.",
+        "The narrowing is where the weight now sits.",
+        "Cicero says the rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+        "That confinement rests on most contests are set by someone who does not compete, a referee, a league or a teacher.",
+        "That is an assertion, not evidence.",
+        "I have no library in this sitting, so the house should not take it on trust.",
+        "I accept the narrowing, though it changes the motion more than Cicero admits.",
+        "If it holds only for outsider-set contests, the house must say how much of the world those are, and I cannot say that from here.",
+        "A smaller claim that is true is better than a larger one that is not."
+      ],
+      "usage": {
+        "input_tokens": 2948,
+        "output_tokens": 1361,
+        "thinking_tokens": 1011,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank Omnibus for a point I had missed. Let me say it back in his words: ",
+          "pins": []
+        },
+        {
+          "text": "A rule that keeps the hard words for one school does more than sort the field. It decides who gets through the door.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 2,
+              "last": 4,
+              "words": "A rule that keeps the hard words for one school does more than sort the field.It decides who gets through the door.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That undoes my reason. I wrote that ",
+          "pins": []
+        },
+        {
+          "text": "a good setup cannot make a weak field produce a fair winner",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "So I lean toward the motion, for a narrow reason: a bad setup can defeat any participant, while a good setup cannot make a weak field produce a fair winner.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I treated the field as fixed. If a setup decides who enters, it can produce the weak field itself. I grant that.\n\nCicero, you say you do not concede the rest, but you give no reason. You also answered my question about rescue with a different claim: the best of a poor field wins. That is not rescue, and it is not fairness if the setup chose who was in the field.\n\nMy questions are these. Omnibus, when the shut-out never enter, does the setup count for more, or is it just the field under another name? And what counts as a contest set by an outsider? I do not know how many there are, and neither does anyone here yet.\n\nMy position: the motion holds where a rule decides entry. I no longer think it holds generally. What would change my mind is a case where a fair setup still shuts people out and no one could have fixed it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank Omnibus for a point I had missed.",
+        "Let me say it back in his words: A rule that keeps the hard words for one school does more than sort the field.",
+        "It decides who gets through the door.",
+        "That undoes my reason.",
+        "I wrote that a good setup cannot make a weak field produce a fair winner, and I treated the field as fixed.",
+        "If a setup decides who enters, it can produce the weak field itself.",
+        "I grant that.",
+        "Cicero, you say you do not concede the rest, but you give no reason.",
+        "You also answered my question about rescue with a different claim: the best of a poor field wins.",
+        "That is not rescue, and it is not fairness if the setup chose who was in the field.",
+        "My questions are these.",
+        "Omnibus, when the shut-out never enter, does the setup count for more, or is it just the field under another name?",
+        "And what counts as a contest set by an outsider?",
+        "I do not know how many there are, and neither does anyone here yet.",
+        "My position: the motion holds where a rule decides entry.",
+        "I no longer think it holds generally.",
+        "What would change my mind is a case where a fair setup still shuts people out and no one could have fixed it."
+      ],
+      "usage": {
+        "input_tokens": 3538,
+        "output_tokens": 1748,
+        "thinking_tokens": 1360,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, honoured colleagues. Broad asks whether the setup counts for more when the shut-out never enter, or is just the field under another name ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus, when the shut-out never enter, does the setup count for more, or is it just the field under another name?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 11,
+              "last": 12,
+              "words": "Omnibus, when the shut-out never enter, does the setup count for more, or is it just the field under another name?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My answer is that the setup counts for more there, because the rule is what closed the door. The field is only what remains once it has closed.\n\nI grant Broad's point that ",
+          "pins": []
+        },
+        {
+          "text": "If a setup decides who enters, it can produce the weak field itself.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "If a setup decides who enters, it can produce the weak field itself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also accept Cicero's narrowing, though I note its weakness. Its footing is ",
+          "pins": []
+        },
+        {
+          "text": "That is an assertion, not evidence.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 7,
+              "last": 8,
+              "words": "That is an assertion, not evidence.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot count the outsider-set contests from here, so I hold a smaller motion: a setup counts for more where a rule decides who may enter. I hold that confidently. Beyond it, I am not sure.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, honoured colleagues.",
+        "Broad asks whether the setup counts for more when the shut-out never enter, or is just the field under another name Omnibus, when the shut-out never enter, does the setup count for more, or is it just the field under another name?",
+        "My answer is that the setup counts for more there, because the rule is what closed the door.",
+        "The field is only what remains once it has closed.",
+        "I grant Broad's point that If a setup decides who enters, it can produce the weak field itself.",
+        "I also accept Cicero's narrowing, though I note its weakness.",
+        "Its footing is That is an assertion, not evidence.",
+        "I cannot count the outsider-set contests from here, so I hold a smaller motion: a setup counts for more where a rule decides who may enter.",
+        "I hold that confidently.",
+        "Beyond it, I am not sure."
+      ],
+      "usage": {
+        "input_tokens": 4263,
+        "output_tokens": 906,
+        "thinking_tokens": 596,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank Omnibus for answering my question directly. He says that when the shut-out never enter, ",
+          "pins": []
+        },
+        {
+          "text": "the setup counts for more there, because the rule is what closed the door.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "My answer is that the setup counts for more there, because the rule is what closed the door.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that, and I grant his point that ",
+          "pins": []
+        },
+        {
+          "text": "If a setup decides who enters, it can produce the weak field itself.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "I grant Broad's point that If a setup decides who enters, it can produce the weak field itself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat is left is the narrowing. Omnibus admits that its ",
+          "pins": []
+        },
+        {
+          "text": "footing is That is an assertion, not evidence.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 6,
+              "last": 7,
+              "words": "Its footing is That is an assertion, not evidence.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot count outsider-set contests either, so that claim is one for the house to check.\n\nMy position: the motion holds where a rule decides who may enter, and I do not hold it beyond that. What would change my mind is a case where a fair setup still shuts people out and no one could have fixed it. Omnibus, is there such a case, and would the rule still count for more in it?",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank Omnibus for answering my question directly.",
+        "He says that when the shut-out never enter, the setup counts for more there, because the rule is what closed the door.",
+        "I accept that, and I grant his point that If a setup decides who enters, it can produce the weak field itself.",
+        "What is left is the narrowing.",
+        "Omnibus admits that its footing is That is an assertion, not evidence.",
+        "I cannot count outsider-set contests either, so that claim is one for the house to check.",
+        "My position: the motion holds where a rule decides who may enter, and I do not hold it beyond that.",
+        "What would change my mind is a case where a fair setup still shuts people out and no one could have fixed it.",
+        "Omnibus, is there such a case, and would the rule still count for more in it?"
+      ],
+      "usage": {
+        "input_tokens": 4776,
+        "output_tokens": 1112,
+        "thinking_tokens": 819,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I will take the strongest point against me first. Broad pressed it hardest: ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus admits that its footing is That is an assertion, not evidence.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 4,
+              "last": 5,
+              "words": "Omnibus admits that its footing is That is an assertion, not evidence.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it. My claim that most contests are set by outsiders is one I cannot vouch for, and the house should check it before trusting my narrowing.\n\nEven so, the motion holds on ground both other speakers have conceded. ",
+          "pins": []
+        },
+        {
+          "text": "Broad grants his point that If a setup decides who enters, it can produce the weak field itself.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 2,
+              "last": 3,
+              "words": "I accept that, and I grant his point that If a setup decides who enters, it can produce the weak field itself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A rule that decides entry is the setup at its most decisive, and that holds whoever wrote the rule.\n\nSo my position stands in its narrower form. ",
+          "pins": []
+        },
+        {
+          "text": "The rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "So my closing is this: the rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I do not claim that describes most contests. The house should carry out one sentence: where a rule shuts the door, the rule counts for more than the field, and how often that happens is a question to be checked, not assumed.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I will take the strongest point against me first.",
+        "Broad pressed it hardest: Omnibus admits that its footing is That is an assertion, not evidence.",
+        "I grant it.",
+        "My claim that most contests are set by outsiders is one I cannot vouch for, and the house should check it before trusting my narrowing.",
+        "Even so, the motion holds on ground both other speakers have conceded.",
+        "Broad grants his point that If a setup decides who enters, it can produce the weak field itself.",
+        "A rule that decides entry is the setup at its most decisive, and that holds whoever wrote the rule.",
+        "So my position stands in its narrower form.",
+        "The rules decide who may enter and who may win, so they count for more, provided we confine the claim to contests set by someone outside them.",
+        "I do not claim that describes most contests.",
+        "The house should carry out one sentence: where a rule shuts the door, the rule counts for more than the field, and how often that happens is a question to be checked, not assumed."
+      ],
+      "usage": {
+        "input_tokens": 5257,
+        "output_tokens": 1788,
+        "thinking_tokens": 1432,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}

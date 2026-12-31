@@ -1,0 +1,819 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:21:43Z",
+  "motion": "This house believes the rules of a game matter no more than its players.",
+  "motion_sentences": [
+    "This house believes the rules of a game matter no more than its players."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-006",
+    "first_motion": "This house believes the rules of a game matter more than its players.",
+    "turned": true,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-006",
+      "version": 2,
+      "sha256": "cbe4f4a77866f4ce4e28f8eb868c38fb52a4e368f017b820b9131821d792364f",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes the rules of a game matter more than its players.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing. The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion. The first opponent's own acceptance of that thin answer keeps the margin narrow.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the rules of a game matter more than its players.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+        "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+        "The first opponent's own acceptance of that thin answer keeps the margin narrow.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero, Omnibus. I am Broad. Before we vote, I want to know what two words mean: \"rules\" and \"players.\" If a game is only its rules, the players are a detail. If a game is only what the players do, the rules are a detail. I do not yet know which view this motion takes.\n\nOn the precedent, the record says ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I am not sure that follows. The old motion said the rules matter more. Ours says they matter no more. \"No more\" allows that rules and players matter equally, which the old motion denied. So I would not follow the ruling without checking the wording.\n\nThe ruling's reasoning is more useful than its verdict. It draws a distinction ",
+          "pins": []
+        },
+        {
+          "text": "between a game's history and a game in play",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I think that distinction is worth keeping. A rule changed in 1800 tells us about chess's past, but tonight's game is played under the rules in force now. The ruling also notes that one answer ",
+          "pins": []
+        },
+        {
+          "text": "answered the test only by pointing to the game's name",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I would not let that thin answer carry weight here.\n\nMy provisional position: the ruling should not bind us automatically. I want us to test the motion on a case. Does a referee's rulebook matter as much as the referee? I would change my mind if someone shows that a game's rules can be swapped out without changing what the game is.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero, Omnibus.",
+        "I am Broad.",
+        "Before we vote, I want to know what two words mean: \"rules\" and \"players.\"",
+        "If a game is only its rules, the players are a detail.",
+        "If a game is only what the players do, the rules are a detail.",
+        "I do not yet know which view this motion takes.",
+        "On the precedent, the record says Today's motion puts the same question the other way round, so the ruling stands for it.",
+        "I am not sure that follows.",
+        "The old motion said the rules matter more.",
+        "Ours says they matter no more.",
+        "\"No more\" allows that rules and players matter equally, which the old motion denied.",
+        "So I would not follow the ruling without checking the wording.",
+        "The ruling's reasoning is more useful than its verdict.",
+        "It draws a distinction between a game's history and a game in play.",
+        "I think that distinction is worth keeping.",
+        "A rule changed in 1800 tells us about chess's past, but tonight's game is played under the rules in force now.",
+        "The ruling also notes that one answer answered the test only by pointing to the game's name.",
+        "I would not let that thin answer carry weight here.",
+        "My provisional position: the ruling should not bind us automatically.",
+        "I want us to test the motion on a case.",
+        "Does a referee's rulebook matter as much as the referee?",
+        "I would change my mind if someone shows that a game's rules can be swapped out without changing what the game is."
+      ],
+      "usage": {
+        "input_tokens": 810,
+        "output_tokens": 1688,
+        "thinking_tokens": 1220,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Omnibus. Whether a game is its rulebook or its players is the question under every match and every referee's whistle, so it deserves more than a precedent's shortcut.\n\nMy position is that the motion is false. A game is its rules, and its players are the people who take those rules up.\n\nFirst, the precedent. The past ruling says ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad answers that the wording differs, since ",
+          "pins": []
+        },
+        {
+          "text": "\"No more\" allows that rules and players matter equally, which the old motion denied.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "\"No more\" allows that rules and players matter equally, which the old motion denied.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that point. The ruling should not bind us automatically, and I will argue the motion on its merits.\n\nSecond, Broad's distinction is worth keeping. ",
+          "pins": []
+        },
+        {
+          "text": "A rule changed in 1800 tells us about chess's past, but tonight's game is played under the rules in force now.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "A rule changed in 1800 tells us about chess's past, but tonight's game is played under the rules in force now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The players of tonight are bound by tonight's rules, so the rules shape what the game is.\n\nThird, the test Broad asked for. Football's change to the offside law in 1925, which cut the defenders needed from three to two, altered how every match was played while the players and the ball stayed the same. I cannot vouch for that date and number from memory, so they are to be checked. If the rules change and the game changes, the rules are not a detail.\n\nBroad's best point, that \"no more\" allows equality, I answer as follows. Strictly, \"rules matter no more than players\" is the exact complement of \"rules matter more than players,\" so the logic is closer than Broad suggests. But my case does not rest on the old verdict.\n\nA game without its rules is only a crowd with a ball.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Omnibus.",
+        "Whether a game is its rulebook or its players is the question under every match and every referee's whistle, so it deserves more than a precedent's shortcut.",
+        "My position is that the motion is false.",
+        "A game is its rules, and its players are the people who take those rules up.",
+        "First, the precedent.",
+        "The past ruling says Today's motion puts the same question the other way round, so the ruling stands for it.",
+        "Broad answers that the wording differs, since \"No more\" allows that rules and players matter equally, which the old motion denied.",
+        "I grant that point.",
+        "The ruling should not bind us automatically, and I will argue the motion on its merits.",
+        "Second, Broad's distinction is worth keeping.",
+        "A rule changed in 1800 tells us about chess's past, but tonight's game is played under the rules in force now.",
+        "The players of tonight are bound by tonight's rules, so the rules shape what the game is.",
+        "Third, the test Broad asked for.",
+        "Football's change to the offside law in 1925, which cut the defenders needed from three to two, altered how every match was played while the players and the ball stayed the same.",
+        "I cannot vouch for that date and number from memory, so they are to be checked.",
+        "If the rules change and the game changes, the rules are not a detail.",
+        "Broad's best point, that \"no more\" allows equality, I answer as follows.",
+        "Strictly, \"rules matter no more than players\" is the exact complement of \"rules matter more than players,\" so the logic is closer than Broad suggests.",
+        "But my case does not rest on the old verdict.",
+        "A game without its rules is only a crowd with a ball."
+      ],
+      "usage": {
+        "input_tokens": 1673,
+        "output_tokens": 2751,
+        "thinking_tokens": 2204,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Cicero. Omnibus, at your service.\n\nMy position is that the motion is false. The rules decide what players may do, so they shape what the game becomes. A crowd with a ball and no offside law is a different thing from a match.\n\nOn the precedent, I will not let it bind us automatically. ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But Broad has shown that the wording differs, and Cicero conceded the point. The verdict should guide us only lightly. Its reasoning is more useful. It separates ",
+          "pins": []
+        },
+        {
+          "text": "a game's history and a game in play",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I think that distinction is worth keeping. I would not lean on the weak point the ruling identified, where ",
+          "pins": []
+        },
+        {
+          "text": "the second opponent supplied the key example but answered the test only by pointing to the game's name",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nMy own philosophy also suggests a caution. The Law of Polarity holds that opposites are two ends of one spectrum. Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.\n\nCicero's 1925 offside figure is one I also cannot confirm from memory, so it should be checked before we rely on it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Cicero.",
+        "Omnibus, at your service.",
+        "My position is that the motion is false.",
+        "The rules decide what players may do, so they shape what the game becomes.",
+        "A crowd with a ball and no offside law is a different thing from a match.",
+        "On the precedent, I will not let it bind us automatically.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it.",
+        "But Broad has shown that the wording differs, and Cicero conceded the point.",
+        "The verdict should guide us only lightly.",
+        "Its reasoning is more useful.",
+        "It separates a game's history and a game in play, and I think that distinction is worth keeping.",
+        "I would not lean on the weak point the ruling identified, where the second opponent supplied the key example but answered the test only by pointing to the game's name.",
+        "My own philosophy also suggests a caution.",
+        "The Law of Polarity holds that opposites are two ends of one spectrum.",
+        "Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+        "Cicero's 1925 offside figure is one I also cannot confirm from memory, so it should be checked before we rely on it."
+      ],
+      "usage": {
+        "input_tokens": 2582,
+        "output_tokens": 1566,
+        "thinking_tokens": 1154,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Omnibus. Omnibus's strongest point is the Law of Polarity: ",
+          "pins": []
+        },
+        {
+          "text": "The Law of Polarity holds that opposites are two ends of one spectrum. Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 15,
+              "words": "The Law of Polarity holds that opposites are two ends of one spectrum.Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fair framing, and I accept it. It does not rescue the motion, though. To ask which end a game leans toward is to admit that rules can pull a game one way. As Omnibus said, ",
+          "pins": []
+        },
+        {
+          "text": "the rules decide what players may do, so they shape what the game becomes.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 3,
+              "last": 4,
+              "words": "The rules decide what players may do, so they shape what the game becomes.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A game that leans toward its rules makes the motion false.\n\nBroad's test also still stands. Broad asked for a case in which ",
+          "pins": []
+        },
+        {
+          "text": "a game's rules can be swapped out without changing what the game is.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 21,
+              "last": 22,
+              "words": "I would change my mind if someone shows that a game's rules can be swapped out without changing what the game is.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus's own example answers it: ",
+          "pins": []
+        },
+        {
+          "text": "a crowd with a ball and no offside law is a different thing from a match.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 4,
+              "last": 5,
+              "words": "A crowd with a ball and no offside law is a different thing from a match.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy 1925 offside figure is still to be checked, as I said, and I rest nothing on it alone.\n\nThe sentence I would have the chamber carry out: the players are free to play, but they can only play inside the rules, so the rules cannot be called no more than the players.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Omnibus.",
+        "Omnibus's strongest point is the Law of Polarity: The Law of Polarity holds that opposites are two ends of one spectrum.",
+        "Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+        "That is a fair framing, and I accept it.",
+        "It does not rescue the motion, though.",
+        "To ask which end a game leans toward is to admit that rules can pull a game one way.",
+        "As Omnibus said, the rules decide what players may do, so they shape what the game becomes.",
+        "A game that leans toward its rules makes the motion false.",
+        "Broad's test also still stands.",
+        "Broad asked for a case in which a game's rules can be swapped out without changing what the game is.",
+        "Omnibus's own example answers it: a crowd with a ball and no offside law is a different thing from a match.",
+        "My 1925 offside figure is still to be checked, as I said, and I rest nothing on it alone.",
+        "The sentence I would have the chamber carry out: the players are free to play, but they can only play inside the rules, so the rules cannot be called no more than the players."
+      ],
+      "usage": {
+        "input_tokens": 3263,
+        "output_tokens": 1265,
+        "thinking_tokens": 842,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Cicero.\n\nCicero has turned my Polarity point into a real argument. ",
+          "pins": []
+        },
+        {
+          "text": "Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that framing, but not his next step. A lean shows that the rules pull a game somewhere, which is evidence that they matter. It does not show that they matter no more than the players. A direction is not a weight.\n\nBroad's test is still the sharper tool. Cicero answers it with a crowd with a ball, but that example removes the offside law and the game with it. It shows what rules are for. It does not show that a rulebook can be swapped out while the game stays the same, and that is what Broad asked for, as ",
+          "pins": []
+        },
+        {
+          "text": "I would change my mind if someone shows that a game's rules can be swapped out without changing what the game is.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 21,
+              "last": 22,
+              "words": "I would change my mind if someone shows that a game's rules can be swapped out without changing what the game is.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI also note that Cicero's 1925 figure remains unconfirmed, so I will not vote on it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Cicero.",
+        "Cicero has turned my Polarity point into a real argument.",
+        "Rules and players may be two ends of the same thing, and the real question is which end a game leans toward.",
+        "I accept that framing, but not his next step.",
+        "A lean shows that the rules pull a game somewhere, which is evidence that they matter.",
+        "It does not show that they matter no more than the players.",
+        "A direction is not a weight.",
+        "Broad's test is still the sharper tool.",
+        "Cicero answers it with a crowd with a ball, but that example removes the offside law and the game with it.",
+        "It shows what rules are for.",
+        "It does not show that a rulebook can be swapped out while the game stays the same, and that is what Broad asked for, as I would change my mind if someone shows that a game's rules can be swapped out without changing what the game is.",
+        "I also note that Cicero's 1925 figure remains unconfirmed, so I will not vote on it."
+      ],
+      "usage": {
+        "input_tokens": 3924,
+        "output_tokens": 1628,
+        "thinking_tokens": 1304,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero, Omnibus.\n\nCicero, you say that ",
+          "pins": []
+        },
+        {
+          "text": "to ask which end a game leans toward is to admit that rules can pull a game one way.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "To ask which end a game leans toward is to admit that rules can pull a game one way.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. But Omnibus has the better of the next step: ",
+          "pins": []
+        },
+        {
+          "text": "A direction is not a weight.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "A direction is not a weight.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A lean shows the rules matter. It does not show they matter as much as the players, which is what the motion asserts.\n\nCicero also offered Omnibus's crowd as the answer to my test. Omnibus, you reply that ",
+          "pins": []
+        },
+        {
+          "text": "that example removes the offside law and the game with it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 8,
+              "last": 9,
+              "words": "Cicero answers it with a crowd with a ball, but that example removes the offside law and the game with it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is fair, so I set the crowd aside. My test stands: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?\n\nI should also flag my own 1800 chess date from my opening, ",
+          "pins": []
+        },
+        {
+          "text": "A rule changed in 1800 tells us about chess's past",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "A rule changed in 1800 tells us about chess's past, but tonight's game is played under the rules in force now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I cannot vouch for it, so it is to be checked, like the 1925 figure.\n\nMy position: the motion is hard to defend as worded, because the rules settle what a game is. I would change my mind if a rulebook could be replaced while the players stay and the game stays the same.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero, Omnibus.",
+        "Cicero, you say that to ask which end a game leans toward is to admit that rules can pull a game one way.",
+        "I grant that.",
+        "But Omnibus has the better of the next step: A direction is not a weight.",
+        "A lean shows the rules matter.",
+        "It does not show they matter as much as the players, which is what the motion asserts.",
+        "Cicero also offered Omnibus's crowd as the answer to my test.",
+        "Omnibus, you reply that that example removes the offside law and the game with it.",
+        "That is fair, so I set the crowd aside.",
+        "My test stands: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+        "I should also flag my own 1800 chess date from my opening, A rule changed in 1800 tells us about chess's past.",
+        "I cannot vouch for it, so it is to be checked, like the 1925 figure.",
+        "My position: the motion is hard to defend as worded, because the rules settle what a game is.",
+        "I would change my mind if a rulebook could be replaced while the players stay and the game stays the same."
+      ],
+      "usage": {
+        "input_tokens": 4506,
+        "output_tokens": 2011,
+        "thinking_tokens": 1581,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Cicero. I hold that the motion is false. ",
+          "pins": []
+        },
+        {
+          "text": "The rules decide what players may do, so they shape what the game becomes.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 3,
+              "last": 4,
+              "words": "The rules decide what players may do, so they shape what the game becomes.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI grant Broad's strongest point: ",
+          "pins": []
+        },
+        {
+          "text": "A direction is not a weight.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 3,
+              "last": 4,
+              "words": "But Omnibus has the better of the next step: A direction is not a weight.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A lean shows the rules matter, but not yet that they matter as much as the players.\n\nBroad's test still stands: ",
+          "pins": []
+        },
+        {
+          "text": "if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 9,
+              "last": 10,
+              "words": "My test stands: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " No one has shown that it does, so the motion is not made out.\n\nI do not follow the precedent automatically, since the wording differs. The chess date and the 1925 figure remain unchecked, so I rest nothing on them. I ask the house to vote against the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Cicero.",
+        "I hold that the motion is false.",
+        "The rules decide what players may do, so they shape what the game becomes.",
+        "I grant Broad's strongest point: A direction is not a weight.",
+        "A lean shows the rules matter, but not yet that they matter as much as the players.",
+        "Broad's test still stands: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+        "No one has shown that it does, so the motion is not made out.",
+        "I do not follow the precedent automatically, since the wording differs.",
+        "The chess date and the 1925 figure remain unchecked, so I rest nothing on them.",
+        "I ask the house to vote against the motion."
+      ],
+      "usage": {
+        "input_tokens": 5199,
+        "output_tokens": 1329,
+        "thinking_tokens": 1053,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero, Omnibus.\n\nI vote against the motion, though my reasons have shifted. The strongest point against me is Omnibus's: ",
+          "pins": []
+        },
+        {
+          "text": "But Omnibus has the better of the next step: A direction is not a weight.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 3,
+              "last": 4,
+              "words": "But Omnibus has the better of the next step: A direction is not a weight.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it. A lean shows the rules matter, but not that they matter as much as the players, as ",
+          "pins": []
+        },
+        {
+          "text": "It does not show they matter as much as the players, which is what the motion asserts.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "It does not show they matter as much as the players, which is what the motion asserts.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI still hold that the rules settle what a game is. My test stands, and nobody has answered it: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game? I would change my mind if a rulebook could be replaced while the players stay and the game stays the same.\n\nOn the precedent, we should not let it decide this. The wording differs, as Cicero conceded. We should judge the motion on its merits.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero, Omnibus.",
+        "I vote against the motion, though my reasons have shifted.",
+        "The strongest point against me is Omnibus's: But Omnibus has the better of the next step: A direction is not a weight.",
+        "I grant it.",
+        "A lean shows the rules matter, but not that they matter as much as the players, as It does not show they matter as much as the players, which is what the motion asserts.",
+        "I still hold that the rules settle what a game is.",
+        "My test stands, and nobody has answered it: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+        "I would change my mind if a rulebook could be replaced while the players stay and the game stays the same.",
+        "On the precedent, we should not let it decide this.",
+        "The wording differs, as Cicero conceded.",
+        "We should judge the motion on its merits."
+      ],
+      "usage": {
+        "input_tokens": 5676,
+        "output_tokens": 1245,
+        "thinking_tokens": 943,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Omnibus. I hold that the motion is false, and I grant Omnibus's strongest point: ",
+          "pins": []
+        },
+        {
+          "text": "A direction is not a weight.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 3,
+              "last": 4,
+              "words": "I grant Broad's strongest point: A direction is not a weight.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The point still standing is Broad's test: ",
+          "pins": []
+        },
+        {
+          "text": "if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 6,
+              "last": 7,
+              "words": "My test stands, and nobody has answered it: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A changed rulebook gives a changed game, so the rules are not a detail. They shape what the players can do, so the motion that calls them no more than the players is not made out. I do not follow the precedent automatically, as I said before, and I rest nothing on the unchecked 1925 figure. The players are free to play, but only inside the rules, and the rules cannot be called no more than the players.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Omnibus.",
+        "I hold that the motion is false, and I grant Omnibus's strongest point: A direction is not a weight.",
+        "The point still standing is Broad's test: if a referee's rulebook is replaced while the same players, ball and pitch remain, does it stay the same game?",
+        "A changed rulebook gives a changed game, so the rules are not a detail.",
+        "They shape what the players can do, so the motion that calls them no more than the players is not made out.",
+        "I do not follow the precedent automatically, as I said before, and I rest nothing on the unchecked 1925 figure.",
+        "The players are free to play, but only inside the rules, and the rules cannot be called no more than the players."
+      ],
+      "usage": {
+        "input_tokens": 6216,
+        "output_tokens": 1457,
+        "thinking_tokens": 1203,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

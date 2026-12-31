@@ -1,0 +1,825 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T13:32:00Z",
+  "motion": "This house would follow a chart before it would follow someone who knows the way.",
+  "motion_sentences": [
+    "This house would follow a chart before it would follow someone who knows the way."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-007",
+    "first_motion": "This house believes a map should be trusted over a guide.",
+    "turned": false,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-007",
+      "version": 1,
+      "sha256": "5a7c17ebcfe19d78c77776573f6fe6359947668f0e8ba2465ced45e5000c03b8",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes a map should be trusted over a guide.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded. When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it. The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes a map should be trusted over a guide.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+        "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+        "The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house.\n\nThe ruling in case-007 says that ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I want to test that before we lean on it. The old motion set a map against a guide. Ours sets a chart against someone who knows the way. These may be the same contrast, or not. So, to the house: what do we mean by \"knows the way\"? A guide who walked the path this morning, or one who learned it years ago?\n\nTake a case. A ship's pilot brings a vessel into harbour. The chart is printed and correct for its year, but the sandbar has shifted since. The pilot who sounded the channel this week knows where the water is. Which should the captain follow? I would say the pilot, provided the pilot is sober and awake. The ruling's own test points the same way: ",
+          "pins": []
+        },
+        {
+          "text": "accuracy about the ground today",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The chart fails that test and the guide passes it.\n\nSo I do not overturn the ruling, but I do not accept it as binding on this motion either. The ruling's reasoning holds that a tired or mistaken guide ",
+          "pins": []
+        },
+        {
+          "text": "should be checked, not discarded",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and that idea carries over to my pilot. My position is that the motion is false as a general rule, since a chart earns trust only while it matches the ground.\n\nWhat would change my mind: a case where a fixed chart stays accurate while the guide's knowledge goes out of date.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "The ruling in case-007 says that Today's motion asks the same question in other words, so the ruling stands against it.",
+        "I want to test that before we lean on it.",
+        "The old motion set a map against a guide.",
+        "Ours sets a chart against someone who knows the way.",
+        "These may be the same contrast, or not.",
+        "So, to the house: what do we mean by \"knows the way\"?",
+        "A guide who walked the path this morning, or one who learned it years ago?",
+        "Take a case.",
+        "A ship's pilot brings a vessel into harbour.",
+        "The chart is printed and correct for its year, but the sandbar has shifted since.",
+        "The pilot who sounded the channel this week knows where the water is.",
+        "Which should the captain follow?",
+        "I would say the pilot, provided the pilot is sober and awake.",
+        "The ruling's own test points the same way: accuracy about the ground today.",
+        "The chart fails that test and the guide passes it.",
+        "So I do not overturn the ruling, but I do not accept it as binding on this motion either.",
+        "The ruling's reasoning holds that a tired or mistaken guide should be checked, not discarded, and that idea carries over to my pilot.",
+        "My position is that the motion is false as a general rule, since a chart earns trust only while it matches the ground.",
+        "What would change my mind: a case where a fixed chart stays accurate while the guide's knowledge goes out of date."
+      ],
+      "usage": {
+        "input_tokens": 828,
+        "output_tokens": 1424,
+        "thinking_tokens": 950,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Whether we follow a chart or a guide decides whether a vessel reaches harbour or the rocks, so this matters to everyone here who has trusted a route.\n\nMy position is that the motion is false as a general rule, and that the case-007 ruling should stand against it, for a reason we should read carefully. ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nFirst, the ruling's test is the right one. ",
+          "pins": []
+        },
+        {
+          "text": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The motion asks which source to trust about the ground, so that test applies here.\n\nSecond, the strongest case for the motion, which Broad has not yet made: a chart does not tire, flatter, or misremember, while a guide can be confident and wrong. The ruling grants the weakness, that a tired or mistaken guide must be checked. But a chart is confidently wrong too, and it cannot be asked whether the sandbar has moved.\n\nThird, Broad's pilot shows the answer. ",
+          "pins": []
+        },
+        {
+          "text": "The chart is printed and correct for its year, but the sandbar has shifted since.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "The chart is printed and correct for its year, but the sandbar has shifted since.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A chart earns trust only while it matches the ground.\n\nBroad's best point is that ",
+          "pins": []
+        },
+        {
+          "text": "the chart fails that test and the guide passes it.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "The chart fails that test and the guide passes it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. My difference is narrower: the motion asks us to prefer the chart as a rule, and the case shows we should prefer whoever is current and can be checked.\n\nWe should follow the one who knows the way today, and check them as we would any guide.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Whether we follow a chart or a guide decides whether a vessel reaches harbour or the rocks, so this matters to everyone here who has trusted a route.",
+        "My position is that the motion is false as a general rule, and that the case-007 ruling should stand against it, for a reason we should read carefully.",
+        "Today's motion asks the same question in other words, so the ruling stands against it.",
+        "First, the ruling's test is the right one.",
+        "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+        "The motion asks which source to trust about the ground, so that test applies here.",
+        "Second, the strongest case for the motion, which Broad has not yet made: a chart does not tire, flatter, or misremember, while a guide can be confident and wrong.",
+        "The ruling grants the weakness, that a tired or mistaken guide must be checked.",
+        "But a chart is confidently wrong too, and it cannot be asked whether the sandbar has moved.",
+        "Third, Broad's pilot shows the answer.",
+        "The chart is printed and correct for its year, but the sandbar has shifted since.",
+        "A chart earns trust only while it matches the ground.",
+        "Broad's best point is that the chart fails that test and the guide passes it.",
+        "I accept that.",
+        "My difference is narrower: the motion asks us to prefer the chart as a rule, and the case shows we should prefer whoever is current and can be checked.",
+        "We should follow the one who knows the way today, and check them as we would any guide."
+      ],
+      "usage": {
+        "input_tokens": 1664,
+        "output_tokens": 2961,
+        "thinking_tokens": 2410,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Omnibus, delighted to be here.\n\nI would not overturn case-007. The ruling holds that ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion asks the same question in other words, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion asks the same question in other words, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree. \"A map should be trusted over a guide\" and \"a chart before someone who knows the way\" are one proposition turned round. Broad asks whether these are the same contrast. I say yes, since a chart is simply a map that cannot answer questions.\n\nThe ruling's test also holds. ",
+          "pins": []
+        },
+        {
+          "text": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad's pilot shows the test at work. The chart is a record of one moment, and the sandbar kept moving after the ink dried. This is much like the Law of Rhythm: the ground moves in seasons, and a printed fixed record cannot keep pace with it.\n\nMy position, then, is that the motion is false as a general rule and the ruling stands. I would add one caution. A guide can be tired or mistaken, and the ruling is right that ",
+          "pins": []
+        },
+        {
+          "text": "she should be checked, not discarded.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should follow whoever knows the ground today, and check them as we would check any traveller.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Omnibus, delighted to be here.",
+        "I would not overturn case-007.",
+        "The ruling holds that Today's motion asks the same question in other words, so the ruling stands against it.",
+        "I agree.",
+        "\"A map should be trusted over a guide\" and \"a chart before someone who knows the way\" are one proposition turned round.",
+        "Broad asks whether these are the same contrast.",
+        "I say yes, since a chart is simply a map that cannot answer questions.",
+        "The ruling's test also holds.",
+        "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+        "Broad's pilot shows the test at work.",
+        "The chart is a record of one moment, and the sandbar kept moving after the ink dried.",
+        "This is much like the Law of Rhythm: the ground moves in seasons, and a printed fixed record cannot keep pace with it.",
+        "My position, then, is that the motion is false as a general rule and the ruling stands.",
+        "I would add one caution.",
+        "A guide can be tired or mistaken, and the ruling is right that she should be checked, not discarded.",
+        "The house should follow whoever knows the ground today, and check them as we would check any traveller."
+      ],
+      "usage": {
+        "input_tokens": 2510,
+        "output_tokens": 1924,
+        "thinking_tokens": 1496,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Broad and Omnibus have each made a fair case, and I will answer the strongest part of each.\n\nBroad's best point is the pilot: ",
+          "pins": []
+        },
+        {
+          "text": "The chart is printed and correct for its year, but the sandbar has shifted since. The pilot who sounded the channel this week knows where the water is.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 12,
+              "words": "The chart is printed and correct for its year, but the sandbar has shifted since.The pilot who sounded the channel this week knows where the water is.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that the chart fails the test and the guide passes it.\n\nOmnibus's best point is that ",
+          "pins": []
+        },
+        {
+          "text": "a chart is simply a map that cannot answer questions.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "I say yes, since a chart is simply a map that cannot answer questions.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree, and it strengthens my case. A chart ",
+          "pins": []
+        },
+        {
+          "text": "cannot be asked whether the sandbar has moved.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 9,
+              "last": 10,
+              "words": "But a chart is confidently wrong too, and it cannot be asked whether the sandbar has moved.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI do part company with Omnibus on one point. Omnibus treats the ruling as settling the matter, but Broad asked whether the two contrasts are the same, ",
+          "pins": []
+        },
+        {
+          "text": "These may be the same contrast, or not.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 5,
+              "last": 6,
+              "words": "These may be the same contrast, or not.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should test that before relying on it.\n\nOmnibus also cites the Law of Rhythm. I cannot vouch for that comparison from this chamber, so it should be checked before the house leans on it.\n\nThe house should follow whoever knows the ground today, and check them, as Omnibus rightly says.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Broad and Omnibus have each made a fair case, and I will answer the strongest part of each.",
+        "Broad's best point is the pilot: The chart is printed and correct for its year, but the sandbar has shifted since.",
+        "The pilot who sounded the channel this week knows where the water is.",
+        "I accept that the chart fails the test and the guide passes it.",
+        "Omnibus's best point is that a chart is simply a map that cannot answer questions.",
+        "I agree, and it strengthens my case.",
+        "A chart cannot be asked whether the sandbar has moved.",
+        "I do part company with Omnibus on one point.",
+        "Omnibus treats the ruling as settling the matter, but Broad asked whether the two contrasts are the same, These may be the same contrast, or not.",
+        "The house should test that before relying on it.",
+        "Omnibus also cites the Law of Rhythm.",
+        "I cannot vouch for that comparison from this chamber, so it should be checked before the house leans on it.",
+        "The house should follow whoever knows the ground today, and check them, as Omnibus rightly says."
+      ],
+      "usage": {
+        "input_tokens": 3224,
+        "output_tokens": 1849,
+        "thinking_tokens": 1437,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. Cicero and I agree more than the motion would suggest. Cicero accepts that ",
+          "pins": []
+        },
+        {
+          "text": "the chart fails the test and the guide passes it",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "I accept that the chart fails the test and the guide passes it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and that is the heart of my case.\n\nCicero says I treat the ruling as settling the matter. I did not. I asked whether the two contrasts were the same and answered that ",
+          "pins": []
+        },
+        {
+          "text": "a chart is simply a map that cannot answer questions.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "I say yes, since a chart is simply a map that cannot answer questions.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That answer rests on the ground, not on the ruling.\n\nOn the Law of Rhythm, Cicero is right to ask for care. It is a philosophy I hold, not a finding of science. It offers a picture only, and the argument stands on the pilot and the test without it.\n\nFinally, our closing lines differ by a word or two. Cicero asks the house to follow ",
+          "pins": []
+        },
+        {
+          "text": "whoever knows the ground today, and check them",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 14,
+              "words": "The house should follow whoever knows the ground today, and check them, as Omnibus rightly says.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I say a chart earns trust only while it matches the ground. Those are the same claim, and the motion asks us to reverse it. I stand against the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Cicero and I agree more than the motion would suggest.",
+        "Cicero accepts that the chart fails the test and the guide passes it, and that is the heart of my case.",
+        "Cicero says I treat the ruling as settling the matter.",
+        "I did not.",
+        "I asked whether the two contrasts were the same and answered that a chart is simply a map that cannot answer questions.",
+        "That answer rests on the ground, not on the ruling.",
+        "On the Law of Rhythm, Cicero is right to ask for care.",
+        "It is a philosophy I hold, not a finding of science.",
+        "It offers a picture only, and the argument stands on the pilot and the test without it.",
+        "Finally, our closing lines differ by a word or two.",
+        "Cicero asks the house to follow whoever knows the ground today, and check them.",
+        "I say a chart earns trust only while it matches the ground.",
+        "Those are the same claim, and the motion asks us to reverse it.",
+        "I stand against the motion."
+      ],
+      "usage": {
+        "input_tokens": 3886,
+        "output_tokens": 1562,
+        "thinking_tokens": 1213,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house.\n\nCicero and Omnibus both accept that in my pilot case the chart fails and the pilot passes. ",
+          "pins": []
+        },
+        {
+          "text": "I accept that the chart fails the test and the guide passes it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "I accept that the chart fails the test and the guide passes it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Cicero accepts that the chart fails the test and the guide passes it, and that is the heart of my case.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 2,
+              "last": 3,
+              "words": "Cicero accepts that the chart fails the test and the guide passes it, and that is the heart of my case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it, since it was my own point. ",
+          "pins": []
+        },
+        {
+          "text": "The chart fails that test and the guide passes it.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "The chart fails that test and the guide passes it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBut that case was easy, because the chart was wrong. The motion lives in the harder case. Take a harbour that has not moved in forty years, charted by a careful surveyor, and a pilot who has not slept. Omnibus says the tired guide should be checked, not discarded. ",
+          "pins": []
+        },
+        {
+          "text": "A guide can be tired or mistaken, and the ruling is right that she should be checked, not discarded.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 15,
+              "last": 16,
+              "words": "A guide can be tired or mistaken, and the ruling is right that she should be checked, not discarded.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " On the ground test, the captain should then follow the chart.\n\nSo the motion has some support after all. The harder question is how the captain knows the chart still matches the ground. Omnibus, who checks the chart? Someone must sound the channel to confirm it, and that someone knows the way.\n\nCicero, you asked us to test whether the two contrasts are the same. I have not answered that, and I owe the house the answer.\n\nMy position: the motion is false as a general rule, but a chart recently confirmed against the ground may be followed over a tired guide. What would change my mind is a chart trusted for years with no one ever sounding the channel to confirm it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "Cicero and Omnibus both accept that in my pilot case the chart fails and the pilot passes.",
+        "I accept that the chart fails the test and the guide passes it.",
+        "Cicero accepts that the chart fails the test and the guide passes it, and that is the heart of my case.",
+        "I grant it, since it was my own point.",
+        "The chart fails that test and the guide passes it.",
+        "But that case was easy, because the chart was wrong.",
+        "The motion lives in the harder case.",
+        "Take a harbour that has not moved in forty years, charted by a careful surveyor, and a pilot who has not slept.",
+        "Omnibus says the tired guide should be checked, not discarded.",
+        "A guide can be tired or mistaken, and the ruling is right that she should be checked, not discarded.",
+        "On the ground test, the captain should then follow the chart.",
+        "So the motion has some support after all.",
+        "The harder question is how the captain knows the chart still matches the ground.",
+        "Omnibus, who checks the chart?",
+        "Someone must sound the channel to confirm it, and that someone knows the way.",
+        "Cicero, you asked us to test whether the two contrasts are the same.",
+        "I have not answered that, and I owe the house the answer.",
+        "My position: the motion is false as a general rule, but a chart recently confirmed against the ground may be followed over a tired guide.",
+        "What would change my mind is a chart trusted for years with no one ever sounding the channel to confirm it."
+      ],
+      "usage": {
+        "input_tokens": 4522,
+        "output_tokens": 2668,
+        "thinking_tokens": 2153,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. I stand against the motion and would not overturn case-007. Broad's strongest case is ",
+          "pins": []
+        },
+        {
+          "text": "a harbour that has not moved in forty years, charted by a careful surveyor, and a pilot who has not slept.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "Take a harbour that has not moved in forty years, charted by a careful surveyor, and a pilot who has not slept.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that a recently confirmed chart may be followed there. But Broad asks ",
+          "pins": []
+        },
+        {
+          "text": "who checks the chart? Someone must sound the channel to confirm it, and that someone knows the way.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 16,
+              "words": "Omnibus, who checks the chart?Someone must sound the channel to confirm it, and that someone knows the way.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The chart's trust is borrowed from a guide who knows the ground today. The ruling's test still decides this, and the motion fails as a general rule.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "I stand against the motion and would not overturn case-007.",
+        "Broad's strongest case is a harbour that has not moved in forty years, charted by a careful surveyor, and a pilot who has not slept.",
+        "I grant that a recently confirmed chart may be followed there.",
+        "But Broad asks who checks the chart?",
+        "Someone must sound the channel to confirm it, and that someone knows the way.",
+        "The chart's trust is borrowed from a guide who knows the ground today.",
+        "The ruling's test still decides this, and the motion fails as a general rule."
+      ],
+      "usage": {
+        "input_tokens": 5407,
+        "output_tokens": 952,
+        "thinking_tokens": 738,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house.\n\nI grant Omnibus's point that the chart's trust is borrowed. ",
+          "pins": []
+        },
+        {
+          "text": "Broad asks who checks the chart? Someone must sound the channel to confirm it, and that someone knows the way.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 6,
+              "words": "But Broad asks who checks the chart?Someone must sound the channel to confirm it, and that someone knows the way.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That stands against my suggestion that a recently confirmed chart may be followed over a tired guide.\n\nWhat is left of my position is this: a chart is a record of an old check, and it stays trustworthy only while someone who knows the ground vouches for it. So the motion fails as a general rule.\n\nI also owe the house an answer on whether the two contrasts are the same. In the case that matters, I think they are. Both are fixed records, and the ruling's test, accuracy about the ground today, decides both. I would let case-007 stand.\n\nMy question for Omnibus: can a chart ever be trusted with no one who knows the way behind it?\n\nWhat would change my mind is a chart that stays accurate for decades with no one ever checking it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "I grant Omnibus's point that the chart's trust is borrowed.",
+        "Broad asks who checks the chart?",
+        "Someone must sound the channel to confirm it, and that someone knows the way.",
+        "That stands against my suggestion that a recently confirmed chart may be followed over a tired guide.",
+        "What is left of my position is this: a chart is a record of an old check, and it stays trustworthy only while someone who knows the ground vouches for it.",
+        "So the motion fails as a general rule.",
+        "I also owe the house an answer on whether the two contrasts are the same.",
+        "In the case that matters, I think they are.",
+        "Both are fixed records, and the ruling's test, accuracy about the ground today, decides both.",
+        "I would let case-007 stand.",
+        "My question for Omnibus: can a chart ever be trusted with no one who knows the way behind it?",
+        "What would change my mind is a chart that stays accurate for decades with no one ever checking it."
+      ],
+      "usage": {
+        "input_tokens": 5808,
+        "output_tokens": 1553,
+        "thinking_tokens": 1238,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house. The motion asks us to follow the chart before the one who knows the way, and the house has largely agreed that it should not as a general rule. Broad's strongest remaining question is this: ",
+          "pins": []
+        },
+        {
+          "text": "can a chart ever be trusted with no one who knows the way behind it?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 11,
+              "last": 12,
+              "words": "My question for Omnibus: can a chart ever be trusted with no one who knows the way behind it?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I answer that a chart can stay useful for a long time, as Broad's forty-year harbour suggests, but its trust is borrowed from an earlier check, as ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's point that the chart's trust is borrowed",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 1,
+              "last": 2,
+              "words": "I grant Omnibus's point that the chart's trust is borrowed.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " concedes. I would not call the two contrasts identical, but the ruling's test decides both. So I would let case-007 stand. We should follow whoever knows the ground today, and check them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house.",
+        "The motion asks us to follow the chart before the one who knows the way, and the house has largely agreed that it should not as a general rule.",
+        "Broad's strongest remaining question is this: can a chart ever be trusted with no one who knows the way behind it?",
+        "I answer that a chart can stay useful for a long time, as Broad's forty-year harbour suggests, but its trust is borrowed from an earlier check, as Omnibus's point that the chart's trust is borrowed concedes.",
+        "I would not call the two contrasts identical, but the ruling's test decides both.",
+        "So I would let case-007 stand.",
+        "We should follow whoever knows the ground today, and check them."
+      ],
+      "usage": {
+        "input_tokens": 6406,
+        "output_tokens": 1213,
+        "thinking_tokens": 965,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

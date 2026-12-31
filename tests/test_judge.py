@@ -1448,7 +1448,10 @@ def test_a_speaker_kept_at_the_same_letter_is_caught(made):
 
 def test_keys_from_another_seed_are_caught(made):
     sheet_file, record_bytes = made
-    sheet_file["seed"] += 1
+    drawn = judge.keys(sheet_file["seed"], NAMES)
+    # Two seeds in a row can seat the speakers alike, so the next that does not is taken.
+    while judge.keys(sheet_file["seed"], NAMES) == drawn:
+        sheet_file["seed"] += 1
     assert ruling.faults(sheet_file) == []  # without the record, the seed cannot be checked
     assert ruling.faults(sheet_file, record_bytes) == [
         "the seed is not the one the record gives, though the file says it is",
@@ -3639,7 +3642,7 @@ def test_a_record_that_cannot_be_replayed_is_said_so(tmp_path, sitting_bytes, ch
     assert "Traceback" not in printed
 
 
-# --- Version 0.3.0 --------------------------------------------------------------------------------
+# --- Version 0.4.0 --------------------------------------------------------------------------------
 
 
 def test_the_version_is_the_same_in_the_package_the_project_and_the_lock(made):
@@ -3647,14 +3650,14 @@ def test_the_version_is_the_same_in_the_package_the_project_and_the_lock(made):
 
     import cbc
 
-    assert cbc.__version__ == "0.3.0"
+    assert cbc.__version__ == "0.4.0"
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["version"] == cbc.__version__
     locked = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
     (own,) = [package for package in locked["package"] if package["name"] == "cbc"]
     assert own["version"] == cbc.__version__
     sheet_file, _ = made
-    assert sheet_file["producer"] == {"name": "cbc", "version": "0.3.0", "runner": "local"}
+    assert sheet_file["producer"] == {"name": "cbc", "version": "0.4.0", "runner": "local"}
 
 
 # --- The freeze is described truly ----------------------------------------------------------------

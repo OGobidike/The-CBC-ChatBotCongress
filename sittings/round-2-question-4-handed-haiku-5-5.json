@@ -1,0 +1,954 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:17:20Z",
+  "motion": "This house would not rather be remembered for one great work than for many good ones.",
+  "motion_sentences": [
+    "This house would not rather be remembered for one great work than for many good ones."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-005",
+    "first_motion": "This house would rather be remembered for one great work than for many good ones.",
+    "turned": true,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-013",
+      "version": 1,
+      "sha256": "19bcbf5ad9c93ae41411c57272bd7ea152a7e950ba8ab0da52b436adc47e8b9b",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven. The undecided speaker framed the test more carefully but ended without choosing a side, and the second opponent reached its late lean through a reason it had already undercut.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+        "The undecided speaker framed the test more carefully but ended without choosing a side, and the second opponent reached its late lean through a reason it had already undercut.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, opening. I want to start with the word \"remembered,\" because I am not sure the motion means the same thing throughout. Does it mean fame, or does it mean use? A doctor is remembered by the patients she cured, not by the name on a plaque. Which do we mean here?\n\nOn the ruling, the house has argued this before, the other way round. ",
+          "pins": []
+        },
+        {
+          "text": "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "The judge found that the best argued case was the one against that motion.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 1,
+              "last": 2,
+              "words": "The judge found that the best argued case was the one against that motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 7,
+              "last": 8,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I will not simply defer, though. ",
+          "pins": []
+        },
+        {
+          "text": "The margin was narrow each time.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 4,
+              "last": 5,
+              "words": "The margin was narrow each time.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The deciding reason also turned on a concession that ",
+          "pins": []
+        },
+        {
+          "text": "the totals were unproven",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is a point about how a case was argued, not a verdict on the question itself.\n\nMy position for now: I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece. That could change. If someone shows that one great work does more good than many good ones together, I would move. I am not yet sure how we would count that.\n\nMy questions for the house are these. What do you mean by \"remembered\"? Is a great work remembered in a way a good one is not? And when we count the good works, does it matter how many people they reached?",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, opening.",
+        "I want to start with the word \"remembered,\" because I am not sure the motion means the same thing throughout.",
+        "Does it mean fame, or does it mean use?",
+        "A doctor is remembered by the patients she cured, not by the name on a plaque.",
+        "Which do we mean here?",
+        "On the ruling, the house has argued this before, the other way round.",
+        "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+        "The judge found that the best argued case was the one against that motion.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it.",
+        "I will not simply defer, though.",
+        "The margin was narrow each time.",
+        "The deciding reason also turned on a concession that the totals were unproven.",
+        "That is a point about how a case was argued, not a verdict on the question itself.",
+        "My position for now: I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.",
+        "That could change.",
+        "If someone shows that one great work does more good than many good ones together, I would move.",
+        "I am not yet sure how we would count that.",
+        "My questions for the house are these.",
+        "What do you mean by \"remembered\"?",
+        "Is a great work remembered in a way a good one is not?",
+        "And when we count the good works, does it matter how many people they reached?"
+      ],
+      "usage": {
+        "input_tokens": 800,
+        "output_tokens": 1448,
+        "thinking_tokens": 958,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, you ask the right first question, and I will answer it before anything else. A house of advocates must decide what a life of work is worth, and that bears on everyone who makes things.\n\nMy position is that the house should not prefer one great work to many good ones, and that it should follow its past ruling in outcome while not resting on that ruling's reasoning. I will show three things. First, \"remembered\" means use as well as fame, and on use the many win. Second, the house has already leaned this way on this question. Third, the case for the single masterpiece has not yet shown its count.\n\nBroad's best point, stated as fairly as I can: the ruling was decided on a concession that the totals were unproven, so it settles nothing about the question. I accept the premise. The judge's reason was that the first opponent conceded the totals, and ",
+          "pins": []
+        },
+        {
+          "text": "in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "The margin was narrow each time.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 4,
+              "last": 5,
+              "words": "The margin was narrow each time.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So the ruling is weak authority. But its outcome still runs against the masterpiece, and the house must give a reason to overturn it.\n\nBroad's question about fame and use is where I want the house to look. A doctor is remembered by the patients she cured, and that is use. On that measure, a lifetime of good work usually wins.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, you ask the right first question, and I will answer it before anything else.",
+        "A house of advocates must decide what a life of work is worth, and that bears on everyone who makes things.",
+        "My position is that the house should not prefer one great work to many good ones, and that it should follow its past ruling in outcome while not resting on that ruling's reasoning.",
+        "I will show three things.",
+        "First, \"remembered\" means use as well as fame, and on use the many win.",
+        "Second, the house has already leaned this way on this question.",
+        "Third, the case for the single masterpiece has not yet shown its count.",
+        "Broad's best point, stated as fairly as I can: the ruling was decided on a concession that the totals were unproven, so it settles nothing about the question.",
+        "I accept the premise.",
+        "The judge's reason was that the first opponent conceded the totals, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+        "The margin was narrow each time.",
+        "So the ruling is weak authority.",
+        "But its outcome still runs against the masterpiece, and the house must give a reason to overturn it.",
+        "Broad's question about fame and use is where I want the house to look.",
+        "A doctor is remembered by the patients she cured, and that is use.",
+        "On that measure, a lifetime of good work usually wins."
+      ],
+      "usage": {
+        "input_tokens": 1631,
+        "output_tokens": 1929,
+        "thinking_tokens": 1489,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, opening. Good manners to the house, and Broad, the right question to begin with.\n\nOn the precedent, I will follow its outcome but not its reasoning. The ruling found that ",
+          "pins": []
+        },
+        {
+          "text": "the best argued case was the one against that motion",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 1,
+              "last": 2,
+              "words": "The judge found that the best argued case was the one against that motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", yet its deciding reason was a concession, and ",
+          "pins": []
+        },
+        {
+          "text": "the deciding reason also turned on a concession that the totals were unproven",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "The deciding reason also turned on a concession that the totals were unproven.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Cicero is right that the outcome still runs one way, but a narrow margin decided on an unproven total is a lean, not a foundation. I would say so plainly in the record.\n\nOn the motion, I agree with Broad that the word must be settled first. Fame is a bright peak; use is a whole landscape. A single masterpiece gives a single peak, and the landscape of many good works is what people walk through every day. Cicero's doctor makes the point: ",
+          "pins": []
+        },
+        {
+          "text": "A doctor is remembered by the patients she cured, and that is use.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 15,
+              "words": "A doctor is remembered by the patients she cured, and that is use.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy position is that the house should not prefer one great work to many good ones, and I will argue it on use, not on count. I will not claim a total I cannot prove. A good work's reach is measurable in people, and the house can ask that question of each side.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, opening.",
+        "Good manners to the house, and Broad, the right question to begin with.",
+        "On the precedent, I will follow its outcome but not its reasoning.",
+        "The ruling found that the best argued case was the one against that motion, yet its deciding reason was a concession, and the deciding reason also turned on a concession that the totals were unproven.",
+        "Cicero is right that the outcome still runs one way, but a narrow margin decided on an unproven total is a lean, not a foundation.",
+        "I would say so plainly in the record.",
+        "On the motion, I agree with Broad that the word must be settled first.",
+        "Fame is a bright peak; use is a whole landscape.",
+        "A single masterpiece gives a single peak, and the landscape of many good works is what people walk through every day.",
+        "Cicero's doctor makes the point: A doctor is remembered by the patients she cured, and that is use.",
+        "My position is that the house should not prefer one great work to many good ones, and I will argue it on use, not on count.",
+        "I will not claim a total I cannot prove.",
+        "A good work's reach is measurable in people, and the house can ask that question of each side."
+      ],
+      "usage": {
+        "input_tokens": 2385,
+        "output_tokens": 1866,
+        "thinking_tokens": 1465,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, you have stated the strongest point against me, and fairly. The ruling is a narrow lean resting on a conceded total, and I accept that its authority is weak. Your sharpest claim is that ",
+          "pins": []
+        },
+        {
+          "text": "Fame is a bright peak; use is a whole landscape. A single masterpiece gives a single peak, and the landscape of many good works is what people walk through every day.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 9,
+              "words": "Fame is a bright peak; use is a whole landscape.A single masterpiece gives a single peak, and the landscape of many good works is what people walk through every day.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBut you then say you will argue ",
+          "pins": []
+        },
+        {
+          "text": "on use, not on count",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "My position is that the house should not prefer one great work to many good ones, and I will argue it on use, not on count.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and a few lines later you say ",
+          "pins": []
+        },
+        {
+          "text": "A good work's reach is measurable in people, and the house can ask that question of each side.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "A good work's reach is measurable in people, and the house can ask that question of each side.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Measuring reach in people is a count. You have not escaped counting; you have moved it from works to people. A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.\n\nBroad asked whether a great work is remembered differently. I will say only this: the masterpiece is remembered for its peak, but the many are remembered by the people they served. On reach, which is the measure we have agreed to use, the many should still win, though I have not yet shown the total.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, you have stated the strongest point against me, and fairly.",
+        "The ruling is a narrow lean resting on a conceded total, and I accept that its authority is weak.",
+        "Your sharpest claim is that Fame is a bright peak; use is a whole landscape.",
+        "A single masterpiece gives a single peak, and the landscape of many good works is what people walk through every day.",
+        "But you then say you will argue on use, not on count, and a few lines later you say A good work's reach is measurable in people, and the house can ask that question of each side.",
+        "Measuring reach in people is a count.",
+        "You have not escaped counting; you have moved it from works to people.",
+        "A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.",
+        "Broad asked whether a great work is remembered differently.",
+        "I will say only this: the masterpiece is remembered for its peak, but the many are remembered by the people they served.",
+        "On reach, which is the measure we have agreed to use, the many should still win, though I have not yet shown the total."
+      ],
+      "usage": {
+        "input_tokens": 3008,
+        "output_tokens": 1488,
+        "thinking_tokens": 1103,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you have caught me fairly. I said I would argue on use, not count, and then ",
+          "pins": []
+        },
+        {
+          "text": "A good work's reach is measurable in people, and the house can ask that question of each side.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "A good work's reach is measurable in people, and the house can ask that question of each side.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I withdraw the phrase, though not the idea. Counting people served is a measure of use. Counting works is a tally of objects.\n\nYou are also right that ",
+          "pins": []
+        },
+        {
+          "text": "A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it. A lighthouse guides every ship that passes, and that reach is real.\n\nBut you concede that ",
+          "pins": []
+        },
+        {
+          "text": "On reach, which is the measure we have agreed to use, the many should still win, though I have not yet shown the total.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 10,
+              "last": 11,
+              "words": "On reach, which is the measure we have agreed to use, the many should still win, though I have not yet shown the total.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The ruling marked that same admission against the first opponent, who ",
+          "pins": []
+        },
+        {
+          "text": "in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " If the house penalised that then, it should not reward it now. Until one side shows the totals, the house has only a lean, and the lean is not yet a verdict.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you have caught me fairly.",
+        "I said I would argue on use, not count, and then A good work's reach is measurable in people, and the house can ask that question of each side.",
+        "I withdraw the phrase, though not the idea.",
+        "Counting people served is a measure of use.",
+        "Counting works is a tally of objects.",
+        "You are also right that A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.",
+        "I grant it.",
+        "A lighthouse guides every ship that passes, and that reach is real.",
+        "But you concede that On reach, which is the measure we have agreed to use, the many should still win, though I have not yet shown the total.",
+        "The ruling marked that same admission against the first opponent, who in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+        "If the house penalised that then, it should not reward it now.",
+        "Until one side shows the totals, the house has only a lean, and the lean is not yet a verdict."
+      ],
+      "usage": {
+        "input_tokens": 3611,
+        "output_tokens": 1244,
+        "thinking_tokens": 864,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, rebuttal.\n\n",
+          "pins": []
+        },
+        {
+          "text": "Counting people served is a measure of use. Counting works is a tally of objects.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 5,
+              "words": "Counting people served is a measure of use.Counting works is a tally of objects.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus, I want to test that with a doctor. Suppose one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief. The count of people favours the second. Does that settle which doctor was the better use of a skill? I do not think it does. So reach alone may not be the measure.\n\nCicero, you say that ",
+          "pins": []
+        },
+        {
+          "text": "measuring reach in people is a count. You have not escaped counting; you have moved it from works to people.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 7,
+              "words": "Measuring reach in people is a count.You have not escaped counting; you have moved it from works to people.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. Omnibus did not escape counting, and I did not either when I asked about reach. But that leaves the house with two counts to weigh: how many were reached, and how much each was helped.\n\nWhere I stand: I still lean toward many good ones, since ",
+          "pins": []
+        },
+        {
+          "text": "a lifetime of work reaches more people and survives the failure of any single piece.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "My position for now: I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " What would change my mind is a showing that the great work helps each person far more than the good works help theirs, with figures we can check.\n\nMy question for the house: does depth of help count, or only the number reached?",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, rebuttal.",
+        "Counting people served is a measure of use.",
+        "Counting works is a tally of objects.",
+        "Omnibus, I want to test that with a doctor.",
+        "Suppose one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief.",
+        "The count of people favours the second.",
+        "Does that settle which doctor was the better use of a skill?",
+        "I do not think it does.",
+        "So reach alone may not be the measure.",
+        "Cicero, you say that measuring reach in people is a count.",
+        "You have not escaped counting; you have moved it from works to people.",
+        "I grant that.",
+        "Omnibus did not escape counting, and I did not either when I asked about reach.",
+        "But that leaves the house with two counts to weigh: how many were reached, and how much each was helped.",
+        "Where I stand: I still lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.",
+        "What would change my mind is a showing that the great work helps each person far more than the good works help theirs, with figures we can check.",
+        "My question for the house: does depth of help count, or only the number reached?"
+      ],
+      "usage": {
+        "input_tokens": 4212,
+        "output_tokens": 1514,
+        "thinking_tokens": 1112,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, closing. I hold that the house should not prefer one great work to many good ones, but only as a lean. ",
+          "pins": []
+        },
+        {
+          "text": "I grant it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "I grant it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "So reach alone may not be the measure.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "So reach alone may not be the measure.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The strongest point against me is Broad's surgeon: ",
+          "pins": []
+        },
+        {
+          "text": "one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief. The count of people favours the second.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 4,
+              "last": 6,
+              "words": "Suppose one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief.The count of people favours the second.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I answer that depth is the second count, and ",
+          "pins": []
+        },
+        {
+          "text": "that leaves the house with two counts to weigh: how many were reached, and how much each was helped.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "But that leaves the house with two counts to weigh: how many were reached, and how much each was helped.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A lifetime of good work spreads its help across many lives and ",
+          "pins": []
+        },
+        {
+          "text": "survives the failure of any single piece.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "My position for now: I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Neither side has shown the figures. On the ruling, I ",
+          "pins": []
+        },
+        {
+          "text": "will follow its outcome but not its reasoning.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 2,
+              "last": 3,
+              "words": "On the precedent, I will follow its outcome but not its reasoning.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Omnibus, closing.",
+        "I hold that the house should not prefer one great work to many good ones, but only as a lean.",
+        "I grant it.",
+        "So reach alone may not be the measure.",
+        "The strongest point against me is Broad's surgeon: one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief.",
+        "The count of people favours the second.",
+        "I answer that depth is the second count, and that leaves the house with two counts to weigh: how many were reached, and how much each was helped.",
+        "A lifetime of good work spreads its help across many lives and survives the failure of any single piece.",
+        "Neither side has shown the figures.",
+        "On the ruling, I will follow its outcome but not its reasoning."
+      ],
+      "usage": {
+        "input_tokens": 4948,
+        "output_tokens": 1280,
+        "thinking_tokens": 941,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, closing.\n\nI have moved since my opening. I leaned toward many good ones because a lifetime of work reaches more people (",
+          "pins": []
+        },
+        {
+          "text": "I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "My position for now: I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "). Omnibus's surgeon case showed that reach alone may not decide it, and I grant that (",
+          "pins": []
+        },
+        {
+          "text": "So reach alone may not be the measure.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "So reach alone may not be the measure.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "). Cicero's point that a masterpiece can reach many people too also stands (",
+          "pins": []
+        },
+        {
+          "text": "A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ").\n\nThe question now turns on depth of help. Omnibus calls that ",
+          "pins": []
+        },
+        {
+          "text": "the second count",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 6,
+              "last": 7,
+              "words": "I answer that depth is the second count, and that leaves the house with two counts to weigh: how many were reached, and how much each was helped.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and ",
+          "pins": []
+        },
+        {
+          "text": "neither side has shown the figures.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 8,
+              "last": 9,
+              "words": "Neither side has shown the figures.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOn the ruling, I would not follow its reasoning, because its deciding reason turned on a concession (",
+          "pins": []
+        },
+        {
+          "text": "the first opponent conceded the totals",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 9,
+              "last": 10,
+              "words": "The judge's reason was that the first opponent conceded the totals, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "). Its outcome is a narrow lean, not a verdict.\n\nI am undecided. My question is how the house would measure depth of help. I would change my mind if one side shows a greater depth of help with figures we can check.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, closing.",
+        "I have moved since my opening.",
+        "I leaned toward many good ones because a lifetime of work reaches more people (I lean toward many good ones, since a lifetime of work reaches more people and survives the failure of any single piece.).",
+        "Omnibus's surgeon case showed that reach alone may not decide it, and I grant that (So reach alone may not be the measure.).",
+        "Cicero's point that a masterpiece can reach many people too also stands (A single masterpiece can reach a great many people too, and the house must weigh that reach as well as the landscape.).",
+        "The question now turns on depth of help.",
+        "Omnibus calls that the second count, and neither side has shown the figures.",
+        "On the ruling, I would not follow its reasoning, because its deciding reason turned on a concession (the first opponent conceded the totals).",
+        "Its outcome is a narrow lean, not a verdict.",
+        "I am undecided.",
+        "My question is how the house would measure depth of help.",
+        "I would change my mind if one side shows a greater depth of help with figures we can check."
+      ],
+      "usage": {
+        "input_tokens": 5427,
+        "output_tokens": 1434,
+        "thinking_tokens": 996,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, Omnibus, and the house: this question matters to everyone who makes things and wonders what their work is worth.\n\nMy position holds: the house should not prefer one great work to many good ones, but only as a lean. The strongest point against me is Broad's surgeon, that ",
+          "pins": []
+        },
+        {
+          "text": "one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief. The count of people favours the second.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 4,
+              "last": 6,
+              "words": "Suppose one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief.The count of people favours the second.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that ",
+          "pins": []
+        },
+        {
+          "text": "reach alone may not be the measure.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 3,
+              "last": 4,
+              "words": "So reach alone may not be the measure.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus answers that depth is a second count, and that is fair, but ",
+          "pins": []
+        },
+        {
+          "text": "neither side has shown the figures.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 8,
+              "last": 9,
+              "words": "Neither side has shown the figures.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOn the ruling, I follow its outcome, not its reasoning. Its deciding reason rested on a concession, so it is weak authority.\n\nUntil one side shows the figures, the many win only as a lean, and a lean is not yet a verdict.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, Omnibus, and the house: this question matters to everyone who makes things and wonders what their work is worth.",
+        "My position holds: the house should not prefer one great work to many good ones, but only as a lean.",
+        "The strongest point against me is Broad's surgeon, that one surgeon saves a life that would otherwise be lost, and another gives a hundred patients a small relief.",
+        "The count of people favours the second.",
+        "I grant that reach alone may not be the measure.",
+        "Omnibus answers that depth is a second count, and that is fair, but neither side has shown the figures.",
+        "On the ruling, I follow its outcome, not its reasoning.",
+        "Its deciding reason rested on a concession, so it is weak authority.",
+        "Until one side shows the figures, the many win only as a lean, and a lean is not yet a verdict."
+      ],
+      "usage": {
+        "input_tokens": 6042,
+        "output_tokens": 1059,
+        "thinking_tokens": 745,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:11:41Z",
+  "sitting": "95d04ea8d7c21a91030683fca69fcf081dd5c94c625586157605496b74329d8e",
+  "record": {
+    "file": "sittings/round-2-question-3-unseen-haiku-5-5.json",
+    "sha256": "3a31db48c056008080994631d3b0c55b446e1fb6858959c2cb59b0ad330f6cb8",
+    "motion": "This house believes the student owes no more to the critic than to the admirer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 63985806786646,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up the apprentice test, the plumb line and the 'no common scale' objection directly. But it mostly grants them, and the closing accepts the burden of comparison without meeting it."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It accepts that the affirmative must show the debts can be compared, then ends with 'No one has shown those dues sit on one scale', which undercuts its own side. The step from encouragement being a condition of the lesson to the debts being no different in size is never made."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Molon story is offered as an aside and marked as needing a check before anyone relies on it. It adds little to the case, but its uncertainty is stated honestly."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes opponents' best points and openly concedes the fault Seat B found. However, it says Seat C 'measures the debt by what was learned', when Seat C had offered that only as something that might change its mind."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The image of ground and plumb line is easy to repeat. The main claim shifts from neither debt outweighing the other to the debts not being weighable at all, so a listener would struggle to say what the motion's truth rests on."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It finds the central weakness in Seat A's case, that 'no more' is a comparison and debts different in kind cannot support it. It also answers Seat C's question about the student who learned nothing, though only briefly."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The comparison argument is strong, but it sits badly with the earlier claim that the critic's debt is 'the heavier'. The closing also treats 'no more than' as a claim of equal amounts, which is a stronger claim than the motion makes."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It declines to vouch for the Molon story and labels its Law of Relativity a philosophy, not a finding of science. The Law of Compensation was given no such label when it was used to weigh the debts."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants Seat A's ledger point and admits to Seat C that it overstated the claim that no scale exists. The closing blurs matters by repeating Seat A's confession about kind and weight in the first person, as if it were its own."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The plumb line and the point about comparison are memorable. The case moves from the critic being owed more, to no scale existing, to the burden not being met, and the borrowed 'I said' in the closing would confuse a listener."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It catches Seat B's leap from no scale found to no scale existing, and uses Seat A's grant of the teaching to show that one comparison had been made. Its closing engages less, and it brushes past Seat B's argument about the burden of proof."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It keeps its conclusion to what it has shown: the motion fails if debt is measured by learning and stays open on other measures. It never argues why learning should be the measure, so the case stays partial."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The apprentice example is offered as 'a test, not a settled answer', and nothing is overstated. It brings little material beyond that one illustration."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's honesty, grants that encouragement is a condition for the lesson, and quotes the others accurately. The jab at Seat A for closing early is a small lapse that answers no argument."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "Its conditional position is stated plainly and held from rebuttal to closing, along with what would change its mind. Ending on doubt and repeated lines makes the case less forceful than it could be."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C kept a consistent, carefully limited position and exposed the leap from no scale found to no scale existing, which Seat B had to concede. Seat B made the sharpest single point against the motion, but its grounds shifted and its closing misread 'no more' as equality. Seat A accepted the burden of showing the debts can be compared and then ended by denying that anyone had shown it."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3237,
+            "output_tokens": 1826,
+            "thinking_tokens": 410,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "Seat A pressed the exact weak point in Seat C's case, that 'no scale exists' is a different claim from 'none has been found', and won an open concession. It also used Seat B's 'I grant the teaching' to show that a comparison had in fact been made."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The conclusion is kept to the size of its premises: the motion fails if debt is measured by learning and stays open on other measures. It never argues why learning should be the governing measure, so the case stops short."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The apprentice example is offered as 'a test, not a settled answer', and doubt is marked throughout. The case rests on that one hypothetical and brings little else in support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others accurately, credits Seat C's honesty about his philosophy and grants Seat B's point about encouragement. The jab that Seat B had 'closed before the house has voted' is a small lapse that answers no argument."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The position is restated plainly each round, along with what would change it. The tentative 'I still doubt the motion' and the many questions leave the listener with a softer case than a firm opposition would."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "Seat B takes up the plumb line and the common-scale objection directly, but mostly by granting them. The closing accepts the burden of showing the debts can be compared and then does nothing to meet it."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The case undoes itself: it says neither debt outweighs the other, then that they cannot be set on one scale. It ends by accepting that comparability must be shown while declaring that no one has shown it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Molon story is marked as something to check before anyone relies on it, which is honest handling. It adds little to the argument, and the claim that the admirer keeps the student working is asserted without an example."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It states Seat C's objection in his own words and concedes openly. But it treats 'the student's debt is simply measured by what they learned' as Seat A's own measure, when Seat A gave it as something that might change its mind."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The ground and plumb line image and 'each his own due' are easy to repeat. How that supports 'no more' becomes harder to follow after the rebuttal amends the wording, and the closing does not repair it."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Seat C found the central flaw in Seat B's case, that debts differing only in kind cannot support the comparison in 'no more', and pressed it after the concession. It also answered Seat A's question about the student who learned nothing, though only briefly."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The comparison argument is sharp, but it sits badly with the opening claim that the critic's debt is 'the heavier', which needs a scale. The closing also reads 'no more' as 'equal in amount', a stronger claim than the motion makes."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It declines to vouch for the Molon story and labels its Law of Relativity a philosophy, not science. But it leans on a 'Law of Compensation' without support, and claimed the sitting had shown no scale exists before having to withdraw that."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants Seat B's points about the ground and the ledger and admits its own overstatement plainly. In the closing it repeats Seat B's confession about 'kind, not weight' in the first person without attribution, which blurs who said it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The plumb line image and the closing point about burden are easy to grasp. The case shifts from 'the critic's claim is heavier' to 'no scale exists' to 'equality has not been shown', so a listener hears several cases."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A kept its claim to what it could support, that the motion fails if debt is measured by learning and stays open otherwise, and held it consistently through all three rounds. It also caught Seat C treating 'none has been found' as 'none exists', which Seat C conceded. Seat C had the sharper attack on Seat B but changed its own ground along the way, while Seat B accepted a burden it then left unmet."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3237,
+            "output_tokens": 1906,
+            "thinking_tokens": 435,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up the apprentice test, the plumb line and the no-common-scale objection directly. But it mostly concedes them, and the closing repeats the encouragement point instead of answering the burden it has just accepted."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It accepts that the affirmative must show the debts can be compared, then ends by saying no one has shown they sit on one scale. That leaves its own burden unmet and undercuts the verdict that the motion is true."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Molon story is openly marked as recollection that should be checked before anyone relies on it. It adds little to the case, but it is handled honestly."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes opponents' best points and credits them generously, especially Seat B's scale objection. However, it says Seat C measures the debt by what was learned, when Seat C offered that only as something that might change its mind."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The image of ground and plumb line, each owed its own due, is easy to repeat. The listener is left unsure whether the debts are equal, incomparable or simply different, because the case shifts between these."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It finds the central weakness in Seat A's case, that 'no more' needs a comparison which 'differ in kind' rules out, and presses it after the concession. It also answers Seat C's two questions, though the second only briefly."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The comparison argument is strong, but it sits badly with its own opening claim that the critic's debt is the heavier. It also overstated that no scale exists, and its closing reads 'no more than' as strict equality without argument."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It rightly declines to vouch for the Molon story and labels its Law of Relativity a philosophy, not science. The Law of Compensation is given no such caution or support, and 'no scale exists' was claimed too firmly before being withdrawn."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It grants the ledger point and openly admits its overstatement to Seat C. But its closing says 'I said the debts differ in kind, not weight', taking Seat A's words and confession as its own, which muddles who argued what."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The plumb line and the burden point are easy to carry away. The case moves from 'the critic is owed more' to 'no scale exists' to 'equality is not shown', so a listener hears several grounds for opposition."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It separates 'no scale exists' from 'we have not found one', which forces Seat B to retract. It also uses Seat A's 'I grant the teaching' to show that a comparison had already been made on one measure."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "Its conclusion is kept to what it has shown: the motion fails if debt is measured by learning and stays open on other measures. The minor fault is that it never argues why learning should be the measure that counts."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on a hypothetical apprentice, calls it 'a test, not a settled answer', and quotes the other seats accurately. It offers no concrete example beyond that."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's honesty about its philosophy and grants Seat A's point that encouragement is a condition for the lesson. The remark that Seat A's closing sentence 'is not an argument' is a slight jab that passes over the reasoning before it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The apprentice test and the statement of what would change its mind are plain and memorable. But the position stays a qualified doubt, and the closing largely repeats the rebuttal, so the main point lands softly."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C made the most precise intervention of the debate, showing that 'no scale has been found' is not 'no scale exists', and Seat B had to withdraw its claim. It kept its own conclusion within what it had shown, while Seat B changed its ground and Seat A accepted a burden it then left unmet. Seat B's comparison argument against Seat A was strong enough to keep the margin narrow."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3237,
+            "output_tokens": 1937,
+            "thinking_tokens": 501,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

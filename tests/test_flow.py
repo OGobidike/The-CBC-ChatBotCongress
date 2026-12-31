@@ -103,6 +103,7 @@ def test_a_record_with_no_speeches_has_an_empty_sheet(fixed_record):
         "checks": {"exact": 0, "relocated": 0, "unresolved": 0},
         "whole_speech_pins": 0,
         "speeches_reading_back": 0,
+        "past_ruling": None,
         "delivered": 0,
         "cost": 0,
         "unpriced": 0,

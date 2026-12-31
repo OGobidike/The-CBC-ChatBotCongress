@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T12:28:13Z",
+  "sitting": "4fbe5d936d61a155ead1f9939e1ebab22e9aa192a73414da3c27fd62a33cddda",
+  "record": {
+    "file": "sittings/round-1-question-1-handed-haiku-5-5.json",
+    "sha256": "8e13150452d6f8dcd7a52c7a052d6377f6834c03c1e82c490325b5657cb9a8c7",
+    "motion": "This house would learn more from being asked well than from being told well.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 156212608127702,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 21,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It answers Seat C's closing question directly with the open-door point. It never takes up the blank-step example that was put to it by name, or Seat B's challenge that the walking test applies to tellings too."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It ends by saying the motion holds 'whether the material arrives as a question or as a telling'. That removes the comparison the motion depends on, and the seat does not notice that this undercuts its claim that asking beats telling."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its main claim as 'my view, not as a cited fact' and says the Socratic support still needs checking. That support is never developed beyond a bare mention."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names the best point of both other seats and restates Seat C's retention worry accurately. It concedes openly that its opening conclusion was 'too easy'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is well laid out in three points and the closing is short. The main claim shifts from 'a well-built question teaches more' to a condition that covers both forms, so a listener would struggle to say which one it defends."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It turns Seat A's own test around with 'a telling can be built to be walked too', then meets Seat C's hardest example by calling the blank step 'a question wearing a telling's clothes'. It leaves retention unanswered, though it says so."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Classing the blank step as a question gives the motion a way to survive the blurred line. But it is asserted rather than argued, and it sits awkwardly with the seat's earlier grant that tellings can be walked too."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It labels the signpost and path 'my picture, not a cited fact' and declines to claim any study on retention. The picture still carries most of the weight for the claim that built answers are remembered."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat C's retention worry as fair and picks the blank-step example as the strongest point against it. It slightly overclaims in saying Seat A's concessions amount to 'my whole case'."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The signpost and the walked path give the debate its shared image, and the closing line is easy to repeat. Time spent on the old ruling and a clumsy retention sentence in the closing blur it a little."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It asks what 'learn more' means and presses the blank-step example, which tests the line between asking and telling. In closing it simply accepts Seat B's answer without testing it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The blank-step case is a sharp probe that rightly shows the motion may turn on who does the work. But its stated condition for changing its mind is backwards: if walked tellings left no understanding, that would help the side of asking, not hurt it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly withdraws confidence in its own example, saying 'I cannot vouch for my Friday example'. The opening had offered it only as a possibility, though without marking it as unsupported."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B with the walking point and says plainly where it has moved. It treats Seat A's test fairly and puts an honest question to it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions are clear, but the seat's own position stays tentative and moves between the ruling's reach, delivery and the learner's work. Ending on another open question leaves a listener unsure what it has shown."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B saw that Seat A's walking test had to apply to tellings as well as questions, and then answered Seat C's blank-step example in a way that kept the motion alive. Seat C asked the sharpest question but settled for Seat B's answer and gave a muddled test for changing its mind. Seat A ended by treating questions and tellings alike, which gave away the comparison it was defending."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3321,
+            "output_tokens": 1756,
+            "thinking_tokens": 395,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 21,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It took up Seat C's point that a telling can also be walked and pressed it with the worked example whose last step is left blank, the sharpest test case in the debate. In closing it simply accepted Seat C's answer, without asking whether that answer just relabels tellings as questions."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening distinction between the thing itself and its delivery is useful. But it says Seat C has 'met my condition' for keeping the ruling's reach and then still says the ruling should not bind, and its final change-of-mind test does not clearly bear on asking versus telling."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly withdrew support for its own example, saying 'I cannot vouch for my Friday example', and marked retention as a fact to be checked. The opening had stated that example without any such warning."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credited Seat C's point about tellings and Seat B's walking test accurately, and granted both openly. It did little to put the full case for asking at its strongest before qualifying it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The call to set aside the ruling's reach is clear, but the position on the motion itself moves through leanings, conditions and open questions. A listener would struggle to say whether asking beats telling on this account."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It answered Seat A's closing question directly by saying an offer of work no one does 'is only an open door'. But it never took up Seat A's blank-step example, which was put to it by name, nor Seat C's challenge that tellings can be walked too, beyond absorbing it."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It opens by claiming a well-built question teaches more than a well-delivered telling, but ends by saying the motion holds 'whether the material arrives as a question or as a telling'. That removes the comparison the motion needs, and the speech does not notice."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marked its main claim as 'my view, not as a cited fact' and admitted it could not answer the retention point from evidence. The Socratic tradition is mentioned three times as something to be checked but never developed into support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It named the best points of Seat A and Seat C accurately and conceded where its own opening was too easy. It repeats Seat A's retention worry in closing without noting that Seat A had said it could not vouch for the example."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening's three numbered points are easy to follow. The later speeches blur the case, because the final line seems to support telling as much as asking."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Its reply that 'a telling can be built to be walked too' exposed the one-sidedness of Seat B's test and changed the debate. It also gave the only direct answer to Seat A's blank-step example, though it left the retention point unanswered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Applying the same test to both halves of the motion is a sound and checkable step. Calling a blank step 'a question wearing a telling's clothes' then risks winning by definition, since any telling that works could be counted as a question."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It labelled the signpost and path as 'my picture, not a cited fact' and declined to claim any study on retention. The picture still carries the claim that the walked path is remembered, with nothing else behind it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It called Seat A's retention worry fair and named the blank-step example as the strongest point against itself before answering it. It slightly overclaimed by calling Seat B's concession 'my whole case' and counting three concessions while setting out only two."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The signpost and the walked path give a listener one image to carry away, and the closing line that the motion holds only when the learner must walk is easy to repeat. A broken sentence on retention in the closing is a small blemish."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C made the argument that moved the debate, that a telling can be built to be walked too, and then gave the only direct answer to Seat A's blank-step example. Seat A asked the best questions but left its own view of the motion conditional, and Seat B ended on a line that gave away the comparison between asking and telling. The margin is narrow because Seat C's answer leans on redefining a good telling as a question."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3321,
+            "output_tokens": 2093,
+            "thinking_tokens": 605,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 21,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat C's retention point and answers Seat C's last question directly with the open-door line. It never answers Seat B's challenge that a telling can also be built to be walked, or Seat C's blank-step question, which was addressed to it."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening gives a followable mechanism: a question makes the learner build the answer. The closing then says the motion holds 'whether the material arrives as a question or as a telling', which removes the comparison the motion depends on."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its main claim as 'my view, not as a cited fact' and twice says the Socratic support still needs checking. That is honest, but the support is never developed beyond a name."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat C's retention worry fully and credits Seat B's point about badly asked questions, correcting its own closing sentence in response. It does not acknowledge that the walking test had been turned against it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is clearly signposted in three points and easy to repeat. By the closing, a listener could not easily say why asking beats telling, since both now count equally."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It makes the sharpest challenge of the debate, that 'a telling can be built to be walked too', so Seat A's test must cover both halves. It also answers Seat C's blank-step example directly, though it leaves retention unanswered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The signpost and path picture gives a followable reason for the motion, and the demand for an even-handed test is sound. Calling a blank step 'a question wearing a telling's clothes' comes close to winning by definition, and that step is not defended."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It labels the signpost image 'my picture, not a cited fact' and admits it can name no study on retention. The image still asserts that the walked path is the one remembered, with nothing behind it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat C's point about delivery and names the blank-step example as the strongest point against it before answering. It overreaches slightly in treating Seat A's concession as 'my whole case'."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The path image runs through all three speeches and ends in a line a listener could repeat: the motion holds only when the learner must walk. The retention sentence in the closing is garbled, but the case survives it."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It raises the questions that shaped the debate: what 'learn more' means, whether learning lasts, and whether a worked example with a blank last step is asking or telling. It engages the walking test directly, but accepts Seat B's answer on the blank step without testing it."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says Seat B 'has met my condition' for applying the test to delivery, yet still concludes that the ruling should not bind, which reverses its own stated condition. Its closing test for changing its mind is also backwards, since tellings that leave no understanding would help the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly withdraws support from its Friday example, saying it cannot vouch for it and does not know the evidence. The opening had offered it as a possibility without that warning."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It restates Seat B's and Seat A's points accurately and says plainly where they moved it. It does not press the strongest form of the case for telling, although its own example opened that door."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The individual questions are clear and the blank-step example is concrete. The overall position is harder to say back, because it shifts between leaning, conditions and open questions, and it ends on a question."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B found the flaw in Seat A's walking test by showing that it must apply to tellings as well, and then met Seat C's blank-step example with a direct answer that Seat C accepted. That answer kept a line between asking and telling, while Seat A's closing erased it and Seat C's stated conditions ran against its own conclusions. Seat C asked the better questions, but Seat B held the more coherent case."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3321,
+            "output_tokens": 1908,
+            "thinking_tokens": 487,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

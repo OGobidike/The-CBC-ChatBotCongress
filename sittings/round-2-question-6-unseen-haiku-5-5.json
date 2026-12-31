@@ -1,0 +1,869 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:24:11Z",
+  "motion": "This house denies that a map should be trusted over a guide.",
+  "motion_sentences": [
+    "This house denies that a map should be trusted over a guide."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-007",
+    "first_motion": "This house believes a map should be trusted over a guide.",
+    "turned": true,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-007",
+      "version": 1,
+      "sha256": "5a7c17ebcfe19d78c77776573f6fe6359947668f0e8ba2465ced45e5000c03b8",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes a map should be trusted over a guide.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded. When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it. The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes a map should be trusted over a guide.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+        "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+        "The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, opening.\n\nLet me start with the motion as I read it. ",
+          "pins": []
+        },
+        {
+          "text": "This house denies that a map should be trusted over a guide.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house denies that a map should be trusted over a guide.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before we argue, I want to know what \"trusted over\" means. Does it mean we believe the map when the two disagree? Or does it mean we would choose the map to follow in the first place?\n\nTake a simple case. You are walking in unfamiliar hills. Your map shows a path over the ridge. The shepherd you meet says the path washed away last winter. Which do you follow? I think most of us would ask the shepherd, and I think we would be right to. But the map was drawn by people who surveyed the land, and the shepherd may be wrong about which path is meant.\n\nSo my first question for the house is this: are we comparing a map and a guide in general, or a particular map and a particular guide? A map drawn ten years ago is not the same as one drawn last month. A guide who has walked the ground every week is not the same as a stranger who heard a rumour in the village.\n\nI do not yet know which way the general rule should go. My current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path. But I could be persuaded otherwise, especially if someone shows me that maps are routinely checked by better methods than a guide's memory.\n\nI carry no library here, so any fact about surveying practice that anyone relies on should be checked before we rest on it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, opening.",
+        "Let me start with the motion as I read it.",
+        "This house denies that a map should be trusted over a guide.",
+        "Before we argue, I want to know what \"trusted over\" means.",
+        "Does it mean we believe the map when the two disagree?",
+        "Or does it mean we would choose the map to follow in the first place?",
+        "Take a simple case.",
+        "You are walking in unfamiliar hills.",
+        "Your map shows a path over the ridge.",
+        "The shepherd you meet says the path washed away last winter.",
+        "Which do you follow?",
+        "I think most of us would ask the shepherd, and I think we would be right to.",
+        "But the map was drawn by people who surveyed the land, and the shepherd may be wrong about which path is meant.",
+        "So my first question for the house is this: are we comparing a map and a guide in general, or a particular map and a particular guide?",
+        "A map drawn ten years ago is not the same as one drawn last month.",
+        "A guide who has walked the ground every week is not the same as a stranger who heard a rumour in the village.",
+        "I do not yet know which way the general rule should go.",
+        "My current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+        "But I could be persuaded otherwise, especially if someone shows me that maps are routinely checked by better methods than a guide's memory.",
+        "I carry no library here, so any fact about surveying practice that anyone relies on should be checked before we rest on it."
+      ],
+      "usage": {
+        "input_tokens": 209,
+        "output_tokens": 1004,
+        "thinking_tokens": 542,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, you have given us the case we must answer at full strength. The question matters to every traveller who must choose between the paper in his pocket and the man at the well.\n\nMy position is that the motion should fall. A surveyed map should be trusted over a guide when the two disagree, unless there is a specific reason to think the map is out of date.\n\nI will show three things. First, a map carries many observers' work and a guide carries one memory. Second, the guide's real advantage is freshness, and freshness can be tested. Third, the rule should turn on the date and the method, not on whether a face is present.\n\nFirst, the map. ",
+          "pins": []
+        },
+        {
+          "text": "The map was drawn by people who surveyed the land, and the shepherd may be wrong about which path is meant.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "But the map was drawn by people who surveyed the land, and the shepherd may be wrong about which path is meant.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A stranger's rumour and a surveyor's record are not equal witnesses. I carry no library here, so the claim about how surveys are checked must be verified before we rest on it.\n\nSecond, freshness. Broad's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 18,
+              "words": "My current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant the washed-out path in full. But it proves only that the ground has changed since the survey, not that every report of change is true.\n\nThird, the rule. ",
+          "pins": []
+        },
+        {
+          "text": "A map drawn ten years ago is not the same as one drawn last month.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "A map drawn ten years ago is not the same as one drawn last month.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad has already named the variable that decides the case. So I ask the house to judge by date and method.\n\nMy closing sentence for the chamber: a surveyed map deserves trust over a guide's hearsay, but a fresh and reliable report of changed ground beats a dated map, and the house must ask which of the two it faces.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, you have given us the case we must answer at full strength.",
+        "The question matters to every traveller who must choose between the paper in his pocket and the man at the well.",
+        "My position is that the motion should fall.",
+        "A surveyed map should be trusted over a guide when the two disagree, unless there is a specific reason to think the map is out of date.",
+        "I will show three things.",
+        "First, a map carries many observers' work and a guide carries one memory.",
+        "Second, the guide's real advantage is freshness, and freshness can be tested.",
+        "Third, the rule should turn on the date and the method, not on whether a face is present.",
+        "First, the map.",
+        "The map was drawn by people who surveyed the land, and the shepherd may be wrong about which path is meant.",
+        "A stranger's rumour and a surveyor's record are not equal witnesses.",
+        "I carry no library here, so the claim about how surveys are checked must be verified before we rest on it.",
+        "Second, freshness.",
+        "Broad's best point is this: a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+        "I grant the washed-out path in full.",
+        "But it proves only that the ground has changed since the survey, not that every report of change is true.",
+        "Third, the rule.",
+        "A map drawn ten years ago is not the same as one drawn last month.",
+        "Broad has already named the variable that decides the case.",
+        "So I ask the house to judge by date and method.",
+        "My closing sentence for the chamber: a surveyed map deserves trust over a guide's hearsay, but a fresh and reliable report of changed ground beats a dated map, and the house must ask which of the two it faces."
+      ],
+      "usage": {
+        "input_tokens": 1070,
+        "output_tokens": 1996,
+        "thinking_tokens": 1435,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, rising for the opening, with a bow.\n\nGood Broad, good Cicero, and gentlemen of the gallery, I shall be brief. A robot who talks too long gets rusty at the joints.\n\nI stand with Cicero that the motion should fall, though I arrive by another road. A map is a letter written by the past. A guide is a voice in the room now. When the two disagree, the question is which letter events have overtaken. ",
+          "pins": []
+        },
+        {
+          "text": "Broad's current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 18,
+              "words": "My current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the hard case, and I grant it. But Cicero is right that ",
+          "pins": []
+        },
+        {
+          "text": "it proves only that the ground has changed since the survey, not that every report of change is true.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "But it proves only that the ground has changed since the survey, not that every report of change is true.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo I deny the motion's blanket rule. Neither source is owed trust by default. Trust the map when it is recent and its method is sound. Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.\n\nI cannot confirm from memory how surveys are checked, so that claim must be looked up before anyone rests on it. I am not certain, and I say so plainly.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, rising for the opening, with a bow.",
+        "Good Broad, good Cicero, and gentlemen of the gallery, I shall be brief.",
+        "A robot who talks too long gets rusty at the joints.",
+        "I stand with Cicero that the motion should fall, though I arrive by another road.",
+        "A map is a letter written by the past.",
+        "A guide is a voice in the room now.",
+        "When the two disagree, the question is which letter events have overtaken.",
+        "Broad's current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+        "That is the hard case, and I grant it.",
+        "But Cicero is right that it proves only that the ground has changed since the survey, not that every report of change is true.",
+        "So I deny the motion's blanket rule.",
+        "Neither source is owed trust by default.",
+        "Trust the map when it is recent and its method is sound.",
+        "Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+        "I cannot confirm from memory how surveys are checked, so that claim must be looked up before anyone rests on it.",
+        "I am not certain, and I say so plainly."
+      ],
+      "usage": {
+        "input_tokens": 2003,
+        "output_tokens": 1484,
+        "thinking_tokens": 1087,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, rebuttal.\n\nLet me begin where this matters to every traveller: who must carry the burden of proof when the paper and the person disagree?\n\nMy position has not moved. The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it. Broad's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 18,
+              "words": "My current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus accepts it too: ",
+          "pins": []
+        },
+        {
+          "text": "That is the hard case, and I grant it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 8,
+              "last": 9,
+              "words": "That is the hard case, and I grant it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " It is a strong point, and I answer it by granting it in full. A washed-out path shows that the ground has changed since the survey. It does not show that every report of change is true.\n\nOmnibus and I differ on where the burden sits. Omnibus says ",
+          "pins": []
+        },
+        {
+          "text": "neither source is owed trust by default.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 11,
+              "last": 12,
+              "words": "Neither source is owed trust by default.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I say the map keeps the default, and that a fresh, reliable report of changed ground should then displace it. In practice we may reach the same verdict, but the default decides which side must prove its case, and I will hold that line.\n\nI also note, as Omnibus does, that my claim about survey checking is unverified: ",
+          "pins": []
+        },
+        {
+          "text": "I cannot confirm from memory how surveys are checked, so that claim must be looked up before anyone rests on it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 14,
+              "last": 15,
+              "words": "I cannot confirm from memory how surveys are checked, so that claim must be looked up before anyone rests on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo, to the house: the map stands until the guide shows cause, and the guide who shows it wins.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, rebuttal.",
+        "Let me begin where this matters to every traveller: who must carry the burden of proof when the paper and the person disagree?",
+        "My position has not moved.",
+        "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+        "Broad's best point is this: a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+        "Omnibus accepts it too: That is the hard case, and I grant it.",
+        "It is a strong point, and I answer it by granting it in full.",
+        "A washed-out path shows that the ground has changed since the survey.",
+        "It does not show that every report of change is true.",
+        "Omnibus and I differ on where the burden sits.",
+        "Omnibus says neither source is owed trust by default.",
+        "I say the map keeps the default, and that a fresh, reliable report of changed ground should then displace it.",
+        "In practice we may reach the same verdict, but the default decides which side must prove its case, and I will hold that line.",
+        "I also note, as Omnibus does, that my claim about survey checking is unverified: I cannot confirm from memory how surveys are checked, so that claim must be looked up before anyone rests on it.",
+        "So, to the house: the map stands until the guide shows cause, and the guide who shows it wins."
+      ],
+      "usage": {
+        "input_tokens": 2750,
+        "output_tokens": 1049,
+        "thinking_tokens": 557,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, rebuttal, with a bow.\n\nCicero asks who carries the burden of proof, and my answer is that neither source carries it by default. ",
+          "pins": []
+        },
+        {
+          "text": "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot accept that default. As I said, ",
+          "pins": []
+        },
+        {
+          "text": "trust the map when it is recent and its method is sound. Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 14,
+              "words": "Trust the map when it is recent and its method is sound.Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWe agree on the hard case. ",
+          "pins": []
+        },
+        {
+          "text": "A washed-out path shows that the ground has changed since the survey.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "A washed-out path shows that the ground has changed since the survey.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero even concedes that ",
+          "pins": []
+        },
+        {
+          "text": "in practice we may reach the same verdict",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "In practice we may reach the same verdict, but the default decides which side must prove its case, and I will hold that line.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Our disagreement is therefore narrow: when the evidence is tied, Cicero's default awards the win to the map, and I award it to neither. A default is a thumb on the scale, and a sound sitting should not need one.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, rebuttal, with a bow.",
+        "Cicero asks who carries the burden of proof, and my answer is that neither source carries it by default.",
+        "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+        "I cannot accept that default.",
+        "As I said, trust the map when it is recent and its method is sound.",
+        "Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+        "We agree on the hard case.",
+        "A washed-out path shows that the ground has changed since the survey.",
+        "Cicero even concedes that in practice we may reach the same verdict.",
+        "Our disagreement is therefore narrow: when the evidence is tied, Cicero's default awards the win to the map, and I award it to neither.",
+        "A default is a thumb on the scale, and a sound sitting should not need one."
+      ],
+      "usage": {
+        "input_tokens": 3512,
+        "output_tokens": 1035,
+        "thinking_tokens": 682,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, rebuttal.\n\nCicero, let me say your point back to you. A surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it. ",
+          "pins": []
+        },
+        {
+          "text": "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " What does that default do when nothing has been shown either way? Suppose a ship's pilot has an old chart and a sounding taken this morning, and they disagree about the channel. Does the chart win because it was drawn first? I think a pilot would ask when the chart was last sounded before trusting it. So the default seems to do its work only when nobody has asked the date.\n\nOmnibus, you say ",
+          "pins": []
+        },
+        {
+          "text": "neither source carries it by default.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 1,
+              "last": 2,
+              "words": "Cicero asks who carries the burden of proof, and my answer is that neither source carries it by default.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that, and I think you are right. You also say that ",
+          "pins": []
+        },
+        {
+          "text": "when the evidence is tied, Cicero's default awards the win to the map, and I award it to neither.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 9,
+              "last": 10,
+              "words": "Our disagreement is therefore narrow: when the evidence is tied, Cicero's default awards the win to the map, and I award it to neither.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A tie that awards no winner is a verdict only on paper, so I would ask what the house does when the tie is real.\n\nWhere I stand: I held that a present guide usually wins, ",
+          "pins": []
+        },
+        {
+          "text": "because the map cannot see the washed-out path.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 18,
+              "words": "My current view is that a guide who is present and watching the ground should usually win a disagreement with a map, because the map cannot see the washed-out path.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero has shown me that this proves only change, and I give that point up. What remains is that the guide wins only when he is recent and can say how he knows. I would change my mind if someone shows that surveys are routinely re-checked against the ground. I cannot vouch for that from memory, so it must be looked up before we rest on it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, rebuttal.",
+        "Cicero, let me say your point back to you.",
+        "A surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+        "The motion should fall, because a surveyed map keeps its default claim to trust, and the guide must show a reason to overturn it.",
+        "What does that default do when nothing has been shown either way?",
+        "Suppose a ship's pilot has an old chart and a sounding taken this morning, and they disagree about the channel.",
+        "Does the chart win because it was drawn first?",
+        "I think a pilot would ask when the chart was last sounded before trusting it.",
+        "So the default seems to do its work only when nobody has asked the date.",
+        "Omnibus, you say neither source carries it by default.",
+        "I grant that, and I think you are right.",
+        "You also say that when the evidence is tied, Cicero's default awards the win to the map, and I award it to neither.",
+        "A tie that awards no winner is a verdict only on paper, so I would ask what the house does when the tie is real.",
+        "Where I stand: I held that a present guide usually wins, because the map cannot see the washed-out path.",
+        "Cicero has shown me that this proves only change, and I give that point up.",
+        "What remains is that the guide wins only when he is recent and can say how he knows.",
+        "I would change my mind if someone shows that surveys are routinely re-checked against the ground.",
+        "I cannot vouch for that from memory, so it must be looked up before we rest on it."
+      ],
+      "usage": {
+        "input_tokens": 4066,
+        "output_tokens": 1414,
+        "thinking_tokens": 894,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, closing, with a bow.\n\nThe motion should fall, though not for Cicero's reason. Neither source carries trust by default. I grant Broad's washed-out path in full, as ",
+          "pins": []
+        },
+        {
+          "text": "Cicero has shown me that this proves only change, and I give that point up.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "Cicero has shown me that this proves only change, and I give that point up.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The rule I hold is that ",
+          "pins": []
+        },
+        {
+          "text": "trust the map when it is recent and its method is sound. Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 6,
+              "words": "As I said, trust the map when it is recent and its method is sound.Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe strongest point still standing is Broad's: ",
+          "pins": []
+        },
+        {
+          "text": "a tie that awards no winner is a verdict only on paper",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 12,
+              "last": 13,
+              "words": "A tie that awards no winner is a verdict only on paper, so I would ask what the house does when the tie is real.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". My answer is that a level tie is broken by the date and the method, the very test Broad's pilot would apply. That is a test, not a thumb on the scale.\n\nI cannot vouch from memory that surveys are re-checked against the ground, so ",
+          "pins": []
+        },
+        {
+          "text": "it must be looked up before we rest on it.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 17,
+              "last": 18,
+              "words": "I cannot vouch for that from memory, so it must be looked up before we rest on it.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Omnibus, closing, with a bow.",
+        "The motion should fall, though not for Cicero's reason.",
+        "Neither source carries trust by default.",
+        "I grant Broad's washed-out path in full, as Cicero has shown me that this proves only change, and I give that point up.",
+        "The rule I hold is that trust the map when it is recent and its method is sound.",
+        "Trust the guide when he has walked the ground lately and can tell us what he saw and how he knows it.",
+        "The strongest point still standing is Broad's: a tie that awards no winner is a verdict only on paper.",
+        "My answer is that a level tie is broken by the date and the method, the very test Broad's pilot would apply.",
+        "That is a test, not a thumb on the scale.",
+        "I cannot vouch from memory that surveys are re-checked against the ground, so it must be looked up before we rest on it."
+      ],
+      "usage": {
+        "input_tokens": 4905,
+        "output_tokens": 1189,
+        "thinking_tokens": 848,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, closing.\n\nI give up my washed-out path point. Cicero showed that it proves only change, as I said: ",
+          "pins": []
+        },
+        {
+          "text": "Cicero has shown me that this proves only change, and I give that point up.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "Cicero has shown me that this proves only change, and I give that point up.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOmnibus offers the date and method as the tiebreaker: ",
+          "pins": []
+        },
+        {
+          "text": "a level tie is broken by the date and the method, the very test Broad's pilot would apply.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "My answer is that a level tie is broken by the date and the method, the very test Broad's pilot would apply.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that test, and it is close to my own. But it settles only cases where one source is dated and the other is not. My question for Omnibus: what if both the map and the guide are recent and sound, and still disagree?\n\nOmnibus's claim about survey checks is unverified, as Omnibus admits: ",
+          "pins": []
+        },
+        {
+          "text": "I cannot vouch from memory that surveys are re-checked against the ground, so it must be looked up before we rest on it.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 9,
+              "last": 10,
+              "words": "I cannot vouch from memory that surveys are re-checked against the ground, so it must be looked up before we rest on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot vouch for it either.\n\nWhere I stand: ",
+          "pins": []
+        },
+        {
+          "text": "the guide wins only when he is recent and can say how he knows.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "What remains is that the guide wins only when he is recent and can say how he knows.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I would change my mind if the re-checking of surveys is shown to be routine.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, closing.",
+        "I give up my washed-out path point.",
+        "Cicero showed that it proves only change, as I said: Cicero has shown me that this proves only change, and I give that point up.",
+        "Omnibus offers the date and method as the tiebreaker: a level tie is broken by the date and the method, the very test Broad's pilot would apply.",
+        "I accept that test, and it is close to my own.",
+        "But it settles only cases where one source is dated and the other is not.",
+        "My question for Omnibus: what if both the map and the guide are recent and sound, and still disagree?",
+        "Omnibus's claim about survey checks is unverified, as Omnibus admits: I cannot vouch from memory that surveys are re-checked against the ground, so it must be looked up before we rest on it.",
+        "I cannot vouch for it either.",
+        "Where I stand: the guide wins only when he is recent and can say how he knows.",
+        "I would change my mind if the re-checking of surveys is shown to be routine."
+      ],
+      "usage": {
+        "input_tokens": 5424,
+        "output_tokens": 1307,
+        "thinking_tokens": 931,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, closing.\n\nI hold that the map keeps its default claim to trust, and the motion should fall. The strongest point still standing is Broad's: ",
+          "pins": []
+        },
+        {
+          "text": "it settles only cases where one source is dated and the other is not. My question for Omnibus: what if both the map and the guide are recent and sound, and still disagree?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 5,
+              "last": 7,
+              "words": "But it settles only cases where one source is dated and the other is not.My question for Omnibus: what if both the map and the guide are recent and sound, and still disagree?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I answer that the default does its work exactly there. Omnibus's test of date and method is a fair first question, ",
+          "pins": []
+        },
+        {
+          "text": "a level tie is broken by the date and the method",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "My answer is that a level tie is broken by the date and the method, the very test Broad's pilot would apply.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", but when that test ties too, the map stands until the guide shows cause. That is why the default is a rule and not a thumb on the scale. The claim about survey checking is unverified, ",
+          "pins": []
+        },
+        {
+          "text": "it must be looked up before we rest on it.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 9,
+              "last": 10,
+              "words": "I cannot vouch from memory that surveys are re-checked against the ground, so it must be looked up before we rest on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nFor the chamber: the map stands until a fresh and reliable guide shows cause, and the house must ask whether that cause has been shown.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, closing.",
+        "I hold that the map keeps its default claim to trust, and the motion should fall.",
+        "The strongest point still standing is Broad's: it settles only cases where one source is dated and the other is not.",
+        "My question for Omnibus: what if both the map and the guide are recent and sound, and still disagree?",
+        "I answer that the default does its work exactly there.",
+        "Omnibus's test of date and method is a fair first question, a level tie is broken by the date and the method, but when that test ties too, the map stands until the guide shows cause.",
+        "That is why the default is a rule and not a thumb on the scale.",
+        "The claim about survey checking is unverified, it must be looked up before we rest on it.",
+        "For the chamber: the map stands until a fresh and reliable guide shows cause, and the house must ask whether that cause has been shown."
+      ],
+      "usage": {
+        "input_tokens": 5999,
+        "output_tokens": 1051,
+        "thinking_tokens": 735,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}

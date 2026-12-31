@@ -11,6 +11,11 @@ the record. A relocated pin also keeps the API's own numbers, as `stated_first` 
 `stated_last`. A pin made from a citation that named no paper the chamber could read has
 null for its paper and its place.
 
+A sitting on a question the Book of Precedent knows writes cbc-record/2: the same record with
+one part more, "book", which says which question it is and holds the house's past ruling as
+the speakers were handed it. That ruling is the paper "ruling". A sitting on anything else
+writes cbc-record/1, with no trace of the Book.
+
 A pin is checked with plain code, and a record can be checked again by anyone with no API
 key. What that proves is limited, and WHAT_A_PIN_PROVES says how.
 """
@@ -18,6 +23,7 @@ key. What that proves is limited, and WHAT_A_PIN_PROVES says how.
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +33,10 @@ from cbc.seats import SCHOOLS, SEATS
 from cbc.sentences import split
 
 FORMAT = "cbc-record/1"
+FORMAT_WITH_BOOK = "cbc-record/2"  # the format of a record that has the part "book"
 MOTION = 0  # the paper number of the motion; speech n is paper n
+RULING = "ruling"  # the paper name of the past ruling on the table, never a number
+SIDES = ("for", "against")
 
 # "stand-in" marks a record whose replies are a script written to test the chamber.
 PROVENANCES = ("live", "stand-in")
@@ -58,19 +67,21 @@ def new_record(
     max_tokens: int,
     chair: str,
     fallbacks: bool,
+    book: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """An empty record for one sitting: the motion, the settings and the seats, no speeches.
 
     The settings are what every request of the sitting is sent with, and each seat carries
     the sha256 of its character file, so the record says what the sitting was held with.
     The start time is passed in, so that the same inputs always give the same record.
+    `book` is what the Book of Precedent holds on the motion, or None (see precedent.py).
     """
     if provenance not in PROVENANCES:
         raise ValueError(f"provenance must be one of {', '.join(PROVENANCES)}; got {provenance!r}")
     if not split(motion):
         raise ValueError("the motion is empty")
     return {
-        "format": FORMAT,
+        "format": FORMAT if book is None else FORMAT_WITH_BOOK,
         "producer": {"name": "cbc", "version": __version__, "runner": "local"},
         "provenance": provenance,
         "started": started,
@@ -86,6 +97,7 @@ def new_record(
             "words": dict(WORDS),
         },
         "seats": seat_entries(personas),
+        **({} if book is None else {"book": book}),
         "speeches": [],
     }
 
@@ -102,10 +114,19 @@ def seat_entries(personas: dict[str, str]) -> list[dict[str, str]]:
     ]
 
 
-def paper_sentences(record: dict[str, Any], paper: int) -> list[str]:
-    """The sentences of one paper: the motion's, or those of the speech with that number."""
+def ruling_on_the_table(record: dict[str, Any]) -> dict[str, Any] | None:
+    """The past ruling this sitting's speakers were handed, or None when they had none."""
+    book = record.get("book")
+    return book["ruling"] if book and book["handed"] else None
+
+
+def paper_sentences(record: dict[str, Any], paper: int | str) -> list[str]:
+    """The sentences of one paper: the motion's, the past ruling's, or those of the speech
+    with that number."""
     if paper == MOTION:
         return record["motion_sentences"]
+    if paper == RULING:
+        return record["book"]["ruling"]["sentences"]
     return record["speeches"][paper - 1]["sentences"]
 
 
@@ -123,7 +144,9 @@ def count_checks(record: dict[str, Any]) -> dict[str, int]:
     return counts
 
 
-def make_pin(sentences: list[str], paper: int, first: int, last: int, words: str) -> dict[str, Any]:
+def make_pin(
+    sentences: list[str], paper: int | str, first: int, last: int, words: str
+) -> dict[str, Any]:
     """Check a pointer against the paper it names, and return the pin with its verdict.
 
     `words` is what the API said was cited and `first`/`last` are the sentences it named,
@@ -180,13 +203,18 @@ def verify(record: dict[str, Any]) -> list[str]:
     except (AttributeError, IndexError, KeyError, TypeError) as error:
         # A file that is not a record at all should get a plain verdict, not a traceback.
         problem = f"{type(error).__name__}: {error}"
-        return [f"this is not shaped like a {FORMAT} record ({problem})"]
+        shape = FORMAT
+        if isinstance(record, dict) and record.get("format") == FORMAT_WITH_BOOK:
+            shape = FORMAT_WITH_BOOK
+        return [f"this is not shaped like a {shape} record ({problem})"]
 
 
 def _faults(record: dict[str, Any]) -> list[str]:
-    if record.get("format") != FORMAT:
-        return [f"the format is {record.get('format')!r}, not {FORMAT!r}"]
-    faults = []
+    if record.get("format") not in (FORMAT, FORMAT_WITH_BOOK):
+        return [f"the format is {record.get('format')!r}, not {FORMAT!r} or {FORMAT_WITH_BOOK!r}"]
+    faults = _book_faults(record)
+    if faults:
+        return faults
     if record["provenance"] not in PROVENANCES:
         faults.append(f"the provenance is {record['provenance']!r}")
     if record["motion_sentences"] != split(record["motion"]):
@@ -199,6 +227,55 @@ def _faults(record: dict[str, Any]) -> list[str]:
     for speech in speeches:
         faults += _speech_faults(record, speech)
     return faults
+
+
+def _book_faults(record: dict[str, Any]) -> list[str]:
+    """What is wrong with what a record says of the Book. The words of its past ruling are
+    checked against the Book itself by `cbc book check`: here, only against themselves."""
+    if (record["format"] == FORMAT_WITH_BOOK) != ("book" in record):
+        return [
+            f"a record has the part 'book' when its format is {FORMAT_WITH_BOOK!r}, and only then"
+        ]
+    if "book" not in record:
+        return []
+    book = record["book"]
+    if set(book) != {"question", "first_motion", "turned", "told", "handed", "ruling", "words"}:
+        return ["what it says of the Book does not have the parts it should have"]
+    question, told, ruling = book["question"], book["told"], book["ruling"]
+    if question is None:
+        if book["first_motion"] is not None or book["turned"] or ruling is not None or not told:
+            return ["what it says of the Book names no question, and says more than that"]
+    elif not _is_a_case(question) or not split(book["first_motion"]):
+        return ["what it says of the Book names no question"]
+    if told is not None and (
+        set(told) != {"flag", "of"}
+        or told["flag"] not in (("apart",) if question is None else ("same", "reversed"))
+        or not _is_a_case(told["of"])
+    ):
+        return ["it does not say how its motion was matched with a question of the Book"]
+    if not isinstance(book["turned"], bool) or not isinstance(book["handed"], bool):
+        return ["what it says of the Book is not true or false where it must be"]
+    if not re.fullmatch(r"[0-9a-f]{64}", book["words"]):
+        return ["it does not say in which fixed words the Book spoke"]
+    if ruling is None:
+        return ["it says a past ruling was handed out, and holds none"] if book["handed"] else []
+    if set(ruling) != {"case", "version", "sha256", "stands", "text", "sentences"}:
+        return ["its past ruling does not have the parts a past ruling has"]
+    if (
+        not _is_a_case(ruling["case"])
+        or type(ruling["version"]) is not int
+        or ruling["version"] < 1
+        or not re.fullmatch(r"[0-9a-f]{64}", ruling["sha256"])
+        or ruling["stands"] not in SIDES
+    ):
+        return ["its past ruling does not say which case and version it is, and where it stands"]
+    if not ruling["sentences"] or ruling["sentences"] != split(ruling["text"]):
+        return ["the past ruling's sentences are not its text, cut into sentences"]
+    return []
+
+
+def _is_a_case(name: Any) -> bool:
+    return isinstance(name, str) and re.fullmatch(r"case-[0-9]{3,}", name) is not None
 
 
 def _speech_faults(record: dict[str, Any], speech: dict[str, Any]) -> list[str]:
@@ -230,9 +307,11 @@ def _pin_fault(record: dict[str, Any], n: int, pin: dict[str, Any]) -> str | Non
         if pin["check"] == "unresolved":
             return None
         return f"it names no paper, yet it is stored as {pin['check']}"
-    if not isinstance(paper, int) or not 0 <= paper < n:
+    if paper == RULING and ruling_on_the_table(record) is None:
+        return "it points at a past ruling, and no speaker was handed one"
+    if paper != RULING and (not isinstance(paper, int) or not 0 <= paper < n):
         return f"it points at paper {paper!r}, which is not an earlier one"
-    if paper != MOTION and record["speeches"][paper - 1]["state"] != "delivered":
+    if paper not in (MOTION, RULING) and record["speeches"][paper - 1]["state"] != "delivered":
         return f"it points at speech {paper}, which is {record['speeches'][paper - 1]['state']}"
     stated = pin.get("stated_first", pin["first"]), pin.get("stated_last", pin["last"])
     now = make_pin(paper_sentences(record, paper), paper, *stated, pin["words"])
@@ -241,6 +320,20 @@ def _pin_fault(record: dict[str, Any], n: int, pin: dict[str, Any]) -> str | Non
     if now != pin:
         return "the place it stores is not the place its words are found"
     return None
+
+
+def begin(record: dict[str, Any], path: str | Path) -> None:
+    """Write a record with no speech in it yet, to hold its place before anything is spent.
+    Raises FileExistsError when a file is there, so that two sittings held at once under one
+    name never save over each other."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "x", encoding="utf-8", newline="\n") as file:
+        file.write(_as_text(record))
+
+
+def _as_text(record: dict[str, Any]) -> str:
+    return json.dumps(record, indent=2, ensure_ascii=False) + "\n"
 
 
 def save(record: dict[str, Any], path: str | Path) -> None:
@@ -253,8 +346,7 @@ def save(record: dict[str, Any], path: str | Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     draft = path.with_name(path.name + ".tmp")
     with open(draft, "w", encoding="utf-8", newline="\n") as file:
-        json.dump(record, file, indent=2, ensure_ascii=False)
-        file.write("\n")
+        file.write(_as_text(record))
     os.replace(draft, path)
 
 

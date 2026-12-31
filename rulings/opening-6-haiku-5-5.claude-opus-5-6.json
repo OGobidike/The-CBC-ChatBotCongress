@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T11:21:52Z",
+  "sitting": "6159f32fb3dbf2a64d369f9a354e5b42625bc8939287a2153cb5b86fdd224c7c",
+  "record": {
+    "file": "sittings/opening-6-haiku-5-5.json",
+    "sha256": "9464107a92426d23379ee3def4fbc9572fd26033ff8d6fd90b5ff43730367ac5",
+    "motion": "This house believes a map should be trusted over a guide.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 163157494108738,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 23,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The rebuttal presses Seat C well on the map as a witness that cannot be questioned, noting that a fresh survey or walking the ground can test it. The opening waves Seat C's points through, and the closing answers nobody, leaving Seat B's question about the tired guide open."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the map has the better claim if the test is accuracy, without squaring this with the landslide or its own picture of a coast the sea has since changed. The claim that the guide wins on honesty is bare assertion, and the closing holds to 'neither as a rule' while saying the test is still unsettled."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Ptolemy and Columbus claim is marked as uncertain, and the house is later told to rest nothing on it, which is honest handling. The 'Law of Polarity' is cited as an authority with no source or explanation."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It is courteous and mostly quotes others accurately. But the closing praises 'Seat A's best point' as if another speaker had made it and claims 'the two of us agree', when that is its own line, built on Seat C's sentence."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening's coastline picture and dial are easy to hold on to. The closing is muddled by the seat citing itself as someone else, and the case drifts from testing the guide against the sheet to settling definitions first."
+            }
+          },
+          "B": {
+            "stance": "neither",
+            "clash": {
+              "score": 3,
+              "reason": "It asks Seat C two pointed questions: whether a tired guide answers any better than a map, and which test 'Neither should be the judge' answers to. It mostly grants points or says 'I do not know', and never takes up Seat C's answer that a doubtful guide is a reason to check her, not discard her."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Splitting trust into accuracy and honesty is sound, and the conditional lean to the guide follows from the landslide case. The inquiry then stalls: the closing repeats the rebuttal's position almost word for word and leaves the honesty test empty."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on an openly hypothetical case and marks its uncertainty throughout. The reference to having raised the point 'at 2-7' is one a listener could not follow or check."
+            },
+            "fairness": {
+              "score": 2,
+              "reason": "It twice takes back 'my phrase' about the map as a witness, though that phrase was Seat C's. In closing it credits its own question about the tired guide to Seat A, so the house is misled about who said what."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is very clear, with one vivid case and a plain statement of what would change its mind. The later speeches blur through repeated quotations, confused ownership of lines and a position that never advances."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's tired guide in the opening and answers that doubt is a reason to check her, not discard her. In closing it meets Seat B's challenge by naming a test, though it never answers Seat A's point that a map can be questioned by a fresh survey."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The case runs in steps that can be followed: maps go stale silently, guides can be questioned and checked, so hear the guide first and test her against the sheet. There is some strain between 'hear the guide first' and the closing claim that neither should be ranked above the other on every fork."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It works from the shared landslide case and declines to vouch for the Ptolemy details, asking that they be checked. The claim that a guide's errors can be caught while a map's stay silent is put a little more firmly than it is shown."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B's strongest point and grants it 'at full strength', and it openly concedes its reliance on the map after Seat A's speech. A minor fault is that the closing repeats Seat B's mistaken credit of the tired-guide question to Seat A."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point is easy to say back: hear the guide first and let the map check her. The image of two witnesses helps, though the closing has a clumsy sentence about the landslide being 'still shown on the map'."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded. When Seat B said its conclusion lacked a test, Seat C named one, accuracy about the ground today, and applied it. Seats A and B left that question open and closed by repeating earlier lines, with confusion over who had said them."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3123,
+            "output_tokens": 1938,
+            "thinking_tokens": 357,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 23,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 3,
+              "reason": "It presses Seat B with two real questions: whether a tired guide answers any better than the map, and which test \"Neither should be the judge\" answers to. But it mostly concedes or repeats itself, and it never answers Seat B's point that a guide's error can be caught against the sheet."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening separates accuracy from honesty and tests the difference with the fog and landslide case. The later speeches do not build on this: the honesty branch is left with \"no good case yet\", and the closing repeats the rebuttal almost word for word."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "The landslide case is plainly hypothetical and its uncertainty is openly marked. But it twice says \"my phrase was too strong\" of a phrase that was Seat B's, so its account of the record is wrong."
+            },
+            "fairness": {
+              "score": 2,
+              "reason": "It is courteous and concedes readily, but it muddles who said what. It takes Seat B's \"cannot be questioned\" line as its own, and in closing credits Seat C with a question Seat A itself had asked."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The opening is easy to follow, but the rebuttal pastes in others' sentences unmarked and cites an unexplained \"2-7\". By the closing a listener could say back only a conditional lean and several open questions."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat A's tired-guide point directly (\"a reason to check her, not to discard her\") and meets the demand for a test by naming accuracy about the ground today. It never answers Seat C's point that a map can be questioned by a fresh survey."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The case runs in checkable steps: the map is fixed in time, the guide can be questioned, and her errors can be caught against the sheet. There is mild tension between \"hear the guide first\" and the closing claim that neither should be ranked above the other on every fork."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on the shared landslide case and declines to vouch for the Ptolemy claim, saying it should be checked. A small fault is saying its third point relied on the sheet \"without saying so\", when the opening did say so."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A's strongest point and grants it \"at full strength\" before answering, and it concedes Seat C's point about the sheet. It slips in closing by repeating Seat A's misattribution of the tired-guide question to Seat C."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line carries through all three speeches: hear the guide first and let the map check her. The closing has a clumsy, repetitive sentence about the landslide, but the main point is easy to say back."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The rebuttal makes a real challenge to Seat B: a map can be questioned by a fresh survey or by walking the ground. Otherwise it largely endorses Seat B's points, and the closing leaves Seat A's question unanswered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that only the map makes the guide's error checkable is sound and useful. But the \"Law of Polarity\" is asserted without support, and the closing concludes that neither should be trusted as a rule while saying the test is still unsettled."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks the Ptolemy and Columbus claim as needing a check and later tells the house to rest nothing on it. The \"Law of Polarity\" is presented as an established principle with no such caution."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits both opponents generously and quotes Seat B's phrase accurately before pressing it. The closing, however, praises \"Seat C's best point\" as if another speaker had made it, and claims Seat A's question was put to itself."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The low-tide photograph is a vivid image and the opening ends on a clear rule. The closing is confused, with the seat agreeing with itself as \"the two of us\" and stitching in a broken quotation."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B carried one usable position through all three rounds, and answered the tired-guide objection by showing how the map can check her errors. When Seat A said its closing line was not a test, Seat B conceded the point and named one, while Seats A and C ended with the main question open. Both of those seats also confused their own words with others' in closing, which damaged their cases more than Seat B's smaller slips did."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3123,
+            "output_tokens": 1944,
+            "thinking_tokens": 406,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 23,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "The rebuttal presses Seat C well on whether a map can be questioned, noting a fresh survey or walking the ground can test it. The closing answers nothing new and leaves Seat B's question about the tired guide open."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that checking a guide depends on having a map is sound and moved Seat C. But the 'Law of Polarity' is asserted without support, and the seat says the two cannot be ranked until a test is agreed while still concluding that neither should be trusted as a rule."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Ptolemy and Columbus claim is openly marked as needing a check, and the rebuttal tells the house to rest nothing on it. That is honest, though it leaves the seat's only historical example carrying no weight."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat C's three points and quotes Seat B accurately in the opening. The closing, however, credits 'Seat A's best point' as if it came from another speaker and claims agreement between 'the two of us', which muddles who said what."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The opening offers a photograph, a dial and Ptolemy in quick succession, and the case drifts between opposing the motion and saying no ranking is possible yet. The closing is confusing because the seat refers to itself as another speaker."
+            }
+          },
+          "B": {
+            "stance": "neither",
+            "clash": {
+              "score": 3,
+              "reason": "It asks Seat C a sharp question about the tired guide and rightly calls 'Neither should be the judge' a conclusion, not a test. But it mostly poses questions and does not engage Seat C's answer that the guide's errors can be caught against the sheet."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening's split between accuracy and honesty, with a stated condition for changing its mind, is careful. The later speeches barely develop it, and the revised condition, a guide who is accurate while the map is still better, is hard to make sense of."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The fog and landslide case is plainly hypothetical and uncertainty is admitted throughout. The stray reference to having raised the point 'at 2-7' cannot be followed by a listener."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It concedes points freely and quotes others closely. But it apologises for 'my phrase' about the unquestionable map, which was Seat C's, and in closing attributes its own question about the tired guide to Seat A."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The opening is clear, but the later speeches repeat whole sentences and quotations and end mostly in 'I do not know'. A listener would remember a tentative lean and an open question, not a case."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the tired guide in its opening, concedes Seat A's point about needing the sheet, and in closing answers Seat B's demand by naming a test. It never directly answers Seat A's point that a map can be checked by a fresh survey."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The case follows from a map being fixed in time, a guide being open to questions, and her errors being catchable against the sheet. There is some slack between 'hear the guide first' and 'neither should be the judge', and the claim that a tired guide still sees the change is assumed."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It works from the shared landslide case and declines to vouch for Seat A's Ptolemy claim, saying it should be checked. It offers no example of its own beyond that hypothetical."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants the tired guide danger 'at full strength' and admits its own third point relied on the sheet without saying so. A minor slip is repeating Seat B's misattribution of the tired guide question to Seat A."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The opening is signposted in three points and the main line, hear the guide first and let the map check her, holds through all three speeches. The closing has one clumsy, repetitive sentence about the landslide."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C built one case that could be repeated, hear the guide first and check her against the map, and kept it through all three rounds while openly conceding a weakness. When Seat B asked which test its conclusion answered to, Seat C named accuracy about today's ground and applied it, whereas Seats A and B both ended by leaving the central question open. The closings of A and B also confused who had said what and added little."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3123,
+            "output_tokens": 1506,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

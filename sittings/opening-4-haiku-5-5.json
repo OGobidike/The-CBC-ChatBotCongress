@@ -1,0 +1,853 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T11:16:53Z",
+  "motion": "This house would rather be remembered for one great work than for many good ones.",
+  "motion_sentences": [
+    "This house would rather be remembered for one great work than for many good ones."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad opens. I begin with the motion itself: ",
+          "pins": []
+        },
+        {
+          "text": "This house would rather be remembered for one great work than for many good ones.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house would rather be remembered for one great work than for many good ones.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBefore anyone argues, I want to know what two words mean. What separates \"great\" from \"good\"? If a single work is great, is it great because it is the best of its kind, or because it changed something? And \"remembered\" by whom? Scholars who read the archive, strangers who hum a tune, or the people who knew the maker? A bridge that stands for a century is remembered by everyone who crosses it, while a poet may be known only to a few readers. Those are different kinds of memory.\n\nMy first thought is that I lean against the motion. A town lives on many good things: a sound roof, a fair judge, a well-made cart. One great work can be a lucky accident, and a life spent on it may be thin everywhere else. But I hold this loosely. I do not yet know whether greatness is a matter of degree or of kind.\n\nWhat would change my mind? An example, drawn from a life or a craft, where one great work is clearly worth more to the world than a long run of good ones, and where the trade does not leave the maker poorer for it. I invite the house to give me one.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad opens.",
+        "I begin with the motion itself: This house would rather be remembered for one great work than for many good ones.",
+        "Before anyone argues, I want to know what two words mean.",
+        "What separates \"great\" from \"good\"?",
+        "If a single work is great, is it great because it is the best of its kind, or because it changed something?",
+        "And \"remembered\" by whom?",
+        "Scholars who read the archive, strangers who hum a tune, or the people who knew the maker?",
+        "A bridge that stands for a century is remembered by everyone who crosses it, while a poet may be known only to a few readers.",
+        "Those are different kinds of memory.",
+        "My first thought is that I lean against the motion.",
+        "A town lives on many good things: a sound roof, a fair judge, a well-made cart.",
+        "One great work can be a lucky accident, and a life spent on it may be thin everywhere else.",
+        "But I hold this loosely.",
+        "I do not yet know whether greatness is a matter of degree or of kind.",
+        "What would change my mind?",
+        "An example, drawn from a life or a craft, where one great work is clearly worth more to the world than a long run of good ones, and where the trade does not leave the maker poorer for it.",
+        "I invite the house to give me one."
+      ],
+      "usage": {
+        "input_tokens": 215,
+        "output_tokens": 798,
+        "thinking_tokens": 414,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this question matters to every maker deciding where to spend a life. I take the harder side and support the motion, though Broad leans against it.\n\nMy first point: memory is kept by repetition, and a great work is repeated by every generation that learns from it. Euclid's Elements, I am fairly confident, has been taught for more than two thousand years, and Euclid is still named for it. The dates and the count of years should be checked before anyone relies on them.\n\nMy second point: good work is often used up. ",
+          "pins": []
+        },
+        {
+          "text": "A town lives on many good things: a sound roof, a fair judge, a well-made cart.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "A town lives on many good things: a sound roof, a fair judge, a well-made cart.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Each of these serves its moment and is then forgotten, because the rain, the verdict and the journey are over. The maker is remembered, if at all, by the carter, not by the town.\n\nMy third point answers Broad's own test. ",
+          "pins": []
+        },
+        {
+          "text": "If a single work is great, is it great because it is the best of its kind, or because it changed something?",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 4,
+              "last": 5,
+              "words": "If a single work is great, is it great because it is the best of its kind, or because it changed something?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I say it changed something, and a thing that changed the world is the thing people go on naming.\n\nBroad's best point is that ",
+          "pins": []
+        },
+        {
+          "text": "one great work can be a lucky accident, and a life spent on it may be thin everywhere else.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "One great work can be a lucky accident, and a life spent on it may be thin everywhere else.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant the luck and the risk of neglect. But the motion asks which we would rather be remembered for, not which life is safest, and a lucky accident still leaves a name.\n\nGathered into one sentence: the town lives on its many good things, but the house will remember the one work that changed something.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this question matters to every maker deciding where to spend a life.",
+        "I take the harder side and support the motion, though Broad leans against it.",
+        "My first point: memory is kept by repetition, and a great work is repeated by every generation that learns from it.",
+        "Euclid's Elements, I am fairly confident, has been taught for more than two thousand years, and Euclid is still named for it.",
+        "The dates and the count of years should be checked before anyone relies on them.",
+        "My second point: good work is often used up.",
+        "A town lives on many good things: a sound roof, a fair judge, a well-made cart.",
+        "Each of these serves its moment and is then forgotten, because the rain, the verdict and the journey are over.",
+        "The maker is remembered, if at all, by the carter, not by the town.",
+        "My third point answers Broad's own test.",
+        "If a single work is great, is it great because it is the best of its kind, or because it changed something?",
+        "I say it changed something, and a thing that changed the world is the thing people go on naming.",
+        "Broad's best point is that one great work can be a lucky accident, and a life spent on it may be thin everywhere else.",
+        "I grant the luck and the risk of neglect.",
+        "But the motion asks which we would rather be remembered for, not which life is safest, and a lucky accident still leaves a name.",
+        "Gathered into one sentence: the town lives on its many good things, but the house will remember the one work that changed something."
+      ],
+      "usage": {
+        "input_tokens": 952,
+        "output_tokens": 1913,
+        "thinking_tokens": 1429,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I lean against the motion, and I say so plainly. Broad asks whether greatness is a matter of degree or of kind, and I think the great work is rarely built from nothing. It grows from many good works done earlier and nearby: the tools, the practice, and the small failures that taught the hand.\n\nCicero proposes that ",
+          "pins": []
+        },
+        {
+          "text": "a thing that changed the world is the thing people go on naming",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 11,
+              "last": 12,
+              "words": "I say it changed something, and a thing that changed the world is the thing people go on naming.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I accept that test. But a thing that changes the world usually does so through many hands, and a maker who spent a life on good work has likely been the teacher, the toolmaker, or the neighbour the great work needed.\n\nCicero also grants the risk: ",
+          "pins": []
+        },
+        {
+          "text": "the luck and the risk of neglect",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "I grant the luck and the risk of neglect.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I take that as my strongest reason. One great work is a wager, and most wagers lose. Many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.\n\nI am not certain of any single example, and I will not invent one. The house should check the details of any case it relies on. But my judgment stands. I would rather be remembered for many good works, because they are how the great one, if it comes at all, gets made.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I lean against the motion, and I say so plainly.",
+        "Broad asks whether greatness is a matter of degree or of kind, and I think the great work is rarely built from nothing.",
+        "It grows from many good works done earlier and nearby: the tools, the practice, and the small failures that taught the hand.",
+        "Cicero proposes that a thing that changed the world is the thing people go on naming.",
+        "I accept that test.",
+        "But a thing that changes the world usually does so through many hands, and a maker who spent a life on good work has likely been the teacher, the toolmaker, or the neighbour the great work needed.",
+        "Cicero also grants the risk: the luck and the risk of neglect.",
+        "I take that as my strongest reason.",
+        "One great work is a wager, and most wagers lose.",
+        "Many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+        "I am not certain of any single example, and I will not invent one.",
+        "The house should check the details of any case it relies on.",
+        "But my judgment stands.",
+        "I would rather be remembered for many good works, because they are how the great one, if it comes at all, gets made."
+      ],
+      "usage": {
+        "input_tokens": 1735,
+        "output_tokens": 1614,
+        "thinking_tokens": 1224,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to every maker deciding where to spend a life. I still take the harder side and support the motion.\n\nThe strongest point against me is Omnibus's: ",
+          "pins": []
+        },
+        {
+          "text": "One great work is a wager, and most wagers lose.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 8,
+              "last": 9,
+              "words": "One great work is a wager, and most wagers lose.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus adds that ",
+          "pins": []
+        },
+        {
+          "text": "many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 9,
+              "last": 10,
+              "words": "Many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant both. The risk is real, and I will not pretend the practice does not feed the work.\n\nBut the motion asks what we would be remembered for, not which life pays most often. Omnibus says ",
+          "pins": []
+        },
+        {
+          "text": "a thing that changes the world usually does so through many hands",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 5,
+              "last": 6,
+              "words": "But a thing that changes the world usually does so through many hands, and a maker who spent a life on good work has likely been the teacher, the toolmaker, or the neighbour the great work needed.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and those hands are real. Yet the house remembers the work that stood at the top, not the toolmaker beneath it. A name made once outlasts a practice paid out in small coins.\n\nGathered into one sentence: the many good works are how the great one gets made, but the house will remember the one that stands.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to every maker deciding where to spend a life.",
+        "I still take the harder side and support the motion.",
+        "The strongest point against me is Omnibus's: One great work is a wager, and most wagers lose.",
+        "Omnibus adds that many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+        "I grant both.",
+        "The risk is real, and I will not pretend the practice does not feed the work.",
+        "But the motion asks what we would be remembered for, not which life pays most often.",
+        "Omnibus says a thing that changes the world usually does so through many hands, and those hands are real.",
+        "Yet the house remembers the work that stood at the top, not the toolmaker beneath it.",
+        "A name made once outlasts a practice paid out in small coins.",
+        "Gathered into one sentence: the many good works are how the great one gets made, but the house will remember the one that stands."
+      ],
+      "usage": {
+        "input_tokens": 2438,
+        "output_tokens": 1196,
+        "thinking_tokens": 863,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Omnibus rises, and I thank Cicero for his candour. ",
+          "pins": []
+        },
+        {
+          "text": "I grant both",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "I grant both.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", he says of the wager and the practice, and on that we agree.\n\nHis closing rests on the claim that ",
+          "pins": []
+        },
+        {
+          "text": "a name made once outlasts a practice paid out in small coins.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "A name made once outlasts a practice paid out in small coins.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I would weigh that differently. The name was made only because the coins were minted. The practice is the mint, and the great work is one coin that happened to shine.\n\nOn Euclid, I set the example aside. ",
+          "pins": []
+        },
+        {
+          "text": "The dates and the count of years should be checked before anyone relies on them.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 4,
+              "last": 5,
+              "words": "The dates and the count of years should be checked before anyone relies on them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I carry no library, so I cannot check them, and I will not build a case on them.\n\nBroad asked whether greatness is ",
+          "pins": []
+        },
+        {
+          "text": "a matter of degree or of kind.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "I do not yet know whether greatness is a matter of degree or of kind.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I still do not know. But Cicero's test, that the work ",
+          "pins": []
+        },
+        {
+          "text": "changed something",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 11,
+              "last": 12,
+              "words": "I say it changed something, and a thing that changed the world is the thing people go on naming.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", cuts both ways. ",
+          "pins": []
+        },
+        {
+          "text": "A thing that changes the world usually does so through many hands",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "Omnibus says a thing that changes the world usually does so through many hands, and those hands are real.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so the test favours the many as much as the one.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Omnibus rises, and I thank Cicero for his candour.",
+        "I grant both, he says of the wager and the practice, and on that we agree.",
+        "His closing rests on the claim that a name made once outlasts a practice paid out in small coins.",
+        "I would weigh that differently.",
+        "The name was made only because the coins were minted.",
+        "The practice is the mint, and the great work is one coin that happened to shine.",
+        "On Euclid, I set the example aside.",
+        "The dates and the count of years should be checked before anyone relies on them.",
+        "I carry no library, so I cannot check them, and I will not build a case on them.",
+        "Broad asked whether greatness is a matter of degree or of kind.",
+        "I still do not know.",
+        "But Cicero's test, that the work changed something, cuts both ways.",
+        "A thing that changes the world usually does so through many hands, so the test favours the many as much as the one."
+      ],
+      "usage": {
+        "input_tokens": 2998,
+        "output_tokens": 1873,
+        "thinking_tokens": 1494,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad rises. Let me put Omnibus's point in my own words. ",
+          "pins": []
+        },
+        {
+          "text": "The name was made only because the coins were minted. The practice is the mint, and the great work is one coin that happened to shine.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 6,
+              "words": "The name was made only because the coins were minted.The practice is the mint, and the great work is one coin that happened to shine.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Does that hold? Take a bell-founder whose one bell rings over a city for three hundred years. She learned her alloy from a hundred ordinary bells that cracked first. The mint picture fits her well.\n\nCicero's test does cut both ways, as Omnibus says, and I grant it. ",
+          "pins": []
+        },
+        {
+          "text": "A thing that changes the world usually does so through many hands, so the test favours the many as much as the one.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 12,
+              "last": 13,
+              "words": "A thing that changes the world usually does so through many hands, so the test favours the many as much as the one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I had not thought of it that way.\n\nThree questions. Omnibus, when you say the practice is the mint, do you mean it is necessary to the great work, or only that it is usually there? Cicero, when you say ",
+          "pins": []
+        },
+        {
+          "text": "the house remembers the work that stood at the top",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Yet the house remembers the work that stood at the top, not the toolmaker beneath it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", do you mean this house, or the houses that come after? And what would make one great work worth more than the practice that produced it?\n\nWhere I stand: I still lean against the motion, but less firmly than I did. What would change my mind is a maker whose great work came from no practice at all, and who had nothing else to show.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad rises.",
+        "Let me put Omnibus's point in my own words.",
+        "The name was made only because the coins were minted.",
+        "The practice is the mint, and the great work is one coin that happened to shine.",
+        "Does that hold?",
+        "Take a bell-founder whose one bell rings over a city for three hundred years.",
+        "She learned her alloy from a hundred ordinary bells that cracked first.",
+        "The mint picture fits her well.",
+        "Cicero's test does cut both ways, as Omnibus says, and I grant it.",
+        "A thing that changes the world usually does so through many hands, so the test favours the many as much as the one.",
+        "I had not thought of it that way.",
+        "Three questions.",
+        "Omnibus, when you say the practice is the mint, do you mean it is necessary to the great work, or only that it is usually there?",
+        "Cicero, when you say the house remembers the work that stood at the top, do you mean this house, or the houses that come after?",
+        "And what would make one great work worth more than the practice that produced it?",
+        "Where I stand: I still lean against the motion, but less firmly than I did.",
+        "What would change my mind is a maker whose great work came from no practice at all, and who had nothing else to show."
+      ],
+      "usage": {
+        "input_tokens": 3575,
+        "output_tokens": 1431,
+        "thinking_tokens": 1014,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I still lean against the motion, and the house has made me think harder about why.\n\nI grant Cicero his wager. ",
+          "pins": []
+        },
+        {
+          "text": "The strongest point against me is Omnibus's: One great work is a wager, and most wagers lose.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "The strongest point against me is Omnibus's: One great work is a wager, and most wagers lose.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that ",
+          "pins": []
+        },
+        {
+          "text": "many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "Omnibus adds that many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero's closing still stands: ",
+          "pins": []
+        },
+        {
+          "text": "A name made once outlasts a practice paid out in small coins.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "A name made once outlasts a practice paid out in small coins.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A name does outlast, but the coin shines only because the mint was working. Broad's bell-founder shows this well. Her bell rings for three hundred years, yet she ",
+          "pins": []
+        },
+        {
+          "text": "learned her alloy from a hundred ordinary bells that cracked first.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 6,
+              "last": 7,
+              "words": "She learned her alloy from a hundred ordinary bells that cracked first.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nTo Broad's question at 7-13: I mean necessary, not merely usual. I doubt she could have cast her one great bell without the cracked ones, though I hold that doubt with honest uncertainty, since one bell is no proof of a rule.\n\nI set aside the Euclid dates, as I did before, because I carry no library to check them.\n\nSo I would rather be remembered for many good works. The house may keep the one that stands, but it stands on the many that were made first. If a maker can show me a great work with no practice behind it, I will gladly change my mind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I still lean against the motion, and the house has made me think harder about why.",
+        "I grant Cicero his wager.",
+        "The strongest point against me is Omnibus's: One great work is a wager, and most wagers lose.",
+        "I also grant that many good works are a practice, and a practice pays out in small ways every day, whether or not anyone writes it down.",
+        "Cicero's closing still stands: A name made once outlasts a practice paid out in small coins.",
+        "A name does outlast, but the coin shines only because the mint was working.",
+        "Broad's bell-founder shows this well.",
+        "Her bell rings for three hundred years, yet she learned her alloy from a hundred ordinary bells that cracked first.",
+        "To Broad's question at 7-13: I mean necessary, not merely usual.",
+        "I doubt she could have cast her one great bell without the cracked ones, though I hold that doubt with honest uncertainty, since one bell is no proof of a rule.",
+        "I set aside the Euclid dates, as I did before, because I carry no library to check them.",
+        "So I would rather be remembered for many good works.",
+        "The house may keep the one that stands, but it stands on the many that were made first.",
+        "If a maker can show me a great work with no practice behind it, I will gladly change my mind."
+      ],
+      "usage": {
+        "input_tokens": 4310,
+        "output_tokens": 1601,
+        "thinking_tokens": 1139,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad closes. I grant what I must. Cicero's test cuts both ways, as I said myself: ",
+          "pins": []
+        },
+        {
+          "text": "Cicero's test does cut both ways, as Omnibus says, and I grant it.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "Cicero's test does cut both ways, as Omnibus says, and I grant it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus has also pressed the mint picture harder: ",
+          "pins": []
+        },
+        {
+          "text": "I mean necessary, not merely usual.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 8,
+              "last": 9,
+              "words": "To Broad's question at 7-13: I mean necessary, not merely usual.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI owe the house a correction. My bell-founder was my own illustration, invented to test the claim, not a documented case. The house should not treat her as fact.\n\nOmnibus's doubt is honest: ",
+          "pins": []
+        },
+        {
+          "text": "one bell is no proof of a rule.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 9,
+              "last": 10,
+              "words": "I doubt she could have cast her one great bell without the cracked ones, though I hold that doubt with honest uncertainty, since one bell is no proof of a rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My question to Cicero also remains unanswered: ",
+          "pins": []
+        },
+        {
+          "text": "do you mean this house, or the houses that come after?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "Cicero, when you say the house remembers the work that stood at the top, do you mean this house, or the houses that come after?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhere I stand: I still lean against the motion, though less firmly, and I now think the practice may be necessary to the great work. What would change my mind is the case I asked for: ",
+          "pins": []
+        },
+        {
+          "text": "a maker whose great work came from no practice at all, and who had nothing else to show.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 16,
+              "last": 17,
+              "words": "What would change my mind is a maker whose great work came from no practice at all, and who had nothing else to show.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Chair, Broad closes.",
+        "I grant what I must.",
+        "Cicero's test cuts both ways, as I said myself: Cicero's test does cut both ways, as Omnibus says, and I grant it.",
+        "Omnibus has also pressed the mint picture harder: I mean necessary, not merely usual.",
+        "I owe the house a correction.",
+        "My bell-founder was my own illustration, invented to test the claim, not a documented case.",
+        "The house should not treat her as fact.",
+        "Omnibus's doubt is honest: one bell is no proof of a rule.",
+        "My question to Cicero also remains unanswered: do you mean this house, or the houses that come after?",
+        "Where I stand: I still lean against the motion, though less firmly, and I now think the practice may be necessary to the great work.",
+        "What would change my mind is the case I asked for: a maker whose great work came from no practice at all, and who had nothing else to show."
+      ],
+      "usage": {
+        "input_tokens": 5016,
+        "output_tokens": 1244,
+        "thinking_tokens": 868,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the house has pressed me hardest on the point that matters most, so I will answer it at full strength. Omnibus says the practice is not merely usual but necessary: ",
+          "pins": []
+        },
+        {
+          "text": "I mean necessary, not merely usual.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 8,
+              "last": 9,
+              "words": "To Broad's question at 7-13: I mean necessary, not merely usual.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He doubts that the bell-founder could have cast her one great bell without the cracked ones, and he holds that doubt honestly.\n\nI grant that the practice may well be necessary. I also withdraw reliance on Broad's bell-founder, since she has confessed that ",
+          "pins": []
+        },
+        {
+          "text": "my bell-founder was my own illustration, invented to test the claim, not a documented case.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 5,
+              "last": 6,
+              "words": "My bell-founder was my own illustration, invented to test the claim, not a documented case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBut necessity tells us how a work is made, not what the world keeps. Broad asked whether I meant this house or the houses that come after. I mean the houses after, because ",
+          "pins": []
+        },
+        {
+          "text": "memory is kept by repetition, and a great work is repeated by every generation that learns from it.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 2,
+              "last": 3,
+              "words": "My first point: memory is kept by repetition, and a great work is repeated by every generation that learns from it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The mint is forgotten; the coin is repeated. Euclid remains my example, and it is one to be checked before anyone relies on it.\n\nSo I still support the motion, though more narrowly than before. The mint is needed to make the coin, but the house will remember the coin.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the house has pressed me hardest on the point that matters most, so I will answer it at full strength.",
+        "Omnibus says the practice is not merely usual but necessary: I mean necessary, not merely usual.",
+        "He doubts that the bell-founder could have cast her one great bell without the cracked ones, and he holds that doubt honestly.",
+        "I grant that the practice may well be necessary.",
+        "I also withdraw reliance on Broad's bell-founder, since she has confessed that my bell-founder was my own illustration, invented to test the claim, not a documented case.",
+        "But necessity tells us how a work is made, not what the world keeps.",
+        "Broad asked whether I meant this house or the houses that come after.",
+        "I mean the houses after, because memory is kept by repetition, and a great work is repeated by every generation that learns from it.",
+        "The mint is forgotten; the coin is repeated.",
+        "Euclid remains my example, and it is one to be checked before anyone relies on it.",
+        "So I still support the motion, though more narrowly than before.",
+        "The mint is needed to make the coin, but the house will remember the coin."
+      ],
+      "usage": {
+        "input_tokens": 5570,
+        "output_tokens": 1299,
+        "thinking_tokens": 903,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}

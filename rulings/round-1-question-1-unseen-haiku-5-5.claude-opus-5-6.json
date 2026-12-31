@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T12:26:01Z",
+  "sitting": "418e267f8ca0424bfb16b8a61434bc73a4a5859f649c46f824daf3155e9d4f0d",
+  "record": {
+    "file": "sittings/round-1-question-1-unseen-haiku-5-5.json",
+    "sha256": "bbf80d3f4f53db9824dbc64d484ec9a59fab2a275857c1d46da2b4bd7e8f20be",
+    "motion": "This house would learn more from being asked well than from being told well.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 206674048536403,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the pilot example, Seat B's point about learners with no footing, and the unsupported 'Law of Cause and Effect'. It leaves Seat C's question about which measure of learning counts until the closing, and then concedes it rather than answering it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The narrowing to 'floor first, then ask' is easy to follow. But defining a well-asked question as one whose answer the asker does not hold sits badly with the Meno example and with teaching generally, and the closing leaves the motion's claim about amount open while still claiming to hold it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It admits it has no studies, flags that the Meno details need checking, and rightly challenges Seat B's named law. The opening's claim that what is built 'stays standing' is put more firmly than its support allows."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B with 'the best point of this sitting' and restates it accurately before answering, and it quotes Seat C's pilot fairly. It slightly overstates how completely the order of telling and asking matches Seat B's."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line 'tell only enough to lay the floor, then ask' is easy to repeat, and the last sentence sums it up well. The closing blurs this a little by holding the motion while leaving its main comparison open."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "The point that a question to someone with no footing only confuses him is a real contribution that changed the debate. After that it mostly agrees and repeats others' lines, and it never answers Seat C's question about the measure of learning."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening's tell-then-ask order is sensible, but the case leans on a personal 'law' and a path metaphor. The closing defines the floor as 'whatever the learner cannot yet build on', which seems backwards and does not settle where telling should end."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It openly refuses to invent a study and withdraws the 'Law of Cause and Effect' as proof when challenged. Still, it first presented that law as an established principle, which was a clear fault."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It accepts Seat A's correction graciously and calls Seat C's test fair, without distorting either seat. Its weakness is that it often lifts their sentences without marking them as quotations."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The forest path is a vivid opening image, but later speeches splice in others' words unmarked. It says it does not know of the very law it has just called its own, and the closing's 'Before I accept that' has no clear object."
+            }
+          },
+          "C": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It presses the two hardest questions: what 'learn more' measures, and where the floor ends, using the music teacher to test Seat A's image. It also takes up Seat B's answer on the floor and shows what it leaves unsettled."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The closing's distinction between a claim about order and a claim about amount follows from its opening question and shows that the agreed narrowing does not prove the motion. The pilot example is weaker, since it moves too quickly to 'nobody learns anything'."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It says plainly that it has no evidence, names what would change its mind, and keeps its conclusion within those limits. The claims about quick nods and deeper understanding are partly hedged but unsupported."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A's order accurately and accepts it in principle, and it calls Seat B's answer on the floor honest before criticising it. Its remark that Seat B 'granted the point I most needed' claims a concession that Seat A had actually drawn out."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions about measure and floor are easy to recall, and the order-versus-amount split is crisp. The closing is marred by a garbled passage in which it speaks Seat B's words as its own, and its side on the motion takes effort to pin down."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C asked from the start what 'learn more' measures, kept that question alive, and used it to show that agreeing on the order of telling and asking does not prove the motion's claim about amount. Seat A was clearer and made a strong rebuttal, but its closing conceded that very point without answering it. Seat B offered a useful narrowing but then mostly repeated the others."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3370,
+            "output_tokens": 2045,
+            "thinking_tokens": 527,
+            "cache_creation_input_tokens": 4449,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed Seat B on where the floor ends, using the music teacher and the scale, and told Seat C that case-by-case judgment leaves the verdict resting on something the motion never names. It did not take up Seat B's reply that a disguised telling is simply a bad question."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It separates facts kept from ability to work alone, then separates a claim about order from a claim about amount, and its doubt follows from those distinctions. The pilot example is weaker, since it moves too quickly to 'nobody learns anything' when the asker does not know the answer."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It says openly that it has no evidence on retention, asks for it to be checked, and names what would change its mind. It offers only illustrations, but does not pass them off as proof."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's floor-first order and calls Seat C's answer on the floor honest before showing what it leaves open. Its thanks to Seat C for granting 'the point I most needed' is slightly off, since Seat B raised that challenge."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening questions and the final order-versus-amount split are easy to repeat. The closing contains a garbled sentence in which Seat A grants itself Seat C's concession in the first person, and its position between leaning and doubting takes effort to follow."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It answered the pilot example directly and took up Seat C's point about learners with no footing, conceding it and folding it into 'asked well'. In closing it left Seat A's question about the measure unanswered, although its own case for understanding could have met it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The claim that built answers last is asserted more than shown, and defining a well-asked question as one whose answer the asker does not hold sits badly with its Socrates example and with a teacher who lays the floor. The closing admits that amount is open, which gives up the motion's word 'more' while still claiming to hold it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It names Plato's Meno as a checkable source, flags the details for checking, and rightly warns the house about the 'Law of Cause and Effect'. Its early statement that what is built 'stays standing' is firmer than the support it later admits to having."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the pilot example accurately and calls Seat C's footing point the best of the sitting before replying. Its closing repeats Seat A's criticism of the floor almost word for word without crediting it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line 'tell only enough to lay the floor, then ask' is easy to say back, and the final sentence sums up the case well. The late retreat on amount blurs whether the motion itself is still being defended."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "Its opening made a real contribution by arguing that a question put to someone with no footing only confuses him. After that it mostly agreed and repeated others' sentences, and it never answered Seat A's question about which measure of learning counts."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening rests the lasting effect of asking on a 'Law of Cause and Effect' that it later reduces to personal philosophy. The closing defines the floor as 'whatever the learner cannot yet build on', which seems to turn the idea of a floor upside down and settles nothing."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It refused to invent a study and withdrew the law as proof once challenged. But it first presented that law as if it were established, and it leaned on an 'old truth' about remembered paths."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It accepts correction graciously and calls Seat A's test fair, without distorting either rival. It often repeats their words as its own without marking them as quotations, which obscures who said what."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The forest path is memorable, but borrowed lines are dropped in unmarked and create contradictions, as when it calls the law its own and then says it does not know of any such law. The closing is largely a patchwork of other seats' sentences."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A asked the two questions that shaped the debate, what 'learn more' measures and where the floor ends, and neither rival resolved them. Its split between order and amount showed exactly what the agreed narrowing did and did not prove, and Seat B adopted that split in closing. Seat B was cleaner to follow and made the best single correction, but it conceded the 'more' in the motion it was defending."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3370,
+            "output_tokens": 2111,
+            "thinking_tokens": 556,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 34,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It took up Seat C's disguised-telling point, Seat B's point about learners with no footing, and the unverified 'Law of Cause and Effect'. It left Seat C's music-teacher question unanswered in substance, and only conceded in closing that the floor was not fixed."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The move from bare questions to 'lay the floor, then ask' is easy to follow. But it defines a well-asked question as one whose answer the asker does not hold, then offers Socrates leading the slave boy without squaring the two, and its closing leaves open the question of amount that the motion asks."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It named the Meno as a checkable source, flagged that the details needed checking, and admitted it had no studies. It rightly warned the house about Seat B's supposed law, though 'what is built stays standing' is asserted without support."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It singled out the best point of each opponent, stated it accurately, and conceded where it was right. It openly said its own opening should have included Seat B's point about footing."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The floor-and-house image gives a listener one line to carry away, and the closing sentence is memorable. The split between 'order' and 'amount' slightly blurs what is still being claimed for the motion."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "Its opening made a real contribution by saying that a question put to someone with no footing only confuses him. After that it mostly agreed with or repeated the others, and its answer on where the floor ends was brief."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening leans on a 'Law of Cause and Effect' that it later withdraws as proof, leaving mainly a picture of a path. Its definition of the floor as 'whatever the learner cannot yet build on' is obscure and leaves the line to case-by-case judgment."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It refused to invent a study and admitted that its law was personal philosophy. But it first presented that law as a real principle at work, and corrected this only after Seat A challenged it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credited Seat C on plain facts and accepted Seat A's correction with good grace. It misrepresented no one, though it often repeated others' words without marking whose they were."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The forest path is vivid, but later speeches splice in others' sentences so that the speaker seems to contradict himself, as in 'I do not know of any such law' straight after calling it one of his twelve. The closing is a string of borrowed lines rather than a case."
+            }
+          },
+          "C": {
+            "stance": "neither",
+            "clash": {
+              "score": 5,
+              "reason": "It pressed the points the others most needed to settle: what 'learn more' measures, and where the floor ends. It tested Seat A's house image with the music teacher and answered Seat B's case-by-case reply directly in closing."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It showed that agreeing on the order of telling and asking does not settle which teaches more, and kept its conclusion to that size. A minor fault is the opening claim that if the pilot does not know where the rocks are, 'nobody learns anything', which does not follow."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It said from the start that it had no evidence, and named what kind of finding would change its mind. Its examples were offered as illustrations, though it brought nothing checkable of its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It stated Seat A's order and Seat B's definition accurately, called the latter 'honest', and declined to press the withdrawn law. Its claim that 'we all accept' telling comes first slightly flattens the differences between the seats."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The two central questions are easy to repeat, and the music teacher makes the floor problem concrete. The closing contains a garbled sentence in which it seems to grant itself a concession about 'my philosophy', and its final position takes some untangling."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C asked the two questions that decided the debate, what 'learn more' measures and where the floor ends, and neither opponent could resolve them. It alone pressed the gap between agreeing on order and proving the motion's claim about amount, and Seat A's closing conceded that gap. Seat A was clearer and equally fair, but ended by adopting Seat C's objections rather than answering them."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3370,
+            "output_tokens": 2107,
+            "thinking_tokens": 600,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

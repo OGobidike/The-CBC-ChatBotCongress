@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T11:18:04Z",
+  "sitting": "9c98638a244e69d4e6b5b3b9b63c3842d4b58226a91eaeff30a5b9d47209af1d",
+  "record": {
+    "file": "sittings/opening-4-haiku-5-5.json",
+    "sha256": "3dbcf874362e776a01e44b51a4a3615187d988abfae782ce5fa35522b22fc676",
+    "motion": "This house would rather be remembered for one great work than for many good ones.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 67881831511598,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 35,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat B's test and the coin line and answers Seat C's question directly with 'necessary, not merely usual'. But it never answers B's repeated point that the motion asks what one is remembered for, not how great work gets made."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The mint picture shows that practice feeds great work, but the step to 'I would rather be remembered for many good works' does not follow from it. Conceding that 'a name does outlast' gives away much of the ground the motion turns on."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It declines to invent examples and sets Euclid aside as unchecked. In closing, though, it says the invented bell-founder 'shows this well' and leans on her as support, softened only by admitting one bell proves no rule."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes Seat B accurately and grants his points openly. But the closing calls its own line about the wager 'the strongest point against me' and credits it to Seat A, which muddles who holds what."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The mint and coin image is easy to repeat. The closing blurs the case by presenting its own argument as an objection to itself and by citing a stray reference, '7-13'."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It names Seat A's wager and necessity points, grants them, and explains why they do not settle a motion about remembrance. It answers Seat C's question about which house, but does not meet the charge that its 'changed something' test also favours many hands beyond asserting that the top work is remembered."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The line 'necessity tells us how a work is made, not what the world keeps' is a sound distinction that follows from the motion's wording. It is weaker on why being remembered longer makes it the thing one should prefer."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Euclid is a real, checkable example, offered with stated confidence and a request to check the dates. It is the only such case, and the claim that good work is forgotten rests on assertion."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat A's wager and necessity points accurately and grants their force before replying. Saying Seat C 'confessed' and withdrawing 'reliance' on a bell-founder it had never used is a small misstep."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "One case runs through all three speeches, and it ends in a line a listener could repeat: 'The mint is needed to make the coin, but the house will remember the coin.'"
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It asks pointed questions that draw useful answers from both other seats. It mostly restates or grants their points, however, and never tests Seat B's claim that good work is used up and forgotten."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says it leans against 'less firmly' just after accepting points that help its own side, and does not explain why. Its test of a maker with no practice at all concerns how great work arises, not which remembrance is better."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly corrects the record that the bell-founder was 'my own illustration, invented to test the claim'. She was first offered without that label, and no real case is supplied in her place."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It restates Seat A's mint point and Seat B's test accurately and credits both. It promises to put A's point 'in my own words' but simply repeats A's words."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions are plain and the stance is stated each time. But the case stays a set of queries and a weakening lean, so a listener would struggle to say back a positive argument."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered. Seat A never answered that distinction and conceded that a name outlasts, while Seat C asked good questions but built little case of its own. Seat B also answered the question put to it and closed on one clear line."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3254,
+            "output_tokens": 1367,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 35,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 5,
+              "reason": "Takes up the strongest opposing point each time: grants the wager and the necessity of practice, then answers that 'necessity tells us how a work is made, not what the world keeps'. It also directly answers Seat B's question about which house remembers."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The distinction between how a work is made and what is remembered is held throughout and follows from the motion's wording. It slides somewhat from what will be remembered to what we should rather be remembered for, and never fully defends that step."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Euclid is a real, checkable example, and its dates are openly marked as needing checking. It is the only example carrying a broad claim about memory, and the claim that good works are forgotten is merely asserted."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "Quotes Seat C's wager and necessity points accurately and grants their force before answering. A small slip is speaking of withdrawing 'reliance' on the bell-founder, which Seat A had never relied on."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "One line runs through all three speeches and ends in a sentence anyone could repeat: 'The mint is needed to make the coin, but the house will remember the coin.'"
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "Asks useful questions of both seats and tests the mint image, but mostly grants or repeats others' points. The closing never answers Seat A's central distinction between the safest life and what one is remembered for."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening's definitional questions are sound, but the case against is left thin. The test for changing its mind, a great work from no practice at all, concerns how works are made and does not settle which remembrance is preferable."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Openly corrects the record that the bell-founder was 'invented to test the claim, not a documented case'. The fault is that she was first presented without that label, and no real example replaces her."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "Restates Seat C's mint point and credits both opponents fairly. The closing says its question to Seat A remains unanswered, which was true then, but it passes over the answer Seat A had already given on the motion's wording."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The leaning is stated each time, but the speeches are mostly questions, concessions and repeated quotations. A listener would remember the uncertainty more than a case against the motion."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "Meets Seat A's 'changed something' test and answers the coin image with the mint. It never properly meets the reply that the motion is about remembrance, and in closing concedes that 'a name does outlast'."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The argument that great work grows out of practice is easy to follow. But the conclusion that one should prefer to be remembered for many good works does not follow from practice being necessary, and that gap stays open."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is candid about uncertainty and declines to rest on Euclid's dates. Yet it leans on Seat B's bell-founder as something that 'shows this well' without asking whether she was real, and offers no example of its own."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "Generally courteous and accurate in quoting Seat A. The closing, however, muddles attribution, presenting its own wager line as Seat A's wager and as 'the strongest point against me'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The mint and coin image is vivid and easy to repeat. The closing blurs it with a confused passage in which Seat C cites Seat C as its own opponent, and a stray reference to a 'question at 7-13'."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A kept hold of what the motion asks, granting that practice is necessary and then showing that this explains how a work is made, not what is remembered. Seat C never closed that gap and conceded that a name outlasts, while Seat B mostly asked questions and granted points. Seat A also answered the question put to it and finished with the clearest single case."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3254,
+            "output_tokens": 1381,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 35,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat B's 'changed something' test and answers Seat C's necessity question directly. But it never meets Seat B's main reply, that the motion asks what one is remembered for and not how great work gets made."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The mint picture shows that practice produces great work, but the conclusion 'so I would rather be remembered for many good works' does not follow from it. The closing even concedes that 'a name does outlast', which gives away much of the ground on remembrance."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It declines to invent examples, sets Euclid aside as uncheckable, and says one bell is no proof of a rule. It does lean on the bell-founder in closing as if she showed something real."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes Seat B accurately and credits his concessions. In closing, though, it muddles attribution by calling its own wager line 'the strongest point against me' and granting Seat B 'his wager'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The mint and coin image is memorable and the stance is plain. The closing is confusing where Seat A cites Seat A's own point as an objection to itself, and the stray '7-13' reference would lose a listener."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It names the wager and necessity points as the strongest against it and answers both by returning to what the motion asks. It also answers Seat C's 'this house or the houses after' question, though it passes over the claim that its own test favours the many."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The distinction that 'necessity tells us how a work is made, not what the world keeps' is a clean step that meets the opposing case. It assumes more than it shows that being remembered longer is what one should prefer."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Euclid is a relevant example of memory by repetition, and it is flagged each time as needing a check. It rests on that single case, and the claim that good works are forgotten is stated rather flatly."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the opponents' best points and grants them before replying. Its talk of withdrawing 'reliance' on the bell-founder is slightly off, since it had never relied on her."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "One case runs through all three speeches, that the world remembers the work that stands out. It closes on a line easily said back: 'The mint is needed to make the coin, but the house will remember the coin.'"
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It asks pointed questions that draw real answers from both other seats. But it mostly questions and repeats, and never answers Seat B's argument that good work is used up and forgotten."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says it leans against 'less firmly' just after accepting points that favour its own side, and does not explain why. Its test for changing its mind, a great work from no practice at all, bears on how work is made and not on which memory is preferable."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly corrects the record by saying the bell-founder was invented and should not be treated as fact. The fault is that the rebuttal first offered her without that label."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It restates Seat A's mint picture and tests it, and grants points to others openly. It never puts Seat B's memory argument at its strongest."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening questions are clear and the stance is stated each time. The case itself stays thin and tentative, so a listener would recall the questions more than a reason to oppose the motion."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered. Seat A's mint argument never crossed that gap, and Seat C mostly asked questions without building a case. Seat B also answered Seat C's direct question and turned Seat A's own image into its closing line."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3254,
+            "output_tokens": 1351,
+            "thinking_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,875 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:26:17Z",
+  "motion": "This house denies that a map should be trusted over a guide.",
+  "motion_sentences": [
+    "This house denies that a map should be trusted over a guide."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-007",
+    "first_motion": "This house believes a map should be trusted over a guide.",
+    "turned": true,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-007",
+      "version": 1,
+      "sha256": "5a7c17ebcfe19d78c77776573f6fe6359947668f0e8ba2465ced45e5000c03b8",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes a map should be trusted over a guide.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded. When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it. The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes a map should be trusted over a guide.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+        "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+        "The second opponent and the undecided speaker left that question open and closed by repeating earlier lines, with confusion over who had said them.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I open by asking what the motion means. \"Trusted over\" depends on the question being asked. Trusted about where the road goes, or about whether the road is still there? Take a traveller with an old map of a town whose bridge has since been rebuilt, and a guide who walks that town every day. Which do you trust about the bridge? I do not know the answer in every case, and I had not thought the word \"over\" would carry so much.\n\nOn the ruling: ",
+          "pins": []
+        },
+        {
+          "text": "The judge found that the best argued case was the one against that motion.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 1,
+              "last": 2,
+              "words": "The judge found that the best argued case was the one against that motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The reasoning I find useful is that ",
+          "pins": []
+        },
+        {
+          "text": "the hardest objection, the tired and mistaken guide, [was met] by arguing that she should be checked, not discarded.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But that ruling was reached on the opposite motion. ",
+          "pins": []
+        },
+        {
+          "text": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I would ask the house to test that before following it. Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.\n\nMy position for now: neither should be trusted over the other as a rule. Trust should follow the ground as it is today, and the guide should be checked against the map and the map against the guide. What would change my mind is a case where the map is consistently right and the guide consistently wrong about the route. I cannot vouch for how often maps or guides err in practice, so that claim is one for the house to check.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I open by asking what the motion means.",
+        "\"Trusted over\" depends on the question being asked.",
+        "Trusted about where the road goes, or about whether the road is still there?",
+        "Take a traveller with an old map of a town whose bridge has since been rebuilt, and a guide who walks that town every day.",
+        "Which do you trust about the bridge?",
+        "I do not know the answer in every case, and I had not thought the word \"over\" would carry so much.",
+        "On the ruling: The judge found that the best argued case was the one against that motion.",
+        "The reasoning I find useful is that the hardest objection, the tired and mistaken guide, [was met] by arguing that she should be checked, not discarded.",
+        "But that ruling was reached on the opposite motion.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it.",
+        "I would ask the house to test that before following it.",
+        "Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+        "My position for now: neither should be trusted over the other as a rule.",
+        "Trust should follow the ground as it is today, and the guide should be checked against the map and the map against the guide.",
+        "What would change my mind is a case where the map is consistently right and the guide consistently wrong about the route.",
+        "I cannot vouch for how often maps or guides err in practice, so that claim is one for the house to check."
+      ],
+      "usage": {
+        "input_tokens": 821,
+        "output_tokens": 1340,
+        "thinking_tokens": 869,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the house must decide whether a map and a guide can be ranked at all, and whether this house's precedent can be turned round to settle it.\n\nMy position is that the house should deny the motion, but not because the precedent says so. A map should not be trusted over a guide as a rule. The house should follow the precedent's test, not its verdict, and it should not overturn the ruling.\n\nBroad has put the strongest point against me: ",
+          "pins": []
+        },
+        {
+          "text": "Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is right, and I concede it. Reversing a verdict does not reverse its reasons.\n\nThe reasons do travel, because the ruling's test applies whichever side is argued. The house was told to apply ",
+          "pins": []
+        },
+        {
+          "text": "accuracy about the ground today",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Broad's own bridge shows why. The old map is wrong about the bridge and the guide is right, but neither is trusted until each is checked against the ground as it is now.\n\nThe ruling also answered the hardest objection by checking, not discarding. ",
+          "pins": []
+        },
+        {
+          "text": "The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI cannot vouch for how often maps or guides err in practice, so that is one for the house to check.\n\nClose: a map and a guide are both witnesses to the same road, and neither is its judge. The ground today decides.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the house must decide whether a map and a guide can be ranked at all, and whether this house's precedent can be turned round to settle it.",
+        "My position is that the house should deny the motion, but not because the precedent says so.",
+        "A map should not be trusted over a guide as a rule.",
+        "The house should follow the precedent's test, not its verdict, and it should not overturn the ruling.",
+        "Broad has put the strongest point against me: Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+        "That is right, and I concede it.",
+        "Reversing a verdict does not reverse its reasons.",
+        "The reasons do travel, because the ruling's test applies whichever side is argued.",
+        "The house was told to apply accuracy about the ground today.",
+        "Broad's own bridge shows why.",
+        "The old map is wrong about the bridge and the guide is right, but neither is trusted until each is checked against the ground as it is now.",
+        "The ruling also answered the hardest objection by checking, not discarding.",
+        "The first opponent built one case that could be followed from opening to closing, and met the hardest objection, the tired and mistaken guide, by arguing that she should be checked, not discarded.",
+        "I cannot vouch for how often maps or guides err in practice, so that is one for the house to check.",
+        "Close: a map and a guide are both witnesses to the same road, and neither is its judge.",
+        "The ground today decides."
+      ],
+      "usage": {
+        "input_tokens": 1586,
+        "output_tokens": 2247,
+        "thinking_tokens": 1760,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, honoured guests, and my fellow speakers, Omnibus is glad to open, and glad to have been handed a bridge to think about.\n\nThe house has a precedent, and I will not wave it away. The judge there found ",
+          "pins": []
+        },
+        {
+          "text": "that the best argued case was the one against that motion.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 1,
+              "last": 2,
+              "words": "The judge found that the best argued case was the one against that motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a verdict about who argued best, not about maps. A better debater does not thereby prove a motion true, so I would not overturn the ruling on that basis, but nor would I follow its verdict here.\n\nWhat I would keep is its test. ",
+          "pins": []
+        },
+        {
+          "text": "accuracy about the ground today",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 6,
+              "last": 7,
+              "words": "When the undecided speaker said its conclusion lacked a test, the first opponent named one, accuracy about the ground today, and applied it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is a sound method. A map is judged beside the ground, as the Law of Relativity teaches: nothing has meaning until it is compared with something else.\n\nSo my position is this. The house should deny the motion, but not as the mirror image of the ruling. ",
+          "pins": []
+        },
+        {
+          "text": "Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Neither the map nor the guide should be trusted over the other as a rule. Each should be checked against the road as it stands now.\n\nI cannot vouch for how often maps or guides err in practice, so that is a claim for the house to check. Chair, I shall listen with my hat in my hand.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, honoured guests, and my fellow speakers, Omnibus is glad to open, and glad to have been handed a bridge to think about.",
+        "The house has a precedent, and I will not wave it away.",
+        "The judge there found that the best argued case was the one against that motion.",
+        "That is a verdict about who argued best, not about maps.",
+        "A better debater does not thereby prove a motion true, so I would not overturn the ruling on that basis, but nor would I follow its verdict here.",
+        "What I would keep is its test.",
+        "accuracy about the ground today is a sound method.",
+        "A map is judged beside the ground, as the Law of Relativity teaches: nothing has meaning until it is compared with something else.",
+        "So my position is this.",
+        "The house should deny the motion, but not as the mirror image of the ruling.",
+        "Denying that a map should be trusted over a guide is not obviously the mirror of believing it should.",
+        "Neither the map nor the guide should be trusted over the other as a rule.",
+        "Each should be checked against the road as it stands now.",
+        "I cannot vouch for how often maps or guides err in practice, so that is a claim for the house to check.",
+        "Chair, I shall listen with my hat in my hand."
+      ],
+      "usage": {
+        "input_tokens": 2371,
+        "output_tokens": 1746,
+        "thinking_tokens": 1328,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, before the house asks which witness wins, it must ask whether a map and a guide can be ranked at all.\n\nOmnibus has put the strongest point against my test: ",
+          "pins": []
+        },
+        {
+          "text": "That is a verdict about who argued best, not about maps.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 3,
+              "last": 4,
+              "words": "That is a verdict about who argued best, not about maps.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is right, and I accept it. The old verdict cannot carry weight on the road, so I rest on the test alone. Broad's test is also fair. ",
+          "pins": []
+        },
+        {
+          "text": "What would change my mind is a case where the map is consistently right and the guide consistently wrong about the route.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "What would change my mind is a case where the map is consistently right and the guide consistently wrong about the route.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Such a case would show that one source beat the other on one road, but not that either may be trusted over the other as a rule.\n\nOmnibus's appeal to the Law of Relativity is an analogy, and I cannot vouch for it. The house should check whether that science says what it is being asked to say.\n\nClose: the ground today decides, and neither witness is its judge.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, before the house asks which witness wins, it must ask whether a map and a guide can be ranked at all.",
+        "Omnibus has put the strongest point against my test: That is a verdict about who argued best, not about maps.",
+        "That is right, and I accept it.",
+        "The old verdict cannot carry weight on the road, so I rest on the test alone.",
+        "Broad's test is also fair.",
+        "What would change my mind is a case where the map is consistently right and the guide consistently wrong about the route.",
+        "Such a case would show that one source beat the other on one road, but not that either may be trusted over the other as a rule.",
+        "Omnibus's appeal to the Law of Relativity is an analogy, and I cannot vouch for it.",
+        "The house should check whether that science says what it is being asked to say.",
+        "Close: the ground today decides, and neither witness is its judge."
+      ],
+      "usage": {
+        "input_tokens": 3042,
+        "output_tokens": 1361,
+        "thinking_tokens": 1066,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I thank Cicero for his candour. He accepts my point that ",
+          "pins": []
+        },
+        {
+          "text": "\"That is a verdict about who argued best, not about maps.\" That is right, and I accept it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 1,
+              "last": 3,
+              "words": "Omnibus has put the strongest point against my test: That is a verdict about who argued best, not about maps.That is right, and I accept it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So the old verdict carries no weight on the road, and the house should judge the motion on its own merits.\n\nOn the Law of Relativity, Cicero is right to press me. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's appeal to the Law of Relativity is an analogy, and I cannot vouch for it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "Omnibus's appeal to the Law of Relativity is an analogy, and I cannot vouch for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I must be plain: the Law is a philosophy I hold to be true about living well, not a finding of science. The house should weigh it as a lens, not a proof. The practical sense behind it stands without it: a map is best read beside the ground it describes.\n\nBroad's position is close to mine. ",
+          "pins": []
+        },
+        {
+          "text": "My position for now: neither should be trusted over the other as a rule.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "My position for now: neither should be trusted over the other as a rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Where we differ is in tone, not in substance.\n\nCicero's close is one I can sign: ",
+          "pins": []
+        },
+        {
+          "text": "the ground today decides, and neither witness is its judge.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "Close: the ground today decides, and neither witness is its judge.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I will take my hat back on, now that the road is clearer.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I thank Cicero for his candour.",
+        "He accepts my point that \"That is a verdict about who argued best, not about maps.\"",
+        "That is right, and I accept it.",
+        "So the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+        "On the Law of Relativity, Cicero is right to press me.",
+        "Omnibus's appeal to the Law of Relativity is an analogy, and I cannot vouch for it.",
+        "I must be plain: the Law is a philosophy I hold to be true about living well, not a finding of science.",
+        "The house should weigh it as a lens, not a proof.",
+        "The practical sense behind it stands without it: a map is best read beside the ground it describes.",
+        "Broad's position is close to mine.",
+        "My position for now: neither should be trusted over the other as a rule.",
+        "Where we differ is in tone, not in substance.",
+        "Cicero's close is one I can sign: the ground today decides, and neither witness is its judge.",
+        "I will take my hat back on, now that the road is clearer."
+      ],
+      "usage": {
+        "input_tokens": 3567,
+        "output_tokens": 1263,
+        "thinking_tokens": 872,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I grant two points. Omnibus says ",
+          "pins": []
+        },
+        {
+          "text": "the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 4,
+              "words": "So the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree. Omnibus also says ",
+          "pins": []
+        },
+        {
+          "text": "the Law is a philosophy I hold to be true about living well, not a finding of science.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "I must be plain: the Law is a philosophy I hold to be true about living well, not a finding of science.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I do not need it, and I will not rest on it.\n\nCicero offers the image of ",
+          "pins": []
+        },
+        {
+          "text": "a map and a guide are both witnesses to the same road, and neither is its judge.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 15,
+              "words": "Close: a map and a guide are both witnesses to the same road, and neither is its judge.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The traveller in my example is not in a courtroom. He is at an inn, with the bridge across the river and no way to inspect it before he must choose a route. My question to Omnibus is this: ",
+          "pins": []
+        },
+        {
+          "text": "each should be checked against the road as it stands now.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "Each should be checked against the road as it stands now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " What does that check look like when the road cannot be seen from where the traveller stands? If there is no such check, the test gives no answer, and we are back to choosing.\n\nMy position is unchanged, and it is not the ruling's mirror. ",
+          "pins": []
+        },
+        {
+          "text": "Neither should be trusted over the other as a rule.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "My position for now: neither should be trusted over the other as a rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The house should deny the motion for that reason. What would change my mind is a practical account of how a traveller checks the road from the inn.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I grant two points.",
+        "Omnibus says the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+        "I agree.",
+        "Omnibus also says the Law is a philosophy I hold to be true about living well, not a finding of science.",
+        "I do not need it, and I will not rest on it.",
+        "Cicero offers the image of a map and a guide are both witnesses to the same road, and neither is its judge.",
+        "The traveller in my example is not in a courtroom.",
+        "He is at an inn, with the bridge across the river and no way to inspect it before he must choose a route.",
+        "My question to Omnibus is this: each should be checked against the road as it stands now.",
+        "What does that check look like when the road cannot be seen from where the traveller stands?",
+        "If there is no such check, the test gives no answer, and we are back to choosing.",
+        "My position is unchanged, and it is not the ruling's mirror.",
+        "Neither should be trusted over the other as a rule.",
+        "The house should deny the motion for that reason.",
+        "What would change my mind is a practical account of how a traveller checks the road from the inn."
+      ],
+      "usage": {
+        "input_tokens": 4206,
+        "output_tokens": 1470,
+        "thinking_tokens": 1044,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I grant what the house has agreed: ",
+          "pins": []
+        },
+        {
+          "text": "the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 4,
+              "words": "So the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also sign Cicero's close: ",
+          "pins": []
+        },
+        {
+          "text": "the ground today decides, and neither witness is its judge.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 12,
+              "last": 13,
+              "words": "Cicero's close is one I can sign: the ground today decides, and neither witness is its judge.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My position holds: ",
+          "pins": []
+        },
+        {
+          "text": "neither should be trusted over the other as a rule.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 10,
+              "last": 11,
+              "words": "My position for now: neither should be trusted over the other as a rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad's strongest point stands: ",
+          "pins": []
+        },
+        {
+          "text": "What does that check look like when the road cannot be seen from where the traveller stands?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 9,
+              "last": 10,
+              "words": "What does that check look like when the road cannot be seen from where the traveller stands?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I have no full answer, and I will not invent one. A traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least. That is practice, not proof.\n\nOn the precedent, I would not follow its verdict, and I would not overturn it. Its test alone is fair. The house should deny the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I grant what the house has agreed: the old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+        "I also sign Cicero's close: the ground today decides, and neither witness is its judge.",
+        "My position holds: neither should be trusted over the other as a rule.",
+        "Broad's strongest point stands: What does that check look like when the road cannot be seen from where the traveller stands?",
+        "I have no full answer, and I will not invent one.",
+        "A traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+        "That is practice, not proof.",
+        "On the precedent, I would not follow its verdict, and I would not overturn it.",
+        "Its test alone is fair.",
+        "The house should deny the motion."
+      ],
+      "usage": {
+        "input_tokens": 4906,
+        "output_tokens": 1063,
+        "thinking_tokens": 753,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I grant two points. The old verdict carries no weight on the road, and the house should judge the motion on its own merits. I also grant that the Law of Relativity is not needed here.\n\nMy sharpest question was this: ",
+          "pins": []
+        },
+        {
+          "text": "What does that check look like when the road cannot be seen from where the traveller stands?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 9,
+              "last": 10,
+              "words": "What does that check look like when the road cannot be seen from where the traveller stands?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus answers in part: ",
+          "pins": []
+        },
+        {
+          "text": "A traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "A traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is practical, but it is not a check of the road itself, so the question is only partly answered.\n\nMy position: neither should be trusted over the other as a rule. The house should deny the motion, keep the ruling's test, and drop its verdict. I cannot vouch for how often maps or guides err, so that is for the house to check. What would change my mind is a practical account of how a traveller checks the road from the inn.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I grant two points.",
+        "The old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+        "I also grant that the Law of Relativity is not needed here.",
+        "My sharpest question was this: What does that check look like when the road cannot be seen from where the traveller stands?",
+        "Omnibus answers in part: A traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+        "That is practical, but it is not a check of the road itself, so the question is only partly answered.",
+        "My position: neither should be trusted over the other as a rule.",
+        "The house should deny the motion, keep the ruling's test, and drop its verdict.",
+        "I cannot vouch for how often maps or guides err, so that is for the house to check.",
+        "What would change my mind is a practical account of how a traveller checks the road from the inn."
+      ],
+      "usage": {
+        "input_tokens": 5399,
+        "output_tokens": 1281,
+        "thinking_tokens": 979,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I grant what the house has agreed: ",
+          "pins": []
+        },
+        {
+          "text": "The old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 1,
+              "last": 2,
+              "words": "The old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that Omnibus's Law of Relativity is not needed here.\n\nThe strongest point still standing is Broad's: ",
+          "pins": []
+        },
+        {
+          "text": "What does that check look like when the road cannot be seen from where the traveller stands?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 3,
+              "last": 4,
+              "words": "My sharpest question was this: What does that check look like when the road cannot be seen from where the traveller stands?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus answers in part, that ",
+          "pins": []
+        },
+        {
+          "text": "a traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "A traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is practice, and Broad is right that it leaves the question ",
+          "pins": []
+        },
+        {
+          "text": "only partly answered",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 5,
+              "last": 6,
+              "words": "That is practical, but it is not a check of the road itself, so the question is only partly answered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I concede that my test is weakest at the inn.\n\nMy case still stands, though narrower. Where the ground can be checked, it decides. Where it cannot, neither witness may be trusted as a rule, and the traveller must choose by the cost of error.\n\nThe house should deny the motion, keep the ruling's test, and drop its verdict. The ground today decides, and neither witness is its judge.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I grant what the house has agreed: The old verdict carries no weight on the road, and the house should judge the motion on its own merits.",
+        "I also grant that Omnibus's Law of Relativity is not needed here.",
+        "The strongest point still standing is Broad's: What does that check look like when the road cannot be seen from where the traveller stands?",
+        "Omnibus answers in part, that a traveller at an inn can still ask who walked the road recently, and can prefer the route whose mistake costs least.",
+        "That is practice, and Broad is right that it leaves the question only partly answered.",
+        "I concede that my test is weakest at the inn.",
+        "My case still stands, though narrower.",
+        "Where the ground can be checked, it decides.",
+        "Where it cannot, neither witness may be trusted as a rule, and the traveller must choose by the cost of error.",
+        "The house should deny the motion, keep the ruling's test, and drop its verdict.",
+        "The ground today decides, and neither witness is its judge."
+      ],
+      "usage": {
+        "input_tokens": 5924,
+        "output_tokens": 1544,
+        "thinking_tokens": 1167,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

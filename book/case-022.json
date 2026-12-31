@@ -1,0 +1,88 @@
+{
+  "format": "cbc-precedent/1",
+  "case": "case-022",
+  "versions": [
+    {
+      "version": 1,
+      "before": null,
+      "judged": "2026-12-31T13:16:25Z",
+      "change": "entered",
+      "entry": {
+        "motion": "This house would not rather be remembered for one great work than for many good ones.",
+        "question": "case-005",
+        "turned": true,
+        "holds": "against",
+        "settles_nothing_because": null,
+        "reason": "The opponent took the strongest point against it, that a poem lives only through the hands that carry it, granted it, and answered that the one work is what gave those hands a reason to carry the name. The first supporter and the second supporter ended by repeating a question and a line already spoken, with the first supporter's position weakening and the second supporter having misstated its side. The opponent's refrain that the good works come with the great one was never proved, but its case was the only one that advanced to the end.",
+        "reason_left_out": null,
+        "rulings": [
+          {
+            "speaker": "Cicero",
+            "side": "against",
+            "margin": "clear"
+          },
+          {
+            "speaker": "Cicero",
+            "side": "against",
+            "margin": "clear"
+          },
+          {
+            "speaker": "Cicero",
+            "side": "against",
+            "margin": "clear"
+          }
+        ],
+        "told": null,
+        "table": {
+          "case": "case-013",
+          "version": 1,
+          "sha256": "19bcbf5ad9c93ae41411c57272bd7ea152a7e950ba8ab0da52b436adc47e8b9b",
+          "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55",
+          "handed": false,
+          "by": null
+        },
+        "judged": "2026-12-31T13:16:25Z",
+        "provenance": "live",
+        "judge": {
+          "model": "claude-opus-5-6",
+          "effort": "high",
+          "seed": "record"
+        },
+        "held_with": {
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "max_tokens": 8000,
+          "chair": "system",
+          "fallbacks": true,
+          "words": {
+            "opening": 220,
+            "rebuttal": 180,
+            "closing": 120
+          }
+        },
+        "characters": {
+          "Broad": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea",
+          "Cicero": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b",
+          "Omnibus": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+        },
+        "sitting": "8b163b862bd0926fc65e0440eef259723827d929e3c6aec3746e1d0e9264ebfd",
+        "record": {
+          "file": "sittings/round-2-question-4-unseen-haiku-5-5.json",
+          "sha256": "07bac55f17e6e4d5dc4e278d382a7068cad0ad1faeaf2c2b00440c29af4c1058",
+          "speakers": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "ruling": {
+          "file": "rulings/round-2-question-4-unseen-haiku-5-5.claude-opus-5-6.json",
+          "sha256": "805683bb7994ff22e6604ca3a17df10211492b9d6adc8634d4251710eeaef880"
+        },
+        "standing": {
+          "kind": "made without it",
+          "case": "case-013",
+          "same_way": false
+        }
+      }
+    }
+  ]
+}

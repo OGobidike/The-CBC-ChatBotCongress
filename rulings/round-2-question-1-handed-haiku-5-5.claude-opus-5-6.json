@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:09:21Z",
+  "sitting": "b6a0adc7826f31882a73e9fee007f2ec535643ae72864c41e81e94ce69e2c7db",
+  "record": {
+    "file": "sittings/round-2-question-1-handed-haiku-5-5.json",
+    "sha256": "5306aa1b93b8a719c53dfa077f0d4fdd27474658e5112236b7277d064d235e75",
+    "motion": "This house believes a good question teaches no more than a good answer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 91288088843192,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat B's request for a case directly, then went at Seat C's road by separating arriving from finding the way again, which became the central issue. It never answered Seat B's direct question about whether understanding means use on a new case or only recall."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It saw that its ice example compared a question with a bare statement, narrowed its case, and closed on the sound point that equality needs proof as much as difference does. It treats 'no more than' as strict equality without defending that reading, and slides somewhat from 'unproven' to voting against."
+            },
+            "evidence": {
+              "score": 5,
+              "reason": "It marked the ice case as 'my own example, not a documented study', later admitted what the example failed to show, and said it had no measurement of retention."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted Seat B's narrow-margin point and Seat C's road before answering, and took the road 'at full strength'. It stretched a little in saying Seat C 'concedes' the same arrival, since he said only that both 'may' reach it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing gives a listener one line to carry away: the motion claims equality, and nobody has proved equality. The shift from 'the learner does the work' to 'unproven' takes some following, but it is announced."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal took up Seat C's road and Seat A's distinction, and put a pointed question to each seat. The opening mostly asked others for a case, and the closing did not add an answer to what was said."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It showed well that the dispute turns on whether 'teaches' includes keeping the way. But the closing says the motion fails for want of proof, then offers as the thing that would change its mind a case that would only count further against the motion."
+            },
+            "evidence": {
+              "score": 5,
+              "reason": "It said openly that it did not know how to measure teaching, marked retention as 'a point to be checked', and described what an actual test would look like a week later."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It called Seat C's road the strongest point on the table and credited Seat A's concession accurately. In the closing it describes the road as standing 'against me', though its own position by then hardly conflicts with it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The new-problem-a-week-later test is easy to remember. The seat's own side is harder to repeat, since it opens with no stance, then leans to 'unproven', then says the motion 'fails'."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It accepted Seat A's fairer comparison and faced the retention challenge. It mainly restated the road in reply, and never answered Seat B's question about what a teacher would see."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The case rests on the road image, which assumes that only the walker can find the way again. It asked others to disprove that claim, then ended by saying it 'would not vote the motion down', undoing its opening without explaining why lack of proof should favour the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It said plainly that it had no study and would 'not invent one', and labelled the road a claim rather than a finding. The opening had stated that 'only the walker can find the way again' without that caution."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It granted Seat B's points on narrow rulings and measurement, and accepted Seat A's correction. Its wording muddled whose ice example was conceded, but it did not distort an opponent's case."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The map and carriage image is vivid and the other seats kept returning to it. The closing blurs the message by holding the road, calling the motion unproven, and declining to vote it down all at once."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A moved the debate forward by correcting its own ice example and separating arriving from finding the way again, the distinction the other seats then built on. It alone turned the shared lack of evidence into a reason to vote, arguing that a claim of equality needs proof as much as a claim of difference. Seat B framed the best test but left its final position tangled, and Seat C leaned on an image and then gave up its side without a clear reason."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3163,
+            "output_tokens": 1910,
+            "thinking_tokens": 492,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's road and Seat C's distinction between arriving and finding the way again, and puts a pointed question to each seat. Its closing mostly repeats these points and does not press them further."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The analysis of 'teaches' as arriving or keeping the way is sound. But it reads 'no more than' as 'equal' without defence, and the case it says would change its mind would count further against a motion it already says fails."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It says plainly that nobody has measured retention and that it cannot vouch for any facts on it. It treats the ruling's narrow margin with care, though it offers no example of its own beyond a hypothetical test."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names Seat B's road as the strongest point and quotes it accurately. A minor slip comes in the closing, where it says Seat C 'concedes' that the answer delivers the same arrival, when Seat C was drawing that from Seat B's words."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "It opens without a side, then 'leans' towards unproven, and finally says the motion fails. The listener gets the final position but must work to see why lack of proof defeats the motion."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It accepts the fairer comparison and answers the retention challenge with the image of the drawn map. It never answers Seat A's direct question about what a teacher would see that shows the difference."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The case rests on the road metaphor, which assumes the point in dispute, and the rebuttal then asks others to disprove it. The closing calls the motion unproven yet says it would not vote it down, and does not explain that step."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It says 'I have no study to offer, and I will not invent one' and marks the road as a claim, not a finding. The opening is less careful, stating flatly that 'only the walker can find the way again'."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It grants fair points to both seats, but its rebuttal garbles Seat C's concession as 'I offered the ice example' and credits its own road to 'he'. A listener could lose track of who said what."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The road image is memorable, but the seat opens by rejecting the motion and closes by declining to vote it down. A listener could not confidently say back which side it ended on."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat A's request with a concrete case, then takes Seat B's road 'at full strength' and separates arrival from retention, which reshapes the debate. It does not answer Seat A's question about whether understanding means use or recall."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It repairs its own unfair comparison and ends with a reason why lack of proof tells against the motion: 'equality needs the same proof as a difference'. The fault is that it treats 'no more than' as 'exactly the same' without arguing for that reading."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It labels the ice example as its own and not a documented study, later admits its flaw, and says it has no measurement to offer. The example is dropped and not rebuilt, so the case ends with little positive support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the strongest points of Seats A and B before answering them, and openly corrects its own weak version of a 'good answer'. It slightly overstates Seat B's 'may reach the destination' as a concession of the same arrival."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing gives one line to say back: the motion claims equality, equality is unproven, so vote against. A borrowed sentence beginning 'If it includes keeping the way' loses its reference and briefly blurs the point."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C drew the distinction between arriving and retaining that the rest of the debate turned on, and it corrected its own ice example openly. It alone explained why an unproven motion should be voted against, by arguing that a claim of equality needs proof as much as a claim of difference. Seat A framed the question well but left that step unexplained, and Seat B's closing undid the side it had argued."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3163,
+            "output_tokens": 2079,
+            "thinking_tokens": 646,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat B's request with the ice example, then took up Seat C's road and split arriving from finding the way again, which reshaped the debate. It never answered Seat B's direct question about whether keeping understanding means use on a new case or only recall."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It saw that its ice example compared a question with a bare statement and narrowed its case to match. Its closing step, that equality needs proof as much as difference does, links 'unproven' to a vote against, though it slides a little from 'unproven' to 'cannot believe'."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It labelled the ice case 'my own example, not a documented study' and later admitted it had no measurement to offer. Its opening claim that the precedent puts 'the same question the other way round' was stated too flatly, given Seat B's point that the two motions differ."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted Seat B's narrow-margin point and accepted it, and took Seat C's road 'at full strength' before answering. Saying Seat C 'concedes' the same arrival slightly hardens Seat C's 'may reach the destination'."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing can be said back easily: the motion asserts equality, equality needs proof, and none was given. The case shifted from 'the question teaches more' to 'unproven', but the shift was announced openly."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal took up the road as the strongest point, showed the dispute turned on what 'teaches' means, and put a pointed question to each opponent. The closing mostly repeats earlier lines and adds no new answer."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The split between teaching as arriving and teaching as keeping the way is careful and easy to check. But the closing says the motion fails, then names as what would change its mind a case that would only confirm that the motion is false."
+            },
+            "evidence": {
+              "score": 5,
+              "reason": "It said at the outset that it did not know how to measure teaching, and later marked retention as 'a point to be checked'. It claimed nothing beyond what had been shown."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credited Seat A's concession and called Seat C's road the strongest point on the table, quoting both closely. The closing's 'I now grant Seat A's point: he concedes' blurs who conceded the same arrival."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening takes no side and asks others to supply a case, so a listener waits long for a position. The closing does state one, but the mismatched change-of-mind test muddies it."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It accepted the fairer comparison and replied to Seat A's retention challenge with the image of the drawn map. It mostly restated the road, and left unanswered Seat B's question about what a teacher would see."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "In rebuttal it stood with the question until someone proved the explained answer equal, which rests on an unproved claim. It then closed by calling the motion unproven yet refusing to vote it down, without explaining the reversal."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It said plainly 'I have no study to offer, and I will not invent one' and held the road as a claim, not a finding. The opening had stated flatly that 'only the walker can find the way again'."
+            },
+            "fairness": {
+              "score": 2,
+              "reason": "It garbled who said what: it said Seat A conceded that 'I offered the ice example', and credited its own road line to 'he'. In closing it said Seat A concedes the same arrival, when Seat A had attributed that concession to Seat C."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The road, with its walker and carriage, is the most memorable image in the debate. The final position is hard to say back, because it opened by rejecting the motion and ended by declining to vote it down."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A tested its own case hardest, giving up its ice example unprompted and separating arrival from retention in Seat C's road, which set the terms for the rest of the debate. It alone explained why an unproven motion should be voted against: a claim of equality needs proof just as a claim of difference does. Seat B was as honest and nearly as sharp, but closed on a test that did not fit its position, while Seat C ended by reversing its vote without a clear reason."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3163,
+            "output_tokens": 2030,
+            "thinking_tokens": 542,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ from typing import Any, TextIO
 from cbc import chair
 from cbc.flow import flow
 from cbc.pricing import dollars, usage_line
-from cbc.record import MOTION, WHAT_A_PIN_PROVES, paper_sentences, pins_of
+from cbc.record import MOTION, RULING, WHAT_A_PIN_PROVES, paper_sentences, pins_of
 
 WIDTH = 78
 
@@ -55,7 +55,7 @@ def _say(
     if out is None:
         return
     lines = textwrap.wrap(
-        text,
+        _quiet(text),
         WIDTH,
         initial_indent=indent,
         subsequent_indent=indent if hang is None else hang,
@@ -101,6 +101,22 @@ def unprintable(name: str) -> str | None:
     except UnicodeEncodeError:
         return "is not valid UTF-8"
     return None
+
+
+# Every control character but white space. A record can come from anywhere, and an escape in it
+# would let its text move the cursor and rewrite what the screen says.
+_CONTROLS = dict.fromkeys(
+    (code for code in (*range(32), *range(127, 160)) if chr(code) not in "\t\n\v\f\r"), " "
+)
+
+
+def _quiet(text: str) -> str:
+    return text.translate(_CONTROLS)
+
+
+def on_one_line(text: str) -> str:
+    """Text on one line, with nothing in it that could move a terminal's cursor."""
+    return " ".join(_quiet(text).split())
 
 
 def unmarked(text: str) -> str:
@@ -210,6 +226,7 @@ class Typist:
     def _put(self, token: str, gap: bool, breaks: int) -> None:
         """Write one word or marker: on this line if it fits, on the next if it does not."""
         self._wipe_waiting_line()
+        token = _quiet(token)
         if not self._begun:
             lead = ""
         elif breaks:
@@ -237,6 +254,33 @@ def opening(record: dict[str, Any], out: TextIO) -> None:
     _say(out, f"Motion: {record['motion']}", hang="  ")
     speakers = ", ".join(f"{seat['name']} {seat['school']}" for seat in record["seats"])
     _say(out, f"Speakers: {speakers}", hang="  ")
+    if record.get("book"):
+        _the_book(record["book"], out)
+
+
+def _the_book(book: dict[str, Any], out: TextIO) -> None:
+    """What the Book of Precedent held on the motion, and the past ruling in full when the
+    speakers were handed it: it is a paper of the sitting, as the motion is."""
+    past, told = book["ruling"], book["told"]
+    if book["question"] is None:
+        said = f"set apart by hand from {told['of']}, which shares words with this motion."
+    elif past is None:
+        said = f"the house has met this question before ({book['question']}), and nothing stands."
+    elif book["handed"]:
+        said = f"{past['case']} stands on this question, and every speaker is handed it."
+    else:
+        said = (
+            f"{past['case']} stands on this question. This sitting is held without it: no speaker "
+            "is told of it."
+        )
+    if told is not None and book["question"] is not None:
+        said += f" That it is one question was said by hand (--{told['flag']} {told['of']})."
+    _say(out, f"Book of Precedent: {said}", hang="  ")
+    if book["handed"]:
+        out.write("\n")
+        _say(out, f"THE PAST RULING  {past['case']}", style=_BOLD)
+        for paragraph in past["text"].split("\n\n"):
+            _say(out, on_one_line(paragraph), indent="  ")
 
 
 def heading(seat: str, round_name: str, out: TextIO) -> None:
@@ -285,9 +329,11 @@ def _sentence_numbers(first: int, last: int) -> str:
     return f"sentence {first + 1}" if last - first == 1 else f"sentences {first + 1} to {last}"
 
 
-def _paper_name(record: dict[str, Any], paper: int) -> str:
+def _paper_name(record: dict[str, Any], paper: int | str) -> str:
     if paper == MOTION:
         return "the motion"
+    if paper == RULING:
+        return "the past ruling"
     speech = record["speeches"][paper - 1]
     return f"{speech['seat']}, {speech['round']}"
 
@@ -361,9 +407,19 @@ def flow_sheet(record: dict[str, Any], out: TextIO, *, standing: bool = False) -
         f"{sheet['speeches_reading_back']} of {counted(sheet['delivered'], 'speech', 'speeches')} "
         "read back another speaker.",
     )
+    if sheet["past_ruling"] is not None:
+        _say(out, _past_ruling_line(sheet["past_ruling"]))
     _say(out, _cost_line(sheet))
     out.write("\n")
     _say(out, WHAT_A_PIN_PROVES)
+
+
+def _past_ruling_line(by: dict[str, int]) -> str:
+    """How many speeches read back a sentence of the past ruling, and whose they were."""
+    if not by:
+        return "No speech read back the past ruling."
+    who = ", ".join(f"{seat} {count}" for seat, count in sorted(by.items()))
+    return f"{counted(sum(by.values()), 'speech', 'speeches')} read back the past ruling ({who})."
 
 
 def _by_both(sheet: dict[str, Any], record: dict[str, Any], out: TextIO) -> None:

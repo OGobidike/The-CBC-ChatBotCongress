@@ -3,7 +3,8 @@
 Every speech is one fresh request, built from the record and nothing else. The motion and
 each speech made so far are handed to the speaker as citable documents, one block to a
 sentence. When Claude's reply cites one, the citation comes back as a pointer to the exact
-sentences, and the chamber keeps it in the record as a pin.
+sentences, and the chamber keeps it in the record as a pin. When the Book of Precedent holds a
+ruling that stands on the question, it is on the table too, after the motion.
 
 Because nothing but the record goes into a request, a sitting that stopped part of the way
 through can be carried on from its file.
@@ -14,7 +15,16 @@ from typing import Any, TextIO
 
 from cbc import chair, printer
 from cbc.pricing import sitting_cost
-from cbc.record import MOTION, make_pin, paper_sentences, save, seat_entries, unplaced_pin
+from cbc.record import (
+    MOTION,
+    RULING,
+    make_pin,
+    paper_sentences,
+    ruling_on_the_table,
+    save,
+    seat_entries,
+    unplaced_pin,
+)
 from cbc.seats import charter
 from cbc.sentences import split
 
@@ -55,24 +65,36 @@ _ON_THE_TABLE = (
     "The documents that follow are the record of this sitting so far: the motion, then each "
     "speech in the order it was made."
 )
+_ON_THE_TABLE_WITH_RULING = (
+    "The motion before the house: {motion}\n\n"
+    "The documents that follow are the record of this sitting so far: the motion, the house's "
+    "past ruling on this question, then each speech in the order it was made."
+)
+_RULING_TITLE = "The past ruling: {case}"
+_RULING_CONTEXT = (
+    "This house's past ruling on the question of today's motion, from its Book of Precedent. "
+    "It is a record of what was ruled."
+)
 
 
 class ReplyLost(Exception):
     """A reply stopped arriving before it was whole, so no speech was recorded."""
 
 
-def papers_on_the_table(record: dict[str, Any]) -> list[int]:
-    """The papers a speaker is handed, in the order they are sent: the motion, then speeches.
+def papers_on_the_table(record: dict[str, Any]) -> list[int | str]:
+    """The papers a speaker is handed, in the order they are sent: the motion, the past ruling
+    when there is one on the table, then speeches.
 
     A citation names a document by its position in the request, and a speech that was
     declined or came back empty is not sent. So position and paper number can differ, and
     this list is the map from one to the other.
     """
     delivered = [speech["n"] for speech in record["speeches"] if speech["state"] == "delivered"]
-    return [MOTION, *delivered]
+    ruling = [] if ruling_on_the_table(record) is None else [RULING]
+    return [MOTION, *ruling, *delivered]
 
 
-def _document(record: dict[str, Any], paper: int) -> dict[str, Any]:
+def _document(record: dict[str, Any], paper: int | str) -> dict[str, Any]:
     """One paper as a citable document: custom content, one text block to a sentence.
 
     With custom content the API cuts nothing itself: a citation can only name whole blocks,
@@ -80,6 +102,9 @@ def _document(record: dict[str, Any], paper: int) -> dict[str, Any]:
     """
     if paper == MOTION:
         title, context = "The motion", "The motion this sitting debates."
+    elif paper == RULING:
+        title = _RULING_TITLE.format(case=record["book"]["ruling"]["case"])
+        context = _RULING_CONTEXT
     else:
         speech = record["speeches"][paper - 1]
         title = f"Speech {paper}: {speech['seat']}, {speech['round']}"
@@ -109,11 +134,13 @@ def build_request(
     turn when the record's `chair` setting is "user".
     """
     settings = record["settings"]
+    with_ruling = ruling_on_the_table(record) is not None
+    opening_words = _ON_THE_TABLE_WITH_RULING if with_ruling else _ON_THE_TABLE
     table = [
-        {"type": "text", "text": _ON_THE_TABLE.format(motion=record["motion"])},
+        {"type": "text", "text": opening_words.format(motion=record["motion"])},
         *(_document(record, paper) for paper in papers_on_the_table(record)),
     ]
-    the_call = chair.call(seat, round_name, settings["words"][round_name])
+    the_call = chair.call(seat, round_name, settings["words"][round_name], with_ruling)
     if settings["chair"] == "system":
         messages = [{"role": "user", "content": table}, {"role": "system", "content": the_call}]
     else:
@@ -124,7 +151,7 @@ def build_request(
         "system": [
             {
                 "type": "text",
-                "text": personas[seat] + charter(seat),
+                "text": personas[seat] + charter(seat, with_ruling),
                 "cache_control": {"type": "ephemeral"},
             }
         ],
@@ -205,7 +232,7 @@ def _segments(blocks: list[Any], record: dict[str, Any]) -> list[dict[str, Any]]
     ]
 
 
-def _pin(citation: Any, table: list[int], record: dict[str, Any]) -> dict[str, Any]:
+def _pin(citation: Any, table: list[int | str], record: dict[str, Any]) -> dict[str, Any]:
     """Turn one citation into a pin. A citation the chamber cannot read stays unresolved."""
     words = getattr(citation, "cited_text", None) or ""
     document = getattr(citation, "document_index", None)

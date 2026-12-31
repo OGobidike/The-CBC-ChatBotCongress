@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T12:30:25Z",
+  "sitting": "2cd864d61101b547225a5b67ee9ea17cc97e8d08222a08335549d87e7f0e2aae",
+  "record": {
+    "file": "sittings/round-1-question-3-unseen-haiku-5-5.json",
+    "sha256": "1a7d4c5bb2a535610b3dc6bcdcbe485b7708ebec354e349bca194562104d3433",
+    "motion": "This house believes learners should thank those who find their faults before those who praise them.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 29125454312101,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 33,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the distinction between being owed thanks and being owed thanks first. It also points out that the 'gentle or blunt' objection concerns the teacher's manner, while the motion concerns the learner's thanks. In closing it drops that challenge and mostly concedes."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening exposes its own assumption that the fault must be real, and the later concession follows honestly from that. But it gives up the order too quickly, never using its own point that the praise 'tells him nothing he can use' to argue for a higher rank. Its test for changing its mind also shifts between speeches."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The builder case is plainly offered as an illustration, and its limits are admitted. Uncertainty is marked throughout, as in 'I hold this loosely', though nothing beyond the one example is offered."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants opponents their strongest points openly and quotes them closely. A small fault is that it credits Seat B's rebuttal with being strong mainly by repeating it, without testing it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is vivid and easy to repeat, but the seat moves from leaning for the motion to granting the main ground against it. The closing is a patchwork of repeated quotations and open questions, not one case."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It answers Seat A's question about 'before' and later the question about 'should'. But it answers the habit-or-rule challenge with only 'I think the motion reads as a rule', and much of its rebuttal agrees with Seat C."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It reads 'before' as ranked higher, then argues mostly about timing and the order of the talk, which does not meet that reading. The 'Law of Compensation' is asserted without support, and if thanks is proportioned to value, that could favour ranking the mason higher."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It fairly notes that the mason is 'a tale, not a record' and admits some uncertainty about teachers' judgement. But it presents the Law of Compensation as an authority without source or argument, and says it is 'certain' a fixed rule would fail."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It is courteous and grants Seat A's worry about the bench more than once. However, its closing quotes Seat A's 'I would change my mind' line without clear attribution, so it reads as Seat B's own test, and it treats the absence of a case as a point for its side."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opposition to the motion is always plain, and the speeches are short. Unmarked borrowed sentences blur who is speaking, and the seat's own distinct line is hard to separate from Seat C's."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It goes straight to Seat A's mason, grants its force, and turns Seat A's own admission into the ground of its case. It answers the blunt-teacher question with a plain 'no', but it never meets Seat A's point that the objection bites on the teacher's manner and not the learner's thanks."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The step from 'owed thanks' to 'not the same as being owed thanks first' is clear, checkable and decisive in the exchange. The weakness is that it answers mainly the timing sense of 'before' and does little to rebut the ranking sense."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It works honestly from the shared builder example and invents no facts. But the claim that praise keeps a learner in the room is asserted without an example or any marked uncertainty, though the case leans on it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names Seat A's strongest point and says 'I grant that fully' before answering. A minor fault is that its closing credits Seat A with the point that the motion reads as a rule, which Seat B had pressed first."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line, 'gratitude belongs to what was given, not to the order in which it arrived', carries all three speeches and is easy to say back. Spliced quotations and heavy repetition in the later speeches are a minor drag."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C supplied the distinction that settled the debate: being owed thanks for a fault is not the same as being owed thanks first. It drew this from Seat A's own mason example, and Seat A conceded ground to it by name. Seat B largely echoed that case with a looser argument of its own, while Seat A asked the sharpest questions but gave up its position without building another."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3331,
+            "output_tokens": 1897,
+            "thinking_tokens": 342,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 33,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat C's mason and answers the question about the blunt teacher. Its rebuttal, though, mostly agrees with Seat B, and it never meets Seat C's point that the motion concerns the learner's thanks rather than the teacher's manner."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It reads the motion as 'ranked higher' but then argues mainly about timing and queues, so it never shows why a real fault found should not rank above praise. The claim that a fixed rule 'would fail the gentle teacher and the blunt one alike' is asserted, not shown."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It rightly says the mason is 'a tale, not a record' and admits doubt about teachers' judgement. But it leans on a 'Law of Compensation' as if it were settled, and says it is 'certain' a fixed rule would fail without an example."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat C's worry about the bench and quotes his sharpest question before answering it. A minor fault is that it repeats Seat B's lines as its own, sometimes without saying whose they are."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opposition is plain and the speeches are short. The robot persona, the Law of Compensation and the borrowed lines blur what this seat adds to Seat B's case."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It goes straight to the mason example, grants it, and turns Seat C's own premise that thanks is owed for a real fault against the order. It answers the blunt-teacher question with a plain 'no', but passes over Seat C's objection that its argument bites on the teacher's manner, not the learner's thanks."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from 'owed thanks' to 'not owed thanks first' is sound and does real work. But it slides from the order of thanks to the order in which praise and criticism are heard, and barely tests the reading of 'before' as higher rank."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It works openly from the shared builder example and invents no facts. The claim that praise first keeps learners in the room carries much weight, yet it is stated flatly with no case and no mark of uncertainty."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names each opponent's strongest point and grants it before replying, as with 'I grant that fully' on the mason. One slip is crediting Seat C in closing with the point that the motion reads as a rule, which Seat C had taken from Seat A."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line, 'gratitude belongs to what was given, not to the order in which it arrived', holds the case together and is easy to say back. Repeating it word for word adds little, and some quotations are spliced awkwardly into sentences."
+            }
+          },
+          "C": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It presses the best questions in the debate, asking whether 'should' means a rule or a habit and noting that the motion speaks of the learner's thanks, not the teacher's manner. In closing it drops these challenges and does not take up the answers given to its blunt-teacher question."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It sets out the two senses of 'before' and exposes the assumption that the fault was real. It then gives up its case too fast, accepting that the motion is a rigid rule without testing its own habit reading."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It offers the builder as an illustration, marks its view as held 'loosely', and says what would change its mind. The example is thin, and no further case is brought to support either side."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes the other seats' key points accurately and concedes openly that 'my opening loses that ground'. It does not twist an opposing claim to make it easier to answer."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is vivid and easy to follow. But the seat moves from leaning toward the motion to saying it fails while still putting questions to a mover, so a listener would struggle to say what case it made."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B made the argument that moved the debate: being owed thanks for a fault is not the same as being owed thanks first, and Seat C gave up ground because of it. Seat C matched or beat it on some lines and asked sharper questions, but abandoned its habit reading and finished without a sustained case. Seat A largely echoed Seat B, while Seat B held one clear position from opening to close."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3331,
+            "output_tokens": 2004,
+            "thinking_tokens": 494,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 33,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "neither",
+            "clash": {
+              "score": 4,
+              "reason": "It meets the others' best point head on, conceding that being owed thanks is not being owed thanks first. It also spots that their objection concerns the teacher's manner while the motion concerns the learner's thanks, but it does not press this in closing."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The opening exposes its own assumption that the fault must be real, and the later concession follows from that. But it gives up the order without testing whether more useful help earns higher-ranked thanks, which its own builder case suggested."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The builder case is offered as an illustration and the view is 'held loosely', with a stated test for changing its mind. That test shifts between speeches without explanation, and no further example is given."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes the other seats accurately, grants their strongest points openly, and says plainly that its opening 'loses that ground'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The mason and the friend are easy to remember, but the seat moves from leaning toward the motion to conceding its failure. The closing is mostly stitched quotations and an open question, so a listener would struggle to say back one case."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes a position on 'ranked higher' and on 'should' as a rule, which answers Seat A's questions. But much of the rebuttal just agrees with Seat C, and the closing answers the blunt-teacher question only by restating that both deserve thanks."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the motion means ranked higher, then argues mostly about timing and order of arrival, which does not defeat a ranking claim. The 'Law of Compensation' is asserted, and if thanks is proportioned to value it could even support ranking the mason first."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It honestly calls the mason 'a tale, not a record' and admits doubt about teachers' judgement. But it presents the Law of Compensation as an authority without support, and is 'certain' that a fixed rule fails every kind of teacher without showing it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants Seat A's worry about the bench and quotes the others mostly accurately. It repeats Seat C's lines in its opening without crediting them, a minor fault."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opposition is plain and the speeches are short. But the case leans on borrowed sentences, and the shift between rank and timing blurs its main point."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the mason example at once, grants it, and turns Seat A's own premise against the order. It answers the blunt-teacher question with a direct 'no', though it never meets Seat A's point that the objection bites on the teacher's manner rather than the learner's thanks."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from 'owed thanks' to 'not therefore owed thanks first' is sound and easy to check. But the argument about staying at the bench slides from the learner's thanks to the teacher's praise, and the ranking sense of 'before' is left largely unanswered."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on the shared example and quoted words rather than invented facts, and claims little outside them. The claim that praise keeps learners in the room is stated a little too firmly, with no example behind it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names Seat A's strongest point and grants it fully before answering. In closing it credits Seat A with the point that the motion reads as a rule, which was Seat B's reading that Seat A had accepted."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "One line, 'gratitude belongs to what was given, not to the order in which it arrived', carries all three speeches. A listener could repeat the case after one hearing, despite some repetition."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C built the one sustained case in the debate: it granted the mason his due, then separated being owed thanks from being owed thanks first, a distinction both other seats adopted. Seat A asked the sharpest questions and was the most candid, but gave up its ground without building a case in its place, and Seat B mostly echoed Seat C. The margin is narrow because Seat C blurred the teacher's praise with the learner's thanks and never answered Seat A on that point."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3331,
+            "output_tokens": 2083,
+            "thinking_tokens": 609,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

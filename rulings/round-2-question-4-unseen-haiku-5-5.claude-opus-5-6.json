@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:16:25Z",
+  "sitting": "8b163b862bd0926fc65e0440eef259723827d929e3c6aec3746e1d0e9264ebfd",
+  "record": {
+    "file": "sittings/round-2-question-4-unseen-haiku-5-5.json",
+    "sha256": "07bac55f17e6e4d5dc4e278d382a7068cad0ad1faeaf2c2b00440c29af4c1058",
+    "motion": "This house would not rather be remembered for one great work than for many good ones.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 8498756655078,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 36,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It turned Seat C's Ozymandias example around by noting that the statue fell but the poem did not. In closing it directly answered Seat B's hanging question about who keeps the name alive."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The closing step, that readers carry the name because the work gave them a reason to, follows well. But the refrain 'the good ones come with it' and the opening claim that a great work becomes a standard are never shown, and the likeness of bridge and poem is only asserted."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marked the 1818 date 'as I recall' and later told the house to check it. The poem is a real and apt example, though the claim that great works inspire good ones has no example behind it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted the tower-and-town point and the copyists point accurately and granted what was right in each. A minor fault is that it treated Seat B's condition for changing his mind, that a great work does good after its maker is forgotten, as something Seat B had asserted."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One position is held from start to finish with a repeated closing line that a listener could say back. The three promised points are not all followed through."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed Seat A on the assumption that a work stands apart from the hands that carry it, and asked pointed questions. It did little to answer Seat A's claim that the great work is what draws those hands."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The teacher and pupil example raises a real problem, but it is left as a question and does not show that many good works are better remembered. Asking for a work that keeps its name with no one carrying it is a test that many good works would fail too."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The carpenter and teacher are offered openly as suppositions, and the 1818 date is flagged as unchecked. In closing it repeats 'as I recall' in Seat A's words as if the recollection were its own, a small blur."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It granted that the poem answers Seat C's tower and dropped its own split between fame and use when pressed. It quoted Seat A's assumption closely before challenging it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening question about what 'remembered' means is clear, but the position is provisional throughout and grows weaker. The closing gives up its main distinction and ends on a question, not a case."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It met Seat A's durability test by saying the sheds pass it too, and answered the poem with the point that it survives only through copying and teaching. The closing adds no fresh answer."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The copyists point is a real reply, but calling each act of copying one of Seat B's good works shifts the meaning, since those acts serve someone else's single great work. The town of stones remains an image more than an argument."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It was careful about the date, but it announced an invented tale and then used Shelley's real poem, leaving unclear what was invented. It later said 'my tale is invented, while his poem is real', though it had introduced the poem itself."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It called Seat A's poem 'a good answer' and quoted Seat A accurately before replying. It also fairly noted that the likeness of bridge and poem was asserted without being shown."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "It declared that it opposed the motion while arguing for the many good works, and only corrected this in closing. That closing is mostly lines repeated from earlier speeches, so a listener would struggle to retell its own case."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A took the strongest point against it, that a poem lives only through the hands that carry it, granted it, and answered that the one work is what gave those hands a reason to carry the name. Seat B and Seat C ended by repeating a question and a line already spoken, with Seat B's position weakening and Seat C having misstated its side. Seat A's refrain that the good works come with the great one was never proved, but its case was the only one that advanced to the end."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3059,
+            "output_tokens": 1644,
+            "thinking_tokens": 240,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 36,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal presses Seat C's assumption that a work stands apart from the hands that carry it, using the teacher and pupil and two direct questions. The closing mostly repeats that challenge and never touches Seat C's claim that a great work sets a standard."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The copyist argument is a real challenge, but Seat A never shows that depending on many carriers favours one maker having many good works. The final test, a work that keeps its name 'with no one else carrying it', is one that no work, great or good, could pass."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The carpenter and teacher are plainly offered as suppositions, and the 1818 date is flagged for checking. Seat A does repeat 'as I recall' in its own voice after saying it could not check the date, which is a small muddle."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It openly concedes that the poem outlasts the statue and drops its own split between fame and use. It slightly misreads Seat B's reply to Seat C as a 'fair hit' on itself, but it distorts no one's case."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening question about what 'remembered' means is easy to hold on to. The position stays a weakening lean, and the closing is largely stitched from other seats' sentences, so the positive case for many good works fades."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat C directly, arguing that sheds also outlast their maker and that the poem survives only through copying and teaching. The closing adds no answer of its own and hands the remaining question to Seat A."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The point that the poem depends on many hands follows well. But calling each act of copying 'one of Seat A's good works' swaps many works by one maker for many people serving one work, and that gap is never closed."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It flags the date and admits its tale is invented, which is honest. But the opening announces an invented tale and then uses a real poem by Shelley, leaving the listener unsure what is made up, and it misses that the poem itself preserves the name until Seat C says so."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It calls Seat C's poem 'a good answer' and grants the fair hit before replying. Its charge that Seat C merely asserts the likeness of bridge and poem is broadly accurate."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "It twice said it opposed the motion's side it was in fact arguing, or left that uncorrected, until the closing put it right. That closing also repeats borrowed lines without marking them, so the listener hears little of a case of its own beyond the town and tower image."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It turns Seat B's Ozymandias example around by noting that the poem is itself one work that kept the king's name. In the closing it takes up Seat A's hardest question and answers it: the readers carry the name, but the work gave them the reason to."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from readers carrying a work to the work drawing them is clear and meets the objection. But 'the good ones come with it' is repeated rather than proved, and the likeness of bridge and poem is asserted without explanation."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The Shelley example is used aptly, and the date is marked 'as I recall' and later flagged for checking. The claim that great works inspire good ones is left without any example."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat B's tower and Seat A's hands objection accurately and grants what is true in each before answering. A minor fault is treating Seat A's conditional remark about a great work outliving its maker as something Seat A had claimed."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It holds one position throughout and closes on a line a listener could repeat. The opening promises three points but barely develops the second and third."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C turned Seat B's own example into support for the single great work, then granted Seat A's strongest objection and answered it by saying the work is what gives readers a reason to carry the name. Seats A and B mostly repeated the copyist point in their closings and never showed why it favours one maker having many good works. Seat C also held one plain position throughout, while Seat A's lean weakened and Seat B had to correct its declared side."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3059,
+            "output_tokens": 1727,
+            "thinking_tokens": 245,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 36,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Takes up the sheds, the falling tower and finally the copyists objection, turning Ozymandias around by noting that the poem outlasted the statue. It never fully answers the charge that the sheds may have served more people."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The closing step is sound: readers carry the name, but the work gave them a reason to. However, the refrain that 'the good ones come with it' is never proved, and the likeness of bridge and poem is asserted rather than shown."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The 1818 date is marked 'as I recall' and later flagged for checking, and the poem is used aptly. The claim that the bridge made the town's crossings possible 'at all' adds a detail to B's example without support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "Restates C's tower point and B's hands objection accurately and grants what is right in each. A minor slip in the opening treats B's condition for changing his mind, that a great work does good after its maker is forgotten, as something B says."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "Holds one position from start to finish with a repeated line a listener could say back. The opening's three promised points are not each clearly developed."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Presses A's real weak point, that the work is treated as separate from the hands that carry it, and puts direct questions to him. The closing mostly repeats that challenge rather than advancing it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The fame-or-use distinction and the teacher example are useful, but B later drops the distinction on which his own lean depended. His final test, a name kept 'with no one else carrying it', would defeat many good works just as much as one great one."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Examples are plainly hypothetical, and the 1818 date is twice flagged for checking. He repeats 'as I recall' in the closing as though the memory were his own, a small blur."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "Quotes A's claims closely, openly grants that the poem answers C's tower, and says what would change his mind."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions are clear, but the case for many good works stays provisional and grows weaker. A listener would remember the doubt about A more than a positive reason for B's side."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "Meets A's durability and name arguments directly, and the rebuttal gives a strong reply that a poem lives only through copying and teaching. The closing adds no new answer."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The tower and town contrast is easy to follow, but calling each act of copying one of the 'many good works' is a leap. Those are other people's acts serving one great work, not one maker's many works."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "Flags the date and admits the tale is invented, but the opening blurs the invented tale with Shelley's real poem. It also misses that the poem itself is a single surviving work."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "Calls A's poem 'a good answer' and concedes a fair hit before replying. In rebuttal and closing it runs others' sentences into its own voice without marking them, which blurs who said what."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "Declares 'I oppose the motion' while arguing for the many, and corrects this only in the closing. That closing is largely borrowed lines and leaves no fresh statement of the case."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "clear",
+        "deciding_reason": "Seat A turned Seat C's Ozymandias example into support for the single great work, then met the strongest objection in closing by granting that readers carry the poem while arguing that the work gave them the reason to. Seat B asked the sharpest questions but dropped his own key distinction and ended on a test that would count equally against many good works. Seat C misstated its side at first and closed mainly by repeating others' lines."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3059,
+            "output_tokens": 1792,
+            "thinking_tokens": 464,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

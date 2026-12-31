@@ -1,0 +1,95 @@
+{
+  "format": "cbc-precedent/1",
+  "case": "case-004",
+  "versions": [
+    {
+      "version": 1,
+      "before": null,
+      "judged": "2026-12-29T11:15:57Z",
+      "change": "entered",
+      "entry": {
+        "motion": "This house believes the student owes more to the critic than to the admirer.",
+        "question": "case-004",
+        "turned": false,
+        "holds": "for",
+        "settles_nothing_because": null,
+        "reason": "The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them. The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.",
+        "reason_left_out": null,
+        "rulings": [
+          {
+            "speaker": "Cicero",
+            "side": "for",
+            "margin": "clear"
+          },
+          {
+            "speaker": "Cicero",
+            "side": "for",
+            "margin": "clear"
+          },
+          {
+            "speaker": "Cicero",
+            "side": "for",
+            "margin": "clear"
+          }
+        ],
+        "told": null,
+        "table": null,
+        "judged": "2026-12-29T11:15:57Z",
+        "provenance": "live",
+        "judge": {
+          "model": "claude-opus-5-6",
+          "effort": "high",
+          "seed": "record"
+        },
+        "held_with": {
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "max_tokens": 8000,
+          "chair": "system",
+          "fallbacks": true,
+          "words": {
+            "opening": 220,
+            "rebuttal": 180,
+            "closing": 120
+          }
+        },
+        "characters": {
+          "Broad": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea",
+          "Cicero": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b",
+          "Omnibus": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+        },
+        "sitting": "3df0c69e248fbc59122a1bc4d72badd1cf163b27f1b4c5bbdfa017cf8ca89dfa",
+        "record": {
+          "file": "sittings/opening-3-haiku-5-5.json",
+          "sha256": "b7606b5e9d4ed9b476fe8b877fa54db04d8ee8e51ac6aa192391237f441e25d4",
+          "speakers": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "ruling": {
+          "file": "rulings/opening-3-haiku-5-5.claude-opus-5-6.json",
+          "sha256": "f853794376b4689739442016072aaa54aabd2b8c2900575853c200467a1402c9"
+        },
+        "standing": {
+          "kind": "first",
+          "case": null,
+          "same_way": null
+        }
+      }
+    },
+    {
+      "version": 2,
+      "before": "825e27ab1c34b16b78f75ee46dcd0c6e32024fb6788bb8c008063f49950a608e",
+      "judged": "2026-12-29T12:32:44Z",
+      "change": "followed",
+      "by": "case-011"
+    },
+    {
+      "version": 3,
+      "before": "968f7df3314161a11c108086c19c6461b3367b04150a9cb10e3c34de42539c18",
+      "judged": "2026-12-31T13:13:58Z",
+      "change": "followed",
+      "by": "case-021"
+    }
+  ]
+}

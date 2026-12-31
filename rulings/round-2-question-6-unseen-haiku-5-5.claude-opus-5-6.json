@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:25:16Z",
+  "sitting": "963af0d8afd98b6e60716ed1a93109ab44a52112642004089fc2a94a6078361b",
+  "record": {
+    "file": "sittings/round-2-question-6-unseen-haiku-5-5.json",
+    "sha256": "a3f78037b4cfd042cc41b5ec25e0dad51e250abb6216b6193c50826d5d1f4d82",
+    "motion": "This house denies that a map should be trusted over a guide.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 180283403384015,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 43,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It took up Seat B's washed-out path at once, isolated its real difference with Seat C over the burden of proof, and in closing answered Seat B's question about two recent, sound sources that disagree. It never directly addressed Seat B's pilot and old chart example."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The structure can be followed: test date and method first, then let the map stand if that test ties. But the default itself rests on little more than the opening's contrast between many observers' work and one memory, and the closing asserts it rather than defending it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It repeatedly said the claim about how surveys are checked was unverified and must be looked up. It still leaned a little on the untested contrast between a 'surveyor's record' and a 'stranger's rumour'."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quoted Seat B's best point in full, granted what was true in it, and described Seat C's no-default view accurately. The opening's slide from a present, watching guide to 'hearsay' and 'rumour' slightly undersold the guide."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "A listener could easily say back 'the map stands until the guide shows cause'. The opening blurred this slightly by ending on a two-sided test, and some borrowed sentences are not marked as quotations."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed both opponents with pointed questions: what the default does when the chart is old, and what happens when map and guide are both recent and sound. It did not go on to answer that last question from its own side."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The shepherd and pilot examples carry the argument well. But it gave up the washed-out path too readily, since showing that not every report is true does not defeat a claim that a present guide 'usually' wins."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marked its limits honestly, saying it could not vouch for surveying practice and naming what finding would change its mind. Its examples are offered as hypotheticals, though they supply little support beyond intuition."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It said Seat A's point back before testing it and openly credited both opponents where it thought them right. Asking whether the chart wins 'because it was drawn first' slightly misstates Seat A, who had already made room for dated maps."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "Each speech is easy to follow, but the case shrinks from 'a present guide usually wins' to 'only when he is recent and can say how he knows'. It never tells the house plainly how that bears on the motion."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It found the real dispute with Seat A over the default and replied to Seat B's point about ties. But its reply, that date and method break a level tie, does not deal with a tie that remains after those are weighed."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the motion should fall, yet its premise that neither source is owed default trust supports denying that a map should be trusted over a guide. The tie-break is also circular, because date and method were already the test that produced the tie."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It said plainly that it could not confirm how surveys are checked and that this should be looked up. It offered almost no examples or support of its own."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It generally reported the others' positions accurately and granted the hard case. But in rebuttal it stated Seat A's default argument in its own voice without attribution before rejecting it, and in closing it gave up a point it had never held."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The phrase 'a thumb on the scale' is memorable, but a listener would struggle to see why rejecting the map's default means the motion falls. The unmarked borrowing in the rebuttal makes it seem to assert and deny the same claim."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A held one consistent position that matched its side of the motion, and in closing it used Seat B's hardest question to show what its default is for when date and method both tie. Seat B asked the sharpest questions but surrendered its main point too easily and left its own question unanswered, while Seat C's no-default premise pulled against its call for the motion to fall. The margin is narrow because Seat A never fully justified why the default should belong to the map."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3462,
+            "output_tokens": 2009,
+            "thinking_tokens": 552,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 43,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It isolates the real dispute with Seat B over the default and takes up Seat C's point about ties. But breaking a 'level tie' by date and method does not help when those are the very things that are level."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the motion should fall, yet argues that neither source is owed trust by default. That supports denying that a map should be trusted over a guide, and the seat never explains the mismatch."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly says it cannot confirm how surveys are checked and rests nothing on the point. It offers no concrete example of its own to support its test."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat C's washed-out path and tie objection accurately. But in rebuttal it runs Seat B's thesis in its own voice without attribution, and in closing it 'gives up' a point that was Seat C's, blurring who held what."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The two-part test is easy to repeat, but the rebuttal states 'a surveyed map keeps its default claim to trust' and then at once rejects it. A listener would struggle to say why this seat wants the motion to fall."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It grants the washed-out path and limits what it proves, which moved Seat C, and its closing directly answers the question of two recent, sound sources that disagree. It never squarely answers the pilot's chart example."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The rule is consistent: the map stands until a fresh, reliable report displaces it, and the default works when other tests tie. The default itself rests only on the brief opening claim that a map holds many observers' work and a guide one memory, which is not defended later."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It repeatedly marks the claim about survey checking as unverified. Its contrast between many observers and one memory is stated a little more firmly than it is supported."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat C's best point in full before answering it and describes its difference with Seat A accurately. A minor fault is that it borrows Seat C's sentences without always marking them, and 'hearsay' slightly undersells the guide."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "'The map stands until the guide shows cause' is a single line a listener could repeat, and it holds from rebuttal to closing. Unmarked borrowed sentences make a few passages awkward."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It presses both opponents where they are weakest, with the pilot's old chart against Seat B's default and the unresolved tie against Seat A. Its closing puts a sharp question to Seat A but leaves Seat B's default largely unanswered."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The shepherd and pilot examples make its steps easy to test. But it gives up the washed-out path more fully than Seat B's point required, and its remaining rule, that the guide wins only when he is recent and can explain himself, comes close to granting Seat B's burden of proof."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It uses plainly hypothetical cases, flags survey practice as unverified, and says what finding would change its mind. It leaves that key uncertainty hanging over its case without arguing past it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It says Seat B's point back before answering and openly credits both opponents. Asking whether the chart wins 'because it was drawn first' slightly misses Seat B's stated exception for out-of-date maps."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions and examples are vivid, but the position is tentative and shifts. It never tells the house plainly whether the motion should stand."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B held one consistent rule throughout and used its closing to answer the hardest live question, saying what happens when map and guide are both recent and sound. Seat C asked the best questions but gave up its main point and ended close to Seat B's burden of proof, while Seat A's reasoning pulled against its own verdict on the motion. The margin is narrow because Seat B never fully justified why the map should hold the default."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3462,
+            "output_tokens": 2139,
+            "thinking_tokens": 724,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 43,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It grants the washed-out path and limits what it proves, then in closing directly answers Seat B's question about two recent, sound sources that still disagree. It never takes up Seat B's pilot and chart example."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The rule is coherent: the map stands until a fresh, reliable report displaces it. But the default rests on the brief 'many observers' work' against 'one memory' point, and the closing asserts that the default is 'a rule and not a thumb on the scale' more than it shows why."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It repeatedly marks the claim about survey checking as unverified and does not rest on it. A minor fault is that it treats the guide's word as 'hearsay' or rumour without support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B's best point accurately, grants it in full, and states its difference with Seat C on the burden of proof correctly. Setting a 'stranger's rumour' against a surveyor's record slightly undersells the guide who watches the ground."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The line 'the map stands until the guide shows cause' is easy to say back and is held through the rebuttal and closing. Some borrowed sentences are run into its own voice without being marked, which muddies a few passages."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 4,
+              "reason": "It tests Seat A's default with the pilot's old chart and fresh sounding, and presses Seat C on what happens when a tie is real. It does not answer Seat A's argument that a map carries many observers' work."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The pilot example and the question about two sound sources are sharp and easy to follow. But it gives up the washed-out path, its main support, and keeps a narrowed guide rule without fresh grounds or a clear link back to the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "Its examples are offered as plain hypotheticals, and it says openly that it cannot vouch for how surveys are re-checked. It also names the finding that would change its mind, though it offers little support beyond the examples."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It restates Seat A's default before testing it and credits Seat A openly for changing its view. Asking whether the chart wins 'because it was drawn first' is a slight distortion, since Seat A never gave that reason."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The final position, that the guide wins only when recent and able to say how he knows, can be repeated. But the case opens undecided, shrinks as it goes, and never tells the house plainly what to do with the motion."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It finds the real dispute with Seat A over the default and replies to Seat B's point about ties. But breaking a 'level tie' by date and method does not answer the case where those are already equal."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the motion should fall while arguing that neither source is owed trust by default, which sits more easily with denying that the map should be trusted over the guide. It never explains this tension, and its tiebreaker reuses the test that produced the tie."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It plainly says it cannot confirm how surveys are checked and asks that this be looked up. It offers almost no examples or facts of its own, but it overstates nothing."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits both seats and describes the narrow disagreement with Seat A accurately. However, its rebuttal states Seat A's default as if in its own voice before rejecting it, so a listener could mistake whose claim it is."
+            },
+            "clarity": {
+              "score": 2,
+              "reason": "The balanced rule is simple, but the rebuttal seems to assert and then reject the map's default in consecutive sentences. The closing both grants the washed-out path 'in full' and says 'I give that point up', which leaves its position confused."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A held one clear rule from its rebuttal to its closing and used it to answer the hardest question left, what to do when a recent map and a recent guide still disagree. Seat B asked the sharpest questions but gave up its main support and never tied its narrowed position back to the motion. Seat C's even-handed rule sat badly with its call for the motion to fall, and its tiebreaker did not resolve a true tie."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3462,
+            "output_tokens": 2086,
+            "thinking_tokens": 608,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

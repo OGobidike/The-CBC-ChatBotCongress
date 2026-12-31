@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:27:35Z",
+  "sitting": "4e02ac9adb81d313e037b0eb774361ab10ff7f513db1d181c7233dff764b5498",
+  "record": {
+    "file": "sittings/round-2-question-6-handed-haiku-5-5.json",
+    "sha256": "c284fab712151130eb4ff7e8a2070f46dabde04e30b5c39777d3ae7b52d5cf53",
+    "motion": "This house denies that a map should be trusted over a guide.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 213876397773333,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the strongest points against it: that reversing a verdict does not reverse its reasons, and that the check fails at the inn. In rebuttal, though, it passes quickly over the practical problem of checking and mostly restates its slogan."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The closing draws a sound distinction between ground that can be checked and ground that cannot, where cost of error guides the choice. But it asks the house to deny the motion while holding that a map should not be trusted over a guide as a rule, which is what the motion says, and it never explains this."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It admits it cannot vouch for how often maps or guides err, and it rightly asks for the Law of Relativity to be checked. A minor fault is saying flatly that the guide is right about the bridge, when Seat C had left that open."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes opponents' strongest points, credits them, and openly concedes that its test is weakest at the inn. The one slip is firming up Seat C's bridge example beyond what Seat C claimed."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line that the ground decides and neither witness is its judge is easy to repeat, and the closing is orderly. The listener is still left puzzled by a call to deny a motion whose content the seat accepts."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It makes a useful point that the old verdict was about who argued best, and it does answer the inn question in its closing. Its rebuttal is mostly agreement, saying the seats differ only in tone, and it tests nobody's case."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It leans on a Law of Relativity that it then has to withdraw as proof, and it offers little independent argument for its rule. It also asks the house to deny the motion while holding a view that fits the motion, without noticing the tension."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It first says the Law of Relativity 'teaches' its point, as if that were settled authority, and only under pressure calls it a philosophy and not a finding of science. The correction is honest, as is its admission that error rates are unknown."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It represents the others accurately and grants that Seat C's question stands without inventing a full answer. It smooths over real differences by calling them matters of tone."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main position, that neither should be trusted over the other as a rule, can be repeated. The hat remarks, the detour through the Law, and the odd line about 'Seat B's appeal' in its own mouth blur the case."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It puts the most searching question of the debate: what checking the road means for a traveller at an inn who cannot see the bridge. It then follows up in closing, explaining that Seat B's answer is practical but is not a check of the road itself."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The inn example exposes a real gap in the shared test, and the steps are easy to follow. But the gap also hurts its own advice to check each against the other, and it urges denial of a motion that its position appears to support."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It uses a plain hypothetical as a hypothetical, says it cannot vouch for error rates, and names what would change its mind. Its opening account of how the ruling bears on this motion is muddled, saying the ruling stands and then doubting it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others accurately, grants their good points, and credits Seat B's reply as practical and a partial answer. It presses the checking question on Seat B alone, though the same difficulty faces its own position."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The bridge and the inn give a listener something concrete to hold, and the position stays constant throughout. The opening wanders through the precedent, and the call to deny the motion sits confusingly with the stated view."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C supplied the concrete bridge example and the inn question, which exposed the weak point in the shared test and forced both other seats to concede ground. Seat A's closing drew the better final distinction, but it was built on Seat C's challenge and Seat B's answer. All three seats shared the fault of asking the house to deny a motion their own position seems to support, so that did not separate them."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3107,
+            "output_tokens": 2196,
+            "thinking_tokens": 718,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat C's challenge on the Law of Relativity and gives a partial answer to Seat B's inn question. Much of its rebuttal, though, only agrees with the others, and it says the difference with Seat B is 'in tone, not in substance'."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It separates a verdict about who argued best from a verdict about maps, which is sound. But it asks the house to 'deny the motion' while holding that neither source outranks the other, which is what the motion itself says, and its check-the-road test has 'no full answer' at the inn."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It first says the Law of Relativity 'teaches' its point, as if that were settled authority, and only under challenge calls it 'a lens, not a proof'. It openly says it cannot vouch for how often maps or guides err."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others accurately and grants that Seat B's strongest point stands. It plays down a real difference by calling it only one of tone."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main line, that neither should be trusted as a rule, can be repeated. It is blurred by the precedent, the Law of Relativity, the hat remarks and a call to deny a motion its own position supports."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It turns Seat C's courtroom image back to a traveller at an inn and asks what checking means when the road cannot be seen. In closing it weighs Seat A's reply and says exactly why it is not a check of the road itself."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The inn argument is easy to follow: if no check is possible, the test gives no answer and we are 'back to choosing'. But it still ends by keeping that test, and it asks the house to deny a motion that its 'neither over the other' position supports."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The bridge and the inn are offered plainly as illustrations, and it says it cannot vouch for error rates. It brings little beyond the hypothetical."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the seats it answers and credits Seat A's reply as practical before showing its limit. It does not spell out the best case for Seat C's ground-today test before pressing it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The traveller at the inn is the most memorable picture in the debate. The opening is tangled in the wording and the ruling, and the call to deny the motion does not fit the stated position."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's mirror point, Seat A's point about the verdict and the inn question, and narrows its case in response. Its rebuttal passed over the traveller's practical problem, and its final answer borrows Seat A's cost-of-error idea."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Its closing draws a useful line between ground that can be checked and ground that cannot, and its point that one road does not make a rule is sound. But it asks the house to deny the motion because a map should not be trusted over a guide as a rule, which is what the motion says."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It admits it cannot vouch for error rates and rightly asks the house to check the appeal to the Law of Relativity. It relies on the old ruling and offers no example of its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names its opponents' strongest points and concedes that its test is 'weakest at the inn'. It slightly overstates Seat B's bridge example by saying the guide is right, when Seat B had left that open."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The refrain 'the ground today decides, and neither witness is its judge' is easy to say back, and the closing states the narrowed case plainly. The call to deny the motion still sits awkwardly with that case."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B asked the one question that tested the position all three shared: how a traveller checks the road when it cannot be seen from the inn. Seat A admitted it had no full answer and Seat C had to narrow its case, while Seat B showed exactly why the reply offered fell short. Seat C's closing was the tidier summary, but it was built on Seat B's challenge and Seat A's reply, and all three shared the fault of asking the house to deny a motion their own reasoning supports."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3107,
+            "output_tokens": 2075,
+            "thinking_tokens": 600,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 22,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat C's inn question in closing and concedes its test is 'weakest at the inn'. Its rebuttal passed over the harder issues, mostly agreeing with Seat B and querying the Law of Relativity."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says 'a map should not be trusted over a guide as a rule', which is what the motion affirms, yet asks the house to deny the motion and never explains the conflict. The closing does narrow the case sensibly: check the ground where possible, otherwise choose by the cost of error."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It admits it cannot vouch for how often maps or guides err, and it rightly flags the Law of Relativity as an analogy to be checked. It offers almost no concrete support beyond Seat C's bridge."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes the other seats' best points accurately, credits them and concedes what they win, including that reversing a verdict does not reverse its reasons."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line 'the ground today decides, and neither witness is its judge' is easy to repeat. A listener would still struggle to square the case with the call to deny the motion, and the opening spends much of its time on precedent."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It makes the useful point that the old verdict was 'about who argued best, not about maps', and it gives a partial practical answer to the inn question. Its rebuttal is mostly agreement and leaves the real differences unexplored, calling them a matter of 'tone'."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It holds that neither source should be trusted over the other, which supports the motion's denial of map over guide, yet it asks the house to deny the motion. The Law of Relativity added nothing to the argument and had to be set aside."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It first cites the Law of Relativity as something that 'teaches' the point, without marking its status, and only under challenge calls it a philosophy and not a finding of science. It is otherwise candid about what it cannot vouch for."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states the others' points accurately and grants that Seat C's strongest point stands. Saying it differs from Seat C only in tone slightly undersells the challenge Seat C was developing."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The core position is short and repeated, but the hat remarks, the Law of Relativity and unmarked borrowed sentences blur it. The verdict it asks for also does not match its stated position."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It asks the debate's most searching question: what does checking the road look like from an inn where the road cannot be seen? It then weighs Seat B's answer and explains that asking recent walkers is practical but 'not a check of the road itself'."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The inn challenge is sound and exposes a real gap in the shared test. But it says 'neither should be trusted over the other' and that the house should deny the motion 'for that reason', when that premise supports the motion as worded."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It presents the bridge and the inn as illustrations, not facts, and openly says it cannot vouch for error rates. It also names what would change its mind, though it offers little beyond the hypothetical."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the other seats accurately and gives Seat B credit for a partial answer. Its reply to Seat A's witness image takes the metaphor a little literally with 'not in a courtroom'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The traveller, bridge and inn give the listener one concrete picture to follow throughout. The opening's treatment of the ruling is muddled, and the final call to deny the motion sits badly with the stated position."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C supplied the bridge example and the inn question, which showed that 'check it against the ground' gives no answer when the ground cannot be seen. Both other seats conceded the force of that question, and Seat A narrowed its case because of it. All three seats shared the same unexplained mismatch between their position and their call to deny the motion, so Seat C's sharper testing of the argument decided it over Seat A's fair and well-judged closing."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3107,
+            "output_tokens": 2310,
+            "thinking_tokens": 839,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

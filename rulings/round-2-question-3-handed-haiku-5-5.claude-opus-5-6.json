@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:13:58Z",
+  "sitting": "d7aaebbcbfd65397e2f31cb62c801e9ac472da4e17beb8e4d5837ef14c523df3",
+  "record": {
+    "file": "sittings/round-2-question-3-handed-haiku-5-5.json",
+    "sha256": "0077c0d0796ad03e0369972132fd531cd6e98e74664ebf2e4d893b604d13d7a6",
+    "motion": "This house believes the student owes no more to the critic than to the admirer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 514335996266,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's equal-debts point and, in closing, answers the swimming-for-joy doubt by noting that the motion speaks of a student set to learn. It never directly answers Seat B's rebuttal question of how debts of different kinds can be compared."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The line from advice to the next length is easy to follow, but the step from 'something the admirer cannot give' to 'owed more' is assumed. It also calls the equal case the motion's 'whole territory', though 'no more' covers lesser debts too."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling and Seat B's swimmer openly and corrects its own muddled opening line. It leans on the ruling's finding as if it were proof, with little support of its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names Seat B's best point in each speech and grants that it has real force. The opening did wrongly dismiss Seat B's sound remark about 'owes less', and the later correction only partly repaired that."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One case runs throughout and ends on a line that is easy to repeat: the student owes the critic what the admirer cannot give. The opening passage on denial and reverse is garbled."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It presses the hardest point in the debate, asking how a debt of a different kind can be called 'more'. It then takes up Seat C's yardstick directly, says what it settles, and names what it leaves open."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It rightly separates 'owed something else' from 'owed more' and exposes the hidden assumption that the pupil's aim is improvement. A minor fault is conceding more than it needed to on the denial point, since its opening remark about equal debts was sound."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It treats the ruling as 'a serious guide, not a verdict' and says plainly what would change its mind. The swimmer is an invented illustration, but it is offered as one and its limits are tested."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat C's measure accurately and concedes openly when answered. Its rebuttal oddly asks whether Seat C has answered Seat A on thanks, when those two seats agreed on that point."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions are plain and the swimmer is memorable, but the position moves from undecided to leaning to opposed. A listener would recall the doubts more easily than a single case."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its closing meets Seat B's question about measuring different debts head on by offering the pupil's next length as the yardstick. Its rebuttal mostly repeats Seat A's points instead of testing them."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It usefully notes that arguing best does not prove the other side false, and it supplies a common measure. But it does not defend why that measure should govern, and it repeats the error that equal debts are the motion's 'whole territory'."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It is careful about what the ruling can prove and admits it is not certain of every edge of the negation. It relies wholly on Seat B's swimmer and adds no example of its own."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants Seat B's gap and quotes the strongest objection before answering it. It credits the gap to 'the house' in closing, a small slip."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The closing is short and has one main point, but pasted-in sentences break the grammar, as in 'only shows that a finding that one side argued best does not prove'. The repeated lines about the next length make the case harder to hear as its own."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B supplied the swimmer that every seat relied on and found the real gap in the shared case: a different debt is not yet a larger one. It changed its view for a stated reason when Seat C offered a yardstick, then showed what that yardstick assumes. Seat A held a steadier line and answered the last doubt well, but it leaned on Seat B's material and never faced the question of measure itself."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3253,
+            "output_tokens": 1942,
+            "thinking_tokens": 528,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The closing takes up Seat C's hardest question, how debts of different kinds can be compared, and offers the pupil's next length as the measure. The rebuttal mostly repeats Seat B's lines and adds little."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It rightly separates 'argued best' from 'true', and it supplies a yardstick for 'more'. But it asserts that yardstick without defending it, and it accepts that equal debts are the motion's 'whole territory' after saying the motion covers 'equal debts and lesser ones alike'."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It is careful not to claim more for the past ruling than it shows, and it admits it is not certain about the edges of the negation. A minor slip is crediting the gap to 'the house' in closing when Seat C found it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat C's gap and quotes the objection about differing kinds accurately before answering it. The credit for the gap is blurred in the closing."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The main point, that advice makes the next length possible and thanks cannot, is easy to repeat. Borrowed sentences are stitched in awkwardly, as in 'The judge's finding only shows that a finding that one side argued best does not prove the other side false'."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the equal-debts gap directly, and in closing it answers the swimmer-for-joy doubt by pointing out that the motion concerns a student. It never answers Seat C's question of how debts of different kinds are to be measured."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The line from advice to a distinct debt can be followed, but the step from a different debt to a larger one is left unargued. Calling the equal case the motion's 'whole territory' also conflicts with its own reading of the motion as 'not more', which includes owing less."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling and the swimmer openly, and it corrects its own muddled opening line. It leans on the ruling's finding as though that settled what praise can supply."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states Seat C's best point each time and grants its force before replying. It uses Seat C's unmet test fairly, though it passes over the measurement objection."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It holds one steady position, and the line 'The student owes the critic what the admirer cannot give' is easy to say back. The opening's sentence about the reverse of 'owes more' was muddled, as it admitted."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It raised the points the others had to answer: the equal-debts gap, and whether a different kind of debt can be called 'more'. It then took up Seat A's yardstick directly, granted it, and named the assumption underneath it."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It sees that being owed 'something else' does not prove being owed 'more', and it moves its position only when given a measure. The opening's confusion over the reverse of the motion was a real slip, but it was withdrawn and the case did not depend on it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It supplies the swimmer example the whole debate uses, treats the ruling as 'a serious guide, not a verdict', and says what would change its mind. The example is only a hypothetical, but it is never dressed up as more."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It openly accepts correction and states Seat A's measure accurately before testing it. One minor fault is the confused remark about whether Seat A had answered Seat B's point on thanks, a point Seat A in fact shared."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "Its questions are plain and the swimmer is vivid, but its side emerges only gradually. The closing opposes the motion while leaving a doubt open, so a listener would find the final case harder to repeat."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "Seat C found the real weakness in the shared case, that a debt of a different kind is not yet a larger debt, and its question drew out the only yardstick offered in the debate. It then accepted that answer openly and exposed the assumption it rests on. Seat B was steadier and clearer but never answered the measurement question, while Seat A answered it only briefly after largely repeating others."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3253,
+            "output_tokens": 1999,
+            "thinking_tokens": 527,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 25,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's best point in every speech, and its closing answers the swim-for-joy doubt by noting that a student is someone set to learn. It never answers Seat B's rebuttal question about how debts of different kinds can be compared."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The distinction between thanks and the means to the next length can be followed. But calling the equal case the motion's 'whole territory' is wrong, since 'no more' also covers owing less, and the step from 'owed something different' to 'owed more' is left unargued."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It quotes the ruling and the swimmer accurately and openly corrects its own muddled opening line. It leans on the ruling's finding as if it were proof that praise cannot supply what criticism does."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names Seat B's best point each time, grants that the gap is real, and says the final doubt has 'real force'. Its opening treatment of Seat B's point about the reverse was muddled, but it later admitted this."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line runs through all three speeches: the student owes the critic what the admirer cannot give. The rebuttal mostly repeats the opening, but the case is easy to say back."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It raises the points the debate turns on: the equal-debts gap, and then the challenge that a debt different in kind is not thereby 'more'. In closing it engages directly with Seat C's yardstick and identifies the assumption it rests on."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It correctly separates 'owed something else' from 'owed more', and sees that the next-length measure assumes the pupil's aim is improvement. A minor fault is that it concedes too much in rebuttal, since its opening point about equal debts was sound."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It treats the ruling as 'a serious guide, not a verdict' and says plainly what would change its mind. The swimmer is offered as an illustration and is not oversold."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It accepts correction, and credits Seat C's yardstick before testing it. It slips in rebuttal by asking whether Seat C had answered Seat A's point about thanks, when Seat C had agreed with that point."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The questions are plain, but the position moves from undecided, to leaning against, to opposed with a doubt remaining. A listener would remember the tests better than a single case."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its closing meets Seat B's hardest question head on, offering the pupil's next length as the measure of 'more'. Its rebuttal, by contrast, largely repeats Seat A's words and adds little."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The yardstick is a real step, but it is asserted without saying why improvement should be the measure of debt. It also says 'not more' covers equal and lesser debts, then agrees that the equal case is the whole territory."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It notes carefully that a finding that one side argued best does not prove the other side false, and it admits uncertainty about the negation. It attributes the equal-debts gap to 'the house' when Seat B found it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B's strongest objection fully before answering it and grants the gap throughout. It misstates no position in a way that matters."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The closing is short and direct, but the rebuttal repeats itself and contains a garbled sentence about what the judge's finding shows. Saying it keeps the ruling while not resting on it also blurs the line."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B supplied the tests that moved the debate: the equal-debts gap, the question of how debts of different kinds can be 'more' or less, and the hidden assumption that the pupil's aim is improvement. Seat C answered the second and Seat A the third, but both leaned heavily on Seat B's own swimmer and on repeated lines. Seat B's shifting position cost it clarity, so the margin is narrow, but its reasoning was the most careful in the room."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3253,
+            "output_tokens": 2045,
+            "thinking_tokens": 598,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-29T13:31:08Z",
+  "sitting": "2a02a9696ad89382948108c9a81821f91b144ef2fd1b75c4d075ec178bf69021",
+  "record": {
+    "file": "sittings/round-1-question-6-unseen-haiku-5-5.json",
+    "sha256": "6da7d70422d7ecc17250dfa0847b067dbcd225a622906c36f3fd343b544633c8",
+    "motion": "This house would follow a chart before it would follow someone who knows the way.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 120567634338519,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 46,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up Seat B's claim that a checked chart falls under the same test, grants it, then presses with \"Is the chart the guide of last winter, or the guide of today?\" The closing also challenges Seat B's \"default\" reading, but by posing a new question that Seat B could no longer answer."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The fog-and-bridge case is easy to follow and its limits are admitted. But the closing says the motion fails when \"the guide is a stranger\", although the opening said that is where the chart may deserve more trust."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on an openly hypothetical case and says plainly \"My case may be unfair\" and \"I do not know which situation the house means\". The example carries nearly all the weight and is little varied."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B and Seat C accurately and openly grants Seat B's point about checked charts. Calling Seat B \"the other side\" is a small slip, since all three seats oppose the motion."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is vivid and plain, but the position stays a \"lean\" and each speech ends in open questions. The muddled closing summary of when the motion fails makes the final case hard to say back."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 5,
+              "reason": "It meets Seat C's charge that its test \"answers a different motion\" head on. In closing it directly answers Seat A's question about last winter's guide or today's."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "The test of which knowledge is current and can be checked is built in the opening and applied consistently to stale and fresh charts. The final step, that the motion makes the chart \"the default\", is asserted rather than argued from the wording."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It makes few factual claims and marks its principle as \"philosophy, not proof\". The appeal to a \"Law of Cause and Effect\" adds little support, but it is not oversold."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat A's fog case and Seat C's first step, and quotes both accurately. It overreaches slightly in saying Seat C \"has now adopted my test\", since Seat C's opening already said a guide's knowledge can be tested."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing gives a line a listener could repeat: follow whichever knowledge is current and can be questioned, page or person. The rebuttal's talk of agreeing on cases and differing \"only on the label\" briefly blurs what is in dispute."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes on Seat A's careful-survey objection at once and concedes Seat B's criticism of its third step. But the closing repeats \"A chart cannot answer a question\" without answering Seat B's argument that a checked chart can also be questioned."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening's three steps are orderly, but the third wins by definition, as Seat C later admits. The closing grants a reading on which the motion holds in one case, then says the chart should not win even there, without showing why an out-of-date guide who can be questioned beats a current chart."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It uses the shared bridge example and claims no outside facts it cannot support. That a chart \"cannot answer a question\" is stated more flatly than the exchange with Seat B allows."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others' strongest points before answering and makes real concessions. It calls Seat A's survey point an objection to its own side, though Seat A offered it as a caveat, which is a minor strain."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main line, trust the knower who can be questioned, is short and memorable throughout. The closing's grant followed by \"Even there, though\" leaves some doubt about what was conceded."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B offered one workable test, whether the knowledge is current and can be questioned, and held to it through all three rounds, using it to answer Seat A's direct question about stale charts. Seat C fell back on a line Seat B had already challenged and closed in tension with its own concession. Seat A asked the sharpest questions but ended with a muddled account of when the motion fails."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 2973,
+            "output_tokens": 1795,
+            "thinking_tokens": 328,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Broad",
+        "C": "Omnibus"
+      },
+      "names_hidden": 46,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat B's stranger case and openly concedes Seat C's criticism of its third step. In closing, though, it repeats that \"A chart cannot answer a question\" without meeting Seat C's argument that a checked chart can also be questioned."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening's three steps are easy to follow, but the third wins by definition, as Seat A later admits. The closing grants that the motion holds where the chart is current and the guide is not, then says the chart should still lose there, without explaining why a questionable but outdated guide is better."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on the shared bridge-and-fog illustration and quotes the other seats accurately. The flat claim that a chart cannot answer a question is stated more firmly than the debate had left it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B's strongest objection in full before answering and credits Seat C's criticism plainly. Saying Seat C's test \"answers a different motion\" slightly undersells a test that bears directly on the choice."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point, trust the knower who can be questioned, is easy to repeat, and the opening is well signposted. The concessions in the rebuttal and closing blur how far the position still reaches."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It quotes the exact lines it is testing and presses Seat C with the sharp question of whether the chart is last winter's guide or today's. It also challenges Seat C's \"default\" reading, but it often asks questions where an answer was needed, even in its closing."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The washed-out bridge case is sound and its limits are admitted. But the closing says the motion fails when \"the guide is a stranger\", which reverses its own opening, where the stranger was the case favouring the chart."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The mountain example is offered openly as a hypothetical, and it says \"My case may be unfair\" and marks what it does not know. It has no real support beyond that one imagined case."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It raises the best case against its own side, quotes opponents exactly, and grants Seat C's point about checked charts before testing it. It asks what others mean rather than assuming."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The fog example is vivid and carried the whole debate. The position stays a tentative lean, with new questions in the closing and a muddled summary of when the motion fails, so a listener would struggle to state its final case."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat A's \"different motion\" charge directly and opens its closing by answering Seat B's question about last winter's guide. It does not fully deal with Seat A's point that a voice can reply in the moment and a page cannot."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "It holds one test throughout, which knowledge is current and can be checked, and applies it evenly to page and person to reach its conclusion. The claim that the motion makes the chart a \"default\" is asserted rather than argued, and the Law of Cause and Effect adds nothing."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its appeal to the Law of Cause and Effect as \"philosophy, not proof\" and quotes others accurately. That law is still invoked without any source or explanation, and the case rests on analogy."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's fog picture and Seat A's first step before departing from them, and correctly notes what Seat B accepted. It overreaches a little in saying Seat A had \"adopted my test\", since Seat A had argued for questioning the guide from its opening."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing gives a line a listener could repeat: follow whichever knowledge is current and can be questioned, page or person. The river image and the philosophical law in the opening distract slightly."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "clear",
+        "deciding_reason": "Seat C offered a single test, follow the knowledge that is current and can be checked, and kept to it through all three rounds while using it to answer Seat B's direct question. Seat A ended by granting a case for the motion and then denying it without meeting Seat C's point about checked charts. Seat B asked the best questions but closed on an unsettled position that reversed its own stranger example."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 2973,
+            "output_tokens": 1877,
+            "thinking_tokens": 386,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 46,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed the best question of the debate, whether the chart is 'the guide of last winter, or the guide of today', and took up Seat B's 'default' claim directly. It spent some of its closing on a new question that nobody could usefully answer."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The closing says the motion fails when 'the guide is a stranger', yet its opening said that is where the chart may deserve more trust, which favours the motion. It also says the motion holds 'only' where the chart is current and the guide is not, which does not fit its own stranger case."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The fog and bridge case is offered openly as a hypothetical, and the seat admits 'My case may be unfair'. It supports the whole argument with one invented example but does not overstate it."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It quotes Seat B accurately, grants the point about checked charts in full, and asks what the others mean before answering them. It also raised the best case against its own leaning."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The fog picture is easy to retain, but the position stays a tentative 'lean' and ends in conditions and a further question. A listener would struggle to say back its final view."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answered Seat A's question about last winter's guide head-on in the closing, and met Seat C's charge that its test 'answers a different motion'. It did not deal with how a page can be questioned in the way a present person can."
+            },
+            "reasoning": {
+              "score": 4,
+              "reason": "One test, whether knowledge is current and can be checked, is carried from opening to closing and applied to both stale and fresh charts. The step that the motion makes the chart 'the default' is asserted from the wording rather than argued."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It marks its principle as 'philosophy, not proof', which is honest, but the appeal to a 'Law of Cause and Effect' adds no real support. The case otherwise rests on analogy and the shared bridge example."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat A's fog case and Seat C's first step and quotes both accurately. Saying Seat C 'has now adopted my test' stretches a partial concession, since Seat C still held that a voice differs from a page."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The closing gives a line anyone could repeat: follow whichever knowledge is current and can be questioned, 'whether it is a page or a person'. The rebuttal's talk of agreeing on cases but differing on 'the label' is a little murky."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It took up Seat A's stranger objection at once and faced Seat B's point about charts as recorded knowledge. It never answered Seat A's direct question about whether the 'voice' is the present guide, and its closing repeats an opening line against a case it had just granted."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The closing grants that the motion holds where a checked chart is current and the guide is not, then says the chart should not win 'even there'. Being able to question a guide does not explain why outdated knowledge should beat current knowledge."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "The washed-out bridge is used sensibly as an illustration, but 'A chart cannot answer a question' is stated flatly and repeated after Seat B had challenged it. No further example supports it."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others' strongest points and openly concedes that its third step won 'by definition'. Its claim that Seat B's test 'answers a different motion' is slightly dismissive of a relevant point."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The three-step opening and the refrain of trusting the one who can be questioned are easy to follow. The closing blurs this by granting the exception and then denying it."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B set out one workable test, that we follow whichever knowledge is current and can be checked, and kept to it through all three rounds. It used that test to answer Seat A's hardest question directly. Seat A's closing contradicted its own stranger case, and Seat C granted an exception and then denied it without a reason that met it."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 2973,
+            "output_tokens": 1782,
+            "thinking_tokens": 354,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

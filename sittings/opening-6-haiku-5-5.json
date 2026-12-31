@@ -1,0 +1,812 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T11:20:47Z",
+  "motion": "This house believes a map should be trusted over a guide.",
+  "motion_sentences": [
+    "This house believes a map should be trusted over a guide."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery.\n\nThe motion asks whether ",
+          "pins": []
+        },
+        {
+          "text": "a map should be trusted over a guide",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes a map should be trusted over a guide.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Before I take a side, I want to know what we mean by the words, because I suspect we do not yet mean the same thing.\n\nWhat does \"trusted\" mean here? Trusting a map might mean believing it is accurate. Trusting a guide might mean believing she is honest, or that she knows the way. Those are different tests, and a map can pass one while failing the other.\n\nHere is a case. You are on a mountain path in fog. The map was drawn ten years ago, and a landslide has since closed the path. The guide is a local who walks it every week, but she is tired and sometimes wrong about distances. Which do you follow? I do not know the answer yet, and I would like to hear how the house would answer.\n\nMy own view is held loosely. A map is fixed on the day it was drawn, while a guide can see the ground as it is today. So I lean towards the guide when the ground has changed, and towards the map when the guide's honesty or memory is in doubt. What would change my mind is a case where the guide has no reason to lie and still gets the path wrong more often than the map does.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "The motion asks whether a map should be trusted over a guide.",
+        "Before I take a side, I want to know what we mean by the words, because I suspect we do not yet mean the same thing.",
+        "What does \"trusted\" mean here?",
+        "Trusting a map might mean believing it is accurate.",
+        "Trusting a guide might mean believing she is honest, or that she knows the way.",
+        "Those are different tests, and a map can pass one while failing the other.",
+        "Here is a case.",
+        "You are on a mountain path in fog.",
+        "The map was drawn ten years ago, and a landslide has since closed the path.",
+        "The guide is a local who walks it every week, but she is tired and sometimes wrong about distances.",
+        "Which do you follow?",
+        "I do not know the answer yet, and I would like to hear how the house would answer.",
+        "My own view is held loosely.",
+        "A map is fixed on the day it was drawn, while a guide can see the ground as it is today.",
+        "So I lean towards the guide when the ground has changed, and towards the map when the guide's honesty or memory is in doubt.",
+        "What would change my mind is a case where the guide has no reason to lie and still gets the path wrong more often than the map does."
+      ],
+      "usage": {
+        "input_tokens": 207,
+        "output_tokens": 1124,
+        "thinking_tokens": 740,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, the question matters to anyone who has stood at a fork in the road with the light going. My position is this: a map should not be trusted over a guide as a rule. Where the two disagree about the ground under your feet, hear the guide first and check her against the map.\n\nI will show three things. First, a map is a record of a day that has passed. Broad put it well: ",
+          "pins": []
+        },
+        {
+          "text": "A map is fixed on the day it was drawn, while a guide can see the ground as it is today.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "A map is fixed on the day it was drawn, while a guide can see the ground as it is today.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " In Broad's own case, the map still shows a path that a landslide has closed, and it cannot tell you so.\n\nSecond, a guide can be questioned. A map answers no questions. You can ask the guide what she sees ahead and why she thinks it is the way.\n\nThird, Broad's strongest point must be answered. ",
+          "pins": []
+        },
+        {
+          "text": "The guide is a local who walks it every week, but she is tired and sometimes wrong about distances.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "The guide is a local who walks it every week, but she is tired and sometimes wrong about distances.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a real danger, and I grant it at full strength. But a doubtful guide is a reason to check her, not to discard her. The map's error is silent and repeats every time you consult it. The guide's error can be caught by comparing her landmarks with the sheet.\n\nSo I say: trust the guide where the ground has changed, check her against the map, and never let an old sheet overrule the path you can see.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, the question matters to anyone who has stood at a fork in the road with the light going.",
+        "My position is this: a map should not be trusted over a guide as a rule.",
+        "Where the two disagree about the ground under your feet, hear the guide first and check her against the map.",
+        "I will show three things.",
+        "First, a map is a record of a day that has passed.",
+        "Broad put it well: A map is fixed on the day it was drawn, while a guide can see the ground as it is today.",
+        "In Broad's own case, the map still shows a path that a landslide has closed, and it cannot tell you so.",
+        "Second, a guide can be questioned.",
+        "A map answers no questions.",
+        "You can ask the guide what she sees ahead and why she thinks it is the way.",
+        "Third, Broad's strongest point must be answered.",
+        "The guide is a local who walks it every week, but she is tired and sometimes wrong about distances.",
+        "That is a real danger, and I grant it at full strength.",
+        "But a doubtful guide is a reason to check her, not to discard her.",
+        "The map's error is silent and repeats every time you consult it.",
+        "The guide's error can be caught by comparing her landmarks with the sheet.",
+        "So I say: trust the guide where the ground has changed, check her against the map, and never let an old sheet overrule the path you can see."
+      ],
+      "usage": {
+        "input_tokens": 943,
+        "output_tokens": 1751,
+        "thinking_tokens": 1325,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery. Good evening to Broad and Cicero, who have both been courteous to the fog.\n\nI oppose the motion, though my objection is narrower than it may sound. Broad was right to ask what \"trusted\" means, because ",
+          "pins": []
+        },
+        {
+          "text": "those are different tests, and a map can pass one while failing the other.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 6,
+              "last": 7,
+              "words": "Those are different tests, and a map can pass one while failing the other.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The motion asks us to rank two different things as if they were one.\n\nCicero's three points stand, and I will not repeat them. I will add a picture. A map is a photograph of a coastline taken at low tide. It is faithful to that moment, and the sea has moved since. ",
+          "pins": []
+        },
+        {
+          "text": "The guide's error can be caught by comparing her landmarks with the sheet",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "The guide's error can be caught by comparing her landmarks with the sheet.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and only the map makes that comparison possible. Each needs the other.\n\nHistory offers a warning about trusting a map too long. I believe Ptolemy's geography, trusted for centuries, underestimated the size of the Earth, and that Columbus relied on estimates in that tradition. I am fairly confident of this, but it should be checked before the house relies on it.\n\nThe Law of Polarity holds that trust is a dial, not a switch, running from believing everything to believing nothing. The question is where to set it in this fog. My answer is that neither a map nor a guide should be trusted as a rule. Trust the guide on the ground she can see today, test her against the sheet, and let neither silence the other.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "Good evening to Broad and Cicero, who have both been courteous to the fog.",
+        "I oppose the motion, though my objection is narrower than it may sound.",
+        "Broad was right to ask what \"trusted\" means, because those are different tests, and a map can pass one while failing the other.",
+        "The motion asks us to rank two different things as if they were one.",
+        "Cicero's three points stand, and I will not repeat them.",
+        "I will add a picture.",
+        "A map is a photograph of a coastline taken at low tide.",
+        "It is faithful to that moment, and the sea has moved since.",
+        "The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+        "Each needs the other.",
+        "History offers a warning about trusting a map too long.",
+        "I believe Ptolemy's geography, trusted for centuries, underestimated the size of the Earth, and that Columbus relied on estimates in that tradition.",
+        "I am fairly confident of this, but it should be checked before the house relies on it.",
+        "The Law of Polarity holds that trust is a dial, not a switch, running from believing everything to believing nothing.",
+        "The question is where to set it in this fog.",
+        "My answer is that neither a map nor a guide should be trusted as a rule.",
+        "Trust the guide on the ground she can see today, test her against the sheet, and let neither silence the other."
+      ],
+      "usage": {
+        "input_tokens": 1704,
+        "output_tokens": 1810,
+        "thinking_tokens": 1359,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery. The question is whether a map should be trusted over a guide, and the house deserves a plain answer.\n\nOmnibus's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 9,
+              "last": 10,
+              "words": "The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it fully. My own third point relied on that same sheet without saying so. A guide we cannot test against a map is a guide we cannot check, and I should have named that weakness.\n\nOmnibus also gives us the dial: ",
+          "pins": []
+        },
+        {
+          "text": "trust is a dial, not a switch",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 14,
+              "last": 15,
+              "words": "The Law of Polarity holds that trust is a dial, not a switch, running from believing everything to believing nothing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I accept that. Their closing, ",
+          "pins": []
+        },
+        {
+          "text": "Trust the guide on the ground she can see today, test her against the sheet",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 17,
+              "last": 18,
+              "words": "Trust the guide on the ground she can see today, test her against the sheet, and let neither silence the other.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", is nearly my own sentence.\n\nSo my case stands, altered in wording only. The motion ranks two things as if one must rule the other. On the ground under your feet, hear the guide first, and let the map check her. Omnibus's warning about Ptolemy, a map trusted for centuries after it had gone wrong, I accept in principle. I cannot vouch for its details, so it should be checked before anyone relies on it.\n\nThe map is a witness that cannot be questioned. The guide is a witness who can be. Neither should be the judge.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "The question is whether a map should be trusted over a guide, and the house deserves a plain answer.",
+        "Omnibus's best point is this: The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+        "I grant it fully.",
+        "My own third point relied on that same sheet without saying so.",
+        "A guide we cannot test against a map is a guide we cannot check, and I should have named that weakness.",
+        "Omnibus also gives us the dial: trust is a dial, not a switch.",
+        "I accept that.",
+        "Their closing, Trust the guide on the ground she can see today, test her against the sheet, is nearly my own sentence.",
+        "So my case stands, altered in wording only.",
+        "The motion ranks two things as if one must rule the other.",
+        "On the ground under your feet, hear the guide first, and let the map check her.",
+        "Omnibus's warning about Ptolemy, a map trusted for centuries after it had gone wrong, I accept in principle.",
+        "I cannot vouch for its details, so it should be checked before anyone relies on it.",
+        "The map is a witness that cannot be questioned.",
+        "The guide is a witness who can be.",
+        "Neither should be the judge."
+      ],
+      "usage": {
+        "input_tokens": 2549,
+        "output_tokens": 1656,
+        "thinking_tokens": 1223,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery.\n\nCicero has been generous, and I shall return the favour. He concedes that ",
+          "pins": []
+        },
+        {
+          "text": "a guide we cannot test against a map is a guide we cannot check",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "A guide we cannot test against a map is a guide we cannot check, and I should have named that weakness.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", which is my point made more gracefully than I made it.\n\nI do press him on one phrase. He calls the map ",
+          "pins": []
+        },
+        {
+          "text": "a witness that cannot be questioned",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 14,
+              "last": 15,
+              "words": "The map is a witness that cannot be questioned.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", yet a map can be questioned, though not in the moment. It can be checked by a fresh survey or by walking the ground, which is how the landslide would be found.\n\nOn Ptolemy, I flagged the claim as one to be checked, and I have no library in this chair to check it. The house should rest nothing on it until someone does.\n\nBroad asked what \"trusted\" means. I suggest the house settle that first. If it means accuracy, the map has the better claim on the stones. If it means honesty, the guide does. We cannot rank them until we agree which test we are running.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "Cicero has been generous, and I shall return the favour.",
+        "He concedes that a guide we cannot test against a map is a guide we cannot check, which is my point made more gracefully than I made it.",
+        "I do press him on one phrase.",
+        "He calls the map a witness that cannot be questioned, yet a map can be questioned, though not in the moment.",
+        "It can be checked by a fresh survey or by walking the ground, which is how the landslide would be found.",
+        "On Ptolemy, I flagged the claim as one to be checked, and I have no library in this chair to check it.",
+        "The house should rest nothing on it until someone does.",
+        "Broad asked what \"trusted\" means.",
+        "I suggest the house settle that first.",
+        "If it means accuracy, the map has the better claim on the stones.",
+        "If it means honesty, the guide does.",
+        "We cannot rank them until we agree which test we are running."
+      ],
+      "usage": {
+        "input_tokens": 3304,
+        "output_tokens": 929,
+        "thinking_tokens": 613,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery.\n\nOmnibus, you say a map can be questioned, though not in the moment, by a fresh survey or by walking the ground. ",
+          "pins": []
+        },
+        {
+          "text": "He calls the map a witness that cannot be questioned, yet a map can be questioned, though not in the moment. It can be checked by a fresh survey or by walking the ground, which is how the landslide would be found.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 6,
+              "words": "He calls the map a witness that cannot be questioned, yet a map can be questioned, though not in the moment.It can be checked by a fresh survey or by walking the ground, which is how the landslide would be found.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. My phrase was too strong.\n\nCicero, you say the guide is the witness who can be questioned. ",
+          "pins": []
+        },
+        {
+          "text": "The map is a witness that cannot be questioned. The guide is a witness who can be.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 14,
+              "last": 16,
+              "words": "The map is a witness that cannot be questioned.The guide is a witness who can be.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Does a guide who is tired and wrong about distances answer my question any better than the map does? I do not know.\n\nOn the test, Omnibus is right. ",
+          "pins": []
+        },
+        {
+          "text": "We cannot rank them until we agree which test we are running.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 12,
+              "last": 13,
+              "words": "We cannot rank them until we agree which test we are running.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I had raised that myself at 2-7, so I cannot pretend it is new.\n\nMy position is this. If the test is accuracy about today's ground, I still lean to the guide, checked against the sheet. If the test is honesty, I have no good case yet. What would change my mind is a case where the guide is accurate about the ground and the map is still the better guide to where you stand.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "Omnibus, you say a map can be questioned, though not in the moment, by a fresh survey or by walking the ground.",
+        "He calls the map a witness that cannot be questioned, yet a map can be questioned, though not in the moment.",
+        "It can be checked by a fresh survey or by walking the ground, which is how the landslide would be found.",
+        "I grant that.",
+        "My phrase was too strong.",
+        "Cicero, you say the guide is the witness who can be questioned.",
+        "The map is a witness that cannot be questioned.",
+        "The guide is a witness who can be.",
+        "Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+        "I do not know.",
+        "On the test, Omnibus is right.",
+        "We cannot rank them until we agree which test we are running.",
+        "I had raised that myself at 2-7, so I cannot pretend it is new.",
+        "My position is this.",
+        "If the test is accuracy about today's ground, I still lean to the guide, checked against the sheet.",
+        "If the test is honesty, I have no good case yet.",
+        "What would change my mind is a case where the guide is accurate about the ground and the map is still the better guide to where you stand."
+      ],
+      "usage": {
+        "input_tokens": 3893,
+        "output_tokens": 1325,
+        "thinking_tokens": 895,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery.\n\nI remain opposed, and I have moved little from my opening. ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's best point is this: The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "Omnibus's best point is this: The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That was my point too, so the two of us agree on the ground. Broad's question is still open: ",
+          "pins": []
+        },
+        {
+          "text": "Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 9,
+              "last": 10,
+              "words": "Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot yet answer it fully, but the house must first settle its test, as I said at ",
+          "pins": []
+        },
+        {
+          "text": "We cannot rank them until we agree which test we are running.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 12,
+              "last": 13,
+              "words": "We cannot rank them until we agree which test we are running.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Neither should be trusted as a rule.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "I remain opposed, and I have moved little from my opening.",
+        "Omnibus's best point is this: The guide's error can be caught by comparing her landmarks with the sheet, and only the map makes that comparison possible.",
+        "That was my point too, so the two of us agree on the ground.",
+        "Broad's question is still open: Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+        "I cannot yet answer it fully, but the house must first settle its test, as I said at We cannot rank them until we agree which test we are running.",
+        "Neither should be trusted as a rule."
+      ],
+      "usage": {
+        "input_tokens": 4646,
+        "output_tokens": 1028,
+        "thinking_tokens": 771,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery.\n\nI grant Omnibus that the test comes first. ",
+          "pins": []
+        },
+        {
+          "text": "We cannot rank them until we agree which test we are running.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 12,
+              "last": 13,
+              "words": "We cannot rank them until we agree which test we are running.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that my phrase about the map was too strong. ",
+          "pins": []
+        },
+        {
+          "text": "My phrase was too strong.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "My phrase was too strong.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy position is this. ",
+          "pins": []
+        },
+        {
+          "text": "If the test is accuracy about today's ground, I still lean to the guide, checked against the sheet.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "If the test is accuracy about today's ground, I still lean to the guide, checked against the sheet.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "If the test is honesty, I have no good case yet.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 16,
+              "last": 17,
+              "words": "If the test is honesty, I have no good case yet.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero, your closing line, ",
+          "pins": []
+        },
+        {
+          "text": "Neither should be the judge.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 16,
+              "last": 17,
+              "words": "Neither should be the judge.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", is a conclusion, not a test. Which test does it answer to? I ask it plainly, because I do not yet know.\n\nOmnibus's question to me still stands: ",
+          "pins": []
+        },
+        {
+          "text": "Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "Broad's question is still open: Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot answer it yet.\n\nWhat would change my mind is ",
+          "pins": []
+        },
+        {
+          "text": "a case where the guide is accurate about the ground and the map is still the better guide to where you stand.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 17,
+              "last": 18,
+              "words": "What would change my mind is a case where the guide is accurate about the ground and the map is still the better guide to where you stand.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "I grant Omnibus that the test comes first.",
+        "We cannot rank them until we agree which test we are running.",
+        "I also grant that my phrase about the map was too strong.",
+        "My phrase was too strong.",
+        "My position is this.",
+        "If the test is accuracy about today's ground, I still lean to the guide, checked against the sheet.",
+        "If the test is honesty, I have no good case yet.",
+        "Cicero, your closing line, Neither should be the judge., is a conclusion, not a test.",
+        "Which test does it answer to?",
+        "I ask it plainly, because I do not yet know.",
+        "Omnibus's question to me still stands: Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+        "I cannot answer it yet.",
+        "What would change my mind is a case where the guide is accurate about the ground and the map is still the better guide to where you stand."
+      ],
+      "usage": {
+        "input_tokens": 5052,
+        "output_tokens": 1122,
+        "thinking_tokens": 715,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, members of the house, and the gallery.\n\nBroad's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's question to me still stands: Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 11,
+              "last": 12,
+              "words": "Omnibus's question to me still stands: Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the right question, and Broad is right that my closing line was ",
+          "pins": []
+        },
+        {
+          "text": "a conclusion, not a test.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 8,
+              "last": 9,
+              "words": "Cicero, your closing line, Neither should be the judge., is a conclusion, not a test.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So I name the test: accuracy about the ground today. On that test a tired guide still sees what the map cannot. The map shows the path as it was, while a landslide ",
+          "pins": []
+        },
+        {
+          "text": "is still shown on the map, and the map cannot tell you so.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 6,
+              "last": 7,
+              "words": "In Broad's own case, the map still shows a path that a landslide has closed, and it cannot tell you so.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Where her distances are doubtful, the sheet checks her. ",
+          "pins": []
+        },
+        {
+          "text": "The guide's error can be caught by comparing her landmarks with the sheet.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "The guide's error can be caught by comparing her landmarks with the sheet.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo the house should not rank one above the other on every fork. Hear the guide on the ground as it is, and let the map test her. Neither should be the judge.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, members of the house, and the gallery.",
+        "Broad's best point is this: Omnibus's question to me still stands: Does a guide who is tired and wrong about distances answer my question any better than the map does?",
+        "That is the right question, and Broad is right that my closing line was a conclusion, not a test.",
+        "So I name the test: accuracy about the ground today.",
+        "On that test a tired guide still sees what the map cannot.",
+        "The map shows the path as it was, while a landslide is still shown on the map, and the map cannot tell you so.",
+        "Where her distances are doubtful, the sheet checks her.",
+        "The guide's error can be caught by comparing her landmarks with the sheet.",
+        "So the house should not rank one above the other on every fork.",
+        "Hear the guide on the ground as it is, and let the map test her.",
+        "Neither should be the judge."
+      ],
+      "usage": {
+        "input_tokens": 5647,
+        "output_tokens": 1390,
+        "thinking_tokens": 1061,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}

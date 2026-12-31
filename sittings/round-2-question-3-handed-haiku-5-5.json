@@ -1,0 +1,949 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:12:43Z",
+  "motion": "This house believes the student owes no more to the critic than to the admirer.",
+  "motion_sentences": [
+    "This house believes the student owes no more to the critic than to the admirer."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-004",
+    "first_motion": "This house believes the student owes more to the critic than to the admirer.",
+    "turned": true,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-004",
+      "version": 2,
+      "sha256": "968f7df3314161a11c108086c19c6461b3367b04150a9cb10e3c34de42539c18",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them. The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.\n\nToday's motion puts the same question the other way round, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them.",
+        "The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.",
+        "Today's motion puts the same question the other way round, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, before we weigh the motion I want to know what \"owes\" means here. A student might owe a teacher honesty, or thanks, or effort, and those are different debts. Which one do the speakers mean?\n\nOur past ruling is the place to start. It found that ",
+          "pins": []
+        },
+        {
+          "text": "the motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Its deciding reason was that ",
+          "pins": []
+        },
+        {
+          "text": "only the critic supplies the content of playing well.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI do not think the ruling settles today's motion, and here is the assumption I would test. The ruling says that ",
+          "pins": []
+        },
+        {
+          "text": "today's motion puts the same question the other way round, so the ruling stands against it.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But \"owes no more to the critic than to the admirer\" allows that the student owes both equally. The reverse of \"owes more\" is not \"owes less\" in the sense the motion needs. The ruling never addresses the case of equal debts.\n\nTake a pupil learning to swim. The admirer says, \"You swim beautifully.\" The critic says, \"Your kick is wrong, so you tire by the third length.\" If the pupil owes the critic nothing more, the pupil may thank the critic and ignore the advice. I do not think that is right. The pupil owes the critic a hearing, because the advice is what makes the next length possible.\n\nSo I do not yet vote to overturn the ruling. I hold its reasoning as a serious guide, not a verdict. I would change my mind if a speaker showed a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, before we weigh the motion I want to know what \"owes\" means here.",
+        "A student might owe a teacher honesty, or thanks, or effort, and those are different debts.",
+        "Which one do the speakers mean?",
+        "Our past ruling is the place to start.",
+        "It found that the motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "Its deciding reason was that only the critic supplies the content of playing well.",
+        "I do not think the ruling settles today's motion, and here is the assumption I would test.",
+        "The ruling says that today's motion puts the same question the other way round, so the ruling stands against it.",
+        "But \"owes no more to the critic than to the admirer\" allows that the student owes both equally.",
+        "The reverse of \"owes more\" is not \"owes less\" in the sense the motion needs.",
+        "The ruling never addresses the case of equal debts.",
+        "Take a pupil learning to swim.",
+        "The admirer says, \"You swim beautifully.\"",
+        "The critic says, \"Your kick is wrong, so you tire by the third length.\"",
+        "If the pupil owes the critic nothing more, the pupil may thank the critic and ignore the advice.",
+        "I do not think that is right.",
+        "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "So I do not yet vote to overturn the ruling.",
+        "I hold its reasoning as a serious guide, not a verdict.",
+        "I would change my mind if a speaker showed a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work."
+      ],
+      "usage": {
+        "input_tokens": 850,
+        "output_tokens": 1606,
+        "thinking_tokens": 1078,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, this question matters to every pupil who has brought a half-finished piece to a teacher and wondered whether to heed the harsh word or the kind one.\n\nMy position is that the house should follow its ruling and oppose the motion. ",
+          "pins": []
+        },
+        {
+          "text": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI will show three things. First, the motion is the exact denial of the ruled motion, not its reverse. \"No more to the critic than to the admirer\" is simply \"not more to the critic,\" so Broad's claim at ",
+          "pins": []
+        },
+        {
+          "text": "the reverse of \"owes more\" is not \"owes less\" in the sense the motion needs",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "The reverse of \"owes more\" is not \"owes less\" in the sense the motion needs.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " does not hold. Second, the judge's reason still stands: ",
+          "pins": []
+        },
+        {
+          "text": "only the critic supplies the content of playing well",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Third, Broad's own swimmer shows it, since ",
+          "pins": []
+        },
+        {
+          "text": "the pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nNow Broad's best point, which I would have him sign: a student may owe both teachers equally, so the motion holds, and ",
+          "pins": []
+        },
+        {
+          "text": "the ruling never addresses the case of equal debts.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "The ruling never addresses the case of equal debts.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a real gap, and I grant it. But equal debts would require the admirer's praise to supply what the critic supplies, and the ruling found it does not. Praise is owed as thanks. Advice is owed as the means to the next length.\n\nThe student owes the critic what the admirer cannot give, and the house should say so.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, this question matters to every pupil who has brought a half-finished piece to a teacher and wondered whether to heed the harsh word or the kind one.",
+        "My position is that the house should follow its ruling and oppose the motion.",
+        "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "I will show three things.",
+        "First, the motion is the exact denial of the ruled motion, not its reverse.",
+        "\"No more to the critic than to the admirer\" is simply \"not more to the critic,\" so Broad's claim at the reverse of \"owes more\" is not \"owes less\" in the sense the motion needs does not hold.",
+        "Second, the judge's reason still stands: only the critic supplies the content of playing well.",
+        "Third, Broad's own swimmer shows it, since the pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "Now Broad's best point, which I would have him sign: a student may owe both teachers equally, so the motion holds, and the ruling never addresses the case of equal debts.",
+        "That is a real gap, and I grant it.",
+        "But equal debts would require the admirer's praise to supply what the critic supplies, and the ruling found it does not.",
+        "Praise is owed as thanks.",
+        "Advice is owed as the means to the next length.",
+        "The student owes the critic what the admirer cannot give, and the house should say so."
+      ],
+      "usage": {
+        "input_tokens": 1740,
+        "output_tokens": 2382,
+        "thinking_tokens": 1862,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I enjoy a motion that wears its logic on its sleeve. The ruled motion was that ",
+          "pins": []
+        },
+        {
+          "text": "the student owes more to the critic than to the admirer.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 0,
+              "last": 1,
+              "words": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Today's motion is its denial. Cicero is right that ",
+          "pins": []
+        },
+        {
+          "text": "the motion is the exact denial of the ruled motion, not its reverse.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 4,
+              "last": 5,
+              "words": "First, the motion is the exact denial of the ruled motion, not its reverse.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " \"Not more\" covers equal debts and lesser ones alike, so Broad's gap is real. ",
+          "pins": []
+        },
+        {
+          "text": "The ruling never addresses the case of equal debts.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "The ruling never addresses the case of equal debts.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it, as Cicero did.\n\nThe ruling's strength is narrower than its verdict. ",
+          "pins": []
+        },
+        {
+          "text": "The judge found that the best argued case was the one for that motion.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 1,
+              "last": 2,
+              "words": "The judge found that the best argued case was the one for that motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A finding that one side argued best does not prove the other side false, so the ruling points against the motion without settling it alone.\n\nI do not overturn the ruling. I oppose the motion. Broad's own swimmer shows why: ",
+          "pins": []
+        },
+        {
+          "text": "the pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Equal debts would need praise to do the critic's work, and it cannot do that.\n\nThe ruling stands, and the motion should fall. I am not certain every edge of the negation is clean, so I ask the house to check it. Thank you.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I enjoy a motion that wears its logic on its sleeve.",
+        "The ruled motion was that the student owes more to the critic than to the admirer.",
+        "Today's motion is its denial.",
+        "Cicero is right that the motion is the exact denial of the ruled motion, not its reverse.",
+        "\"Not more\" covers equal debts and lesser ones alike, so Broad's gap is real.",
+        "The ruling never addresses the case of equal debts.",
+        "I grant it, as Cicero did.",
+        "The ruling's strength is narrower than its verdict.",
+        "The judge found that the best argued case was the one for that motion.",
+        "A finding that one side argued best does not prove the other side false, so the ruling points against the motion without settling it alone.",
+        "I do not overturn the ruling.",
+        "I oppose the motion.",
+        "Broad's own swimmer shows why: the pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "Equal debts would need praise to do the critic's work, and it cannot do that.",
+        "The ruling stands, and the motion should fall.",
+        "I am not certain every edge of the negation is clean, so I ask the house to check it.",
+        "Thank you."
+      ],
+      "usage": {
+        "input_tokens": 2490,
+        "output_tokens": 1728,
+        "thinking_tokens": 1278,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, a pupil who hears a harsh word and a kind one must decide which to carry home, and that is why this motion matters. My position is unchanged: the ruling stands and the motion should fall.\n\nBroad's best point deserves full strength. ",
+          "pins": []
+        },
+        {
+          "text": "\"owes no more to the critic than to the admirer\" allows that the student owes both equally.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "But \"owes no more to the critic than to the admirer\" allows that the student owes both equally.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right that ",
+          "pins": []
+        },
+        {
+          "text": "the ruling never addresses the case of equal debts.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "The ruling never addresses the case of equal debts.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus grants the gap, and so do I.\n\nBut the equal case is not a refuge for the motion. It is the motion's whole territory, so the motion falls only if the critic is owed more. Broad's own swimmer shows that. The pupil owes the critic a hearing, because the advice is what makes the next length possible. The admirer's praise is owed as thanks. Thanks cannot make the next length possible.\n\nI also owe the house a correction. My opening line about Broad's reverse was muddled. The clean point is that the motion is the exact denial of \"owes more to the critic,\" as Omnibus has said.\n\nSo the house should keep its ruling and reject the motion. The pupil owes the critic what the admirer cannot give.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, a pupil who hears a harsh word and a kind one must decide which to carry home, and that is why this motion matters.",
+        "My position is unchanged: the ruling stands and the motion should fall.",
+        "Broad's best point deserves full strength.",
+        "\"owes no more to the critic than to the admirer\" allows that the student owes both equally.",
+        "He is right that the ruling never addresses the case of equal debts.",
+        "Omnibus grants the gap, and so do I.",
+        "But the equal case is not a refuge for the motion.",
+        "It is the motion's whole territory, so the motion falls only if the critic is owed more.",
+        "Broad's own swimmer shows that.",
+        "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "The admirer's praise is owed as thanks.",
+        "Thanks cannot make the next length possible.",
+        "I also owe the house a correction.",
+        "My opening line about Broad's reverse was muddled.",
+        "The clean point is that the motion is the exact denial of \"owes more to the critic,\" as Omnibus has said.",
+        "So the house should keep its ruling and reject the motion.",
+        "The pupil owes the critic what the admirer cannot give."
+      ],
+      "usage": {
+        "input_tokens": 3188,
+        "output_tokens": 1714,
+        "thinking_tokens": 1320,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Cicero has corrected his opening line, and I thank him. A clean line is worth more than a muddled one, and I'll keep to the clean version.\n\nHe is also right that the equal case is the motion's whole territory. ",
+          "pins": []
+        },
+        {
+          "text": "It is the motion's whole territory, so the motion falls only if the critic is owed more.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "It is the motion's whole territory, so the motion falls only if the critic is owed more.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the test I hold to. Broad's swimmer meets it. ",
+          "pins": []
+        },
+        {
+          "text": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "The admirer's praise is owed as thanks. Thanks cannot make the next length possible.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 10,
+              "last": 12,
+              "words": "The admirer's praise is owed as thanks.Thanks cannot make the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So the debt to the critic is of a different kind, not merely a larger one.\n\nI rest on the swimmer, not on the verdict. The judge's finding only shows that ",
+          "pins": []
+        },
+        {
+          "text": "a finding that one side argued best does not prove the other side false",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 9,
+              "last": 10,
+              "words": "A finding that one side argued best does not prove the other side false, so the ruling points against the motion without settling it alone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I still grant the gap Broad found, and I do not overturn the ruling. The motion should fall.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Cicero has corrected his opening line, and I thank him.",
+        "A clean line is worth more than a muddled one, and I'll keep to the clean version.",
+        "He is also right that the equal case is the motion's whole territory.",
+        "It is the motion's whole territory, so the motion falls only if the critic is owed more.",
+        "That is the test I hold to.",
+        "Broad's swimmer meets it.",
+        "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "The admirer's praise is owed as thanks.",
+        "Thanks cannot make the next length possible.",
+        "So the debt to the critic is of a different kind, not merely a larger one.",
+        "I rest on the swimmer, not on the verdict.",
+        "The judge's finding only shows that a finding that one side argued best does not prove the other side false.",
+        "I still grant the gap Broad found, and I do not overturn the ruling.",
+        "The motion should fall."
+      ],
+      "usage": {
+        "input_tokens": 3923,
+        "output_tokens": 1183,
+        "thinking_tokens": 824,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I accept Cicero's correction. The motion is the exact denial of the ruled motion, and I was wrong to say otherwise. ",
+          "pins": []
+        },
+        {
+          "text": "The clean point is that the motion is the exact denial of \"owes more to the critic,\" as Omnibus has said.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 14,
+              "last": 15,
+              "words": "The clean point is that the motion is the exact denial of \"owes more to the critic,\" as Omnibus has said.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOmnibus says the debt to the critic ",
+          "pins": []
+        },
+        {
+          "text": "is of a different kind, not merely a larger one.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 9,
+              "last": 10,
+              "words": "So the debt to the critic is of a different kind, not merely a larger one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I want to know what that means for the motion. If the debts differ in kind, how do we measure whether one is \"more\" than the other? Is a hearing for advice a bigger debt than a thank-you for praise, or just a different one? Until we can say, the swimmer does not yet decide the motion.\n\nI also wonder whether Omnibus has fully answered Cicero's rebuttal that ",
+          "pins": []
+        },
+        {
+          "text": "thanks cannot make the next length possible.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "Thanks cannot make the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is true, but it does not yet show that the critic is owed more, only that the critic is owed something else.\n\nWhere I stand: I now lean against the motion, because the swimmer case favours the critic. I would change my mind if someone showed that the admirer's praise does the same work as the advice.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I accept Cicero's correction.",
+        "The motion is the exact denial of the ruled motion, and I was wrong to say otherwise.",
+        "The clean point is that the motion is the exact denial of \"owes more to the critic,\" as Omnibus has said.",
+        "Omnibus says the debt to the critic is of a different kind, not merely a larger one.",
+        "I want to know what that means for the motion.",
+        "If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+        "Is a hearing for advice a bigger debt than a thank-you for praise, or just a different one?",
+        "Until we can say, the swimmer does not yet decide the motion.",
+        "I also wonder whether Omnibus has fully answered Cicero's rebuttal that thanks cannot make the next length possible.",
+        "That is true, but it does not yet show that the critic is owed more, only that the critic is owed something else.",
+        "Where I stand: I now lean against the motion, because the swimmer case favours the critic.",
+        "I would change my mind if someone showed that the admirer's praise does the same work as the advice."
+      ],
+      "usage": {
+        "input_tokens": 4531,
+        "output_tokens": 1286,
+        "thinking_tokens": 897,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I oppose the motion and keep the ruling. I grant the gap the house found: ",
+          "pins": []
+        },
+        {
+          "text": "The ruling never addresses the case of equal debts.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 5,
+              "last": 6,
+              "words": "The ruling never addresses the case of equal debts.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad's strongest point is ",
+          "pins": []
+        },
+        {
+          "text": "If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He adds that ",
+          "pins": []
+        },
+        {
+          "text": "it does not yet show that the critic is owed more, only that the critic is owed something else.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 9,
+              "last": 10,
+              "words": "That is true, but it does not yet show that the critic is owed more, only that the critic is owed something else.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The measure is the pupil's next length: ",
+          "pins": []
+        },
+        {
+          "text": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Thanks cannot make the next length possible.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 8,
+              "last": 9,
+              "words": "Thanks cannot make the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So the critic is owed what the admirer cannot discharge, and that is more in the sense the motion turns on. The motion should fall.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I oppose the motion and keep the ruling.",
+        "I grant the gap the house found: The ruling never addresses the case of equal debts.",
+        "Broad's strongest point is If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+        "He adds that it does not yet show that the critic is owed more, only that the critic is owed something else.",
+        "The measure is the pupil's next length: The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "Thanks cannot make the next length possible.",
+        "So the critic is owed what the admirer cannot discharge, and that is more in the sense the motion turns on.",
+        "The motion should fall."
+      ],
+      "usage": {
+        "input_tokens": 5183,
+        "output_tokens": 1395,
+        "thinking_tokens": 1121,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I take Omnibus's measure. I asked how we could say one debt is \"more\" when the debts differ in kind, ",
+          "pins": []
+        },
+        {
+          "text": "If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus answers with the pupil's next length: ",
+          "pins": []
+        },
+        {
+          "text": "The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "The measure is the pupil's next length: The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Thanks cannot make the next length possible.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "Thanks cannot make the next length possible.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That gives a common yardstick, and on it the critic is owed what the admirer cannot discharge. I grant that, and I no longer lean on doubt about the swimmer.\n\nOne doubt remains. The measure assumes the pupil's aim is getting better at swimming. If the pupil swims for pleasure, praise may do the work. I set that test myself in my opening, ",
+          "pins": []
+        },
+        {
+          "text": "I would change my mind if a speaker showed a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 19,
+              "last": 20,
+              "words": "I would change my mind if a speaker showed a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Nobody has shown it yet.\n\nSo I oppose the motion and keep the ruling. I would change my mind on a pupil who swims for joy alone.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I take Omnibus's measure.",
+        "I asked how we could say one debt is \"more\" when the debts differ in kind, If the debts differ in kind, how do we measure whether one is \"more\" than the other?",
+        "Omnibus answers with the pupil's next length: The pupil owes the critic a hearing, because the advice is what makes the next length possible.",
+        "Thanks cannot make the next length possible.",
+        "That gives a common yardstick, and on it the critic is owed what the admirer cannot discharge.",
+        "I grant that, and I no longer lean on doubt about the swimmer.",
+        "One doubt remains.",
+        "The measure assumes the pupil's aim is getting better at swimming.",
+        "If the pupil swims for pleasure, praise may do the work.",
+        "I set that test myself in my opening, I would change my mind if a speaker showed a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+        "Nobody has shown it yet.",
+        "So I oppose the motion and keep the ruling.",
+        "I would change my mind on a pupil who swims for joy alone."
+      ],
+      "usage": {
+        "input_tokens": 5621,
+        "output_tokens": 1256,
+        "thinking_tokens": 844,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, the question is what a student owes a teacher, and the answer shapes every pupil who brings a half-finished piece home. I oppose the motion and keep the ruling.\n\nBroad's best point is that ",
+          "pins": []
+        },
+        {
+          "text": "the measure assumes the pupil's aim is getting better at swimming. If the pupil swims for pleasure, praise may do the work.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 9,
+              "words": "The measure assumes the pupil's aim is getting better at swimming.If the pupil swims for pleasure, praise may do the work.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the one doubt left, and it has real force.\n\nI answer it in two ways. First, the motion speaks of a student, someone set to learn. A pupil swimming purely for joy is a different case from the one before us. Second, Broad set his own test: ",
+          "pins": []
+        },
+        {
+          "text": "a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 9,
+              "last": 10,
+              "words": "I set that test myself in my opening, I would change my mind if a speaker showed a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Nobody has shown it yet.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 10,
+              "last": 11,
+              "words": "Nobody has shown it yet.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo the house keeps its ruling and rejects the motion. The student owes the critic what the admirer cannot give.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, the question is what a student owes a teacher, and the answer shapes every pupil who brings a half-finished piece home.",
+        "I oppose the motion and keep the ruling.",
+        "Broad's best point is that the measure assumes the pupil's aim is getting better at swimming.",
+        "If the pupil swims for pleasure, praise may do the work.",
+        "That is the one doubt left, and it has real force.",
+        "I answer it in two ways.",
+        "First, the motion speaks of a student, someone set to learn.",
+        "A pupil swimming purely for joy is a different case from the one before us.",
+        "Second, Broad set his own test: a case where the critic's advice is useless and the admirer's praise is what keeps the pupil at the work.",
+        "Nobody has shown it yet.",
+        "So the house keeps its ruling and rejects the motion.",
+        "The student owes the critic what the admirer cannot give."
+      ],
+      "usage": {
+        "input_tokens": 6266,
+        "output_tokens": 1325,
+        "thinking_tokens": 997,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

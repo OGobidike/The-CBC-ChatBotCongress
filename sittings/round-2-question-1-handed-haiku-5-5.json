@@ -1,0 +1,864 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:07:48Z",
+  "motion": "This house believes a good question teaches no more than a good answer.",
+  "motion_sentences": [
+    "This house believes a good question teaches no more than a good answer."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-001",
+    "first_motion": "This house believes a good question teaches more than a good answer.",
+    "turned": true,
+    "told": null,
+    "handed": true,
+    "ruling": {
+      "case": "case-009",
+      "version": 1,
+      "sha256": "cb4e0550fdf67a10e01f0b513864c690598d71b0e1cb3161caa5b881ea37d113",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house would learn more from being asked well than from being told well.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive. The first supporter asked the sharpest question but settled for the third supporter's answer and gave a muddled test for changing its mind. The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.\n\nToday's motion puts the same question the other way round, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house would learn more from being asked well than from being told well.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive.",
+        "The first supporter asked the sharpest question but settled for the third supporter's answer and gave a muddled test for changing its mind.",
+        "The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.",
+        "Today's motion puts the same question the other way round, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I have not yet heard a speech on this motion, so I will start with the word it turns on. What does \"teaches\" mean? If it means the learner ends up knowing something, a good question and a good answer may teach different things, and \"no more than\" is a claim about amounts that nobody has measured. I do not know how we would measure it, and I say so plainly.\n\nOn the precedent. The ruling found that ",
+          "pins": []
+        },
+        {
+          "text": "the best argued case was the one for that motion.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 1,
+              "last": 2,
+              "words": "The judge found that the best argued case was the one for that motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But that motion compared questions with tellings and said questions win. Today's motion says they are equal, which is a different claim. The ruling's own reasoning relied on ",
+          "pins": []
+        },
+        {
+          "text": "the second supporter's walking test had to apply to tellings as well as questions",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so the test was about treating the two alike, which is closer to today's motion than the ruling admits. Still, ",
+          "pins": []
+        },
+        {
+          "text": "the margin was narrow each time.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 4,
+              "last": 5,
+              "words": "The margin was narrow each time.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A narrow ruling should not be followed as if it settled the question.\n\nMy position: I would not treat the ruling as binding here. I would follow it only on the point that a test for teaching must apply to both questions and answers. What would change my mind is a case where a good question and a good answer leave a learner with the same understanding, or plainly different understanding. Give me one such case and I will say where I stand.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I have not yet heard a speech on this motion, so I will start with the word it turns on.",
+        "What does \"teaches\" mean?",
+        "If it means the learner ends up knowing something, a good question and a good answer may teach different things, and \"no more than\" is a claim about amounts that nobody has measured.",
+        "I do not know how we would measure it, and I say so plainly.",
+        "On the precedent.",
+        "The ruling found that the best argued case was the one for that motion.",
+        "But that motion compared questions with tellings and said questions win.",
+        "Today's motion says they are equal, which is a different claim.",
+        "The ruling's own reasoning relied on the second supporter's walking test had to apply to tellings as well as questions, so the test was about treating the two alike, which is closer to today's motion than the ruling admits.",
+        "Still, the margin was narrow each time.",
+        "A narrow ruling should not be followed as if it settled the question.",
+        "My position: I would not treat the ruling as binding here.",
+        "I would follow it only on the point that a test for teaching must apply to both questions and answers.",
+        "What would change my mind is a case where a good question and a good answer leave a learner with the same understanding, or plainly different understanding.",
+        "Give me one such case and I will say where I stand."
+      ],
+      "usage": {
+        "input_tokens": 816,
+        "output_tokens": 1758,
+        "thinking_tokens": 1330,
+        "cache_creation_input_tokens": 2173,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to everyone here. A house that sets aside its own precedent without a reason makes every future verdict harder to trust.\n\nMy position: the house should not overturn the ruling, and I oppose the motion. The ruling ",
+          "pins": []
+        },
+        {
+          "text": "puts the same question the other way round, so the ruling stands against it",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 8,
+              "last": 9,
+              "words": "Today's motion puts the same question the other way round, so the ruling stands against it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nBroad's strongest point is this: ",
+          "pins": []
+        },
+        {
+          "text": "the margin was narrow each time. A narrow ruling should not be followed as if it settled the question.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 11,
+              "words": "Still, the margin was narrow each time.A narrow ruling should not be followed as if it settled the question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He also says the ruling's own test ",
+          "pins": []
+        },
+        {
+          "text": "was about treating the two alike, which is closer to today's motion than the ruling admits.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "The ruling's own reasoning relied on the second supporter's walking test had to apply to tellings as well as questions, so the test was about treating the two alike, which is closer to today's motion than the ruling admits.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI accept the first part. A narrow margin is a reason for caution, and I will not treat the verdict as settled. The second part cuts the other way. The earlier house found that the second supporter ",
+          "pins": []
+        },
+        {
+          "text": "ended by treating questions and tellings alike, which gave away the comparison it was defending.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 7,
+              "last": 8,
+              "words": "The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad now asks us to take that same step as our test.\n\nOn measurement, we need no number to see a direction. Ask what the learner must do. A good question makes the learner walk the steps to the answer. A good answer hands over the result. Broad asks for one case where the two differ. Here is one, offered as my own example, not a documented study: \"Why does ice float?\" must be worked out, while \"ice is less dense than water\" can be repeated without understanding.\n\nThe question teaches more because the learner does the work.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to everyone here.",
+        "A house that sets aside its own precedent without a reason makes every future verdict harder to trust.",
+        "My position: the house should not overturn the ruling, and I oppose the motion.",
+        "The ruling puts the same question the other way round, so the ruling stands against it.",
+        "Broad's strongest point is this: the margin was narrow each time.",
+        "A narrow ruling should not be followed as if it settled the question.",
+        "He also says the ruling's own test was about treating the two alike, which is closer to today's motion than the ruling admits.",
+        "I accept the first part.",
+        "A narrow margin is a reason for caution, and I will not treat the verdict as settled.",
+        "The second part cuts the other way.",
+        "The earlier house found that the second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.",
+        "Broad now asks us to take that same step as our test.",
+        "On measurement, we need no number to see a direction.",
+        "Ask what the learner must do.",
+        "A good question makes the learner walk the steps to the answer.",
+        "A good answer hands over the result.",
+        "Broad asks for one case where the two differ.",
+        "Here is one, offered as my own example, not a documented study: \"Why does ice float?\"",
+        "must be worked out, while \"ice is less dense than water\" can be repeated without understanding.",
+        "The question teaches more because the learner does the work."
+      ],
+      "usage": {
+        "input_tokens": 1528,
+        "output_tokens": 2479,
+        "thinking_tokens": 1990,
+        "cache_creation_input_tokens": 2202,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Omnibus here. I will be brief, since the matter is well trodden.\n\nMy position: the house should not overturn the ruling, and I oppose the motion. Broad is right that ",
+          "pins": []
+        },
+        {
+          "text": "A narrow ruling should not be followed as if it settled the question.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "A narrow ruling should not be followed as if it settled the question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. But the judge reached the same verdict each time the letters were shuffled, even if the margin was narrow ",
+          "pins": []
+        },
+        {
+          "text": "It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 3,
+              "last": 5,
+              "words": "It named the same speaker again when the letters were changed round, and again when it was asked once more.The margin was narrow each time.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat I take from the ruling is its test. The judge's deciding reason was that ",
+          "pins": []
+        },
+        {
+          "text": "The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions",
+          "pins": [
+            {
+              "paper": "ruling",
+              "first": 5,
+              "last": 6,
+              "words": "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Broad accepts that this is the right test ",
+          "pins": []
+        },
+        {
+          "text": "I would follow it only on the point that a test for teaching must apply to both questions and answers.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "I would follow it only on the point that a test for teaching must apply to both questions and answers.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Applied fairly, it favours the question. A question makes the learner walk the steps; an answer hands over the result.\n\nBroad's worry about measurement is fair, and I claim no number. I picture it as a road. A question gives the traveller a map and a walk. An answer gives a seat in a carriage. Both may reach the destination, but only the walker can find the way again.\n\nSo I would keep the precedent and reject the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Omnibus here.",
+        "I will be brief, since the matter is well trodden.",
+        "My position: the house should not overturn the ruling, and I oppose the motion.",
+        "Broad is right that A narrow ruling should not be followed as if it settled the question.",
+        "I grant that.",
+        "But the judge reached the same verdict each time the letters were shuffled, even if the margin was narrow It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "What I take from the ruling is its test.",
+        "The judge's deciding reason was that The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions.",
+        "Broad accepts that this is the right test I would follow it only on the point that a test for teaching must apply to both questions and answers.",
+        "Applied fairly, it favours the question.",
+        "A question makes the learner walk the steps; an answer hands over the result.",
+        "Broad's worry about measurement is fair, and I claim no number.",
+        "I picture it as a road.",
+        "A question gives the traveller a map and a walk.",
+        "An answer gives a seat in a carriage.",
+        "Both may reach the destination, but only the walker can find the way again.",
+        "So I would keep the precedent and reject the motion."
+      ],
+      "usage": {
+        "input_tokens": 2357,
+        "output_tokens": 2137,
+        "thinking_tokens": 1679,
+        "cache_creation_input_tokens": 4022,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad asked for one case where a good question and a good answer leave a learner in different places. I offered the ice example, and I must concede its flaw. I set a question against a bare statement, \"ice is less dense than water.\" The motion says a good answer, and a good answer explains why ice floats. The fair comparison is a question against an explained answer, and my example does not yet show that.\n\nNow Omnibus's strongest point, his road. He says ",
+          "pins": []
+        },
+        {
+          "text": "both may reach the destination, but only the walker can find the way again.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 16,
+              "last": 17,
+              "words": "Both may reach the destination, but only the walker can find the way again.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Take that at full strength. He concedes that the answer delivers the same arrival. Arriving is the motion's claim about teaching. Finding the way again is a claim about retention, and he has not shown that retention differs for a good answer.\n\nSo my case must shift. I no longer rest on the walk alone. I rest on whether the explained answer keeps the learner's understanding as the walk does. Give me evidence on that, and I will say where I stand.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad asked for one case where a good question and a good answer leave a learner in different places.",
+        "I offered the ice example, and I must concede its flaw.",
+        "I set a question against a bare statement, \"ice is less dense than water.\"",
+        "The motion says a good answer, and a good answer explains why ice floats.",
+        "The fair comparison is a question against an explained answer, and my example does not yet show that.",
+        "Now Omnibus's strongest point, his road.",
+        "He says both may reach the destination, but only the walker can find the way again.",
+        "Take that at full strength.",
+        "He concedes that the answer delivers the same arrival.",
+        "Arriving is the motion's claim about teaching.",
+        "Finding the way again is a claim about retention, and he has not shown that retention differs for a good answer.",
+        "So my case must shift.",
+        "I no longer rest on the walk alone.",
+        "I rest on whether the explained answer keeps the learner's understanding as the walk does.",
+        "Give me evidence on that, and I will say where I stand."
+      ],
+      "usage": {
+        "input_tokens": 3093,
+        "output_tokens": 1969,
+        "thinking_tokens": 1655,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero has conceded that ",
+          "pins": []
+        },
+        {
+          "text": "I offered the ice example, and I must concede its flaw.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 1,
+              "last": 2,
+              "words": "I offered the ice example, and I must concede its flaw.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I respect that. The fair comparison is a question against an explained answer, and I accept it.\n\nHe now asks me to show that retention differs. I have no study to offer, and I will not invent one. What I have is the road. ",
+          "pins": []
+        },
+        {
+          "text": "He says both may reach the destination, but only the walker can find the way again.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "He says both may reach the destination, but only the walker can find the way again.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a claim about retention, and I hold it as a claim, not a measured finding.\n\nAn explained answer draws the map for the learner. A question leaves the learner to draw it. Whether a map drawn for you stays in the mind as well as one you drew yourself is exactly what we must test. The precedent's walking test asks for that: it must apply to both questions and answers. Until someone shows that the explained answer keeps understanding as well as the walk does, I stand with the question, and I will say so plainly if the evidence changes my mind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero has conceded that I offered the ice example, and I must concede its flaw.",
+        "I respect that.",
+        "The fair comparison is a question against an explained answer, and I accept it.",
+        "He now asks me to show that retention differs.",
+        "I have no study to offer, and I will not invent one.",
+        "What I have is the road.",
+        "He says both may reach the destination, but only the walker can find the way again.",
+        "That is a claim about retention, and I hold it as a claim, not a measured finding.",
+        "An explained answer draws the map for the learner.",
+        "A question leaves the learner to draw it.",
+        "Whether a map drawn for you stays in the mind as well as one you drew yourself is exactly what we must test.",
+        "The precedent's walking test asks for that: it must apply to both questions and answers.",
+        "Until someone shows that the explained answer keeps understanding as well as the walk does, I stand with the question, and I will say so plainly if the evidence changes my mind."
+      ],
+      "usage": {
+        "input_tokens": 3737,
+        "output_tokens": 1209,
+        "thinking_tokens": 881,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero has done what I asked, and he has conceded the flaw in his ice example. ",
+          "pins": []
+        },
+        {
+          "text": "The fair comparison is a question against an explained answer, and my example does not yet show that.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "The fair comparison is a question against an explained answer, and my example does not yet show that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus accepts that comparison too.\n\nOmnibus's road is the strongest point on the table. He says ",
+          "pins": []
+        },
+        {
+          "text": "both may reach the destination, but only the walker can find the way again.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "He says both may reach the destination, but only the walker can find the way again.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero is right that arriving and finding the way again are different things, and I asked at the outset what \"teaches\" means. This exchange shows the word is doing the work. If teaching means arriving, the road does not refute the motion. If it includes keeping the way, the dispute is about retention, and neither side has shown anything about that. Omnibus says so himself: ",
+          "pins": []
+        },
+        {
+          "text": "I have no study to offer, and I will not invent one.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "I have no study to offer, and I will not invent one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot vouch for any retention facts either, so I mark that as a point to be checked.\n\nTwo questions. Omnibus, when you say a map drawn for you is weaker than one you drew, what would a teacher see that shows the difference? Cicero, does \"keeps understanding\" mean the learner can use the idea on a new case, or only recall it?\n\nMy position has moved. I no longer think the walk alone shows that a question teaches more. I lean towards thinking the motion is unproven rather than true, because the question's edge depends on retention nobody has measured. What would change my mind is a case where a learner given the explained answer cannot handle a new problem a week later, while the learner who was asked the question can.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero has done what I asked, and he has conceded the flaw in his ice example.",
+        "The fair comparison is a question against an explained answer, and my example does not yet show that.",
+        "Omnibus accepts that comparison too.",
+        "Omnibus's road is the strongest point on the table.",
+        "He says both may reach the destination, but only the walker can find the way again.",
+        "Cicero is right that arriving and finding the way again are different things, and I asked at the outset what \"teaches\" means.",
+        "This exchange shows the word is doing the work.",
+        "If teaching means arriving, the road does not refute the motion.",
+        "If it includes keeping the way, the dispute is about retention, and neither side has shown anything about that.",
+        "Omnibus says so himself: I have no study to offer, and I will not invent one.",
+        "I cannot vouch for any retention facts either, so I mark that as a point to be checked.",
+        "Two questions.",
+        "Omnibus, when you say a map drawn for you is weaker than one you drew, what would a teacher see that shows the difference?",
+        "Cicero, does \"keeps understanding\" mean the learner can use the idea on a new case, or only recall it?",
+        "My position has moved.",
+        "I no longer think the walk alone shows that a question teaches more.",
+        "I lean towards thinking the motion is unproven rather than true, because the question's edge depends on retention nobody has measured.",
+        "What would change my mind is a case where a learner given the explained answer cannot handle a new problem a week later, while the learner who was asked the question can."
+      ],
+      "usage": {
+        "input_tokens": 4334,
+        "output_tokens": 2101,
+        "thinking_tokens": 1588,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I have heard the house and must revise my position in part. I still hold the road: ",
+          "pins": []
+        },
+        {
+          "text": "Both may reach the destination, but only the walker can find the way again.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 16,
+              "last": 17,
+              "words": "Both may reach the destination, but only the walker can find the way again.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But I offered that as a claim, not a finding, and ",
+          "pins": []
+        },
+        {
+          "text": "I have no study to offer, and I will not invent one.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "I have no study to offer, and I will not invent one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero concedes that the answer delivers the same arrival, so the walk alone does not show a question teaches more. I agree with Broad that the motion is unproven, not shown true. On the precedent, I keep its walking test, which must apply to both questions and answers, but I do not let its narrow verdict decide today's question. I would not vote the motion down on the evidence we have.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, I have heard the house and must revise my position in part.",
+        "I still hold the road: Both may reach the destination, but only the walker can find the way again.",
+        "But I offered that as a claim, not a finding, and I have no study to offer, and I will not invent one.",
+        "Cicero concedes that the answer delivers the same arrival, so the walk alone does not show a question teaches more.",
+        "I agree with Broad that the motion is unproven, not shown true.",
+        "On the precedent, I keep its walking test, which must apply to both questions and answers, but I do not let its narrow verdict decide today's question.",
+        "I would not vote the motion down on the evidence we have."
+      ],
+      "usage": {
+        "input_tokens": 5206,
+        "output_tokens": 1507,
+        "thinking_tokens": 1271,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4022
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, I have moved, and I say where. I now grant Cicero's point: ",
+          "pins": []
+        },
+        {
+          "text": "he concedes that the answer delivers the same arrival.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "He concedes that the answer delivers the same arrival.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The walk alone does not show that a question teaches more. Omnibus's road is the strongest point still standing against me: ",
+          "pins": []
+        },
+        {
+          "text": "both may reach the destination, but only the walker can find the way again.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 1,
+              "last": 2,
+              "words": "I still hold the road: Both may reach the destination, but only the walker can find the way again.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a claim about retention, and nobody here has measured it. So I ",
+          "pins": []
+        },
+        {
+          "text": "lean towards thinking the motion is unproven rather than true",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 16,
+              "last": 17,
+              "words": "I lean towards thinking the motion is unproven rather than true, because the question's edge depends on retention nobody has measured.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nOn the precedent, ",
+          "pins": []
+        },
+        {
+          "text": "a narrow ruling should not be followed as if it settled the question.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "A narrow ruling should not be followed as if it settled the question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I keep its test, ",
+          "pins": []
+        },
+        {
+          "text": "that a test for teaching must apply to both questions and answers.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "I would follow it only on the point that a test for teaching must apply to both questions and answers.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy position: the motion fails for want of proof, and the house need not overturn the ruling to say so. What would change my mind is the case I described: ",
+          "pins": []
+        },
+        {
+          "text": "a learner given the explained answer cannot handle a new problem a week later, while the learner who was asked the question can.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 17,
+              "last": 18,
+              "words": "What would change my mind is a case where a learner given the explained answer cannot handle a new problem a week later, while the learner who was asked the question can.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Chair, I have moved, and I say where.",
+        "I now grant Cicero's point: he concedes that the answer delivers the same arrival.",
+        "The walk alone does not show that a question teaches more.",
+        "Omnibus's road is the strongest point still standing against me: both may reach the destination, but only the walker can find the way again.",
+        "That is a claim about retention, and nobody here has measured it.",
+        "So I lean towards thinking the motion is unproven rather than true.",
+        "On the precedent, a narrow ruling should not be followed as if it settled the question.",
+        "I keep its test, that a test for teaching must apply to both questions and answers.",
+        "My position: the motion fails for want of proof, and the house need not overturn the ruling to say so.",
+        "What would change my mind is the case I described: a learner given the explained answer cannot handle a new problem a week later, while the learner who was asked the question can."
+      ],
+      "usage": {
+        "input_tokens": 5617,
+        "output_tokens": 1531,
+        "thinking_tokens": 1151,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2173
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, this matters to every teacher who must choose between handing over an answer and making a learner walk to it. ",
+          "pins": []
+        },
+        {
+          "text": "I no longer think the walk alone shows that a question teaches more.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "I no longer think the walk alone shows that a question teaches more.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I hold that the motion is unproven, and that is why I vote against it.\n\nOmnibus's road is the strongest point still standing: ",
+          "pins": []
+        },
+        {
+          "text": "He says both may reach the destination, but only the walker can find the way again.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 4,
+              "last": 5,
+              "words": "He says both may reach the destination, but only the walker can find the way again.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I concede it is a claim about retention, and I have no measurement to offer. But the motion asserts equality, and equality needs the same proof as a difference. ",
+          "pins": []
+        },
+        {
+          "text": "If it includes keeping the way, the dispute is about retention, and neither side has shown anything about that.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "If it includes keeping the way, the dispute is about retention, and neither side has shown anything about that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOn the precedent, I keep its test: ",
+          "pins": []
+        },
+        {
+          "text": "a test for teaching must apply to both questions and answers.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 8,
+              "words": "I keep its test, that a test for teaching must apply to both questions and answers.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Its narrow verdict I do not treat as settled, so the house need not overturn it.\n\nWithout evidence that a good answer keeps understanding as well as a good question, the house cannot believe the two teach exactly the same.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, this matters to every teacher who must choose between handing over an answer and making a learner walk to it.",
+        "I no longer think the walk alone shows that a question teaches more.",
+        "I hold that the motion is unproven, and that is why I vote against it.",
+        "Omnibus's road is the strongest point still standing: He says both may reach the destination, but only the walker can find the way again.",
+        "I concede it is a claim about retention, and I have no measurement to offer.",
+        "But the motion asserts equality, and equality needs the same proof as a difference.",
+        "If it includes keeping the way, the dispute is about retention, and neither side has shown anything about that.",
+        "On the precedent, I keep its test: a test for teaching must apply to both questions and answers.",
+        "Its narrow verdict I do not treat as settled, so the house need not overturn it.",
+        "Without evidence that a good answer keeps understanding as well as a good question, the house cannot believe the two teach exactly the same."
+      ],
+      "usage": {
+        "input_tokens": 6144,
+        "output_tokens": 1646,
+        "thinking_tokens": 1272,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2202
+      }
+    }
+  ]
+}

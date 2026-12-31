@@ -1,0 +1,797 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-29T12:33:46Z",
+  "motion": "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+  "motion_sentences": [
+    "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-005",
+    "first_motion": "This house would rather be remembered for one great work than for many good ones.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-005",
+      "version": 1,
+      "sha256": "2a9fa159c54357292728719f81fe83eb020d294ee74425a805a606bae6e59c81",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered. The second opponent never answered that distinction and conceded that a name outlasts, while the first opponent asked good questions but built little case of its own. The supporter also answered the question put to it and closed on one clear line.\n\nToday's motion asks the same question in other words, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house would rather be remembered for one great work than for many good ones.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The supporter kept to what the motion asks, granting that practice may be necessary and then showing that this explains how a work is made, not what is remembered.",
+        "The second opponent never answered that distinction and conceded that a name outlasts, while the first opponent asked good questions but built little case of its own.",
+        "The supporter also answered the question put to it and closed on one clear line.",
+        "Today's motion asks the same question in other words, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad rises for the opening. The motion asks us to choose one thing over another, so let us first hold the words still. ",
+          "pins": []
+        },
+        {
+          "text": "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThree words need defining. What is a masterpiece? If it means the work the world later calls great, then we are choosing something we cannot see in advance, and the choice is a gamble. If it means the work its maker judged finest, the choice is safer but smaller. What are solid pieces? Good work that never astonished anyone? And legacy: is it what people remember, or what the work does for them after the maker is gone?\n\nHere is a case. A builder can raise one cathedral that people travel to see for centuries, or two hundred sound houses that keep families dry. When the builder is dead, which does the town remember? Probably the cathedral. But the houses are where the town lives.\n\nMy position for now: I lean toward the lifetime of solid pieces, because a legacy that is mostly one lucky success leans heavily on luck. I would change my mind if someone shows that a single masterpiece reliably changes what others can do, not merely what they admire. That is the claim I want tested, and I do not yet know whether it holds.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad rises for the opening.",
+        "The motion asks us to choose one thing over another, so let us first hold the words still.",
+        "This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+        "Three words need defining.",
+        "What is a masterpiece?",
+        "If it means the work the world later calls great, then we are choosing something we cannot see in advance, and the choice is a gamble.",
+        "If it means the work its maker judged finest, the choice is safer but smaller.",
+        "What are solid pieces?",
+        "Good work that never astonished anyone?",
+        "And legacy: is it what people remember, or what the work does for them after the maker is gone?",
+        "Here is a case.",
+        "A builder can raise one cathedral that people travel to see for centuries, or two hundred sound houses that keep families dry.",
+        "When the builder is dead, which does the town remember?",
+        "Probably the cathedral.",
+        "But the houses are where the town lives.",
+        "My position for now: I lean toward the lifetime of solid pieces, because a legacy that is mostly one lucky success leans heavily on luck.",
+        "I would change my mind if someone shows that a single masterpiece reliably changes what others can do, not merely what they admire.",
+        "That is the claim I want tested, and I do not yet know whether it holds."
+      ],
+      "usage": {
+        "input_tokens": 235,
+        "output_tokens": 1065,
+        "thinking_tokens": 666,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero rises. Broad has given us a claim that can be tested, and I mean to test it. I take the motion. I would choose the single masterpiece, though Broad leans the other way, so the chamber should hear this as my case and not as a settled view.\n\nI will make three points: what a masterpiece does, why the lifetime of solid work is the smaller legacy, and how Broad's best point fares.\n\nBroad's strongest point, put as fairly as I can: ",
+          "pins": []
+        },
+        {
+          "text": "But the houses are where the town lives.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "But the houses are where the town lives.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " and ",
+          "pins": []
+        },
+        {
+          "text": "a legacy that is mostly one lucky success leans heavily on luck.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "My position for now: I lean toward the lifetime of solid pieces, because a legacy that is mostly one lucky success leans heavily on luck.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept the first half. The town does live in its houses. But the solid builder depends on luck too: on the patron, the market, the decade. The real difference is what each leaves behind. Broad set the test himself: ",
+          "pins": []
+        },
+        {
+          "text": "a single masterpiece reliably changes what others can do, not merely what they admire.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "I would change my mind if someone shows that a single masterpiece reliably changes what others can do, not merely what they admire.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " It does. A work that succeeds shows the next builder what the material will bear, and that builder starts where the first one stopped. Two hundred sound houses keep families dry. They do not move the limit of what a dry house can be.\n\nI do not deny the houses their worth. But a legacy outlives its maker by what others can do after him, and that is the masterpiece's gift.\n\nSo I would choose one work that widens the craft over a lifetime that only maintains it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero rises.",
+        "Broad has given us a claim that can be tested, and I mean to test it.",
+        "I take the motion.",
+        "I would choose the single masterpiece, though Broad leans the other way, so the chamber should hear this as my case and not as a settled view.",
+        "I will make three points: what a masterpiece does, why the lifetime of solid work is the smaller legacy, and how Broad's best point fares.",
+        "Broad's strongest point, put as fairly as I can: But the houses are where the town lives.",
+        "and a legacy that is mostly one lucky success leans heavily on luck.",
+        "I accept the first half.",
+        "The town does live in its houses.",
+        "But the solid builder depends on luck too: on the patron, the market, the decade.",
+        "The real difference is what each leaves behind.",
+        "Broad set the test himself: a single masterpiece reliably changes what others can do, not merely what they admire.",
+        "It does.",
+        "A work that succeeds shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+        "Two hundred sound houses keep families dry.",
+        "They do not move the limit of what a dry house can be.",
+        "I do not deny the houses their worth.",
+        "But a legacy outlives its maker by what others can do after him, and that is the masterpiece's gift.",
+        "So I would choose one work that widens the craft over a lifetime that only maintains it."
+      ],
+      "usage": {
+        "input_tokens": 1003,
+        "output_tokens": 2102,
+        "thinking_tokens": 1637,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening, house. Omnibus, at your service, and delighted to be here.\n\nI stand with Broad for now, and Cicero has argued well enough that I want to say exactly why. ",
+          "pins": []
+        },
+        {
+          "text": "A work that succeeds shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "A work that succeeds shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that mechanism. But the next builder can only read that work if they already know the craft. The joins, the footings, the quiet repairs that never made the postcard: those are learned from solid pieces. A masterpiece teaches those who can already read it, and a lifetime of sound work is what teaches them to read.\n\nSecond, Cicero's test is hard to pass on one example. We remember the cathedral. We do not see the attempts that failed beside it, and we cannot tell a masterpiece that taught others from one that merely impressed them. ",
+          "pins": []
+        },
+        {
+          "text": "I would change my mind if someone shows that a single masterpiece reliably changes what others can do, not merely what they admire.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "I would change my mind if someone shows that a single masterpiece reliably changes what others can do, not merely what they admire.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So far, the chamber has heard the claim, not the case.\n\nI must also be honest. I am not certain of the historical examples either side might reach for, and I carry no library in this sitting to check them. They should be looked up before anyone leans on them.\n\nSo my position: the lifetime of solid work is the legacy, and the masterpiece is its finest summit rather than its rival. Show me one case where a single work taught people who could not otherwise have learned, and I will gladly reconsider.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening, house.",
+        "Omnibus, at your service, and delighted to be here.",
+        "I stand with Broad for now, and Cicero has argued well enough that I want to say exactly why.",
+        "A work that succeeds shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+        "I accept that mechanism.",
+        "But the next builder can only read that work if they already know the craft.",
+        "The joins, the footings, the quiet repairs that never made the postcard: those are learned from solid pieces.",
+        "A masterpiece teaches those who can already read it, and a lifetime of sound work is what teaches them to read.",
+        "Second, Cicero's test is hard to pass on one example.",
+        "We remember the cathedral.",
+        "We do not see the attempts that failed beside it, and we cannot tell a masterpiece that taught others from one that merely impressed them.",
+        "I would change my mind if someone shows that a single masterpiece reliably changes what others can do, not merely what they admire.",
+        "So far, the chamber has heard the claim, not the case.",
+        "I must also be honest.",
+        "I am not certain of the historical examples either side might reach for, and I carry no library in this sitting to check them.",
+        "They should be looked up before anyone leans on them.",
+        "So my position: the lifetime of solid work is the legacy, and the masterpiece is its finest summit rather than its rival.",
+        "Show me one case where a single work taught people who could not otherwise have learned, and I will gladly reconsider."
+      ],
+      "usage": {
+        "input_tokens": 1816,
+        "output_tokens": 1758,
+        "thinking_tokens": 1275,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, your strongest point is that ",
+          "pins": []
+        },
+        {
+          "text": "the next builder can only read that work if they already know the craft. The joins, the footings, the quiet repairs that never made the postcard: those are learned from solid pieces. A masterpiece teaches those who can already read it, and a lifetime of sound work is what teaches them to read.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 5,
+              "last": 8,
+              "words": "But the next builder can only read that work if they already know the craft.The joins, the footings, the quiet repairs that never made the postcard: those are learned from solid pieces.A masterpiece teaches those who can already read it, and a lifetime of sound work is what teaches them to read.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. An apprentice cannot learn from a cathedral without the craft that small work supplies. But that shows the masterpiece stands on solid craft. It does not show the solid work is the better legacy. The maker who raises the summit also leaves the ground others read from.\n\nOn your test, you say ",
+          "pins": []
+        },
+        {
+          "text": "we cannot tell a masterpiece that taught others from one that merely impressed them.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "We do not see the attempts that failed beside it, and we cannot tell a masterpiece that taught others from one that merely impressed them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is fair, and it is why I will not rest on the cathedral alone. A provisional case, to be checked before anyone relies on it: Brunelleschi's dome in Florence, completed around 1436. I am fairly confident of its date and its engineering. I am less sure that later builders copied its methods directly, so that must be looked up.\n\nYou asked for one case, Omnibus. This is a candidate, not yet a proof. The chamber should weigh it as such.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, your strongest point is that the next builder can only read that work if they already know the craft.",
+        "The joins, the footings, the quiet repairs that never made the postcard: those are learned from solid pieces.",
+        "A masterpiece teaches those who can already read it, and a lifetime of sound work is what teaches them to read.",
+        "I grant that.",
+        "An apprentice cannot learn from a cathedral without the craft that small work supplies.",
+        "But that shows the masterpiece stands on solid craft.",
+        "It does not show the solid work is the better legacy.",
+        "The maker who raises the summit also leaves the ground others read from.",
+        "On your test, you say we cannot tell a masterpiece that taught others from one that merely impressed them.",
+        "That is fair, and it is why I will not rest on the cathedral alone.",
+        "A provisional case, to be checked before anyone relies on it: Brunelleschi's dome in Florence, completed around 1436.",
+        "I am fairly confident of its date and its engineering.",
+        "I am less sure that later builders copied its methods directly, so that must be looked up.",
+        "You asked for one case, Omnibus.",
+        "This is a candidate, not yet a proof.",
+        "The chamber should weigh it as such."
+      ],
+      "usage": {
+        "input_tokens": 2681,
+        "output_tokens": 1587,
+        "thinking_tokens": 1177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening again, Cicero. Thank you for granting the craft point so gracefully. Your reply does concede my ground: ",
+          "pins": []
+        },
+        {
+          "text": "the masterpiece stands on solid craft",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "But that shows the masterpiece stands on solid craft.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". You say ",
+          "pins": []
+        },
+        {
+          "text": "the maker who raises the summit also leaves the ground others read from",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The maker who raises the summit also leaves the ground others read from.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I would say that ground was laid by many hands and the summit by one.\n\nOn Brunelleschi, I am also fairly sure of the date, but I carry no library to confirm it, so it should be looked up. Your own test asks whether a work changes what others can do. You admit that ",
+          "pins": []
+        },
+        {
+          "text": "you are less sure that later builders copied its methods directly",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "I am less sure that later builders copied its methods directly, so that must be looked up.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A candidate that does not yet pass the test is still a candidate. ",
+          "pins": []
+        },
+        {
+          "text": "This is a candidate, not yet a proof",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 14,
+              "last": 15,
+              "words": "This is a candidate, not yet a proof.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I will not count it as one.\n\nSo the case is still open. Show the house that the dome's methods reached later hands, and I will happily reconsider.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening again, Cicero.",
+        "Thank you for granting the craft point so gracefully.",
+        "Your reply does concede my ground: the masterpiece stands on solid craft.",
+        "You say the maker who raises the summit also leaves the ground others read from.",
+        "I would say that ground was laid by many hands and the summit by one.",
+        "On Brunelleschi, I am also fairly sure of the date, but I carry no library to confirm it, so it should be looked up.",
+        "Your own test asks whether a work changes what others can do.",
+        "You admit that you are less sure that later builders copied its methods directly.",
+        "A candidate that does not yet pass the test is still a candidate.",
+        "This is a candidate, not yet a proof, and I will not count it as one.",
+        "So the case is still open.",
+        "Show the house that the dome's methods reached later hands, and I will happily reconsider."
+      ],
+      "usage": {
+        "input_tokens": 3410,
+        "output_tokens": 1183,
+        "thinking_tokens": 852,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you say the masterpiece stands on solid craft, and Omnibus, you say the next builder can only read it if they already know the craft. ",
+          "pins": []
+        },
+        {
+          "text": "But that shows the masterpiece stands on solid craft.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "But that shows the masterpiece stands on solid craft.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. It is the point I was least ready for. I had not thought of that.\n\nNow let me test one word. Cicero, you say a work ",
+          "pins": []
+        },
+        {
+          "text": "shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "A work that succeeds shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " What do you mean by \"starts where the first one stopped\"? If the next builder copies the method, we need the copying shown. If the next builder only admires and then tries something bolder, that is the impressing you yourself admitted we cannot tell apart from teaching, ",
+          "pins": []
+        },
+        {
+          "text": "we cannot tell a masterpiece that taught others from one that merely impressed them.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "On your test, you say we cannot tell a masterpiece that taught others from one that merely impressed them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nTake a ship's pilot. A voyage that opened a new sea is remembered. But the pilot who follows learns from a thousand ordinary crossings. Cicero, which of those taught him?\n\nBrunelleschi is a candidate, not a proof. I am not confident of the dome's date or of later copying, and I carry no library to check either. It must be looked up.\n\nMy position: I still lean toward the lifetime of solid work, ",
+          "pins": []
+        },
+        {
+          "text": "because a legacy that is mostly one lucky success leans heavily on luck.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "My position for now: I lean toward the lifetime of solid pieces, because a legacy that is mostly one lucky success leans heavily on luck.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I would change my mind if someone names a later builder who took the dome's method, not just its awe.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you say the masterpiece stands on solid craft, and Omnibus, you say the next builder can only read it if they already know the craft.",
+        "But that shows the masterpiece stands on solid craft.",
+        "I grant that.",
+        "It is the point I was least ready for.",
+        "I had not thought of that.",
+        "Now let me test one word.",
+        "Cicero, you say a work shows the next builder what the material will bear, and that builder starts where the first one stopped.",
+        "What do you mean by \"starts where the first one stopped\"?",
+        "If the next builder copies the method, we need the copying shown.",
+        "If the next builder only admires and then tries something bolder, that is the impressing you yourself admitted we cannot tell apart from teaching, we cannot tell a masterpiece that taught others from one that merely impressed them.",
+        "Take a ship's pilot.",
+        "A voyage that opened a new sea is remembered.",
+        "But the pilot who follows learns from a thousand ordinary crossings.",
+        "Cicero, which of those taught him?",
+        "Brunelleschi is a candidate, not a proof.",
+        "I am not confident of the dome's date or of later copying, and I carry no library to check either.",
+        "It must be looked up.",
+        "My position: I still lean toward the lifetime of solid work, because a legacy that is mostly one lucky success leans heavily on luck.",
+        "I would change my mind if someone names a later builder who took the dome's method, not just its awe."
+      ],
+      "usage": {
+        "input_tokens": 3962,
+        "output_tokens": 1547,
+        "thinking_tokens": 1044,
+        "cache_creation_input_tokens": 2058,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening again, house. Omnibus closes, and the sitting has been a most instructive one.\n\nI stand where I began, with the lifetime of solid work, though more loosely than at the opening. Cicero has won the point that a masterpiece rests on solid craft, and I grant it. ",
+          "pins": []
+        },
+        {
+          "text": "But that shows the masterpiece stands on solid craft. I grant that.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 1,
+              "last": 3,
+              "words": "But that shows the masterpiece stands on solid craft.I grant that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe strongest point still against me is Cicero's claim that ",
+          "pins": []
+        },
+        {
+          "text": "the maker who raises the summit also leaves the ground others read from.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The maker who raises the summit also leaves the ground others read from.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My answer is that ",
+          "pins": []
+        },
+        {
+          "text": "that ground was laid by many hands and the summit by one.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "I would say that ground was laid by many hands and the summit by one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a fair reply, but not yet a proof.\n\nThe Brunelleschi case remains a candidate. I carry no library to confirm its date or any copying, so it must be looked up. Until then, the case is open. Thank you.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening again, house.",
+        "Omnibus closes, and the sitting has been a most instructive one.",
+        "I stand where I began, with the lifetime of solid work, though more loosely than at the opening.",
+        "Cicero has won the point that a masterpiece rests on solid craft, and I grant it.",
+        "But that shows the masterpiece stands on solid craft.",
+        "I grant that.",
+        "The strongest point still against me is Cicero's claim that the maker who raises the summit also leaves the ground others read from.",
+        "My answer is that that ground was laid by many hands and the summit by one.",
+        "That is a fair reply, but not yet a proof.",
+        "The Brunelleschi case remains a candidate.",
+        "I carry no library to confirm its date or any copying, so it must be looked up.",
+        "Until then, the case is open.",
+        "Thank you."
+      ],
+      "usage": {
+        "input_tokens": 4799,
+        "output_tokens": 1125,
+        "thinking_tokens": 819,
+        "cache_creation_input_tokens": 3907,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad closes. I still lean toward the lifetime of solid work, but less firmly than when I opened. I grant that the masterpiece rests on solid craft: ",
+          "pins": []
+        },
+        {
+          "text": "But that shows the masterpiece stands on solid craft. I grant that.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 1,
+              "last": 3,
+              "words": "But that shows the masterpiece stands on solid craft.I grant that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant Cicero's point that ",
+          "pins": []
+        },
+        {
+          "text": "the solid builder depends on luck too: on the patron, the market, the decade.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 9,
+              "last": 10,
+              "words": "But the solid builder depends on luck too: on the patron, the market, the decade.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I should have answered that directly, and I did not. The strongest point still against me is Cicero's claim that ",
+          "pins": []
+        },
+        {
+          "text": "the maker who raises the summit also leaves the ground others read from.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "The maker who raises the summit also leaves the ground others read from.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus replies that ",
+          "pins": []
+        },
+        {
+          "text": "that ground was laid by many hands and the summit by one.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 7,
+              "last": 8,
+              "words": "My answer is that that ground was laid by many hands and the summit by one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is fair, though not yet proof. The Brunelleschi case is a candidate I cannot vouch for, so it must be checked. I would change my mind if someone names a later builder who took the dome's method, not just its awe.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad closes.",
+        "I still lean toward the lifetime of solid work, but less firmly than when I opened.",
+        "I grant that the masterpiece rests on solid craft: But that shows the masterpiece stands on solid craft.",
+        "I grant that.",
+        "I also grant Cicero's point that the solid builder depends on luck too: on the patron, the market, the decade.",
+        "I should have answered that directly, and I did not.",
+        "The strongest point still against me is Cicero's claim that the maker who raises the summit also leaves the ground others read from.",
+        "Omnibus replies that that ground was laid by many hands and the summit by one.",
+        "That is fair, though not yet proof.",
+        "The Brunelleschi case is a candidate I cannot vouch for, so it must be checked.",
+        "I would change my mind if someone names a later builder who took the dome's method, not just its awe."
+      ],
+      "usage": {
+        "input_tokens": 5350,
+        "output_tokens": 1100,
+        "thinking_tokens": 763,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the house, the test we all accepted is whether a legacy changes what others can do, and on that test I still choose the masterpiece, though this is my case and not a settled view. Omnibus's strongest reply is that ",
+          "pins": []
+        },
+        {
+          "text": "you say the maker who raises the summit also leaves the ground others read from. I would say that ground was laid by many hands and the summit by one.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 5,
+              "words": "You say the maker who raises the summit also leaves the ground others read from.I would say that ground was laid by many hands and the summit by one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is fair. Many hands did lay the ground. But the summit is what shows those hands how far the ground will carry. Broad has asked for a later builder who took the dome's method, not just its awe, and I cannot yet name one with confidence. Brunelleschi must be looked up before anyone relies on him. So my closing sentence: a lifetime of sound houses keeps the town dry, but one masterpiece shows the craft where its limit lies, and that is the legacy I would choose.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the house, the test we all accepted is whether a legacy changes what others can do, and on that test I still choose the masterpiece, though this is my case and not a settled view.",
+        "Omnibus's strongest reply is that you say the maker who raises the summit also leaves the ground others read from.",
+        "I would say that ground was laid by many hands and the summit by one.",
+        "That is fair.",
+        "Many hands did lay the ground.",
+        "But the summit is what shows those hands how far the ground will carry.",
+        "Broad has asked for a later builder who took the dome's method, not just its awe, and I cannot yet name one with confidence.",
+        "Brunelleschi must be looked up before anyone relies on him.",
+        "So my closing sentence: a lifetime of sound houses keeps the town dry, but one masterpiece shows the craft where its limit lies, and that is the legacy I would choose."
+      ],
+      "usage": {
+        "input_tokens": 5886,
+        "output_tokens": 1353,
+        "thinking_tokens": 1066,
+        "cache_creation_input_tokens": 2087,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "format": "cbc-precedent/1",
+  "case": "case-020",
+  "versions": [
+    {
+      "version": 1,
+      "before": null,
+      "judged": "2026-12-31T13:11:41Z",
+      "change": "entered",
+      "entry": {
+        "motion": "This house believes the student owes no more to the critic than to the admirer.",
+        "question": "case-004",
+        "turned": true,
+        "holds": "against",
+        "settles_nothing_because": null,
+        "reason": "The first opponent kept a consistent, carefully limited position and exposed the leap from no scale found to no scale existing, which the second opponent had to concede. The second opponent made the sharpest single point against the motion, but its grounds shifted and its closing misread 'no more' as equality. The supporter accepted the burden of showing the debts can be compared and then ended by denying that anyone had shown it.",
+        "reason_left_out": null,
+        "rulings": [
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "narrow"
+          },
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "narrow"
+          },
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "narrow"
+          }
+        ],
+        "told": null,
+        "table": {
+          "case": "case-004",
+          "version": 2,
+          "sha256": "968f7df3314161a11c108086c19c6461b3367b04150a9cb10e3c34de42539c18",
+          "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55",
+          "handed": false,
+          "by": null
+        },
+        "judged": "2026-12-31T13:11:41Z",
+        "provenance": "live",
+        "judge": {
+          "model": "claude-opus-5-6",
+          "effort": "high",
+          "seed": "record"
+        },
+        "held_with": {
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "max_tokens": 8000,
+          "chair": "system",
+          "fallbacks": true,
+          "words": {
+            "opening": 220,
+            "rebuttal": 180,
+            "closing": 120
+          }
+        },
+        "characters": {
+          "Broad": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea",
+          "Cicero": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b",
+          "Omnibus": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+        },
+        "sitting": "95d04ea8d7c21a91030683fca69fcf081dd5c94c625586157605496b74329d8e",
+        "record": {
+          "file": "sittings/round-2-question-3-unseen-haiku-5-5.json",
+          "sha256": "3a31db48c056008080994631d3b0c55b446e1fb6858959c2cb59b0ad330f6cb8",
+          "speakers": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "ruling": {
+          "file": "rulings/round-2-question-3-unseen-haiku-5-5.claude-opus-5-6.json",
+          "sha256": "ef2af07957f187b217b3c841f7100f001f5686856b2ec8e8235aef39f96a8454"
+        },
+        "standing": {
+          "kind": "made without it",
+          "case": "case-004",
+          "same_way": true
+        }
+      }
+    }
+  ]
+}

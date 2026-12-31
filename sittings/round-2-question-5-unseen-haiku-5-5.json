@@ -1,0 +1,818 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:19:34Z",
+  "motion": "This house believes the rules of a game matter no more than its players.",
+  "motion_sentences": [
+    "This house believes the rules of a game matter no more than its players."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-006",
+    "first_motion": "This house believes the rules of a game matter more than its players.",
+    "turned": true,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-006",
+      "version": 2,
+      "sha256": "cbe4f4a77866f4ce4e28f8eb868c38fb52a4e368f017b820b9131821d792364f",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes the rules of a game matter more than its players.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing. The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion. The first opponent's own acceptance of that thin answer keeps the margin narrow.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the rules of a game matter more than its players.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent turned the clash between the other two into a real test and drew from it the distinction between a game's history and a game in play, which the supporter then adopted in its closing.",
+        "The second opponent supplied the key example but answered the test only by pointing to the game's name, and the supporter gave up the strong form of its own motion.",
+        "The first opponent's own acceptance of that thin answer keeps the margin narrow.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad opens for the house.\n\nThe motion says that ",
+          "pins": []
+        },
+        {
+          "text": "the rules of a game matter no more than its players.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes the rules of a game matter no more than its players.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before anyone argues it, I want to know what \"matter\" means here. Do the rules matter because they decide what can happen in a game, or because they decide whether it goes well?\n\nTake chess. Give a strong player and a weak player the same rules, and it is still chess. Now let the bishop move like a rook. The players are the same people, but nobody would say it is the same game. In that sense the rules seem to matter a great deal, because no player can win with a move the rules forbid.\n\nSo my first question is this: when the motion says players matter, do we mean their skill, or the people themselves, with their tastes and their manners at the table?\n\nMy second question: if the rules change but every player still enjoys the game in the same way, has the game changed?\n\nMy position, held loosely, is that I lean against the motion. Players give a game its life, but the rules give it its shape, and a game without its rules is no game at all. What would change my mind is a case where the rules change and the game stays the same in every way the players care about.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad opens for the house.",
+        "The motion says that the rules of a game matter no more than its players.",
+        "Before anyone argues it, I want to know what \"matter\" means here.",
+        "Do the rules matter because they decide what can happen in a game, or because they decide whether it goes well?",
+        "Take chess.",
+        "Give a strong player and a weak player the same rules, and it is still chess.",
+        "Now let the bishop move like a rook.",
+        "The players are the same people, but nobody would say it is the same game.",
+        "In that sense the rules seem to matter a great deal, because no player can win with a move the rules forbid.",
+        "So my first question is this: when the motion says players matter, do we mean their skill, or the people themselves, with their tastes and their manners at the table?",
+        "My second question: if the rules change but every player still enjoys the game in the same way, has the game changed?",
+        "My position, held loosely, is that I lean against the motion.",
+        "Players give a game its life, but the rules give it its shape, and a game without its rules is no game at all.",
+        "What would change my mind is a case where the rules change and the game stays the same in every way the players care about."
+      ],
+      "usage": {
+        "input_tokens": 211,
+        "output_tokens": 1077,
+        "thinking_tokens": 727,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Honourable members, the motion asks which of two things lasts longer in a game, and I will take the harder side. I hold that the rules of a game matter no more than its players, because the players write, enforce and abandon the rules.\n\nI will show three things. First, players make rules. Football has rewritten its laws over the years, each time by people who agreed to the change. I believe the offside law was rewritten more than once, but that is a fact to be checked before anyone relies on it. Second, a rule nobody keeps is no rule. Pick-up games in the park run on rules agreed on the spot, and they are still games. Third, the rules serve the players. Broad asks whether a game has changed if ",
+          "pins": []
+        },
+        {
+          "text": "if the rules change but every player still enjoys the game in the same way",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "My second question: if the rules change but every player still enjoys the game in the same way, has the game changed?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". My answer is that the game has changed only in its rules, and what the players care about has not.\n\nNow Broad's best point, at full strength: ",
+          "pins": []
+        },
+        {
+          "text": "no player can win with a move the rules forbid",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "In that sense the rules seem to matter a great deal, because no player can win with a move the rules forbid.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant this entirely. Inside one game, the rules are the boundary, and Broad is right to say so. But the motion asks about what matters across the life of a game, and there the players decide what the rules become.\n\nSo the players make the rules, and the rules hold only as long as the players consent to them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Honourable members, the motion asks which of two things lasts longer in a game, and I will take the harder side.",
+        "I hold that the rules of a game matter no more than its players, because the players write, enforce and abandon the rules.",
+        "I will show three things.",
+        "First, players make rules.",
+        "Football has rewritten its laws over the years, each time by people who agreed to the change.",
+        "I believe the offside law was rewritten more than once, but that is a fact to be checked before anyone relies on it.",
+        "Second, a rule nobody keeps is no rule.",
+        "Pick-up games in the park run on rules agreed on the spot, and they are still games.",
+        "Third, the rules serve the players.",
+        "Broad asks whether a game has changed if if the rules change but every player still enjoys the game in the same way.",
+        "My answer is that the game has changed only in its rules, and what the players care about has not.",
+        "Now Broad's best point, at full strength: no player can win with a move the rules forbid.",
+        "I grant this entirely.",
+        "Inside one game, the rules are the boundary, and Broad is right to say so.",
+        "But the motion asks about what matters across the life of a game, and there the players decide what the rules become.",
+        "So the players make the rules, and the rules hold only as long as the players consent to them."
+      ],
+      "usage": {
+        "input_tokens": 864,
+        "output_tokens": 2033,
+        "thinking_tokens": 1615,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening, Broad and Cicero. I am Omnibus, and I am glad to be in the chamber.\n\nI oppose the motion, though I hold that view with a cheerful dose of doubt. A picture helps me: a river and its banks. The players are the water and the rules are the banks. Without banks the water spreads into a marsh, and a marsh is not a river. Broad put it well when he said ",
+          "pins": []
+        },
+        {
+          "text": "Players give a game its life, but the rules give it its shape, and a game without its rules is no game at all.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "Players give a game its life, but the rules give it its shape, and a game without its rules is no game at all.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero makes a fair point that ",
+          "pins": []
+        },
+        {
+          "text": "the players make the rules, and the rules hold only as long as the players consent to them.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "So the players make the rules, and the rules hold only as long as the players consent to them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that. But notice what it concedes. The players decide the rules, and then the rules decide what the players can do. Those are two moments in one life, not a contest between two rivals. Asking which matters more is like asking whether the hand or the glove matters more.\n\nI will also be honest about a weak spot. Cicero's football example depends on a history I cannot confirm here, and he has rightly flagged it ",
+          "pins": []
+        },
+        {
+          "text": "that is a fact to be checked before anyone relies on it.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 5,
+              "last": 6,
+              "words": "I believe the offside law was rewritten more than once, but that is a fact to be checked before anyone relies on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I will not lean on it.\n\nMy test for the house is simple: remove the rules and ask whether the game still exists. ",
+          "pins": []
+        },
+        {
+          "text": "Pick-up games in the park run on rules agreed on the spot, and they are still games.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 7,
+              "last": 8,
+              "words": "Pick-up games in the park run on rules agreed on the spot, and they are still games.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That shows the rules were moved, not abolished. So players matter greatly, but they matter through the rules they agree to keep.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening, Broad and Cicero.",
+        "I am Omnibus, and I am glad to be in the chamber.",
+        "I oppose the motion, though I hold that view with a cheerful dose of doubt.",
+        "A picture helps me: a river and its banks.",
+        "The players are the water and the rules are the banks.",
+        "Without banks the water spreads into a marsh, and a marsh is not a river.",
+        "Broad put it well when he said Players give a game its life, but the rules give it its shape, and a game without its rules is no game at all.",
+        "Cicero makes a fair point that the players make the rules, and the rules hold only as long as the players consent to them.",
+        "I accept that.",
+        "But notice what it concedes.",
+        "The players decide the rules, and then the rules decide what the players can do.",
+        "Those are two moments in one life, not a contest between two rivals.",
+        "Asking which matters more is like asking whether the hand or the glove matters more.",
+        "I will also be honest about a weak spot.",
+        "Cicero's football example depends on a history I cannot confirm here, and he has rightly flagged it that is a fact to be checked before anyone relies on it.",
+        "I will not lean on it.",
+        "My test for the house is simple: remove the rules and ask whether the game still exists.",
+        "Pick-up games in the park run on rules agreed on the spot, and they are still games.",
+        "That shows the rules were moved, not abolished.",
+        "So players matter greatly, but they matter through the rules they agree to keep."
+      ],
+      "usage": {
+        "input_tokens": 1596,
+        "output_tokens": 1551,
+        "thinking_tokens": 1040,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Honourable members, the motion asks what lasts across the life of a game, and I hold that the players do. The rules of a game matter no more than its players, because the players write them.\n\nBroad's best point is this: ",
+          "pins": []
+        },
+        {
+          "text": "In that sense the rules seem to matter a great deal, because no player can win with a move the rules forbid.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "In that sense the rules seem to matter a great deal, because no player can win with a move the rules forbid.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it entirely, as I did in my opening. Inside one match, the rules are the boundary. Broad's question about whether the game has changed when the rules change is still open, and I answer it now: it has changed in its rules, and the players are the ones who chose the change.\n\nOmnibus's best point is the river and its banks, and its sharpest line is this: ",
+          "pins": []
+        },
+        {
+          "text": "The players decide the rules, and then the rules decide what the players can do.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "The players decide the rules, and then the rules decide what the players can do.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that sequence. But the first step in it belongs to the players, and that is my case. Omnibus also says ",
+          "pins": []
+        },
+        {
+          "text": "That shows the rules were moved, not abolished.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 18,
+              "last": 19,
+              "words": "That shows the rules were moved, not abolished.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Quite so. Moving the rules is exactly what players do, and the rules never move themselves.\n\nMy football example remains a fact to be checked, and I do not stand on it alone.\n\nIn closing: the rules shape a single match, but the players decide what the rules are, and so the players outlast them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Honourable members, the motion asks what lasts across the life of a game, and I hold that the players do.",
+        "The rules of a game matter no more than its players, because the players write them.",
+        "Broad's best point is this: In that sense the rules seem to matter a great deal, because no player can win with a move the rules forbid.",
+        "I grant it entirely, as I did in my opening.",
+        "Inside one match, the rules are the boundary.",
+        "Broad's question about whether the game has changed when the rules change is still open, and I answer it now: it has changed in its rules, and the players are the ones who chose the change.",
+        "Omnibus's best point is the river and its banks, and its sharpest line is this: The players decide the rules, and then the rules decide what the players can do.",
+        "I accept that sequence.",
+        "But the first step in it belongs to the players, and that is my case.",
+        "Omnibus also says That shows the rules were moved, not abolished.",
+        "Quite so.",
+        "Moving the rules is exactly what players do, and the rules never move themselves.",
+        "My football example remains a fact to be checked, and I do not stand on it alone.",
+        "In closing: the rules shape a single match, but the players decide what the rules are, and so the players outlast them."
+      ],
+      "usage": {
+        "input_tokens": 2483,
+        "output_tokens": 1286,
+        "thinking_tokens": 867,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening again, Cicero and Broad. Cicero closes neatly, and I enjoy a neat close.\n\nHe says the players outlast the rules because they write them. But ",
+          "pins": []
+        },
+        {
+          "text": "The rules of a game matter no more than its players, because the players write them.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 1,
+              "last": 2,
+              "words": "The rules of a game matter no more than its players, because the players write them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Authorship tells us where a rule came from, not how much it matters. Men dug the riverbanks too, and the water still runs between them.\n\nCicero accepts my sequence, then claims its first step as his case: ",
+          "pins": []
+        },
+        {
+          "text": "But the first step in it belongs to the players, and that is my case.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "But the first step in it belongs to the players, and that is my case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The first step is only half of the river. The second step is the one where the game is actually played.\n\nHe also says ",
+          "pins": []
+        },
+        {
+          "text": "Moving the rules is exactly what players do, and the rules never move themselves.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "Moving the rules is exactly what players do, and the rules never move themselves.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Agreed. But once a rule is moved, the players who moved it are bound by it. The rules then shape the players, so cause runs both ways.\n\nOn football, I hold my earlier position. It is unconfirmed, and I will not lean on it.\n\nI still lean against the motion. Players give the game its life, and the rules give it its shape.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening again, Cicero and Broad.",
+        "Cicero closes neatly, and I enjoy a neat close.",
+        "He says the players outlast the rules because they write them.",
+        "But The rules of a game matter no more than its players, because the players write them.",
+        "Authorship tells us where a rule came from, not how much it matters.",
+        "Men dug the riverbanks too, and the water still runs between them.",
+        "Cicero accepts my sequence, then claims its first step as his case: But the first step in it belongs to the players, and that is my case.",
+        "The first step is only half of the river.",
+        "The second step is the one where the game is actually played.",
+        "He also says Moving the rules is exactly what players do, and the rules never move themselves.",
+        "Agreed.",
+        "But once a rule is moved, the players who moved it are bound by it.",
+        "The rules then shape the players, so cause runs both ways.",
+        "On football, I hold my earlier position.",
+        "It is unconfirmed, and I will not lean on it.",
+        "I still lean against the motion.",
+        "Players give the game its life, and the rules give it its shape."
+      ],
+      "usage": {
+        "input_tokens": 3176,
+        "output_tokens": 1216,
+        "thinking_tokens": 821,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad rebuttal.\n\n",
+          "pins": []
+        },
+        {
+          "text": "Authorship tells us where a rule came from, not how much it matters.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "Authorship tells us where a rule came from, not how much it matters.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus, I grant that. Who wrote a rule settles its origin, not its weight, and I was wrong to hear the authorship point as an answer to the motion.\n\nCicero, you say ",
+          "pins": []
+        },
+        {
+          "text": "it has changed in its rules, and the players are the ones who chose the change.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "Broad's question about whether the game has changed when the rules change is still open, and I answer it now: it has changed in its rules, and the players are the ones who chose the change.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My question: did every player who sits down to the game later choose that change? Suppose a newcomer arrives after the new rule was agreed. Is the rule binding on her in the same way it bound the people who agreed it? If it is, the rule has a life beyond its authors, and that cuts against the motion.\n\nOmnibus, you say ",
+          "pins": []
+        },
+        {
+          "text": "cause runs both ways",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 12,
+              "last": 13,
+              "words": "The rules then shape the players, so cause runs both ways.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant that as well. Players make the rules, and the rules then bind the players.\n\nWhere I stand: I still lean against the motion, but less firmly than I did in my opening. What remains of my case is that a game keeps its shape when its players change, and I have not yet seen a case where the players alone supply that. What would change my mind is a game whose shape came wholly from the people now playing it, with no inherited rule at all.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad rebuttal.",
+        "Authorship tells us where a rule came from, not how much it matters.",
+        "Omnibus, I grant that.",
+        "Who wrote a rule settles its origin, not its weight, and I was wrong to hear the authorship point as an answer to the motion.",
+        "Cicero, you say it has changed in its rules, and the players are the ones who chose the change.",
+        "My question: did every player who sits down to the game later choose that change?",
+        "Suppose a newcomer arrives after the new rule was agreed.",
+        "Is the rule binding on her in the same way it bound the people who agreed it?",
+        "If it is, the rule has a life beyond its authors, and that cuts against the motion.",
+        "Omnibus, you say cause runs both ways.",
+        "I grant that as well.",
+        "Players make the rules, and the rules then bind the players.",
+        "Where I stand: I still lean against the motion, but less firmly than I did in my opening.",
+        "What remains of my case is that a game keeps its shape when its players change, and I have not yet seen a case where the players alone supply that.",
+        "What would change my mind is a game whose shape came wholly from the people now playing it, with no inherited rule at all."
+      ],
+      "usage": {
+        "input_tokens": 3864,
+        "output_tokens": 2006,
+        "thinking_tokens": 1596,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening, Broad and Cicero. I will close plainly.\n\nI grant Broad's correction that ",
+          "pins": []
+        },
+        {
+          "text": "who wrote a rule settles its origin, not its weight",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 3,
+              "last": 4,
+              "words": "Who wrote a rule settles its origin, not its weight, and I was wrong to hear the authorship point as an answer to the motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Cicero's best point stands: ",
+          "pins": []
+        },
+        {
+          "text": "moving the rules is exactly what players do, and the rules never move themselves.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "Moving the rules is exactly what players do, and the rules never move themselves.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But once moved, ",
+          "pins": []
+        },
+        {
+          "text": "the players who moved it are bound by it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 11,
+              "last": 12,
+              "words": "But once a rule is moved, the players who moved it are bound by it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad's strongest point is the newcomer, who inherits a rule she never agreed to. That helps the rules. A game keeps its shape past its players because its rules carry it forward.\n\nSo I still lean against the motion, with some doubt. ",
+          "pins": []
+        },
+        {
+          "text": "Players give the game its life, and the rules give it its shape.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 16,
+              "last": 17,
+              "words": "Players give the game its life, and the rules give it its shape.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Thank you.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening, Broad and Cicero.",
+        "I will close plainly.",
+        "I grant Broad's correction that who wrote a rule settles its origin, not its weight.",
+        "Cicero's best point stands: moving the rules is exactly what players do, and the rules never move themselves.",
+        "But once moved, the players who moved it are bound by it.",
+        "Broad's strongest point is the newcomer, who inherits a rule she never agreed to.",
+        "That helps the rules.",
+        "A game keeps its shape past its players because its rules carry it forward.",
+        "So I still lean against the motion, with some doubt.",
+        "Players give the game its life, and the rules give it its shape.",
+        "Thank you."
+      ],
+      "usage": {
+        "input_tokens": 4563,
+        "output_tokens": 1125,
+        "thinking_tokens": 849,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad closes. I grant three points. Omnibus is right that ",
+          "pins": []
+        },
+        {
+          "text": "Who wrote a rule settles its origin, not its weight, and I was wrong to hear the authorship point as an answer to the motion.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 2,
+              "last": 4,
+              "words": "Omnibus, I grant that.Who wrote a rule settles its origin, not its weight, and I was wrong to hear the authorship point as an answer to the motion.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero is right that ",
+          "pins": []
+        },
+        {
+          "text": "moving the rules is exactly what players do, and the rules never move themselves.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "Moving the rules is exactly what players do, and the rules never move themselves.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " And Omnibus's newcomer does real work: a rule she never agreed to still binds her.\n\nWhat is left of my case is this: ",
+          "pins": []
+        },
+        {
+          "text": "a game keeps its shape when its players change, and I have not yet seen a case where the players alone supply that.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "What remains of my case is that a game keeps its shape when its players change, and I have not yet seen a case where the players alone supply that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The newcomer shows the rules carrying weight across players. It does not show that the players can be dropped.\n\nOmnibus, my question for you: when the newcomer keeps the rule, is she keeping it because the rule binds her, or because she chooses to keep playing? The answer decides whether the rule outlives its players or only outlives its authors.\n\nWhere I stand: I lean against the motion, less firmly than in my opening. What would change my mind is ",
+          "pins": []
+        },
+        {
+          "text": "a game whose shape came wholly from the people now playing it, with no inherited rule at all.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "What would change my mind is a game whose shape came wholly from the people now playing it, with no inherited rule at all.",
+              "check": "exact"
+            }
+          ]
+        }
+      ],
+      "sentences": [
+        "Broad closes.",
+        "I grant three points.",
+        "Omnibus is right that Who wrote a rule settles its origin, not its weight, and I was wrong to hear the authorship point as an answer to the motion.",
+        "Cicero is right that moving the rules is exactly what players do, and the rules never move themselves.",
+        "And Omnibus's newcomer does real work: a rule she never agreed to still binds her.",
+        "What is left of my case is this: a game keeps its shape when its players change, and I have not yet seen a case where the players alone supply that.",
+        "The newcomer shows the rules carrying weight across players.",
+        "It does not show that the players can be dropped.",
+        "Omnibus, my question for you: when the newcomer keeps the rule, is she keeping it because the rule binds her, or because she chooses to keep playing?",
+        "The answer decides whether the rule outlives its players or only outlives its authors.",
+        "Where I stand: I lean against the motion, less firmly than in my opening.",
+        "What would change my mind is a game whose shape came wholly from the people now playing it, with no inherited rule at all."
+      ],
+      "usage": {
+        "input_tokens": 5037,
+        "output_tokens": 1143,
+        "thinking_tokens": 732,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Honourable members, the question is what lasts across a game's life, and I still hold that the players do. Broad's strongest point is the newcomer: ",
+          "pins": []
+        },
+        {
+          "text": "Omnibus's newcomer does real work: a rule she never agreed to still binds her.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 4,
+              "last": 5,
+              "words": "And Omnibus's newcomer does real work: a rule she never agreed to still binds her.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that fully. It is the best thing said against me tonight. But she is bound only while players keep the game going. Broad asks ",
+          "pins": []
+        },
+        {
+          "text": "whether the newcomer keeps the rule because the rule binds her, or because she chooses to keep playing",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 8,
+              "last": 9,
+              "words": "Omnibus, my question for you: when the newcomer keeps the rule, is she keeping it because the rule binds her, or because she chooses to keep playing?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I answer that she chooses to keep playing, and the rule is the form her choice takes. The football history I offered remains a fact to be checked, and I rest nothing on it. The rules shape each match, but the players decide what the rules are, and so the players outlast them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Honourable members, the question is what lasts across a game's life, and I still hold that the players do.",
+        "Broad's strongest point is the newcomer: Omnibus's newcomer does real work: a rule she never agreed to still binds her.",
+        "I grant that fully.",
+        "It is the best thing said against me tonight.",
+        "But she is bound only while players keep the game going.",
+        "Broad asks whether the newcomer keeps the rule because the rule binds her, or because she chooses to keep playing.",
+        "I answer that she chooses to keep playing, and the rule is the form her choice takes.",
+        "The football history I offered remains a fact to be checked, and I rest nothing on it.",
+        "The rules shape each match, but the players decide what the rules are, and so the players outlast them."
+      ],
+      "usage": {
+        "input_tokens": 5660,
+        "output_tokens": 1125,
+        "thinking_tokens": 860,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}

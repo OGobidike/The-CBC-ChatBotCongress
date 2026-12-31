@@ -1,0 +1,793 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:15:03Z",
+  "motion": "This house would not rather be remembered for one great work than for many good ones.",
+  "motion_sentences": [
+    "This house would not rather be remembered for one great work than for many good ones."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-005",
+    "first_motion": "This house would rather be remembered for one great work than for many good ones.",
+    "turned": true,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-013",
+      "version": 1,
+      "sha256": "19bcbf5ad9c93ae41411c57272bd7ea152a7e950ba8ab0da52b436adc47e8b9b",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven. The undecided speaker framed the test more carefully but ended without choosing a side, and the second opponent reached its late lean through a reason it had already undercut.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+        "The undecided speaker framed the test more carefully but ended without choosing a side, and the second opponent reached its late lean through a reason it had already undercut.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends. I want to start with the word that carries this motion: remembered. The motion asks whether ",
+          "pins": []
+        },
+        {
+          "text": "this house would not rather be remembered for one great work than for many good ones.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house would not rather be remembered for one great work than for many good ones.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before we weigh anything, we need to know what remembered means here. Does it mean the name people recall, or the thing they keep using?\n\nTake a carpenter. Suppose she built one bridge that carried a town for a century, and also fifty sound sheds that nobody now recalls by her name. Which of these is her memory? The bridge is famous, but the sheds may have sheltered more people for more years.\n\nSo I ask two things of those who speak after me. Is \"great\" a matter of how many people it reaches, or how well it is made? And if you could be known for only one thing, which would you choose, and is that choice about fame or about use?\n\nMy own position is provisional. I lean toward the many good ones, because a life of sound work touches more people. But that holds only if remembered means useful. If it means fame, I think the one great work wins, and I would like to be told plainly if that is what the other side means. I would change my mind if someone showed that good work, scattered across many years, leaves less behind than a single great one, or that a great work does its good even after its maker is forgotten.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "I want to start with the word that carries this motion: remembered.",
+        "The motion asks whether this house would not rather be remembered for one great work than for many good ones.",
+        "Before we weigh anything, we need to know what remembered means here.",
+        "Does it mean the name people recall, or the thing they keep using?",
+        "Take a carpenter.",
+        "Suppose she built one bridge that carried a town for a century, and also fifty sound sheds that nobody now recalls by her name.",
+        "Which of these is her memory?",
+        "The bridge is famous, but the sheds may have sheltered more people for more years.",
+        "So I ask two things of those who speak after me.",
+        "Is \"great\" a matter of how many people it reaches, or how well it is made?",
+        "And if you could be known for only one thing, which would you choose, and is that choice about fame or about use?",
+        "My own position is provisional.",
+        "I lean toward the many good ones, because a life of sound work touches more people.",
+        "But that holds only if remembered means useful.",
+        "If it means fame, I think the one great work wins, and I would like to be told plainly if that is what the other side means.",
+        "I would change my mind if someone showed that good work, scattered across many years, leaves less behind than a single great one, or that a great work does its good even after its maker is forgotten."
+      ],
+      "usage": {
+        "input_tokens": 217,
+        "output_tokens": 932,
+        "thinking_tokens": 533,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends. Every house decides, when it names what it wishes to be remembered for, what a life is for.\n\nMy position is that I oppose the motion. I would rather be remembered for one great work than for many good ones.\n\nI will show three things. First, a great work keeps doing good after its maker is gone, which meets the test Broad himself set. Second, a great work becomes a standard, so the good work it inspires belongs partly to its account. Third, one work gives its maker a name that strangers can carry across generations.\n\nBroad's best point is the carpenter. ",
+          "pins": []
+        },
+        {
+          "text": "The bridge is famous, but the sheds may have sheltered more people for more years.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "The bridge is famous, but the sheds may have sheltered more people for more years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant the arithmetic may be right. But it assumes we can weigh the sheds' shelter against the bridge's, and the bridge is what made the town's crossings possible at all. Broad also says ",
+          "pins": []
+        },
+        {
+          "text": "a great work does its good even after its maker is forgotten",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 16,
+              "last": 17,
+              "words": "I would change my mind if someone showed that good work, scattered across many years, leaves less behind than a single great one, or that a great work does its good even after its maker is forgotten.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A bridge that carries a town for a century is exactly that. The carpenter does not divide fame from use. The bridge is both.\n\nThe house should not choose the many good ones merely because they are numerous. Choose the great work, and the good ones come with it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "Every house decides, when it names what it wishes to be remembered for, what a life is for.",
+        "My position is that I oppose the motion.",
+        "I would rather be remembered for one great work than for many good ones.",
+        "I will show three things.",
+        "First, a great work keeps doing good after its maker is gone, which meets the test Broad himself set.",
+        "Second, a great work becomes a standard, so the good work it inspires belongs partly to its account.",
+        "Third, one work gives its maker a name that strangers can carry across generations.",
+        "Broad's best point is the carpenter.",
+        "The bridge is famous, but the sheds may have sheltered more people for more years.",
+        "I grant the arithmetic may be right.",
+        "But it assumes we can weigh the sheds' shelter against the bridge's, and the bridge is what made the town's crossings possible at all.",
+        "Broad also says a great work does its good even after its maker is forgotten.",
+        "A bridge that carries a town for a century is exactly that.",
+        "The carpenter does not divide fame from use.",
+        "The bridge is both.",
+        "The house should not choose the many good ones merely because they are numerous.",
+        "Choose the great work, and the good ones come with it."
+      ],
+      "usage": {
+        "input_tokens": 969,
+        "output_tokens": 1651,
+        "thinking_tokens": 1260,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends, and our guests in the gallery.\n\nI oppose the motion, and I will reach for a tale to show why. Mark it well: this tale is invented, though its lesson is sound.\n\nCicero says a great work ",
+          "pins": []
+        },
+        {
+          "text": "keeps doing good after its maker is gone",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 5,
+              "last": 6,
+              "words": "First, a great work keeps doing good after its maker is gone, which meets the test Broad himself set.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The sheds do the same. Broad reminded us they may have sheltered ",
+          "pins": []
+        },
+        {
+          "text": "more people for more years",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "The bridge is famous, but the sheds may have sheltered more people for more years.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " than the bridge. So that test cannot separate the two.\n\nCicero also says one work gives its maker a name that ",
+          "pins": []
+        },
+        {
+          "text": "strangers can carry across generations",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 7,
+              "last": 8,
+              "words": "Third, one work gives its maker a name that strangers can carry across generations.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Consider Shelley's poem Ozymandias, which describes one colossal statue. Its inscription boasts, \"Look on my Works, ye Mighty, and despair!\" The works are sand now. A single monument carries a single name, and when it falls, the whole memory falls with it.\n\nMany good works are a town rather than a tower. Each stone holds the others up, and no one stone must bear the weight of a reputation. In my view, that is the sturdier way to be remembered.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends, and our guests in the gallery.",
+        "I oppose the motion, and I will reach for a tale to show why.",
+        "Mark it well: this tale is invented, though its lesson is sound.",
+        "Cicero says a great work keeps doing good after its maker is gone.",
+        "The sheds do the same.",
+        "Broad reminded us they may have sheltered more people for more years than the bridge.",
+        "So that test cannot separate the two.",
+        "Cicero also says one work gives its maker a name that strangers can carry across generations.",
+        "Consider Shelley's poem Ozymandias, which describes one colossal statue.",
+        "Its inscription boasts, \"Look on my Works, ye Mighty, and despair!\"",
+        "The works are sand now.",
+        "A single monument carries a single name, and when it falls, the whole memory falls with it.",
+        "Many good works are a town rather than a tower.",
+        "Each stone holds the others up, and no one stone must bear the weight of a reputation.",
+        "In my view, that is the sturdier way to be remembered."
+      ],
+      "usage": {
+        "input_tokens": 1711,
+        "output_tokens": 1818,
+        "thinking_tokens": 1455,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends. Omnibus's best point must be answered first. Put fairly: ",
+          "pins": []
+        },
+        {
+          "text": "A single monument carries a single name, and when it falls, the whole memory falls with it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 11,
+              "last": 12,
+              "words": "A single monument carries a single name, and when it falls, the whole memory falls with it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "Each stone holds the others up, and no one stone must bear the weight of a reputation.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "Each stone holds the others up, and no one stone must bear the weight of a reputation.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that a single tower can fall.\n\nBut Omnibus's own example undercuts the tale. ",
+          "pins": []
+        },
+        {
+          "text": "The works are sand now.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "The works are sand now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Yet Shelley's poem, written in 1818 as I recall, is one work, and it is the very thing that keeps the king's name alive two centuries later. The statue fell, but the poem did not. A great work is no more a single point of failure than a town of stones is, because the work outlasts its material.\n\nOmnibus's test is also strained. A town of many good works is strong only if people know that the stones belong to one place. Something must give that town its name.\n\nI do not separate fame from use, as Broad asked us to consider. A bridge that carries a town and a poem that carries a name are the same kind of memory. Choose the great work, and the good ones come with it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "Omnibus's best point must be answered first.",
+        "Put fairly: A single monument carries a single name, and when it falls, the whole memory falls with it.",
+        "Each stone holds the others up, and no one stone must bear the weight of a reputation.",
+        "I grant that a single tower can fall.",
+        "But Omnibus's own example undercuts the tale.",
+        "The works are sand now.",
+        "Yet Shelley's poem, written in 1818 as I recall, is one work, and it is the very thing that keeps the king's name alive two centuries later.",
+        "The statue fell, but the poem did not.",
+        "A great work is no more a single point of failure than a town of stones is, because the work outlasts its material.",
+        "Omnibus's test is also strained.",
+        "A town of many good works is strong only if people know that the stones belong to one place.",
+        "Something must give that town its name.",
+        "I do not separate fame from use, as Broad asked us to consider.",
+        "A bridge that carries a town and a poem that carries a name are the same kind of memory.",
+        "Choose the great work, and the good ones come with it."
+      ],
+      "usage": {
+        "input_tokens": 2389,
+        "output_tokens": 1674,
+        "thinking_tokens": 1296,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends. Cicero answers my tower with a poem, and it is a good answer.\n\n",
+          "pins": []
+        },
+        {
+          "text": "I grant that a single tower can fall.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "I grant that a single tower can fall.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " ",
+          "pins": []
+        },
+        {
+          "text": "The statue fell, but the poem did not.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "The statue fell, but the poem did not.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Yet a poem survives only because it is copied, printed, taught and passed from reader to reader. Each of those acts is one of Broad's good works. Cicero's defence rebuilds my town of stones.\n\nHe dates the poem to 1818 \"as I recall.\" I believe he is right, but I am working from memory, so the date should be looked up.\n\nI admit my tale is invented, while his poem is real. That is a fair hit. The lesson still stands on the same ground: the name lasts because many hands keep it.\n\nFinally, Cicero declines Broad's question. ",
+          "pins": []
+        },
+        {
+          "text": "I do not separate fame from use, as Broad asked us to consider. A bridge that carries a town and a poem that carries a name are the same kind of memory.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 15,
+              "words": "I do not separate fame from use, as Broad asked us to consider.A bridge that carries a town and a poem that carries a name are the same kind of memory.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He asserts this without showing it. Until he explains how a bridge that carries feet is the same as a poem that carries a name, the distinction still holds, and the house should not accept it on his word.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "Cicero answers my tower with a poem, and it is a good answer.",
+        "I grant that a single tower can fall.",
+        "The statue fell, but the poem did not.",
+        "Yet a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+        "Each of those acts is one of Broad's good works.",
+        "Cicero's defence rebuilds my town of stones.",
+        "He dates the poem to 1818 \"as I recall.\"",
+        "I believe he is right, but I am working from memory, so the date should be looked up.",
+        "I admit my tale is invented, while his poem is real.",
+        "That is a fair hit.",
+        "The lesson still stands on the same ground: the name lasts because many hands keep it.",
+        "Finally, Cicero declines Broad's question.",
+        "I do not separate fame from use, as Broad asked us to consider.",
+        "A bridge that carries a town and a poem that carries a name are the same kind of memory.",
+        "He asserts this without showing it.",
+        "Until he explains how a bridge that carries feet is the same as a poem that carries a name, the distinction still holds, and the house should not accept it on his word."
+      ],
+      "usage": {
+        "input_tokens": 3074,
+        "output_tokens": 2021,
+        "thinking_tokens": 1622,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends.\n\nOmnibus has given me a fair hit. I asked whether a memory is a name or a thing kept in use, and Omnibus answers that ",
+          "pins": []
+        },
+        {
+          "text": "a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "Yet a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that, and it helps my side.\n\nCicero, you say ",
+          "pins": []
+        },
+        {
+          "text": "a great work is no more a single point of failure than a town of stones is, because the work outlasts its material.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "A great work is no more a single point of failure than a town of stones is, because the work outlasts its material.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That assumes the work is one thing, separate from the hands that carry it. Take a teacher. If one pupil keeps her lessons alive for fifty years, does the teaching belong to the pupil or to the teacher? Omnibus's copyists are that pupil.\n\nI have two questions for Cicero. Whose work keeps Shelley's name alive? And would the bridge's memory last if no one crossed it?\n\nOn the date, Cicero said ",
+          "pins": []
+        },
+        {
+          "text": "written in 1818 as I recall",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 8,
+              "words": "Yet Shelley's poem, written in 1818 as I recall, is one work, and it is the very thing that keeps the king's name alive two centuries later.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I cannot check that here, so it should be looked up.\n\nMy position is that I still lean toward many good ones, though less firmly than before. I would change my mind if Cicero shows that a single work keeps its name with no one else carrying it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "Omnibus has given me a fair hit.",
+        "I asked whether a memory is a name or a thing kept in use, and Omnibus answers that a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+        "I accept that, and it helps my side.",
+        "Cicero, you say a great work is no more a single point of failure than a town of stones is, because the work outlasts its material.",
+        "That assumes the work is one thing, separate from the hands that carry it.",
+        "Take a teacher.",
+        "If one pupil keeps her lessons alive for fifty years, does the teaching belong to the pupil or to the teacher?",
+        "Omnibus's copyists are that pupil.",
+        "I have two questions for Cicero.",
+        "Whose work keeps Shelley's name alive?",
+        "And would the bridge's memory last if no one crossed it?",
+        "On the date, Cicero said written in 1818 as I recall.",
+        "I cannot check that here, so it should be looked up.",
+        "My position is that I still lean toward many good ones, though less firmly than before.",
+        "I would change my mind if Cicero shows that a single work keeps its name with no one else carrying it."
+      ],
+      "usage": {
+        "input_tokens": 3787,
+        "output_tokens": 1856,
+        "thinking_tokens": 1448,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends. I owe the house a correction. I opened by saying I oppose the motion, yet I argued for many good ones, so my vote is for the many, and I should have said so plainly.\n\nBroad has the better of the substance. ",
+          "pins": []
+        },
+        {
+          "text": "Yet a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "Yet a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero's answer that a bridge and a poem are the same kind of memory is still asserted rather than shown. ",
+          "pins": []
+        },
+        {
+          "text": "He asserts this without showing it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 15,
+              "last": 16,
+              "words": "He asserts this without showing it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The date for the poem I cannot check here, so it should be looked up.\n\nThe question left hanging is Broad's: ",
+          "pins": []
+        },
+        {
+          "text": "Whose work keeps Shelley's name alive?",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "Whose work keeps Shelley's name alive?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I would change my mind if Cicero shows that a single work keeps its name with no one else carrying it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "I owe the house a correction.",
+        "I opened by saying I oppose the motion, yet I argued for many good ones, so my vote is for the many, and I should have said so plainly.",
+        "Broad has the better of the substance.",
+        "Yet a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+        "Cicero's answer that a bridge and a poem are the same kind of memory is still asserted rather than shown.",
+        "He asserts this without showing it.",
+        "The date for the poem I cannot check here, so it should be looked up.",
+        "The question left hanging is Broad's: Whose work keeps Shelley's name alive?",
+        "I would change my mind if Cicero shows that a single work keeps its name with no one else carrying it."
+      ],
+      "usage": {
+        "input_tokens": 4499,
+        "output_tokens": 1588,
+        "thinking_tokens": 1301,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends.\n\nI grant two things. Cicero's poem outlasts its statue, which answers Omnibus's tower: ",
+          "pins": []
+        },
+        {
+          "text": "Shelley's poem, written in 1818 as I recall, is one work, and it is the very thing that keeps the king's name alive two centuries later. The statue fell, but the poem did not.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 7,
+              "last": 9,
+              "words": "Yet Shelley's poem, written in 1818 as I recall, is one work, and it is the very thing that keeps the king's name alive two centuries later.The statue fell, but the poem did not.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also drop my own split between fame and use, since ",
+          "pins": []
+        },
+        {
+          "text": "the carpenter does not divide fame from use. The bridge is both.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 16,
+              "words": "The carpenter does not divide fame from use.The bridge is both.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat still stands against Cicero is his assumption that the work is one thing apart from the hands that carry it. ",
+          "pins": []
+        },
+        {
+          "text": "A poem survives only because it is copied, printed, taught and passed from reader to reader.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 2,
+              "last": 3,
+              "words": "I asked whether a memory is a name or a thing kept in use, and Omnibus answers that a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero has not answered whether the name lasts without them, so the question stays open: ",
+          "pins": []
+        },
+        {
+          "text": "Whose work keeps Shelley's name alive?",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 8,
+              "last": 9,
+              "words": "The question left hanging is Broad's: Whose work keeps Shelley's name alive?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI cannot vouch for the 1818 date here, so it should be looked up.\n\nMy position: I still lean toward many good ones, less firmly than when I began. I would change my mind if Cicero shows that a single work keeps its name with no one else carrying it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "I grant two things.",
+        "Cicero's poem outlasts its statue, which answers Omnibus's tower: Shelley's poem, written in 1818 as I recall, is one work, and it is the very thing that keeps the king's name alive two centuries later.",
+        "The statue fell, but the poem did not.",
+        "I also drop my own split between fame and use, since the carpenter does not divide fame from use.",
+        "The bridge is both.",
+        "What still stands against Cicero is his assumption that the work is one thing apart from the hands that carry it.",
+        "A poem survives only because it is copied, printed, taught and passed from reader to reader.",
+        "Cicero has not answered whether the name lasts without them, so the question stays open: Whose work keeps Shelley's name alive?",
+        "I cannot vouch for the 1818 date here, so it should be looked up.",
+        "My position: I still lean toward many good ones, less firmly than when I began.",
+        "I would change my mind if Cicero shows that a single work keeps its name with no one else carrying it."
+      ],
+      "usage": {
+        "input_tokens": 4988,
+        "output_tokens": 1140,
+        "thinking_tokens": 735,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, friends. I hold the great work, and I owe the house the strongest point still standing against me. Broad says ",
+          "pins": []
+        },
+        {
+          "text": "that assumes the work is one thing, separate from the hands that carry it.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "That assumes the work is one thing, separate from the hands that carry it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant the hands. Omnibus is right that ",
+          "pins": []
+        },
+        {
+          "text": "a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "Yet a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But the readers did not invent the name. They were drawn to one work that gave them a reason to carry it. Broad's pupils keep the teacher's name alive, and the teacher's lesson is why they keep it. So the answer to Broad's question is both: the author made the work, and the readers carry it. I must also flag that the 1818 date is one the house should check, since I cannot vouch for it here. Choose the great work, and the good ones come with it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, friends.",
+        "I hold the great work, and I owe the house the strongest point still standing against me.",
+        "Broad says that assumes the work is one thing, separate from the hands that carry it.",
+        "I grant the hands.",
+        "Omnibus is right that a poem survives only because it is copied, printed, taught and passed from reader to reader.",
+        "But the readers did not invent the name.",
+        "They were drawn to one work that gave them a reason to carry it.",
+        "Broad's pupils keep the teacher's name alive, and the teacher's lesson is why they keep it.",
+        "So the answer to Broad's question is both: the author made the work, and the readers carry it.",
+        "I must also flag that the 1818 date is one the house should check, since I cannot vouch for it here.",
+        "Choose the great work, and the good ones come with it."
+      ],
+      "usage": {
+        "input_tokens": 5597,
+        "output_tokens": 1041,
+        "thinking_tokens": 763,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
