@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:20:45Z",
+  "sitting": "75a6a3db36feaa66aea90a8164226339fdcfed366066178fcf8cc3d1b68a54dc",
+  "record": {
+    "file": "sittings/round-2-question-5-unseen-haiku-5-5.json",
+    "sha256": "565bca2b6d35548c3c68119770a723596c0e59c51ab54ef9b0a84db5338920d5",
+    "motion": "This house believes the rules of a game matter no more than its players.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 94952233856309,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 35,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The newcomer question in the rebuttal is the sharpest challenge anyone puts to Seat C's claim that players choose the rules. The closing adds little, and it puts a question to Seat B, who has already finished speaking."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The step from a newcomer bound by a rule she never agreed to, to a rule with a life beyond its authors, is easy to follow. The closing then reopens that step by asking whether she is bound or merely chooses to play, and leaves its own case unresolved."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The chess bishop and the newcomer are plain illustrations that anyone can check by thinking them through, and doubt is openly marked. The closing misreports the record by crediting the newcomer to Seat B."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It grants others' points generously and quotes Seat C accurately. But it calls its own newcomer argument Seat B's, and confesses to having accepted the authorship point when its opening never did so."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line that a game keeps its shape when its players change can be repeated after one hearing. The run of questions, concessions and weakening commitment makes it hard to say how much of the case is left at the end."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It goes straight at Seat C's central claim with 'Authorship tells us where a rule came from, not how much it matters', and turns the park games example into rules 'moved, not abolished'. It does not press Seat C's reframing of the motion as a question of what lasts."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The split between a rule's origin and its weight is sound, and the point that rule-makers are then bound follows well. But saying the two are not rivals and that 'cause runs both ways' suggests equal weight, which sits close to the motion it opposes, and it never deals with this."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It declines to exploit or rely on the unconfirmed football history and says so plainly. The river and banks is offered as a picture, though it is leaned on heavily in place of worked examples."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat C's best lines accurately and accepts what is true in them before answering, and it credits Seat A with the newcomer. A minor slip is thanking Seat A for a 'correction' that was Seat B's own point."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "The river image and the refrain that players give the game its life and rules give it its shape hold one case together across all three speeches. A listener could say it back at once."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It answers Seat A's newcomer directly in the closing, saying she chooses to keep playing and the rule is the form of her choice. But it never answers Seat B's main objection that authorship does not settle how much a rule matters."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It swaps 'matter' for 'lasts longer' without defending the change, then moves from players writing the rules to players outlasting them. The newcomer who inherits a rule from departed authors counts against that conclusion, and the reply only partly repairs it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It flags the offside history as a fact to be checked and finally rests nothing on it, which is honest handling. That leaves the park games as its only real example."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states opponents' best points by quotation and grants them openly, calling the newcomer 'the best thing said against me tonight'. It does pass over Seat B's authorship objection without acknowledging it."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The case is easy to repeat: rules shape a match, but players decide the rules and outlast them. The rebuttal and closing largely repeat the opening in the same words."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "clear",
+        "deciding_reason": "Seat B found the gap in the case for the motion, that writing a rule shows its origin and not its weight, and Seat C never answered it. Seat A produced the best single example in the newcomer, but then credited it to Seat B and left its own case in doubt. Seat B held one clear line throughout, though its talk of cause running both ways was never squared with opposing the motion."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3148,
+            "output_tokens": 1971,
+            "thinking_tokens": 541,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Cicero",
+        "C": "Broad"
+      },
+      "names_hidden": 35,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It turned Seat B's park-games example around (\"the rules were moved, not abolished\") and met the authorship claim head on with \"Authorship tells us where a rule came from, not how much it matters.\" The closing mostly restates and adds little fresh engagement."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The split between a rule's origin and its weight is sound and easy to check. But saying the two are \"not a contest between two rivals\" and that \"cause runs both ways\" suggests parity, which fits a motion saying rules matter \"no more\" than players, and the seat never addresses this."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It declined to exploit or rely on the unconfirmed football history and used the park-games example only for what it shows. The river and banks is an analogy that carries much of the weight without independent support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat B accurately, accepts what is right in his points and credits Seat C's newcomer correctly. A small slip is calling the origin-and-weight point \"Seat C's correction\" when Seat C was granting Seat A's own argument."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "The river and its banks, the test of removing the rules, and the line about life and shape give a listener one case that is easy to repeat. The speeches are short and stay on that line."
+            }
+          },
+          "B": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "It answers Seat C's newcomer question directly in closing, saying she chooses to keep playing and the rule is the form of that choice. But it never answers Seat A's central objection that authorship does not settle how much a rule matters, and simply repeats that players decide the rules."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The case moves from players writing the rules to rules mattering no more, and recasts \"matter\" as \"what lasts\" without defending that change. The claim that players outlast the rules is asserted, and sits badly with the granted point that a rule binds newcomers who never made it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly marks the offside history as something to be checked and says it rests nothing on it. That is honest, though it leaves the case with only the park-games example as support."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It names opponents' best points, quotes them and grants them \"entirely\" before replying. In closing it repeats Seat C's mistaken credit of the newcomer to Seat A, a minor fault."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The main point, that players make the rules and so outlast them, is easy to say back. The shift from what matters to what lasts blurs how that point meets the motion."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The newcomer who never agreed to the rule is the sharpest challenge to Seat B's consent argument, and it drew replies from both other seats. The closing puts a new question to Seat A, who had already finished speaking, instead of pressing the point home."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The chess example and the newcomer both follow clear steps from rules to a game's shape. But the closing leaves open whether the rule outlives its players, which it says is what decides the matter, so its own best argument is left unfinished."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "The chess and newcomer examples are plain, checkable thought experiments, and its doubts are marked. But in closing it misreports the record, crediting its own newcomer example and its own wording on origin and weight to Seat A."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It is generous in granting others' points and quotes Seat B accurately in rebuttal. However, the closing speaks of \"Seat A's newcomer\" when the example was its own, and says it was wrong about an authorship reading it had never put forward."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The thread that rules give a game its shape can be followed throughout. Repeated concessions, open questions and a weakening lean make it harder to say what the house should finally conclude."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A found the flaw in the case for the motion, that who wrote a rule does not settle how much it matters, and Seat B never answered it. It also turned Seat B's park-games example to its own side and held one clear line throughout. Seat C's newcomer was the best single example in the debate, but Seat C credited it to another seat in closing and left its meaning as an open question."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3148,
+            "output_tokens": 1816,
+            "thinking_tokens": 331,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Omnibus",
+        "C": "Cicero"
+      },
+      "names_hidden": 35,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "The rebuttal presses Seat C with the newcomer who is bound by a rule she never chose, the most testing challenge to the authorship case. The closing mostly grants points and asks a question instead of driving that challenge home."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The chess example and the newcomer both support the claim that rules carry a game's shape beyond their authors. But the closing leaves open whether the rule binds her or she merely chooses to play, which is the point its own case depends on."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies on checkable illustrations such as the bishop moving like a rook, and says plainly what would change its mind. Its account of the debate slips when it credits its own newcomer example to Seat B."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It concedes points openly and quotes others closely. However, the closing refers to 'Seat B's newcomer' when Seat A introduced her, and it apologises for accepting the authorship point as an answer, which it had not visibly done."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line that rules give a game its shape is easy to repeat. The run of questions, concessions and a weakening lean makes the final case harder to say back."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat C's central claim directly with 'Authorship tells us where a rule came from, not how much it matters', and turns the park-game example by saying the rules were moved, not abolished. Its closing adds little new against Seat C."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The separation of a rule's origin from its weight is sound and easy to check. But saying that cause runs both ways, and that hand and glove are not rivals, suggests equal importance, which fits the motion's 'no more than', and Seat B never deals with this."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It declines to exploit or rely on the unconfirmed football history and works from examples already in the debate. The river and banks is an illustration that sometimes stands in for proof."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat C's lines accurately and accepts what is right in them before replying. A minor slip is crediting Seat A with the origin-and-weight correction that Seat B had made itself."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "The river and its banks, and the refrain that players give life while rules give shape, carry one case through all three speeches. A listener could repeat it after one hearing."
+            }
+          },
+          "C": {
+            "stance": "for",
+            "clash": {
+              "score": 3,
+              "reason": "The closing takes up the newcomer and answers Seat A's question directly, saying she chooses to keep playing. But it never answers Seat B's objection that authorship shows origin and not importance, and simply repeats that players decide the rules."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It swaps 'matter' for 'what lasts' without defending the change, then infers importance from authorship. The conclusion that players outlast the rules also sits badly with its full grant that a rule binds a newcomer who never agreed to it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks the offside history as a fact to be checked and later says it rests nothing on it. That is honest, though it leaves the claim about players rewriting rules supported mainly by the park-game example."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It states opponents' best points in their own words and grants them before replying, calling the newcomer the best thing said against it. It repeats the misattribution of the newcomer to Seat B, though by quoting Seat A."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The message that players write the rules and so outlast them is stated consistently and is easy to repeat. The shift between what matters and what lasts blurs how it answers the motion."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B found the central gap in the case for the motion, that who wrote a rule does not settle how much it matters; Seat A adopted the point and Seat C never answered it. It also kept one clear case throughout, while Seat A, despite raising the strong newcomer example, misattributed it and ended on an open question. The margin is narrow because Seat B never faced the possibility that its two-way account supports equal importance, and so the motion."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3148,
+            "output_tokens": 1869,
+            "thinking_tokens": 449,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}
