@@ -500,8 +500,8 @@ def test_the_readme_and_the_help_point_to_an_exam_that_can_be_marked(capsys):
     assert marked in printed.replace("- ", "-")
     assert "Hold it first" not in printed
     assert (
-        "A findings file is never replaced, so on the two sittings in this repository the command "
-        "stops and says so."
+        "A findings file is never replaced, so on the first two sittings the command stops and "
+        "says so."
     ) in flat_readme()
 
 

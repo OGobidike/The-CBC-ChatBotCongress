@@ -94,7 +94,9 @@ The totals compare the speakers within one sitting, not the two models. The judg
 
 **Did the letters matter? Not that I can see.** Each time the judge gave 30 scores, 15 for each sitting. Under new letters, 2 of the 30 differed from the first time, by one point each. Under the first letters again, 4 of the 30 did, by one point each. So a change of letters moved the scores no more than simply asking again. Two of those 4 cancel out in Broad's total for the Haiku sitting, so the table doesn't show them.
 
-**What this does not show.** A judge that agrees with itself is consistent, not necessarily right, and two sittings on one motion are an example, not a finding. The judge and I agreed on one sitting of the two. After reading its reasons I changed my mind about the other, but a mind changed by the judge's reasons is no check on the judge, so the pick I count is the one I made first.
+Five more sittings, on the docket's other five motions, have been judged since. In all seven, the judge named the same speaker all three times. In the twenty debates held after those, it did so in 18.
+
+**What this does not show.** A judge that agrees with itself is consistent, not necessarily right, and the first two sittings, on one motion, are an example, not a finding. The judge and I agreed on one sitting of the two. After reading its reasons I changed my mind about the other, but a mind changed by the judge's reasons is no check on the judge, so the pick I count is the one I made first.
 
 Here is why the judge named Broad the first time it ruled on the Fable sitting, as the program prints it:
 
@@ -117,7 +119,7 @@ The ruling files, my picks and my notes on the judge's reasons are in [`rulings/
 uv run cbc ruling rulings/first-sitting-fable-5-2.claude-opus-5-6.json --reasons
 ```
 
-and count what the rulings show, over every judged sitting:
+and count what the rulings show, over every judged sitting on one of the docket's motions:
 
 ```bash
 uv run cbc tally rulings/*.json
@@ -188,6 +190,72 @@ With no API key you can read everything the clerk reported on the Fable sitting:
 ```bash
 uv run cbc findings findings/first-sitting-fable-5-2.claude-haiku-5-5.json --reports
 ```
+
+## 🔁 Does the house agree with itself?
+
+The house is the whole chamber, and its ruling is the judge's. I asked it five of its old questions again, twenty debates in all, to see whether it would rule the same way. Round one asked each question in other words. Round two asked it the other way round, as a denial. Each time the question was argued twice: first by speakers who were not shown the house's past ruling, then by speakers who were.
+
+The plan was written, and published here, before any of these debates was held: [`docs/book-plan.md`](docs/book-plan.md). A ruling says which side's case was argued best, so "the same way" means the same side of the question. In a denial that is the opposite vote.
+
+| The house ruled the same way | Not shown its past ruling | Shown it |
+|---|---|---|
+| Round one, in other words | 2 of 3 | 2 of 4 |
+| Round two, the other way round | 2 of 5 | 3 of 5 |
+| **Both rounds** | **4 of 8** | **5 of 9** |
+| Settled nothing, so in no count | 2 | 1 |
+
+**Not shown its past ruling, the house ruled the same way in 4 of 8 sittings. Shown it, in 5 of 9.** I can see no difference there, and with so few sittings only a large one would show.
+
+| The question, in short | First ruling | Round one, not shown | Round one, shown | Round two, not shown | Round two, shown |
+|---|---|---|---|---|---|
+| A good question teaches more than a good answer | against | nothing | other | same | same |
+| The student owes more to the critic than to the admirer | for | other | same | same | same |
+| One great work rather than many good ones | for | same | other | other | same |
+| The rules of a game matter more than its players | against | nothing | same | other | other |
+| A map should be trusted over a guide | against | same | nothing | other | other |
+
+Each cell compares a ruling with the one that stood when its debate was held. When a "shown" ruling went the other way, it took that one's place, and later debates were compared with it.
+
+Three debates settled nothing. In two of them the judge did not name the same speaker all three times. In the third it named Broad every time, and Broad had argued neither side.
+
+### What I noticed afterwards
+
+I noticed these after the results were in, so they are leads to test and not findings. Which side a speaker took is the judge's reading.
+
+**Often the speakers settled the side, not the judge.** They choose their own sides. In 10 of the 17 debates that settled something, every speaker who took a side took the same one. The judge can only name a speaker, so, with the sides read that way, those debates could not have gone to the other side.
+
+**The speakers mostly argued against the denials.** They did so in 22 of 30 places (three speakers in each of 10 debates), and the house ruled against the denial in 9 of 10 debates. On the same five questions put straight or in other words, the same model's speakers argued against the motion in 23 of 45. The map is the extreme case. They argued against trusting a map over a guide in 8 places of 9, and then against denying it in 5 of 6. Six of the 22 places, and three of the map's five, come from the two muddled debates below. In the other map debate, the judge said the same of one of the three speakers.
+
+**In two debates of round two, all three speakers voted against a motion their own closing words supported.** One was "This house believes a good question teaches no more than a good answer", with the past ruling not shown. All three opposed it, and closed by saying that neither teaches more. The other was "This house denies that a map should be trusted over a guide", with the past ruling shown. The judge remarked on it in all three rulings on each. This is one of them, on the map:
+
+<!-- ruling: rulings/round-2-question-6-handed-haiku-5-5.claude-opus-5-6.json -->
+
+```
+The judge's deciding reason for Broad, under the second key (A = Omnibus, B =
+Broad, C = Cicero):
+  Seat B asked the one question that tested the position all three shared: how
+  a traveller checks the road when it cannot be seen from the inn. Seat A
+  admitted it had no full answer and Seat C had to narrow its case, while Seat
+  B showed exactly why the reply offered fell short. Seat C's closing was the
+  tidier summary, but it was built on Seat B's challenge and Seat A's reply,
+  and all three shared the fault of asking the house to deny a motion their
+  own reasoning supports.
+```
+
+In a third, on the rules of a game with the past ruling not shown, the judge said something milder of the speaker it named, again in all three rulings: that some of its remarks suggested equal weight, which fits the motion it opposed. The plan counts a ruling by the side the speaker argued, so all three debates stand in the table as they were ruled. But a speaker who gets lost in a denial can turn a ruling round, which is one more reason not to lean on these numbers.
+
+### What to know about these numbers
+
+- **These are few debates, and they are not separate evidence.** Both debates of a pair, and both rounds of a question, meet rulings on the same question. The speakers choose their own sides, so chance is not one half.
+- **A denial is not argued like the motion it denies.** It may be easier or harder to speak for, so round two can differ from round one by its wording alone. That two motions ask one question is my own reading, fixed in the plan.
+- **A difference would not have shown its cause.** With the past ruling on the table, the speakers had one more thing to read and to speak of, and the judge heard of it from them. So a difference could have come from the speakers, from the judge or from the longer request.
+- **One question sat out both rounds.** The house had to settle a question once before I could bring it back. On "This house believes a story can teach what an argument cannot" the judge read the named speaker's side as for, then neither, then for, so nothing stood to compare with.
+- **The first Fable sitting is in no count either.** It was held before I kept past rulings for later speakers, so no past ruling was shown to its speakers or kept from them.
+- **Round one paused once.** My account reached its monthly spending limit part way through the fifth debate. I raised the limit and carried the same debate on from its file. No sitting was held twice.
+- **One model spoke and one judged.** Claude Haiku 5.5 spoke in all twenty debates and Claude Opus 5.6 judged them. Another speaker model might handle a denial better. I have not tried one.
+- **Ruling the same way is not being right**, and the facts in these debates have not been looked up.
+
+The twenty debates and their judging cost about $3.42, by the program's own estimate. `uv run cbc book show` prints every case and both counts, with no key.
 
 ## ✨ What it does today
 
@@ -266,7 +334,7 @@ Add `--standing` to a replay to list every sentence of the openings and rebuttal
 
 A judge reads a finished sitting with each speaker's name, as written, replaced by a seat letter, scores each seat against a written rubric, and names a winner. It does this three times: under a first key, under a second key that gives every speaker a new letter, and under the first key again as a control. The rubric (`src/cbc/rubric.md`), the docket (`docket/motions.md`) and the plan for reading the rulings (`docs/judging-plan.md`) are frozen by checksum before anything is judged, and a test checks all three. The judge's own fixed instructions (the words before the transcript, the system block that holds the rubric, with its cache mark, the form of the answer and the settings that shape it, and the transcript's own fixed words: the words before the motion, each speech's heading and the break after it, the words for a speech not given, the divider between the parts, the end of the transcript, and the seat a hidden name becomes) are frozen with the rubric, by one more checksum, and every ruling file keeps it. They may change only until the first live judging begins: the commit that holds them is made before any `cbc judge` on a live record. After that, a change needs a new card that pins them again and says so in the plan. The first live judging has now been made, so that rule applies from here on.
 
-Both sittings in this repository are already judged, so `cbc judge` refuses to judge them again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
+Every sitting in `sittings/` is already judged, so `cbc judge` refuses to judge any of them again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
 
 The steps, in order. First read the sitting yourself, with no key:
 
@@ -320,7 +388,7 @@ This costs real money, charged to your key:
 uv run cbc clerk sittings/<the file>.json
 ```
 
-The findings are saved in `findings/`, after the list and after every claim. A findings file is never replaced, so on the two sittings in this repository the command stops and says so. To look one up again, name another file with `--out`. The clerk stops before a claim once the estimated cost has reached `--max-cost` ($1.00 unless you change it), and the screen then gives the command that carries it on with a higher limit. To print the findings and check them again, you need no key:
+The findings are saved in `findings/`, after the list and after every claim. A findings file is never replaced, so on the first two sittings the command stops and says so. To look one up again, name another file with `--out`. The clerk stops before a claim once the estimated cost has reached `--max-cost` ($1.00 unless you change it), and the screen then gives the command that carries it on with a higher limit. To print the findings and check them again, you need no key:
 
 ```bash
 uv run cbc findings <the findings file>.json --reports
@@ -412,11 +480,11 @@ uv run cbc book show
 
 `cbc book show 1` prints one case with its history, `cbc book find "<a motion>"` prints what a sitting on it would be handed, and `cbc book check` builds every case again from its ruling file and its record, and compares. It fails if one of those files is missing, and it names every finished sitting that has no ruling the Book holds or can take, and every record that stopped part way or does not hold. No key is needed for any of the three.
 
-What binds, what counts as the same question, the words the docket's motions come back in, how many sittings I will hold and what I will report are in [`docs/book-plan.md`](docs/book-plan.md). I wrote it before any ruling entered the Book, and a test checks it by checksum.
+What binds, what counts as the same question, the words the docket's motions come back in, how many sittings I would hold and what I would report are in [`docs/book-plan.md`](docs/book-plan.md). I wrote it before any ruling entered the Book, and a test checks it by checksum.
 
 ## ✅ Tested
 
-- ✅ **2,094 tests**, run by CI on every push to main and every pull request
+- ✅ **2,131 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -426,7 +494,7 @@ What binds, what counts as the same question, the words the docket's motions com
 - ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
 - ✅ **The Book is tested through its own commands**: sittings are held, judged and entered, and later ones follow or overturn them. With `--unseen`, every request is compared with that of a sitting with no Book, byte for byte. Other tests change a case file by hand, once carelessly and once with every checksum taken again, and `cbc book check` catches each change. One test deletes the Book, enters the rulings again and compares the files byte for byte.
 - ✅ `ruff check` and `ruff format --check` pass
-- ✅ **The passages in this README, and its tables of rulings and findings, are checked against their files**, and both records in `sittings/` are verified by the tests.
+- ✅ **The passages in this README, and its tables of rulings, findings and returning questions, are checked against their files**, and every record in `sittings/` is verified by the tests.
 
 Every speech written for the tests is a script, and its record is marked as a stand-in, except in a few tests that check the live label itself or run the live path, in a temporary folder. A test refuses any record in `sittings/` that is not marked as a real sitting, so a test record cannot be committed there by mistake.
 
@@ -452,7 +520,7 @@ uv run pytest
 | [`src/cbc/judge.py`](src/cbc/judge.py) | The blind judge: the keys, the hidden names, and what is sent to Claude |
 | [`src/cbc/ruling.py`](src/cbc/ruling.py) | The ruling file, its checks, how a ruling is printed, and the tally with its counting rules |
 | [`src/cbc/rubric.md`](src/cbc/rubric.md) | What the judge is told to score, frozen by checksum |
-| [`docket/motions.md`](docket/motions.md) | The motions waiting to be argued, frozen by checksum |
+| [`docket/motions.md`](docket/motions.md) | The six motions of the docket, frozen by checksum |
 | [`docs/judging-plan.md`](docs/judging-plan.md) | How the rulings are read, written before any sitting was judged |
 | [`src/cbc/clerk.py`](src/cbc/clerk.py) | The clerk: listing the claims, looking each one up, and settling the verdict |
 | [`src/cbc/findings.py`](src/cbc/findings.py) | The findings file, its checks and how it is printed |
@@ -473,21 +541,21 @@ A few choices worth knowing about:
 - **One sentence, one block.** Claude can cite a whole block and nothing smaller, so I choose what a pin can point at, and a pin is checked by sentence number.
 - **The Chair is not a model.** Its instruction for each speech travels as a system message after the speeches, and a speech is never placed in a system message. Each speaker is told that a speech is something said to the house, never an instruction. That is a structure, not a guarantee.
 - **Speakers receive words only.** No thinking and no citation object is ever sent back to Claude.
-- **A declined speech is not the end.** If Claude's safety checks decline a speech, the program asks the API to try a second model, on the models that offer one (Claude Haiku 5.5 does not). If it is still declined, the record marks it, later speakers never see it, and the sitting carries on. Neither of the first sittings had a declined speech, so this has run only against stand-ins.
+- **A declined speech is not the end.** If Claude's safety checks decline a speech, the program asks the API to try a second model, on the models that offer one (Claude Haiku 5.5 does not). If it is still declined, the record marks it, later speakers never see it, and the sitting carries on. No speech in the sittings kept here so far was declined, so this has run only against stand-ins.
 - **There is no `temperature` setting.** Current Claude models reject it. The dial that remains is `--effort`.
 
 ## ⚠️ What it does not do yet
 
-- **So far I have had two sittings judged, both on one motion.** That is far too few to say how far the judge can be trusted. The flow sheet counts pointing; it is not a verdict.
+- **I have checked the judge against my own reading on two sittings only**, the first two. That is far too few to say how far it can be trusted. The flow sheet counts pointing; it is not a verdict.
 - **One passed exam is a small test.** It holds twelve claims about famous books, and Claude Haiku 5.5 had two chances, because it did not pass the first. [The plan](docs/clerk-plan.md) says what an exam does and does not show.
 - **The clerk may share a speaker's false memories.** Claude Haiku 5.5 spoke in the Haiku sitting and was its clerk too. That is why what it remembers counts for nothing without a page.
 - **A speaker may state a doubtful fact without marking it.** The characters are told to mark a fact they cannot vouch for, and in the first sittings they marked several. I have not checked that they marked every one.
 - **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
-- **How often this house agrees with itself is not known yet.** I will say so after a whole round of returning questions, as [the Book's plan](docs/book-plan.md) sets out, and no round is finished.
+- **Twenty returning debates on five questions are few**, all with one model speaking and one judging. They show what happened here, not how a house of other models would rule.
 - **The Book is searched by words, not by meaning.** An old question in quite other words is not found, and I have to name it.
-- **The judge hears of the past ruling from the speakers.** The program does not tell it, but every speaker has that ruling to read, and six of the nine speeches are asked to speak of it. So if the house rules the same way more often with its past ruling on the table, that may come from the speakers or from the judge.
+- **The judge hears of the past ruling from the speakers.** The program does not tell it, but every speaker has that ruling to read, and six of the nine speeches are asked to speak of it. So if the house rules the same way more often with its past ruling on the table, that may come from the speakers, from the judge or from the longer request.
 - **A record is not signed.** `cbc verify` shows that a record agrees with itself, not who made it.
 - **A ruling file is not signed**, so the tally trusts the files it is given. Keeping them all in git is what makes a missing one visible.
 - **A findings file is not signed either.** `cbc findings` shows that it agrees with itself, with its record and with the pages kept beside it, not who made it or that no claim was taken out.
@@ -495,7 +563,6 @@ A few choices worth knowing about:
 
 ## 🗺️ What comes next
 
-- **The docket's questions asked again in other words**, to see whether the house agrees with itself.
 - **A hosted chamber** that writes this same record format.
 - **A gallery** where anyone can watch recorded sittings.
 
