@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:23:08Z",
+  "sitting": "1de9442f89d218480ecdea2c52312868380a22e10d63757f09303e4db1dc911f",
+  "record": {
+    "file": "sittings/round-2-question-5-handed-haiku-5-5.json",
+    "sha256": "5b5bf2fe604e19cf1613933df88b0adfb8ca52e7971bf3d7a82528eb772777cf",
+    "motion": "This house believes the rules of a game matter no more than its players.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 100450476908622,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 50,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat B's 'lean' argument and accepts Seat C's reply to the crowd example. But it says nobody has answered its test, passing over Seat B's offside case, which was offered as a direct answer."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It opens by noting that 'no more' allows equality, then later says the motion asserts that rules matter 'as much as the players' and faults the case against for not proving that. Showing that rules settle what a game is does not show they outweigh the players, and that gap is never closed."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly flags its own 1800 chess date as unverified and treats it like the 1925 figure. It offers little other evidence, and the referee's rulebook stays a hypothetical."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others accurately, grants their points and sets the crowd example aside when challenged. A minor fault is calling 'a direction is not a weight' the strongest point against it, when that point was aimed at Seat B."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The rulebook test is memorable and runs through all three speeches. The position moves from provisional to against with little explanation of the shift, and the closing contains a garbled, doubled quotation."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It meets Seat A's wording point with the reply that 'no more than' is the exact complement of 'more than', and answers the requested test with the offside change. In closing it grants 'a direction is not a weight' without repairing the argument that point damaged."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It reads the motion's logic correctly, and the step from changed rules to a changed game can be followed. But showing that rules are 'not a detail' falls short of showing they matter more than players, so the conclusion outruns the premises."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It gives the debate's one concrete historical case and says at once that the date and number are from memory and need checking. It later rests nothing on the figure, which is honest but leaves the case thinly supported."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It grants Seat A's precedent point and quotes Seat C's polarity framing in full before answering. However, it treats polarity, which Seat C offered as a caution, as that seat's strongest point, and credits Seat C with the crowd example it had introduced itself."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "It states one position from the start and holds it, with lines a listener would remember, such as 'only a crowd with a ball' and 'free to play, but only inside the rules'. The rebuttal's use of Seat A's test is slightly muddled."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "'A direction is not a weight' is the sharpest single reply in the debate and exposes a real gap in Seat B's argument. Otherwise it mostly echoes the other seats, and it passes over how the offside example bears on the test."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It objects that a lean does not show rules 'matter no more than the players', though that is the motion Seat B was opposing, so the burden is confused. Its closing rejects the motion because no one passed Seat A's test, which does not establish the relative weight of rules and players."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It consistently declines to rely on the unconfirmed 1925 figure and the chess date. It adds no checkable example of its own, and the Law of Polarity is asserted without support."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits Seat A's test and accepts Seat B's framing before disputing the next step. In closing it wrongly presents 'a direction is not a weight' as Seat A's strongest point, when it was its own line that Seat A had adopted."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The view that rules shape the game is stated plainly at the start and end. The polarity digression, and a rebuttal that undercuts its own side without saying so, make the case harder to repeat back."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "All three seats ended up against the motion, but Seat B gave the fullest positive case: it read the motion's logic correctly and answered Seat A's test with a concrete rule change, honestly marked as unchecked. Seat A and Seat C both muddled what the motion asserts and leaned on an unanswered test rather than building an argument. The margin is narrow because Seat B never answered Seat C's point that a direction is not a weight, and so did not prove that rules matter more than players."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3146,
+            "output_tokens": 2100,
+            "thinking_tokens": 575,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 50,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat C's \"no more\" point and takes up Seat C's test with the offside example, then turns Seat B's Polarity point against the motion. In closing it grants \"a direction is not a weight\" without really repairing the inference that point damaged."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It correctly sees that \"no more than\" is the complement of \"more than\", and argues that a changed rulebook gives a changed game. But showing that rules shape play does not show they outweigh players, and it concedes this gap without closing it."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The 1925 offside change is a concrete, checkable example, openly marked as unverified and later given no weight. That honesty leaves the case with little firm evidence beyond the crowd illustration."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes Seat C and Seat B closely and grants their good points before answering. It stretches Seat B's Polarity point slightly by treating a possible lean as an admission that the game leans toward rules."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "One line runs from \"a game without its rules is only a crowd with a ball\" to \"free to play, but only inside the rules\". The repeated phrase \"cannot be called no more than the players\" is awkward but the point is easy to repeat."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "\"A direction is not a weight\" is the sharpest reply in the debate and hits a real gap in Seat A's rebuttal. Its closing mostly repeats earlier points and does not answer the problem that line raises for its own side."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says a lean does not show that rules \"matter no more than the players\", which muddles what an opponent of the motion must prove. Its own case, that rules shape the game, falls to its own objection that influence is not weight."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is careful not to rely on the 1925 figure. It offers no example of its own beyond the crowd with a ball, and brings in the Law of Polarity as a principle without support."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It generally reports the others accurately and accepts Seat A's framing before disputing the next step. In closing it credits \"a direction is not a weight\" to Seat C as Seat C's strongest point, though it was Seat B's own line."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The position against the motion is stated plainly at the start and end. The Polarity digression and the rebuttal's attack on its own side's argument make the main case harder to say back."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It questions the precedent's wording, sets the rulebook test that the others adopt, and weighs Seat A's lean argument against Seat B's reply. It says nobody answered its test, passing over Seat A's offside example and its claim that changed rules change the game."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It notes early that \"no more\" allows equality, but later treats the motion as asserting that rules matter as much as players and faults it for lack of proof. If rules mattered less, the motion would still be true, so this objection does not support its vote."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is honest about uncertainty and flags its own 1800 chess reference. It gives no worked case for its test, only a question, so the claim that rules settle what a game is goes largely unsupported."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes both seats accurately and openly grants points to each. The closing claim that nobody answered its test is a little ungenerous to Seat A."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The replaced-rulebook test is memorable and consistent. The provisional opening, the unexplained remark that its reasons \"have shifted\", and the garbled quotation in the closing blur the main case."
+            }
+          }
+        },
+        "winner": "A",
+        "margin": "narrow",
+        "deciding_reason": "Seat A made the most complete case against the motion: it read the wording correctly, met Seat C's test with a concrete rule change, and kept one clear line throughout. Seat B found the best single objection and Seat C the best test, but both muddled what the motion claims and left their own positions exposed to the same objection. The margin is narrow because Seat A conceded that a direction is not a weight and never showed that rules outweigh players."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3146,
+            "output_tokens": 1866,
+            "thinking_tokens": 404,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Broad",
+        "B": "Cicero",
+        "C": "Omnibus"
+      },
+      "names_hidden": 50,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 3,
+              "reason": "It takes up Seat C's 'a direction is not a weight' and sets aside the crowd example. But it closes by saying 'nobody has answered' its test, passing over Seat B's offside example and Seat B's argument that a changed rulebook changes the game."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The opening reads 'no more' carefully as allowing equality, but the rebuttal then says the motion asserts that rules matter 'as much as the players'. Granting that rules may not matter that much would help the motion, yet the seat votes against it without showing that rules matter more."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It openly flags its own 1800 chess date as unverified and treats it like the 1925 figure. It offers little other evidence beyond a hypothetical about a replaced rulebook."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes the others closely and grants points openly. However, the closing calls Seat C's point the strongest 'against me' when it was aimed at Seat B, and it denies that anyone tried to answer the test."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The replaced-rulebook test is memorable and repeated. The position begins as provisional, and the closing is muddied by a garbled run of quotations and reasons said to have 'shifted' without a clear account of how."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat A's precedent point, its 'no more' reading and its test directly in the opening, then takes up Seat C's polarity idea. In closing it grants 'a direction is not a weight' without really repairing the damage to its own argument."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "The line from changed rules to a changed game is easy to follow, and it rightly notes that the motion is the complement of 'rules matter more'. But moving from rules shaping play to rules outweighing players is a leap, most visibly in the claim that a lean toward rules makes the motion false."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It gives the debate's only concrete case, the 1925 offside change, with checkable details, and says at once that the date and number need checking. It later declines to rest on the figure, which is honest but leaves the case thinly supported."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It grants Seat A's wording point, names it as Seat A's best, and quotes Seat C's polarity framing before answering it. It slightly overreads that framing as an admission in its own favour."
+            },
+            "clarity": {
+              "score": 5,
+              "reason": "It argues one case from start to finish: a game is its rules, and players act only inside them. Lines such as 'a crowd with a ball' make it easy to say back."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal finds the real gap in Seat B's argument with 'a direction is not a weight', the sharpest reply in the debate. The closing mostly repeats agreed points and does not answer Seat B's claim that a changed rulebook gives a changed game."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The distinction between direction and weight is sound, but the seat never applies it to its own case, which also rests only on rules shaping play. It says the lean fails to show rules matter 'no more than the players', which misstates what an opponent of the motion must prove, and it closes by treating an unanswered test as enough."
+            },
+            "evidence": {
+              "score": 3,
+              "reason": "It is careful not to rely on the unconfirmed 1925 figure or the chess date. It supplies no example of its own beyond a borrowed crowd image, and it brings in the 'Law of Polarity' as though it were settled support."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It states Seat B's lean argument fairly and accepts the framing before objecting. But the closing credits Seat A with 'a direction is not a weight', which was Seat C's own point."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "Its position is stated plainly at the start and end. The polarity digression and its attack on an ally's argument make it hard to tell what its own positive case is."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B built the only sustained positive case, answering Seat A's test with a concrete rule change, flagging its uncertain details, and tying it to one clear claim that a changed rulebook gives a changed game. Seat C exposed a real gap with 'a direction is not a weight', but neither Seat C nor Seat A filled that gap in their own cases, and both slipped on what the motion's wording required. Seat B's own leap from shaping play to outweighing players keeps the margin narrow."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3146,
+            "output_tokens": 1945,
+            "thinking_tokens": 403,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -83,6 +83,13 @@
       "judged": "2026-12-29T13:29:16Z",
       "change": "followed",
       "by": "case-015"
+    },
+    {
+      "version": 3,
+      "before": "cbe4f4a77866f4ce4e28f8eb868c38fb52a4e368f017b820b9131821d792364f",
+      "judged": "2026-12-31T13:23:08Z",
+      "change": "overturned",
+      "by": "case-025"
     }
   ]
 }
