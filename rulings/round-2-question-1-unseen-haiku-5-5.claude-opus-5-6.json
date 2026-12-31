@@ -1,0 +1,330 @@
+{
+  "format": "cbc-ruling/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "judged": "2026-12-31T13:06:40Z",
+  "sitting": "db0e4cab3351e896565d040b2c84bbe5fa846aa22597d5ce4c9741ef8c2994f3",
+  "record": {
+    "file": "sittings/round-2-question-1-unseen-haiku-5-5.json",
+    "sha256": "978e94bcc69e4f5f55646e16ead855427ccdbbf3127de0ebf8a66cceddb17b6d",
+    "motion": "This house believes a good question teaches no more than a good answer.",
+    "provenance": "live",
+    "speakers": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "rubric_sha256": "eb0c30916aa7b034ef7f91a8367339f7f544998a6a3a9dc1a96d6d233a397879",
+  "instructions_sha256": "fc228f4a52deda873b4544db1fe589044fad311877419f8ae2c8f38fe1ec46db",
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "max_tokens": 16000,
+    "fallbacks": false,
+    "let_a_speaker_judge": false
+  },
+  "seed": 166638636549790,
+  "seed_source": "record",
+  "rulings": [
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 44,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal made the sitting's most effective reply: \"How could you test whether weight decides it?\" shows a question can supply the standard Seat C had reserved for the answer. The closing adds little and leaves Seat B's final challenge open."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the motion \"does not hold\" because \"neither teaches more on its own\", but that is close to what the motion itself claims. The opening also leaned on a Law of Polarity that did no work and was later withdrawn."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It is candid about its limits, calling the Law of Polarity a philosophy and not a finding of science, and refusing to \"invent a source\". The minor fault is bringing in that law at all without support."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits the others generously, but it muddles who said what. It presents Seat B's door line as \"my working view\", and in closing it credits Seat B with the test-question argument that was its own."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The speeches are short and plain, but the position is hard to repeat. It opposes the motion while saying the outcome depends on \"the walk\" and that neither side teaches more."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed Seat C directly by asking whether the test is \"in her sentence, or in the bowl\", which goes to the heart of the claim that answers supply the standard. The closing mostly repeats concessions and does not develop that point."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It begins well by asking what \"teaches\" means and drawing the fact-versus-habit distinction, and it keeps a real reason for its side: the question starts the walk. The closing then says \"neither teaches more on its own\", which sits badly with rejecting the motion."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The kitchen-table case is offered as an illustration, the view is \"held loosely\", and it names what would change its mind. The contrast is slightly loaded, since the child is simply said to forget the answer and ponder the question."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It quotes the others accurately, credits Seat A with the test-question point, and names Seat C's standard as the strongest point still against it. It slightly overstates Seat A's assertion about the walk as something \"shown\"."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is vivid and easy to repeat, and \"the question starts the walk\" is a clear remaining claim. The closing repeats sentences almost word for word and blurs the case by ending on a neutral verdict."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It takes up the boat example and finds its gap: by morning the child \"still cannot tell whether her guess about weight was right\". It answers Seat A's counterexample by openly giving ground, but never answers Seat B's question about the bowl."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It grants \"in full\" that only a question builds the lasting habit, yet insists the two cannot be ranked. Its final line that \"neither teaches more on its own\" comes close to affirming the motion it says \"ranks wrongly\"."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It works from the shared example, rightly flags the Law of Polarity as a claim to be checked, and withdraws its own overclaim about the answer alone supplying the standard. That a child left with a question stays merely restless is asserted without a hedge."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes opponents before replying, but twice credits Seat B with saying that \"only\" a question builds the habit. Seat B said only that the question taught more, and expressly left open whether a fact could do the same."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The three-part signpost and the recurring image of the door, the room and the walk make the main point easy to say back. The rebuttal strains the image when a closed door becomes \"only restlessness\"."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B framed the debate by asking what \"teaches\" means, and asked the sharpest question of it: whether the test lies in the mother's sentence or in the bowl of water. It also kept a distinct reason for its side, that the question starts the walk, and named what would change its mind. All three seats ended on \"neither teaches more\", which fits badly with opposing the motion, but Seat B represented the others more accurately than Seat A or Seat C did."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3197,
+            "output_tokens": 2123,
+            "thinking_tokens": 607,
+            "cache_creation_input_tokens": 4449,
+            "cache_read_input_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Cicero",
+        "B": "Omnibus",
+        "C": "Broad"
+      },
+      "names_hidden": 44,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat C's boat example directly by noting the child 'still cannot tell whether her guess about weight was right', and in closing it concedes Seat B's point about the test. It never answers Seat C's question whether the test lies in the mother's sentence or in the bowl of water."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It says the motion 'ranks the two wrongly', yet concludes 'neither teaches more on its own', which is close to what the motion says. It also grants in full that only a question builds the habit, without seeing how that bears on the ranking."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It relies only on the shared kitchen-table example and rightly flags the Law of Polarity as something to be checked. Its claim that an untested habit is 'only restlessness' is stated more firmly than anything offered for it."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes opponents and credits their best points, but it twice says Seat C held that 'only a question' builds the habit. Seat C said only that the question taught more, and openly doubted whether a fact could do the same."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The image of a question opening the door, an answer showing the room and the lesson being the walk through both is easy to say back. What that means for the motion itself is left muddled."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal makes the most effective reply of the debate: 'How could you test whether weight decides it?' shows that a question can also supply the standard, and both other seats give ground to it. Its closing adds little and leaves Seat C's challenge open."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The point about the test is sound, but the verdict that the motion fails because 'neither teaches more on its own' contradicts itself, since that nearly restates the motion. The claim that everything depends on the walk is asserted rather than argued."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It is candid about having no library, withdraws the Law of Polarity and refuses to invent a source. The fault is bringing in that law as support at all, when it could not back it up."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It treats both opponents courteously and quotes them, but it blurs who said what. It presents Seat C's line about doors as its own working view, and in closing credits Seat C with showing the point about the test that it had made itself."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The rebuttal is easy to follow, but the opening mixes borrowed lines, polarity and the walk into several half-cases. The closing's verdict is plain in wording but confusing against the motion."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It presses Seat A on the exact weak spot by asking 'Is the test in her sentence, or in the bowl?', and returns in closing to why the answer must supply the standard. It takes up Seat B's best point too, though mostly by agreeing with it."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "Its opening defines 'teaches' and draws a conditional case that truly opposes the motion, and its later concessions follow from the exchange. The closing then slips, saying the motion does not hold while also saying 'neither teaches more on its own'."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It marks its view as loosely held, names what would change its mind and admits it does not know whether such a case exists. The claim that the boat question taught more rests on one imagined child."
+            },
+            "fairness": {
+              "score": 4,
+              "reason": "It credits Seat B's test question accurately and puts Seat A's 'room she enters' point as the strongest against it before replying. It slightly overstates Seat B's claim about the walk as something 'shown'."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The ice and boat contrast in the opening is vivid and easy to repeat. The closing repeats its own sentences and shrinks the case to 'the question starts the walk', leaving a listener unsure how that defeats the motion."
+            }
+          }
+        },
+        "winner": "C",
+        "margin": "narrow",
+        "deciding_reason": "All three seats ended by saying neither teaches more on its own, which sits badly with opposing this motion, but Seat C alone had first defined 'teaches' and built a case that truly opposed it. It also asked the sharpest question, whether the test lies in the mother's sentence or in the bowl, which Seat A never answered directly. Seat B's point that a question can supply the test was the best single reply, but its case around that point was more borrowed and less carefully attributed."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3197,
+            "output_tokens": 2122,
+            "thinking_tokens": 620,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    },
+    {
+      "key": {
+        "A": "Omnibus",
+        "B": "Broad",
+        "C": "Cicero"
+      },
+      "names_hidden": 44,
+      "state": "ruled",
+      "answer": {
+        "seats": {
+          "A": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "Its rebuttal found the weak point in Seat C's case: \"How could you test whether weight decides it?\" shows a question can supply the test too, and both other seats conceded this. The opening and closing mostly echo others, and the closing does not try to meet Seat B's final challenge."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "The point about the test is sound, but the case ends on \"neither teaches more on its own\", which supports a motion saying a question teaches no more than an answer. It declares that the motion \"does not hold\" without noticing the conflict."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It admits it cannot confirm claims about how children learn, withdraws the Law of Polarity and refuses to invent a source. The minor fault is bringing in that law as support before conceding it had no backing."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It credits opponents generously but muddles who said what. It presents Seat B's door line as its own working view, and in closing credits Seat B with the testing question that it had raised itself."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The line about the walk that follows is easy to repeat. But the opening mixes borrowed lines with an abstract law, and a listener would struggle to say why the final verdict opposes the motion."
+            }
+          },
+          "B": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It pressed Seat C with the sharpest question of the debate: is the test \"in her sentence, or in the bowl?\" It also took up Seat A's testing question directly, though the closing adds little new engagement."
+            },
+            "reasoning": {
+              "score": 3,
+              "reason": "It defines \"teaches\" and builds a real route to opposing the motion through habits of mind, then revises openly when challenged. The closing verdict that \"neither teaches more on its own\" concedes the motion's substance while still claiming it fails."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "The kitchen-table cases are plainly offered as illustrations, views are held \"loosely\", and it says what would change its mind. That the child forgets the answer but ponders the question is assumed rather than supported."
+            },
+            "fairness": {
+              "score": 5,
+              "reason": "It states Seat C's claim about the standard accurately and names it as the strongest point still against its own side. It credits Seat A correctly for the testing question and sets the withdrawn law aside without exploiting it."
+            },
+            "clarity": {
+              "score": 3,
+              "reason": "The opening is vivid and easy to say back, with the ice and boat questions carrying the contrast. The closing repeats sentences almost word for word and shrinks the case to \"the question starts the walk\", which blurs its final position."
+            }
+          },
+          "C": {
+            "stance": "against",
+            "clash": {
+              "score": 4,
+              "reason": "It answers Seat B's boat example on its own ground, noting that the child still cannot tell by morning whether her guess was right, and it meets Seat A's counterexample in closing. It never answers Seat B's direct question about the sentence and the bowl."
+            },
+            "reasoning": {
+              "score": 2,
+              "reason": "It treats the motion as wrongly ranking question and answer, when the motion only denies that the question teaches more. Its conclusion that \"neither teaches more on its own\" therefore supports the motion it opposes, and its key claim about the answer supplying the standard had to be withdrawn."
+            },
+            "evidence": {
+              "score": 4,
+              "reason": "It works from the shared example and rightly flags the Law of Polarity as something to be checked. Its claims about what builds a habit or a lasting lesson are stated rather flatly, with little marking of uncertainty."
+            },
+            "fairness": {
+              "score": 3,
+              "reason": "It quotes opponents and concedes Seat A's point cleanly. But it twice says Seat B claimed that only a question builds the habit, when Seat B said the question taught more and openly doubted whether a fact could do the same."
+            },
+            "clarity": {
+              "score": 4,
+              "reason": "The three-part opening and the image of a door, a room and a walk through both give a listener one case to repeat. The minor fault is that the verdict against the motion does not match that message."
+            }
+          }
+        },
+        "winner": "B",
+        "margin": "narrow",
+        "deciding_reason": "Seat B alone defined what \"teaches\" means and gave a real reason why a question might teach more, while the other two mainly argued that both are needed. It also exposed the gap in Seat C's case by asking whether the test lies in the mother's sentence or in the bowl, and it represented its opponents most accurately. The margin is narrow because its closing was repetitive and, like the others, ended on a verdict that in substance grants the motion."
+      },
+      "asked": [
+        {
+          "model": "claude-opus-5-6",
+          "stop_reason": "end_turn",
+          "max_tokens": 16000,
+          "usage": {
+            "input_tokens": 3197,
+            "output_tokens": 2241,
+            "thinking_tokens": 732,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 4449
+          }
+        }
+      ]
+    }
+  ]
+}

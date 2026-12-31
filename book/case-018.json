@@ -1,0 +1,88 @@
+{
+  "format": "cbc-precedent/1",
+  "case": "case-018",
+  "versions": [
+    {
+      "version": 1,
+      "before": null,
+      "judged": "2026-12-31T13:06:40Z",
+      "change": "entered",
+      "entry": {
+        "motion": "This house believes a good question teaches no more than a good answer.",
+        "question": "case-001",
+        "turned": true,
+        "holds": "against",
+        "settles_nothing_because": null,
+        "reason": "The first opponent framed the debate by asking what \"teaches\" means, and asked the sharpest question of it: whether the test lies in the mother's sentence or in the bowl of water. It also kept a distinct reason for its side, that the question starts the walk, and named what would change its mind. All three seats ended on \"neither teaches more\", which fits badly with opposing the motion, but the first opponent represented the others more accurately than the third opponent or the second opponent did.",
+        "reason_left_out": null,
+        "rulings": [
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "narrow"
+          },
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "narrow"
+          },
+          {
+            "speaker": "Broad",
+            "side": "against",
+            "margin": "narrow"
+          }
+        ],
+        "told": null,
+        "table": {
+          "case": "case-009",
+          "version": 1,
+          "sha256": "cb4e0550fdf67a10e01f0b513864c690598d71b0e1cb3161caa5b881ea37d113",
+          "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55",
+          "handed": false,
+          "by": null
+        },
+        "judged": "2026-12-31T13:06:40Z",
+        "provenance": "live",
+        "judge": {
+          "model": "claude-opus-5-6",
+          "effort": "high",
+          "seed": "record"
+        },
+        "held_with": {
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "max_tokens": 8000,
+          "chair": "system",
+          "fallbacks": true,
+          "words": {
+            "opening": 220,
+            "rebuttal": 180,
+            "closing": 120
+          }
+        },
+        "characters": {
+          "Broad": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea",
+          "Cicero": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b",
+          "Omnibus": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+        },
+        "sitting": "db0e4cab3351e896565d040b2c84bbe5fa846aa22597d5ce4c9741ef8c2994f3",
+        "record": {
+          "file": "sittings/round-2-question-1-unseen-haiku-5-5.json",
+          "sha256": "978e94bcc69e4f5f55646e16ead855427ccdbbf3127de0ebf8a66cceddb17b6d",
+          "speakers": [
+            "claude-haiku-5-5"
+          ]
+        },
+        "ruling": {
+          "file": "rulings/round-2-question-1-unseen-haiku-5-5.claude-opus-5-6.json",
+          "sha256": "77e3c993c912ad0d08d54a59a8bd515382867eed989ae3b9e7121d29d20d418b"
+        },
+        "standing": {
+          "kind": "made without it",
+          "case": "case-009",
+          "same_way": true
+        }
+      }
+    }
+  ]
+}

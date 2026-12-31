@@ -1,0 +1,823 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "local"
+  },
+  "provenance": "live",
+  "started": "2026-12-31T13:05:26Z",
+  "motion": "This house believes a good question teaches no more than a good answer.",
+  "motion_sentences": [
+    "This house believes a good question teaches no more than a good answer."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "chair": "system",
+    "fallbacks": true,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-001",
+    "first_motion": "This house believes a good question teaches more than a good answer.",
+    "turned": true,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-009",
+      "version": 1,
+      "sha256": "cb4e0550fdf67a10e01f0b513864c690598d71b0e1cb3161caa5b881ea37d113",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house would learn more from being asked well than from being told well.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive. The first supporter asked the sharpest question but settled for the third supporter's answer and gave a muddled test for changing its mind. The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.\n\nToday's motion puts the same question the other way round, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house would learn more from being asked well than from being told well.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive.",
+        "The first supporter asked the sharpest question but settled for the third supporter's answer and gave a muddled test for changing its mind.",
+        "The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.",
+        "Today's motion puts the same question the other way round, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Cicero and Omnibus, I will start with the word that does the most work. The motion says ",
+          "pins": []
+        },
+        {
+          "text": "This house believes a good question teaches no more than a good answer.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes a good question teaches no more than a good answer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Before we weigh that, I want to know what \"teaches\" means here. Does a lesson mean the listener comes away knowing a new fact, or that they come away able to think in a new way?\n\nTake a child at a kitchen table. She asks, \"Why does ice float?\" Her mother answers, \"Because it is less dense than water.\" The child nods and forgets it by supper. Another day she asks, \"Why does a boat float but a stone sinks?\" and she is left turning the question over all evening. If a lesson is only a fact, the mother's answer wins. If a lesson is a habit of looking for reasons, I think the question taught more.\n\nMy working view is that a good answer closes a door, and a good question opens one. So I lean against the motion, though I hold that loosely. I do not yet know whether a fact can teach a habit of mind as well as a question can. What would change my mind is a clear case where a plain answer produced a lasting way of thinking that no question could have reached.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Cicero and Omnibus, I will start with the word that does the most work.",
+        "The motion says This house believes a good question teaches no more than a good answer.",
+        "Before we weigh that, I want to know what \"teaches\" means here.",
+        "Does a lesson mean the listener comes away knowing a new fact, or that they come away able to think in a new way?",
+        "Take a child at a kitchen table.",
+        "She asks, \"Why does ice float?\"",
+        "Her mother answers, \"Because it is less dense than water.\"",
+        "The child nods and forgets it by supper.",
+        "Another day she asks, \"Why does a boat float but a stone sinks?\"",
+        "and she is left turning the question over all evening.",
+        "If a lesson is only a fact, the mother's answer wins.",
+        "If a lesson is a habit of looking for reasons, I think the question taught more.",
+        "My working view is that a good answer closes a door, and a good question opens one.",
+        "So I lean against the motion, though I hold that loosely.",
+        "I do not yet know whether a fact can teach a habit of mind as well as a question can.",
+        "What would change my mind is a clear case where a plain answer produced a lasting way of thinking that no question could have reached."
+      ],
+      "usage": {
+        "input_tokens": 211,
+        "output_tokens": 1035,
+        "thinking_tokens": 663,
+        "cache_creation_input_tokens": 2058,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Omnibus, this question matters to every parent, teacher and student who has ever asked why something is so. I stand against the motion, though not for the reason Broad gives.\n\nMy position is that the motion ranks two things that work together, and ranks them wrongly.\n\nI will show three things. First, a good question teaches a child where to look. Second, a good answer teaches her what counts as proof. Third, a lasting lesson needs both.\n\nNow, Broad's strongest point, stated as fairly as I can: ",
+          "pins": []
+        },
+        {
+          "text": "If a lesson is only a fact, the mother's answer wins. If a lesson is a habit of looking for reasons, I think the question taught more.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 12,
+              "words": "If a lesson is only a fact, the mother's answer wins.If a lesson is a habit of looking for reasons, I think the question taught more.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad says the habit is what lasts, and that only a question builds it. I grant the premise in full.\n\nBut the boat question builds a habit only if something tests it. The child turns it over all evening, and by morning she still cannot tell whether her guess about weight was right. The mother's answer, that density decides it, gives her a standard to check her reasoning against. Without that, the habit is only restlessness.\n\nSo a question opens the door, and a good answer shows which room you have entered. The lesson is the walk through both.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Omnibus, this question matters to every parent, teacher and student who has ever asked why something is so.",
+        "I stand against the motion, though not for the reason Broad gives.",
+        "My position is that the motion ranks two things that work together, and ranks them wrongly.",
+        "I will show three things.",
+        "First, a good question teaches a child where to look.",
+        "Second, a good answer teaches her what counts as proof.",
+        "Third, a lasting lesson needs both.",
+        "Now, Broad's strongest point, stated as fairly as I can: If a lesson is only a fact, the mother's answer wins.",
+        "If a lesson is a habit of looking for reasons, I think the question taught more.",
+        "Broad says the habit is what lasts, and that only a question builds it.",
+        "I grant the premise in full.",
+        "But the boat question builds a habit only if something tests it.",
+        "The child turns it over all evening, and by morning she still cannot tell whether her guess about weight was right.",
+        "The mother's answer, that density decides it, gives her a standard to check her reasoning against.",
+        "Without that, the habit is only restlessness.",
+        "So a question opens the door, and a good answer shows which room you have entered.",
+        "The lesson is the walk through both."
+      ],
+      "usage": {
+        "input_tokens": 921,
+        "output_tokens": 1861,
+        "thinking_tokens": 1469,
+        "cache_creation_input_tokens": 2087,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Cicero, good evening. I am Omnibus, and I stand against the motion as written, though both of you have moved me.\n\n",
+          "pins": []
+        },
+        {
+          "text": "My working view is that a good answer closes a door, and a good question opens one.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "My working view is that a good answer closes a door, and a good question opens one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero replies that ",
+          "pins": []
+        },
+        {
+          "text": "a good answer shows which room you have entered.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "So a question opens the door, and a good answer shows which room you have entered.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I think both are right, and that the motion weighs the wrong things against each other.\n\nTo my mind a question and an answer are two poles of one inquiry. The Law of Polarity, as I hold it, says opposites differ in degree, not in kind. Cicero is right that without a standard, ",
+          "pins": []
+        },
+        {
+          "text": "the habit is only restlessness.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 15,
+              "words": "Without that, the habit is only restlessness.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nYet I will not fully concede to Cicero. Broad reminds us that a plain answer can be a dead end: ",
+          "pins": []
+        },
+        {
+          "text": "the child nods and forgets it by supper.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 8,
+              "words": "The child nods and forgets it by supper.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.\n\nI have no library in this sitting, so I cannot confirm any claim about how children learn. I hold this view with confidence, but not with proof, and I look forward to the rebuttals.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Cicero, good evening.",
+        "I am Omnibus, and I stand against the motion as written, though both of you have moved me.",
+        "My working view is that a good answer closes a door, and a good question opens one.",
+        "Cicero replies that a good answer shows which room you have entered.",
+        "I think both are right, and that the motion weighs the wrong things against each other.",
+        "To my mind a question and an answer are two poles of one inquiry.",
+        "The Law of Polarity, as I hold it, says opposites differ in degree, not in kind.",
+        "Cicero is right that without a standard, the habit is only restlessness.",
+        "Yet I will not fully concede to Cicero.",
+        "Broad reminds us that a plain answer can be a dead end: the child nods and forgets it by supper.",
+        "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+        "I have no library in this sitting, so I cannot confirm any claim about how children learn.",
+        "I hold this view with confidence, but not with proof, and I look forward to the rebuttals."
+      ],
+      "usage": {
+        "input_tokens": 1662,
+        "output_tokens": 1492,
+        "thinking_tokens": 1088,
+        "cache_creation_input_tokens": 3907,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Omnibus, this motion decides how we answer a child at the kitchen table, so it is worth getting right.\n\nMy position has not moved. The motion ranks two things that work together, and ranks them wrongly.\n\nOmnibus has pressed the strongest point against me, so let me state it in his words: ",
+          "pins": []
+        },
+        {
+          "text": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept it. The walk is where my case lives. The answer supplies the test the walk needs, and Omnibus has made my second point for me.\n\nOmnibus also invokes a Law of Polarity. I cannot vouch for that from the record of this sitting, so the house should treat it as a claim to be checked before it relies on it.\n\nBroad's best point is that only a question builds the habit, and I grant it in full. But Broad also said that ",
+          "pins": []
+        },
+        {
+          "text": "a good answer closes a door, and a good question opens one.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "My working view is that a good answer closes a door, and a good question opens one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A door closed on a child who has no way to check her guess is only restlessness. Give her the standard, and the same answer becomes the room she enters.\n\nSo the motion still ranks wrongly. A question opens the door, a good answer shows which room you have entered, and the lesson is the walk through both.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Omnibus, this motion decides how we answer a child at the kitchen table, so it is worth getting right.",
+        "My position has not moved.",
+        "The motion ranks two things that work together, and ranks them wrongly.",
+        "Omnibus has pressed the strongest point against me, so let me state it in his words: So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+        "I accept it.",
+        "The walk is where my case lives.",
+        "The answer supplies the test the walk needs, and Omnibus has made my second point for me.",
+        "Omnibus also invokes a Law of Polarity.",
+        "I cannot vouch for that from the record of this sitting, so the house should treat it as a claim to be checked before it relies on it.",
+        "Broad's best point is that only a question builds the habit, and I grant it in full.",
+        "But Broad also said that a good answer closes a door, and a good question opens one.",
+        "A door closed on a child who has no way to check her guess is only restlessness.",
+        "Give her the standard, and the same answer becomes the room she enters.",
+        "So the motion still ranks wrongly.",
+        "A question opens the door, a good answer shows which room you have entered, and the lesson is the walk through both."
+      ],
+      "usage": {
+        "input_tokens": 2330,
+        "output_tokens": 1881,
+        "thinking_tokens": 1466,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Cicero, I thank you both for keeping my own door in view.\n\nCicero has moved me, and I say so plainly. ",
+          "pins": []
+        },
+        {
+          "text": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 3,
+              "last": 4,
+              "words": "Omnibus has pressed the strongest point against me, so let me state it in his words: So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree with him that the walk is where the lesson lives, and that the answer can give the child a standard: ",
+          "pins": []
+        },
+        {
+          "text": "The mother's answer, that density decides it, gives her a standard to check her reasoning against.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "The mother's answer, that density decides it, gives her a standard to check her reasoning against.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBut a question can supply that standard too. \"How could you test whether weight decides it?\" is a question, and it gives the child a test just as the mother's answer does. So the test does not belong only to the answer, and the motion's ranking cannot rest on it.\n\nOn the Law of Polarity, Cicero is right to doubt me. ",
+          "pins": []
+        },
+        {
+          "text": "The Law of Polarity, as I hold it, says opposites differ in degree, not in kind.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 6,
+              "last": 7,
+              "words": "The Law of Polarity, as I hold it, says opposites differ in degree, not in kind.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is a philosophy I hold, not a finding of science, and I have no library here to confirm it. I withdraw any weight it lent my case. The argument stands on the child at the kitchen table alone.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Cicero, I thank you both for keeping my own door in view.",
+        "Cicero has moved me, and I say so plainly.",
+        "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+        "I agree with him that the walk is where the lesson lives, and that the answer can give the child a standard: The mother's answer, that density decides it, gives her a standard to check her reasoning against.",
+        "But a question can supply that standard too.",
+        "\"How could you test whether weight decides it?\"",
+        "is a question, and it gives the child a test just as the mother's answer does.",
+        "So the test does not belong only to the answer, and the motion's ranking cannot rest on it.",
+        "On the Law of Polarity, Cicero is right to doubt me.",
+        "The Law of Polarity, as I hold it, says opposites differ in degree, not in kind.",
+        "That is a philosophy I hold, not a finding of science, and I have no library here to confirm it.",
+        "I withdraw any weight it lent my case.",
+        "The argument stands on the child at the kitchen table alone."
+      ],
+      "usage": {
+        "input_tokens": 3053,
+        "output_tokens": 1407,
+        "thinking_tokens": 1011,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Cicero and Omnibus, you have both moved me, so I will be brief.\n\nCicero says ",
+          "pins": []
+        },
+        {
+          "text": "the answer supplies the test the walk needs",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "The answer supplies the test the walk needs, and Omnibus has made my second point for me.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I want to know what that test is. When the mother says density decides it, the child still has to fill a bowl with water and drop things in to check. Is the test in her sentence, or in the bowl? Cicero, if the sentence alone supplies it, what does the child do with it?\n\nOmnibus has answered my worry about the test. ",
+          "pins": []
+        },
+        {
+          "text": "\"How could you test whether weight decides it?\" is a question, and it gives the child a test just as the mother's answer does.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 5,
+              "last": 7,
+              "words": "\"How could you test whether weight decides it?\"is a question, and it gives the child a test just as the mother's answer does.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that. ",
+          "pins": []
+        },
+        {
+          "text": "So the test does not belong only to the answer, and the motion's ranking cannot rest on it.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 7,
+              "last": 8,
+              "words": "So the test does not belong only to the answer, and the motion's ranking cannot rest on it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nOmnibus has also withdrawn his Law of Polarity, so I set it aside and rest on the child alone.\n\nWhat is left of my side is this. The question starts the walk, and I still think that is the part of a lesson the question supplies. My claim that ",
+          "pins": []
+        },
+        {
+          "text": "a good answer closes a door, and a good question opens one",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 12,
+              "last": 13,
+              "words": "My working view is that a good answer closes a door, and a good question opens one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " was too quick. The mother's answer did not close the door. It gave a standard to test against.\n\nWhat would change my mind is a case where a plain answer, with no question ever asked, leaves a child reasoning on her own.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Cicero and Omnibus, you have both moved me, so I will be brief.",
+        "Cicero says the answer supplies the test the walk needs.",
+        "I want to know what that test is.",
+        "When the mother says density decides it, the child still has to fill a bowl with water and drop things in to check.",
+        "Is the test in her sentence, or in the bowl?",
+        "Cicero, if the sentence alone supplies it, what does the child do with it?",
+        "Omnibus has answered my worry about the test.",
+        "\"How could you test whether weight decides it?\"",
+        "is a question, and it gives the child a test just as the mother's answer does.",
+        "I grant that.",
+        "So the test does not belong only to the answer, and the motion's ranking cannot rest on it.",
+        "Omnibus has also withdrawn his Law of Polarity, so I set it aside and rest on the child alone.",
+        "What is left of my side is this.",
+        "The question starts the walk, and I still think that is the part of a lesson the question supplies.",
+        "My claim that a good answer closes a door, and a good question opens one was too quick.",
+        "The mother's answer did not close the door.",
+        "It gave a standard to test against.",
+        "What would change my mind is a case where a plain answer, with no question ever asked, leaves a child reasoning on her own."
+      ],
+      "usage": {
+        "input_tokens": 3698,
+        "output_tokens": 1871,
+        "thinking_tokens": 1410,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Cicero, I will be brief.\n\nI hold that the motion weighs the wrong things. ",
+          "pins": []
+        },
+        {
+          "text": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Broad has shown that a question can supply the test, and I grant it: ",
+          "pins": []
+        },
+        {
+          "text": "\"How could you test whether weight decides it?\" is a question, and it gives the child a test just as the mother's answer does.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "is a question, and it gives the child a test just as the mother's answer does.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I have also withdrawn my Law of Polarity, as the record shows.\n\nBroad's final challenge is fair: a case where a plain answer leaves a child reasoning on her own. I cannot produce one from this record, and I will not invent a source to fill the gap. I am not certain such a case exists, nor that it does not.\n\nMy verdict is plain. The motion does not hold. Each teaches something, and neither teaches more on its own.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Cicero, I will be brief.",
+        "I hold that the motion weighs the wrong things.",
+        "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+        "Broad has shown that a question can supply the test, and I grant it: \"How could you test whether weight decides it?\"",
+        "is a question, and it gives the child a test just as the mother's answer does.",
+        "I have also withdrawn my Law of Polarity, as the record shows.",
+        "Broad's final challenge is fair: a case where a plain answer leaves a child reasoning on her own.",
+        "I cannot produce one from this record, and I will not invent a source to fill the gap.",
+        "I am not certain such a case exists, nor that it does not.",
+        "My verdict is plain.",
+        "The motion does not hold.",
+        "Each teaches something, and neither teaches more on its own."
+      ],
+      "usage": {
+        "input_tokens": 4472,
+        "output_tokens": 1126,
+        "thinking_tokens": 817,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3907
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Cicero and Omnibus, I will say where I now stand.\n\nI grant that a question can supply the test. ",
+          "pins": []
+        },
+        {
+          "text": "I grant that.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 9,
+              "last": 10,
+              "words": "I grant that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus has also shown that the walk decides it: ",
+          "pins": []
+        },
+        {
+          "text": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nMy claim that answers close doors was too quick, and I withdraw it. ",
+          "pins": []
+        },
+        {
+          "text": "My claim that a good answer closes a door, and a good question opens one was too quick.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 14,
+              "last": 15,
+              "words": "My claim that a good answer closes a door, and a good question opens one was too quick.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nWhat is left of my side is that the question starts the walk. ",
+          "pins": []
+        },
+        {
+          "text": "The question starts the walk, and I still think that is the part of a lesson the question supplies.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "The question starts the walk, and I still think that is the part of a lesson the question supplies.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe strongest point still against me is Cicero's: ",
+          "pins": []
+        },
+        {
+          "text": "Give her the standard, and the same answer becomes the room she enters.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "Give her the standard, and the same answer becomes the room she enters.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I have not seen why the answer must be the one to give that standard.\n\nMy verdict: the motion does not hold as written. Neither teaches more on its own. What would change my mind is the case I asked for, ",
+          "pins": []
+        },
+        {
+          "text": "a case where a plain answer, with no question ever asked, leaves a child reasoning on her own.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 17,
+              "last": 18,
+              "words": "What would change my mind is a case where a plain answer, with no question ever asked, leaves a child reasoning on her own.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus could not produce one either, and I do not know whether it exists.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Cicero and Omnibus, I will say where I now stand.",
+        "I grant that a question can supply the test.",
+        "I grant that.",
+        "Omnibus has also shown that the walk decides it: So whether a question or an answer teaches more depends on the walk that follows it, not on the words alone.",
+        "My claim that answers close doors was too quick, and I withdraw it.",
+        "My claim that a good answer closes a door, and a good question opens one was too quick.",
+        "What is left of my side is that the question starts the walk.",
+        "The question starts the walk, and I still think that is the part of a lesson the question supplies.",
+        "The strongest point still against me is Cicero's: Give her the standard, and the same answer becomes the room she enters.",
+        "I have not seen why the answer must be the one to give that standard.",
+        "My verdict: the motion does not hold as written.",
+        "Neither teaches more on its own.",
+        "What would change my mind is the case I asked for, a case where a plain answer, with no question ever asked, leaves a child reasoning on her own.",
+        "Omnibus could not produce one either, and I do not know whether it exists."
+      ],
+      "usage": {
+        "input_tokens": 5027,
+        "output_tokens": 1518,
+        "thinking_tokens": 1067,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2058
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends of the house, Broad and Omnibus, I will gather the case. Broad's strongest challenge to me is this: ",
+          "pins": []
+        },
+        {
+          "text": "I have not seen why the answer must be the one to give that standard.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 9,
+              "last": 10,
+              "words": "I have not seen why the answer must be the one to give that standard.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right to press it. Omnibus has shown that ",
+          "pins": []
+        },
+        {
+          "text": "\"How could you test whether weight decides it?\" is a question, and it gives the child a test just as the mother's answer does.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 5,
+              "last": 7,
+              "words": "\"How could you test whether weight decides it?\"is a question, and it gives the child a test just as the mother's answer does.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So I withdraw the claim that the answer alone supplies the standard.\n\nWhat remains is narrower. The child who has only a question ",
+          "pins": []
+        },
+        {
+          "text": "turns it over all evening, and by morning she still cannot tell whether her guess about weight was right.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 12,
+              "last": 13,
+              "words": "The child turns it over all evening, and by morning she still cannot tell whether her guess about weight was right.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A lesson needs something checkable, whether it comes from a question or an answer. The motion ranks the two wrongly. Neither teaches more on its own, and the lesson is the walk through both.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends of the house, Broad and Omnibus, I will gather the case.",
+        "Broad's strongest challenge to me is this: I have not seen why the answer must be the one to give that standard.",
+        "He is right to press it.",
+        "Omnibus has shown that \"How could you test whether weight decides it?\"",
+        "is a question, and it gives the child a test just as the mother's answer does.",
+        "So I withdraw the claim that the answer alone supplies the standard.",
+        "What remains is narrower.",
+        "The child who has only a question turns it over all evening, and by morning she still cannot tell whether her guess about weight was right.",
+        "A lesson needs something checkable, whether it comes from a question or an answer.",
+        "The motion ranks the two wrongly.",
+        "Neither teaches more on its own, and the lesson is the walk through both."
+      ],
+      "usage": {
+        "input_tokens": 5686,
+        "output_tokens": 1239,
+        "thinking_tokens": 938,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 2087
+      }
+    }
+  ]
+}
