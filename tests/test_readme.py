@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from book_standin import debate
 
-from cbc import cli, exam, findings, judge, pricing, printer, ruling
+from cbc import cli, exam, findings, hosted, judge, pricing, printer, ruling
 from cbc.record import load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -508,3 +508,13 @@ def test_the_readme_and_the_help_point_to_an_exam_that_can_be_marked(capsys):
 def test_ruff_leaves_the_notes_in_findings_alone():
     settings = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert "findings" in settings["tool"]["ruff"]["extend-exclude"]
+
+
+def test_every_command_of_the_hosted_part_is_one_the_program_takes():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    part = readme.split("## 🛰️ A hosted sitting")[1].split("\n## ")[0]
+    commands = re.findall(r"```bash\nuv run cbc (.+)\n```", part)
+    assert len(commands) == 3
+    for command in commands:
+        cli.build_parser().parse_args(shlex.split(command.replace("<the file>", "a")))
+    assert f"{hosted.DEFAULT_CAP} cents, unless you set another with `--max-cost`" in part

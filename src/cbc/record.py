@@ -16,6 +16,10 @@ one part more, "book", which says which question it is and holds the house's pas
 the speakers were handed it. That ruling is the paper "ruling". A sitting on anything else
 writes cbc-record/1, with no trace of the Book.
 
+A sitting held on Claude Managed Agents writes the same record, with "hosted" for its runner
+and one part more, "hosted": the cap, the cost as Anthropic counted it, who had to be asked
+again, and every pointer as its speaker wrote it (see hosted.py and pointers.py).
+
 A pin is checked with plain code, and a record can be checked again by anyone with no API
 key. What that proves is limited, and WHAT_A_PIN_PROVES says how.
 """
@@ -64,10 +68,11 @@ def new_record(
     started: str,
     model: str,
     effort: str,
-    max_tokens: int,
+    max_tokens: int | None,
     chair: str,
     fallbacks: bool,
     book: dict[str, Any] | None = None,
+    hosted: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """An empty record for one sitting: the motion, the settings and the seats, no speeches.
 
@@ -75,6 +80,7 @@ def new_record(
     the sha256 of its character file, so the record says what the sitting was held with.
     The start time is passed in, so that the same inputs always give the same record.
     `book` is what the Book of Precedent holds on the motion, or None (see precedent.py).
+    `hosted` is the part a hosted sitting keeps, or None for a local one (see hosted.py).
     """
     if provenance not in PROVENANCES:
         raise ValueError(f"provenance must be one of {', '.join(PROVENANCES)}; got {provenance!r}")
@@ -82,7 +88,11 @@ def new_record(
         raise ValueError("the motion is empty")
     return {
         "format": FORMAT if book is None else FORMAT_WITH_BOOK,
-        "producer": {"name": "cbc", "version": __version__, "runner": "local"},
+        "producer": {
+            "name": "cbc",
+            "version": __version__,
+            "runner": "local" if hosted is None else "hosted",
+        },
         "provenance": provenance,
         "started": started,
         "motion": motion,
@@ -98,6 +108,7 @@ def new_record(
         },
         "seats": seat_entries(personas),
         **({} if book is None else {"book": book}),
+        **({} if hosted is None else {"hosted": hosted}),
         "speeches": [],
     }
 
@@ -226,7 +237,72 @@ def _faults(record: dict[str, Any]) -> list[str]:
         return [*faults, f"the speeches are numbered {numbers}, not 1 to {len(speeches)}"]
     for speech in speeches:
         faults += _speech_faults(record, speech)
+    return faults + _hosted_faults(record)
+
+
+# The parts of the part "hosted", and those of an entry in its lists.
+HOSTED_PARTS = {
+    "words",
+    "session",
+    "cap_cents",
+    "cost_cents",
+    "active_seconds",
+    "usage",
+    "asked_again",
+    "told_to_wait",
+    "usher_added",
+    "marks",
+}
+_ENTRY = {"speech": int, "who": str, "why": str}
+_ADDED = {"speech": int, "to": str, "said": str}
+
+
+def _hosted_faults(record: dict[str, Any]) -> list[str]:
+    """What is wrong with what a record says of being hosted. Every pointer is read again from
+    the mark its speaker wrote, and must give the pin the record holds."""
+    from cbc.pointers import pin_for  # it builds on this module
+
+    if (record["producer"]["runner"] == "hosted") != ("hosted" in record):
+        return ["a record has the part 'hosted' when its runner is hosted, and only then"]
+    if "hosted" not in record:
+        return []
+    hosted = record["hosted"]
+    if set(hosted) != HOSTED_PARTS:
+        return ["what it says of being hosted does not have the parts it should have"]
+    faults = []
+    if not re.fullmatch(r"[0-9a-f]{64}", hosted["words"]):
+        faults.append("it does not say in which fixed words it was hosted")
+    if not _is_cents(hosted["cap_cents"]) or hosted["cap_cents"] < 1:
+        faults.append("its cap is not a number of cents, 1 or more")
+    if hosted["cost_cents"] is not None and not _is_cents(hosted["cost_cents"]):
+        faults.append("its cost is not a number of cents")
+    for name, said in (("asked_again", "asked again"), ("told_to_wait", "told to wait")):
+        if not all(_is_an_entry(entry) for entry in hosted[name]):
+            faults.append(f"it does not say who was {said}, when and why")
+    if not all(_is_an_entry(entry, _ADDED) for entry in hosted["usher_added"]):
+        faults.append("it does not say what the usher added, when and to whom")
+    marks = hosted["marks"]
+    written = [len(of_one) for of_one in marks]
+    if written != [len(pins_of(speech)) for speech in record["speeches"]]:
+        return [*faults, "its marks are not one to each pin"]
+    for speech, of_one in zip(record["speeches"], marks, strict=True):
+        for number, (mark, pin) in enumerate(zip(of_one, pins_of(speech), strict=True), start=1):
+            if pin_for(mark, record, speech["n"]) != pin:
+                where = f"speech {speech['n']} ({speech['seat']}, {speech['round']}), pin {number}"
+                faults.append(f"{where}: it is not what the speaker's own mark gives")
     return faults
+
+
+def _is_cents(value: Any) -> bool:
+    return type(value) is int and value >= 0
+
+
+def _is_an_entry(entry: Any, parts: dict[str, type] = _ENTRY) -> bool:
+    return (
+        isinstance(entry, dict)
+        and set(entry) == set(parts)
+        and all(type(entry[name]) is kind for name, kind in parts.items())
+    )
 
 
 def _book_faults(record: dict[str, Any]) -> list[str]:
