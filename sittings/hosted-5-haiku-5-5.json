@@ -1,0 +1,661 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T18:01:01Z",
+  "motion": "This house believes the rules of a game matter more than its players.",
+  "motion_sentences": [
+    "This house believes the rules of a game matter more than its players."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-006",
+    "first_motion": "This house believes the rules of a game matter more than its players.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-025",
+      "version": 1,
+      "sha256": "34af0f205b70adaf9495cbbd79b9a86a981458310e93182172898e4367e933b7",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes the rules of a game matter no more than its players.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: All three seats ended up against the motion, but the second opponent gave the fullest positive case: it read the motion's logic correctly and answered the first opponent's test with a concrete rule change, honestly marked as unchecked. The first opponent and the third opponent both muddled what the motion asserts and leaned on an unanswered test rather than building an argument. The margin is narrow because the second opponent never answered the third opponent's point that a direction is not a weight, and so did not prove that rules matter more than players.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the rules of a game matter no more than its players.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: All three seats ended up against the motion, but the second opponent gave the fullest positive case: it read the motion's logic correctly and answered the first opponent's test with a concrete rule change, honestly marked as unchecked.",
+        "The first opponent and the third opponent both muddled what the motion asserts and leaned on an unanswered test rather than building an argument.",
+        "The margin is narrow because the second opponent never answered the third opponent's point that a direction is not a weight, and so did not prove that rules matter more than players.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_01TouWLC9eHs2U6jUe7DVG2R",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 119.397,
+    "usage": {
+      "input_tokens": 168,
+      "output_tokens": 18710,
+      "cache_creation_input_tokens": 32281,
+      "cache_read_input_tokens": 552842
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [],
+      [],
+      [
+        "2.6 \"First, rules are made by\"",
+        "2.18 \"Fairness is the purpose of\""
+      ],
+      [
+        "3.9 \"A rule is a promise\"",
+        "3.16 \"But fairness lives in\"",
+        "3.11 \"In the 1932-33 Ashes\"",
+        "3.8 \"The Law of Divine\""
+      ],
+      [
+        "4.2 \"You say that a rule\"",
+        "4.7 \"Yes, and that shows the\"",
+        "4.10 \"I do not know that\"",
+        "4.13 \"The rulebook is a promise\""
+      ],
+      [
+        "2.7 \"A rulebook is a tool\"",
+        "2.18 \"Fairness is the purpose of\"",
+        "2.11 \"Picture a referee who stops\"",
+        "5.5 \"The laws bent toward the\""
+      ],
+      [
+        "6.11 \"But a ruler that stretches\"",
+        "6.16 \"What would change my mind\""
+      ],
+      [
+        "7.5 \"Yet the remedy was to\""
+      ],
+      [
+        "8.7 \"Amendment is slow, and\"",
+        "8.8 \"During the match, the referee\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I have the papers and the Chair's call, so I will give my opening as Broad and then report to the coordinator.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I have the papers and the Chair's call, so I will give my opening as Broad and then report to the coordinator."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1441,
+        "cache_creation_input_tokens": 1314,
+        "cache_read_input_tokens": 17551
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, the question is whether we should honour the rulebook above the people who play by it. The answer decides how we judge every game we have ever watched.\n\nI oppose the motion. The players matter more than the rules. I will show three things. First, rules are made by players, for players. A rulebook is a tool for a contest and has no value apart from the people who agree to be bound by it. Second, rules cannot apply themselves. Someone must read the rule, weigh the moment and decide, and that judgment belongs to a person. Third, when letter and spirit collide, a good umpire serves the contest, not the text. Picture a referee who stops a match over a technicality that protects no one. The rule has been obeyed, and the game has been lost.\n\nNow the strongest case against me. Rules are what make fairness possible. Without fixed rules, the strong simply decide the outcome, and the weak have no protection. Remove the rulebook and you remove the only thing that binds the powerful. I accept this fully. Fairness is the purpose of rules, and I would never trade it away.\n\nBut that argument proves my point. Rules matter because of the fairness they protect for players. Where a rule protects no one, and a player is crushed by its mechanical application, the rule has failed its own purpose.\n\nSo, in one sentence: a rulebook is a promise between people, and it keeps its worth only while it serves those who made it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, the question is whether we should honour the rulebook above the people who play by it.",
+        "The answer decides how we judge every game we have ever watched.",
+        "I oppose the motion.",
+        "The players matter more than the rules.",
+        "I will show three things.",
+        "First, rules are made by players, for players.",
+        "A rulebook is a tool for a contest and has no value apart from the people who agree to be bound by it.",
+        "Second, rules cannot apply themselves.",
+        "Someone must read the rule, weigh the moment and decide, and that judgment belongs to a person.",
+        "Third, when letter and spirit collide, a good umpire serves the contest, not the text.",
+        "Picture a referee who stops a match over a technicality that protects no one.",
+        "The rule has been obeyed, and the game has been lost.",
+        "Now the strongest case against me.",
+        "Rules are what make fairness possible.",
+        "Without fixed rules, the strong simply decide the outcome, and the weak have no protection.",
+        "Remove the rulebook and you remove the only thing that binds the powerful.",
+        "I accept this fully.",
+        "Fairness is the purpose of rules, and I would never trade it away.",
+        "But that argument proves my point.",
+        "Rules matter because of the fairness they protect for players.",
+        "Where a rule protects no one, and a player is crushed by its mechanical application, the rule has failed its own purpose.",
+        "So, in one sentence: a rulebook is a promise between people, and it keeps its worth only while it serves those who made it."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1648,
+        "cache_creation_input_tokens": 2142,
+        "cache_read_input_tokens": 24966
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, good evening, and thank you for the floor. Omnibus opposes the motion, and I confess I enjoyed the picture of the referee stopping a match over a technicality.\n\nLet me offer a picture of my own. Imagine a rope bridge. The planks are the rules, and the people crossing are the weight it carries. A bridge that no one crosses is a sculpture, not a bridge.\n\nCicero is right that rules are made by the players they bind.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 5,
+              "last": 6,
+              "words": "First, rules are made by players, for players.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The Law of Divine Oneness teaches that the rulebook and the players are not two separate things. A rule is a promise each player makes to the others, so to set the rule above the players is to set the promise above the people who made it.\n\nHistory gives us a case. In the 1932-33 Ashes series, bodyline bowling kept within the written laws, yet it put batsmen in real physical danger. As I understand the record, the laws were rewritten in 1935 to limit leg-side fielding. Please check those dates before relying on them. The point stands either way: the laws were changed because people were being hurt.\n\nI agree that fairness is the purpose of rules.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 17,
+              "last": 18,
+              "words": "Fairness is the purpose of rules, and I would never trade it away.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But fairness lives in the players, not in the ink. Rules are the scaffolding, and the players are the building.\n\nSo I hold that the players matter more than the rules, and the rules earn their place by serving them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, good evening, and thank you for the floor.",
+        "Omnibus opposes the motion, and I confess I enjoyed the picture of the referee stopping a match over a technicality.",
+        "Let me offer a picture of my own.",
+        "Imagine a rope bridge.",
+        "The planks are the rules, and the people crossing are the weight it carries.",
+        "A bridge that no one crosses is a sculpture, not a bridge.",
+        "Cicero is right that rules are made by the players they bind.",
+        "The Law of Divine Oneness teaches that the rulebook and the players are not two separate things.",
+        "A rule is a promise each player makes to the others, so to set the rule above the players is to set the promise above the people who made it.",
+        "History gives us a case.",
+        "In the 1932-33 Ashes series, bodyline bowling kept within the written laws, yet it put batsmen in real physical danger.",
+        "As I understand the record, the laws were rewritten in 1935 to limit leg-side fielding.",
+        "Please check those dates before relying on them.",
+        "The point stands either way: the laws were changed because people were being hurt.",
+        "I agree that fairness is the purpose of rules.",
+        "But fairness lives in the players, not in the ink.",
+        "Rules are the scaffolding, and the players are the building.",
+        "So I hold that the players matter more than the rules, and the rules earn their place by serving them."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3404,
+        "cache_creation_input_tokens": 3881,
+        "cache_read_input_tokens": 23720
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, I will give you your strongest point first. You say that a rule is a promise each player makes to the others, so setting the rule above the players sets the promise above the people who made it",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 8,
+              "last": 9,
+              "words": "A rule is a promise each player makes to the others, so to set the rule above the players is to set the promise above the people who made it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is the best thing said against me, and it is right. Fairness lives in the players, as you put it",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 15,
+              "last": 16,
+              "words": "But fairness lives in the players, not in the ink.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nWhere we part is on bodyline",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "In the 1932-33 Ashes series, bodyline bowling kept within the written laws, yet it put batsmen in real physical danger.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". You say the laws were changed because people were being hurt. Yes, and that shows the rules answered to the players: the batsmen who were injured were the ones whose welfare the laws were rewritten to protect. That supports my case that rules serve people, not the reverse.\n\nI must also flag your citation of the Law of Divine Oneness",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "The Law of Divine Oneness teaches that the rulebook and the players are not two separate things.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I do not know that text, and I cannot vouch for it in this sitting. It should be checked before the house relies on it.\n\nSo we agree on the conclusion, and I hold to mine. The rulebook is a promise between people, and it keeps its worth only while it serves them.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, I will give you your strongest point first.",
+        "You say that a rule is a promise each player makes to the others, so setting the rule above the players sets the promise above the people who made it.",
+        "That is the best thing said against me, and it is right.",
+        "Fairness lives in the players, as you put it.",
+        "Where we part is on bodyline.",
+        "You say the laws were changed because people were being hurt.",
+        "Yes, and that shows the rules answered to the players: the batsmen who were injured were the ones whose welfare the laws were rewritten to protect.",
+        "That supports my case that rules serve people, not the reverse.",
+        "I must also flag your citation of the Law of Divine Oneness.",
+        "I do not know that text, and I cannot vouch for it in this sitting.",
+        "It should be checked before the house relies on it.",
+        "So we agree on the conclusion, and I hold to mine.",
+        "The rulebook is a promise between people, and it keeps its worth only while it serves them."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2004,
+        "cache_creation_input_tokens": 4432,
+        "cache_read_input_tokens": 36746
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you have put my own argument more neatly than I did, and I thank you for it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 1,
+              "last": 2,
+              "words": "You say that a rule is a promise each player makes to the others, so setting the rule above the players sets the promise above the people who made it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I would sign that sentence myself.\n\nOn bodyline, we agree on the facts.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "Yes, and that shows the rules answered to the players: the batsmen who were injured were the ones whose welfare the laws were rewritten to protect.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Yet the story shows something more. The laws bent toward the players, which means the players were the measure and the rule was the instrument.\n\nYou are also right to question my citation.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "I do not know that text, and I cannot vouch for it in this sitting.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The Law of Divine Oneness is not a text, nor a quotation from any book. It is one of the twelve laws I hold as my own philosophy, a lens for living well and not a finding of science. I should have said so in my opening, and I am glad to correct it now.\n\nRemember too that my dates for 1932-33 and 1935 are from memory and still need checking.\n\nSo where do we part? Only in emphasis.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "The rulebook is a promise between people, and it keeps its worth only while it serves them.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I say the players matter more, and the rulebook is how they honour one another. Two roads, one destination.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you have put my own argument more neatly than I did, and I thank you for it.",
+        "I would sign that sentence myself.",
+        "On bodyline, we agree on the facts.",
+        "Yet the story shows something more.",
+        "The laws bent toward the players, which means the players were the measure and the rule was the instrument.",
+        "You are also right to question my citation.",
+        "The Law of Divine Oneness is not a text, nor a quotation from any book.",
+        "It is one of the twelve laws I hold as my own philosophy, a lens for living well and not a finding of science.",
+        "I should have said so in my opening, and I am glad to correct it now.",
+        "Remember too that my dates for 1932-33 and 1935 are from memory and still need checking.",
+        "So where do we part?",
+        "Only in emphasis.",
+        "I say the players matter more, and the rulebook is how they honour one another.",
+        "Two roads, one destination."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1672,
+        "cache_creation_input_tokens": 2871,
+        "cache_read_input_tokens": 36351
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you say a rulebook \"has no value apart from the people who agree to be bound by it\"",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 6,
+              "last": 7,
+              "words": "A rulebook is a tool for a contest and has no value apart from the people who agree to be bound by it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant that, and I grant that fairness is what rules are for",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 17,
+              "last": 18,
+              "words": "Fairness is the purpose of rules, and I would never trade it away.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". But your referee stops the match because the technicality \"protects no one\"",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 10,
+              "last": 11,
+              "words": "Picture a referee who stops a match over a technicality that protects no one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". How does he know? If he must weigh each rule against its purpose before applying it, the rule has not lost to the player. It has lost to the referee's reading. Who should read the rules, and who checks the reader? I had not thought of that.\n\nOmnibus, you say the laws bent toward the players, so the players were the measure",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "The laws bent toward the players, which means the players were the measure and the rule was the instrument.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I accept the bending. But a ruler that stretches to fit the wood tells you nothing about the wood. Something must stay still for a bend to mean anything.\n\nSo I narrow my position rather than drop it. In the game we are watching, the players matter more. In deciding who judges that game, the rules must hold, or the judge becomes the only rule. What would change my mind is a case where a rule stays fixed as written, and the players still go unprotected by it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you say a rulebook \"has no value apart from the people who agree to be bound by it\".",
+        "I grant that, and I grant that fairness is what rules are for.",
+        "But your referee stops the match because the technicality \"protects no one\".",
+        "How does he know?",
+        "If he must weigh each rule against its purpose before applying it, the rule has not lost to the player.",
+        "It has lost to the referee's reading.",
+        "Who should read the rules, and who checks the reader?",
+        "I had not thought of that.",
+        "Omnibus, you say the laws bent toward the players, so the players were the measure.",
+        "I accept the bending.",
+        "But a ruler that stretches to fit the wood tells you nothing about the wood.",
+        "Something must stay still for a bend to mean anything.",
+        "So I narrow my position rather than drop it.",
+        "In the game we are watching, the players matter more.",
+        "In deciding who judges that game, the rules must hold, or the judge becomes the only rule.",
+        "What would change my mind is a case where a rule stays fixed as written, and the players still go unprotected by it."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3633,
+        "cache_creation_input_tokens": 6100,
+        "cache_read_input_tokens": 24004
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, I grant your point that a fixed rule must hold still for a bend to mean anything, and I grant that the referee's reading can go wrong too.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "But a ruler that stretches to fit the wood tells you nothing about the wood.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Something must stay still, and that is the rule's gift to players.\n\nYour challenge in",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "What would change my mind is a case where a rule stays fixed as written, and the players still go unprotected by it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is close to bodyline. The batsmen were hurt while the written laws were obeyed. Yet the remedy was to amend the law, by the people who play the game, and not to let a referee overrule it.\n\nSo I hold that the players matter more, and the rules, kept steady and changed only by those they bind, are how those players protect one another.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, I grant your point that a fixed rule must hold still for a bend to mean anything, and I grant that the referee's reading can go wrong too.",
+        "Something must stay still, and that is the rule's gift to players.",
+        "Your challenge in is close to bodyline.",
+        "The batsmen were hurt while the written laws were obeyed.",
+        "Yet the remedy was to amend the law, by the people who play the game, and not to let a referee overrule it.",
+        "So I hold that the players matter more, and the rules, kept steady and changed only by those they bind, are how those players protect one another."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 763,
+        "cache_creation_input_tokens": 1836,
+        "cache_read_input_tokens": 44549
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, you say the remedy was \"to amend the law\"",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "Yet the remedy was to amend the law, by the people who play the game, and not to let a referee overrule it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", made by the players and not by a referee. I grant that this answers my question. Who checks the reader? The people the rule binds, acting through the rule's own amendment. That is a better answer than I had.\n\nWhat remains of my view is this. Amendment is slow, and a match is played now. During the match, the referee must be held to the written rule, or he becomes the only rule. I am not certain of the bodyline history, and Omnibus has already asked that the dates be checked.\n\nSo I still hold that in the game we are watching, the players matter more. In deciding who judges that game, the rules must hold. What would change my mind is a case where amendment comes too late for the people the rule was meant to protect.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, you say the remedy was \"to amend the law\", made by the players and not by a referee.",
+        "I grant that this answers my question.",
+        "Who checks the reader?",
+        "The people the rule binds, acting through the rule's own amendment.",
+        "That is a better answer than I had.",
+        "What remains of my view is this.",
+        "Amendment is slow, and a match is played now.",
+        "During the match, the referee must be held to the written rule, or he becomes the only rule.",
+        "I am not certain of the bodyline history, and Omnibus has already asked that the dates be checked.",
+        "So I still hold that in the game we are watching, the players matter more.",
+        "In deciding who judges that game, the rules must hold.",
+        "What would change my mind is a case where amendment comes too late for the people the rule was meant to protect."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1208,
+        "cache_creation_input_tokens": 2030,
+        "cache_read_input_tokens": 40207
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, you have moved me, and I grant it. A referee's discretion is dangerous, and I will not license one to overrule a rule at will. Your strongest point still stands: amendment is slow, and a match is played now",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 6,
+              "last": 7,
+              "words": "Amendment is slow, and a match is played now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". During play, the referee must be held to the written rule, or he becomes the only rule",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 7,
+              "last": 8,
+              "words": "During the match, the referee must be held to the written rule, or he becomes the only rule.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nMy answer is narrow. The rule holds during play, and a referee may depart from it only where its letter plainly protects no one. That bar should be high. Where it is met, the players are the reason for the rule, not its victims.\n\nSo I hold that the players matter more, and the rules must hold in play and answer to the players afterwards.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, you have moved me, and I grant it.",
+        "A referee's discretion is dangerous, and I will not license one to overrule a rule at will.",
+        "Your strongest point still stands: amendment is slow, and a match is played now.",
+        "During play, the referee must be held to the written rule, or he becomes the only rule.",
+        "My answer is narrow.",
+        "The rule holds during play, and a referee may depart from it only where its letter plainly protects no one.",
+        "That bar should be high.",
+        "Where it is met, the players are the reason for the rule, not its victims.",
+        "So I hold that the players matter more, and the rules must hold in play and answer to the players afterwards."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1615,
+        "cache_creation_input_tokens": 4656,
+        "cache_read_input_tokens": 55622
+      }
+    }
+  ]
+}
