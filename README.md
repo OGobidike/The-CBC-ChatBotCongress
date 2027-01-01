@@ -335,7 +335,7 @@ Add `--standing` to a replay to list every sentence of the openings and rebuttal
 
 A judge reads a finished sitting with each speaker's name, as written, replaced by a seat letter, scores each seat against a written rubric, and names a winner. It does this three times: under a first key, under a second key that gives every speaker a new letter, and under the first key again as a control. The rubric (`src/cbc/rubric.md`), the docket (`docket/motions.md`) and the plan for reading the rulings (`docs/judging-plan.md`) are frozen by checksum before anything is judged, and a test checks all three. The judge's own fixed instructions (the words before the transcript, the system block that holds the rubric, with its cache mark, the form of the answer and the settings that shape it, and the transcript's own fixed words: the words before the motion, each speech's heading and the break after it, the words for a speech not given, the divider between the parts, the end of the transcript, and the seat a hidden name becomes) are frozen with the rubric, by one more checksum, and every ruling file keeps it. They may change only until the first live judging begins: the commit that holds them is made before any `cbc judge` on a live record. After that, a change needs a new card that pins them again and says so in the plan. The first live judging has now been made, so that rule applies from here on.
 
-Every sitting in `sittings/` is already judged, so `cbc judge` refuses to judge any of them again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
+Every sitting in `sittings/` but the hosted trials is already judged, so `cbc judge` refuses to judge any of those again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
 
 The steps, in order. First read the sitting yourself, with no key:
 
@@ -495,12 +495,18 @@ flowchart TB
     B --> C["A speaker asks my program for the floor"]
     C --> D{"Is it that speaker's turn?"}
     D -->|no| E["It is told to wait, and the record does not move"]
-    D -->|yes| F["It is handed the speeches made since it last spoke"]
+    D -->|yes| F["It is handed its papers, with every sentence numbered"]
     F --> G["It speaks, and writes its own pointers"]
     G --> H["My program looks each one up: exact, relocated or unresolved"]
 ```
 
-**I have not held one on the real service yet.** So far this road has run only against a stand-in of the service, written for the tests. What I will hold, what I will report and what it cannot show are in [`docs/hosted-plan.md`](docs/hosted-plan.md), written before any hosted sitting.
+**So far I have held one trial on the real service, and no sitting that counts.** On January 1, 2027, three speakers on Claude Haiku 5.5 debated *This house would keep a promise that has become unwise.* They made all nine speeches and wrote 18 pointers in brackets, all of them exact, for 2 cents. Three more numbers like a pointer's stood outside any brackets, so nothing checked them. You can read it without a key:
+
+```bash
+uv run cbc replay sittings/hosted-trial-haiku-5-5.json
+```
+
+The trial showed me three things to mend. They are in [`docs/hosted-plan.md`](docs/hosted-plan.md), with what I will hold next, what I will report and what it cannot show.
 
 First, one command makes an environment and four agents in your Anthropic account. It starts nothing, and run again it makes only what is missing or has changed. An agent can be archived later, but never deleted:
 
@@ -528,7 +534,7 @@ The history of a hosted sitting stays on Anthropic's side until you delete it.
 
 ## ✅ Tested
 
-- ✅ **2,493 tests**, run by CI on every push to main and every pull request
+- ✅ **2,559 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting on my own road, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -537,7 +543,7 @@ The history of a hosted sitting stays on Anthropic's side until you delete it.
 - ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
 - ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
 - ✅ **The Book is tested through its own commands**: sittings are held, judged and entered, and later ones follow or overturn them. With `--unseen`, every request is compared with that of a sitting with no Book, byte for byte. Other tests change a case file by hand, once carelessly and once with every checksum taken again, and `cbc book check` catches each change. One test deletes the Book, enters the rulings again and compares the files byte for byte.
-- ✅ **The hosted chamber is tested on the real SDK against a stand-in of the hosted service** on 127.0.0.1. Its usher calls the wrong seat, calls nobody, calls twice or adds words of its own, its connections break at many points, and it stops at the cap. When a lost connection comes back, the screen and the speeches must come out the same as in a sitting where nothing went wrong. The stand-in was written from Anthropic's documentation, so the real service may still surprise me.
+- ✅ **The hosted chamber is tested on the real SDK against a stand-in of the hosted service** on 127.0.0.1. Its usher calls the wrong seat, calls nobody, calls twice or adds words of its own, its connections break at many points, and it stops at the cap. When a lost connection comes back, the screen and the speeches must come out the same as in a sitting where nothing went wrong. The stand-in is also held against the log of my trial on the real service: played the way the trial went, it must tell the same events in the same order, apart from the moments a model stops to think. What the trial never met, such as a stop at the cap, still rests on Anthropic's documentation.
 - ✅ `ruff check` and `ruff format --check` pass
 - ✅ **The passages in this README, and its tables of rulings, findings and returning questions, are checked against their files**, and every record in `sittings/` is verified by the tests.
 
@@ -578,7 +584,7 @@ uv run pytest
 | [`src/cbc/agents.py`](src/cbc/agents.py) | The hosted agents: their fixed words, and finding or making them |
 | [`src/cbc/hosted.py`](src/cbc/hosted.py) | One hosted sitting: who may speak, what each speaker is handed, and how a broken connection is picked up again |
 | [`src/cbc/pointers.py`](src/cbc/pointers.py) | The pointers a hosted speaker writes, and how each is looked up |
-| [`docs/hosted-plan.md`](docs/hosted-plan.md) | What is held on the hosted chamber and what is reported, written before any hosted sitting |
+| [`docs/hosted-plan.md`](docs/hosted-plan.md) | What is held on the hosted chamber and what is reported, written before any sitting that counts |
 | [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
 | [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
 | [`src/cbc/shelf.py`](src/cbc/shelf.py) | The Book's commands: `book enter`, `book show`, `book find` and `book check` |
@@ -603,7 +609,7 @@ A few choices worth knowing about:
 - **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
-- **The hosted chamber has never met the real service.** Everything I can say of it so far comes from the stand-in.
+- **The hosted chamber has held one trial, and nothing that counts yet.** Nine speeches show that the road works, not how often a quote holds.
 - **Twenty returning debates on five questions are few**, all with one model speaking and one judging. They show what happened here, not how a house of other models would rule.
 - **The Book is searched by words, not by meaning.** An old question in quite other words is not found, and I have to name it.
 - **The judge hears of the past ruling from the speakers.** The program does not tell it, but every speaker has that ruling to read, and six of the nine speeches are asked to speak of it. So if the house rules the same way more often with its past ruling on the table, that may come from the speakers, from the judge or from the longer request.
@@ -614,7 +620,7 @@ A few choices worth knowing about:
 
 ## 🗺️ What comes next
 
-- **One trial and six sittings on the hosted chamber**, as its plan sets out.
+- **A second trial and six sittings on the hosted chamber**, as its plan sets out.
 - **A gallery** where anyone can watch recorded sittings.
 
 ---

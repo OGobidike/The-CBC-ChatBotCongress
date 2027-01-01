@@ -12,7 +12,7 @@ from pathlib import Path
 from conftest import blank_record, committed_records
 
 from cbc import agents, cli, hosted, pointers, ruling
-from cbc.record import paper_sentences
+from cbc.record import count_checks, paper_sentences
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = (ROOT / "docs/hosted-plan.md").read_text(encoding="utf-8")
@@ -21,16 +21,19 @@ DOCKET = ruling.docket_motions((ROOT / "docket/motions.md").read_text(encoding="
 TRIAL = "This house would keep a promise that has become unwise."
 
 
+def committed():
+    return [json.loads(path.read_text(encoding="utf-8")) for path in committed_records()]
+
+
 def kept():
-    records = [json.loads(path.read_text(encoding="utf-8")) for path in committed_records()]
-    return [record for record in records if record["started"] < "2027"]
+    return [record for record in committed() if record["started"] < "2027"]
 
 
-def test_every_pin_of_the_sittings_kept_so_far_is_exact():
+def test_every_pin_of_the_local_sittings_is_exact():
     speeches = [speech for record in kept() for speech in record["speeches"]]
     pins = [pin for speech in speeches for part in speech["segments"] for pin in part["pins"]]
     assert {pin["check"] for pin in pins} == {"exact"}
-    assert f"All {len(pins)} pins in the {len(kept())} sittings kept so far are exact" in SAID
+    assert f"All {len(pins)} pins in the {len(kept())} sittings held that way are exact" in SAID
 
 
 def sharing_their_first(words):
@@ -49,17 +52,20 @@ def sharing_their_first(words):
 
 def test_five_words_are_as_telling_as_the_plan_says_and_two_are_not():
     every, alike = sharing_their_first(5)
-    assert f"of the {every:,} sentences spoken so far, {alike} share their first five" in SAID
+    assert (
+        f"of the {every:,} sentences spoken on the local road, {alike} share their first five"
+        in SAID
+    )
     _, alike = sharing_their_first(2)
     assert f"since {alike} of those sentences share their first two" in SAID
     assert pointers.FEWEST == 3
 
 
-def test_no_sentence_kept_so_far_holds_a_number_like_a_pointers():
+def test_no_sentence_of_the_local_sittings_holds_a_number_like_a_pointers():
     speeches = [speech for record in kept() for speech in record["speeches"]]
     texts = ["".join(part["text"] for part in speech["segments"]) for speech in speeches]
     assert sum(map(pointers.numbers_left, texts)) == 0
-    assert "None of the sentences spoken so far holds such a number" in SAID
+    assert "None of the sentences spoken on the local road holds such a number" in SAID
 
 
 def test_the_usher_is_told_to_send_what_the_plan_says():
@@ -76,6 +82,41 @@ def test_the_trial_is_held_outside_the_docket():
     assert f"on a motion outside the docket: *{TRIAL}*" in SAID
     assert TRIAL not in DOCKET
     assert len(DOCKET) == 6
+
+
+def test_the_trial_went_as_the_plan_says():
+    trial = json.loads((ROOT / "sittings/hosted-trial-haiku-5-5.json").read_text(encoding="utf-8"))
+    speeches, marks = trial["speeches"], trial["hosted"]["marks"]
+    assert trial["motion"] == TRIAL
+    assert [speech["state"] for speech in speeches] == ["delivered"] * 9
+    assert trial["started"].startswith("2027-01-01")
+    assert "The first trial was held on January 1, 2027. All nine speeches were made" in SAID
+    at_others = [
+        pointers.at_another_speaker(mark, trial, n)
+        for n, made in enumerate(marks, start=1)
+        for mark in made
+    ]
+    assert all(at_others)
+    assert count_checks(trial) == {"exact": len(at_others), "relocated": 0, "unresolved": 0}
+    assert f"all {len(at_others)} pointers at another speaker's words were exact" in SAID
+    assert f"It cost {trial['hosted']['cost_cents']} cents" in SAID
+
+    texts = ["".join(part["text"] for part in speech["segments"]) for speech in speeches]
+    asked, missed = texts[4], texts[5]
+    assert (speeches[4]["seat"], speeches[5]["seat"]) == ("Omnibus", "Broad")
+    assert "Broad's exception at 1.16" in asked
+    assert paper_sentences(trial, 1)[15].startswith("But I would break one")
+    assert "I cannot find that sentence in my opening" in missed
+    ended = [text.rstrip().endswith("I have spoken.") for text in texts]
+    assert sum(ended) == 2 and "Two speeches ended with" in SAID
+    left = [one for text in texts for one in re.findall(r"\b[0-9]\.[0-9]+\b", text)]
+    assert len(left) == sum(map(pointers.numbers_left, texts))
+    assert left == ["1.16"] * 3 and "Three more numbers, each of them 1.16, stood" in SAID
+    parts = [part for speech in speeches for part in speech["segments"] if part["pins"]]
+    broken = [part["text"] for part in parts if part["text"].endswith(" at")]
+    assert len(broken) == 2 and "Two sentences broke when" in SAID
+    assert broken[0].endswith("as Omnibus said at") and '"as Omnibus said at"' in SAID
+    assert "read whole without the brackets" in agents.FIXED["pointers"]
 
 
 def test_the_cap_and_the_model_are_the_ones_the_program_starts_with():

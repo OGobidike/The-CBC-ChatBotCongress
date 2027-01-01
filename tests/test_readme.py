@@ -9,9 +9,10 @@ from pathlib import Path
 
 import pytest
 from book_standin import debate
+from conftest import committed_records
 
-from cbc import cli, exam, findings, hosted, judge, pricing, printer, ruling
-from cbc.record import load
+from cbc import cli, exam, findings, hosted, judge, pointers, pricing, printer, ruling
+from cbc.record import count_checks, load
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -510,11 +511,31 @@ def test_ruff_leaves_the_notes_in_findings_alone():
     assert "findings" in settings["tool"]["ruff"]["extend-exclude"]
 
 
+def test_the_readme_tells_of_the_hosted_sittings_that_were_held():
+    records = {path.name: load(path) for path in committed_records()}
+    judged = {ruling.load(path)["record"]["file"] for path in (ROOT / "rulings").glob("*.json")}
+    left = [name for name in records if name not in {Path(file).name for file in judged}]
+    assert left and all(name.startswith("hosted-trial") for name in left)
+    readme = flat_readme()
+    assert "Every sitting in `sittings/` but the hosted trials is already judged" in readme
+
+    trial = records["hosted-trial-haiku-5-5.json"]
+    made = sum(speech["state"] == "delivered" for speech in trial["speeches"])
+    pins = count_checks(trial)
+    cents = trial["hosted"]["cost_cents"]
+    assert (made, pins["relocated"], pins["unresolved"]) == (9, 0, 0)
+    assert f"{pins['exact']} pointers in brackets, all of them exact, for {cents} cents." in readme
+    texts = ["".join(part["text"] for part in speech["segments"]) for speech in trial["speeches"]]
+    assert sum(map(pointers.numbers_left, texts)) == 3
+    assert "Three more numbers like a pointer's stood outside any brackets" in readme
+    assert f"debated *{trial['motion']}*" in readme
+
+
 def test_every_command_of_the_hosted_part_is_one_the_program_takes():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     part = readme.split("## 🛰️ A hosted sitting")[1].split("\n## ")[0]
     commands = re.findall(r"```bash\nuv run cbc (.+)\n```", part)
-    assert len(commands) == 3
+    assert len(commands) == 4
     for command in commands:
         cli.build_parser().parse_args(shlex.split(command.replace("<the file>", "a")))
     assert f"{hosted.DEFAULT_CAP} cents, unless you set another with `--max-cost`" in part

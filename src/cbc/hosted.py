@@ -93,19 +93,21 @@ def learn_cap(client: Any, record: dict[str, Any], path: str | Path) -> None:
 
 
 def papers_for(record: dict[str, Any], n: int) -> tuple[str, str]:
-    """What the speaker of speech `n` is handed: the papers it has not seen, and the call.
+    """What the speaker of speech `n` is handed: its papers, and the call.
 
-    A hosted speaker remembers, so it is handed the motion once, and after that only the
-    speeches made since it last spoke. Every sentence has its number and a line to itself: a
-    line break inside one is folded, so no speech can forge a line of the Chair's.
+    A hosted speaker remembers, so it is handed the motion once, and after that the last speech
+    it made and every speech made since. It knows what it said, and not by what number an
+    opponent may name it. Every sentence has its number and a line to itself: a line break
+    inside one is folded, so no speech can forge a line of the Chair's.
     """
     seat, round_name = chair.order()[n - 1]
-    spoke = [speech["n"] for speech in record["speeches"][: n - 1] if speech["seat"] == seat]
-    since = spoke[-1] if spoke else 0
-    papers = [] if spoke else [MOTION]
+    turns = [speech for speech in record["speeches"][: n - 1] if speech["seat"] == seat]
+    made = [speech for speech in turns if speech["state"] == "delivered"]
+    first = (made or turns)[-1]["n"] if turns else 1
+    papers = [] if turns else [MOTION]
     papers += [
         speech["n"]
-        for speech in record["speeches"][since : n - 1]
+        for speech in record["speeches"][first - 1 : n - 1]
         if speech["state"] == "delivered"
     ]
     return (
@@ -375,6 +377,8 @@ class _Ear:
         self._calls = 0
         self._seen: set[str] = set()
         self._arriving: str | None = None  # the message whose preview this stream is giving
+        self._begun = ""  # what has arrived of it
+        self._shown = 0  # how much of that is on the screen: none while it may be only a report
         self._message: str | None = None
         self._report: str | None = None
         self._whole = False  # whether another request was begun after the speech had come
@@ -399,11 +403,14 @@ class _Ear:
     def take(self, event: Any) -> None:
         if event.type == "event_start":
             if self._listening() and event.event.type == "agent.message":
-                self._arriving = event.event.id
+                self._arriving, self._begun, self._shown = event.event.id, "", 0
                 self._voice.begins(event.event.id)
         elif event.type == "event_delta":
             if self._listening() and event.event_id == self._arriving:
-                self._voice.says(event.delta.content.text)
+                self._begun += event.delta.content.text
+                if not _may_be_a_report(self._begun):
+                    self._voice.says(self._begun[self._shown :])
+                    self._shown = len(self._begun)
         elif event.id not in self._seen:
             self._seen.add(event.id)
             self._read(event)
@@ -449,6 +456,12 @@ def _a_speech(text: str) -> str | None:
     words = "".join(part for kind, part in parts_of(text) if kind == "words")
     said = " ".join(words.split()).rstrip(" .!").lower()
     return None if not any(map(str.isalnum, said)) or said in _REPORTS else text
+
+
+def _may_be_a_report(begun: str) -> bool:
+    """Whether a message that has begun so may turn out to be one of those two reports."""
+    said = " ".join(begun.split()).rstrip(" .!").lower()
+    return any(report.startswith(said) for report in _REPORTS)
 
 
 class _Voice:
@@ -748,7 +761,8 @@ class _Sitting:
         ) as stream:
             arriving = iter(stream)
             if call.told is None:
-                # With no speech made since it last spoke there are no papers, only the call.
+                # Where it has made no speech, and all since its turn were declined, there is only
+                # the call.
                 self._tell(call, [text for text in papers_for(self._record, n) if text])
             for event in threads.list(call.thread, session_id=self._id, limit=PAGE):
                 self._known.add(event.id)
@@ -813,7 +827,7 @@ class _Sitting:
         part["usage"] = _all_used(usage)
         turns = [turn for turn in self._log.turns if turn.n is not None]
         part["asked_again"] = [
-            turn.why_no_speech()
+            self._why_asked_again(turn, turns)
             for turn, after in zip(turns, turns[1:], strict=False)
             if turn.n == after.n
         ]
@@ -830,6 +844,15 @@ class _Sitting:
         ]
         self._count_what_followed()
         save(self._record, self._path)
+
+    def _why_asked_again(self, turn: _Turn, turns: list[_Turn]) -> dict[str, Any]:
+        """Why a speech was asked for once more after this turn. If it is in the record, and its
+        speaker was handed the papers in no later turn, all that is sure is that it came later."""
+        why = turn.why_no_speech()
+        handed = [one for one in turns if one.n == turn.n and one.papers]
+        if handed[-1:] == [turn] and why["speech"] <= len(self._record["speeches"]):
+            why["why"] = "its speech had not come yet"
+        return why
 
     def _count_what_followed(self) -> None:
         """A speaker that asked for the floor again after its speech used more than its record

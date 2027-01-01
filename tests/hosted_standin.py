@@ -4,7 +4,8 @@ It keeps environments, agents and sessions, and plays the agents by a script, so
 anthropic SDK builds its real requests, sends them over a real socket and reads the streams
 this server writes. No key, no network beyond this computer, no cost.
 
-What it does follows the managed-agents pages of the claude-api reference notes:
+What it does follows the managed-agents pages of the claude-api reference notes, and the log of
+the first sitting held on the real service, which is in data/hosted-trial-log.json:
 
 - Every request needs the header anthropic-beta: managed-agents-2026-04-01.
 - A session has a log of its own (its primary thread, here the usher's) and one log to each
@@ -12,6 +13,13 @@ What it does follows the managed-agents pages of the claude-api reference notes:
   session's log too, with the child's thread id; its words are not.
 - A call of a custom tool leaves the session idle with stop_reason requires_action until the
   result comes, and the result is routed by the id of the call.
+- An agent that has sent a message makes one more request, and says something in it. So the usher
+  is still at work when the speaker starts, and a speaker writes "I have spoken." once more after
+  it has reported.
+- An agent's report wakes the one that called it. One that never reports wakes nobody.
+- A message to the usher is in the log twice over: first as one that waits, with no processed_at,
+  and then, in its place, once it is taken up.
+- After a thread comes to rest the session's log counts what has been used.
 - A stream gives only what happens after it is opened. Previews (event_start, event_delta)
   go only to a stream of that very thread that asked for them, and are never kept.
 - The budget is checked before each request to a model. At the cap the thread goes idle with
@@ -19,9 +27,13 @@ What it does follows the managed-agents pages of the claude-api reference notes:
   a 400, and only a larger budget lets the work go on.
 - A block of text with nothing in it is a 400, as it is in the Messages API.
 
+The agents work side by side, so their events can come in more than one order. The one that came
+most often is played unless a speaker is called with `sooner`, `rests`, `thinks` or `report_first`.
+
 Three things the notes leave open are switches here, so that the tests hold either way: whether
 a result is also kept in the child's own log (`echo`), whether a call has the same id in both
 logs (`one_id`), and whether the session is idle for a moment between two agents' work (`lulls`).
+On the real service the first two were so, and the third was not.
 A session whose cap is raised when nothing was waiting says that it is idle, and no longer at its
 cap; `silent` is a service that says nothing then.
 Once a cap is raised, `slow` is how long the session takes to start again, and `late` how long
@@ -48,6 +60,11 @@ from judge_standin import pieces
 BETA = "managed-agents-2026-04-01"
 WHEN = "2027-01-02T10:00:00Z"
 CALLED = re.compile(r"The Chair calls (\w+) for the (\w+)\.")
+REPORTS = ("I have spoken.", "I am waiting.")
+# The requests made for one speech, in the order they come: the usher sends for the speaker, and
+# says so; the speaker asks for the floor, speaks, and says that it has; the usher hears that.
+CALLS, SAYS_SO, ASKS, SPEAKS, REPORTS_IT, HEARS = range(1, 7)
+A_SPEECH = HEARS
 LINE = re.compile(r"^([0-9]+)\.([0-9]+) (.*)$", re.MULTILINE)
 
 
@@ -56,11 +73,12 @@ LINE = re.compile(r"^([0-9]+)\.([0-9]+) (.*)$", re.MULTILINE)
 
 def a_speech(papers):
     """The speech a speaker makes from its papers unless a script says otherwise: one sentence
-    of its own, then a pointer at the first sentence of every paper it was just handed."""
+    of its own, then a pointer at the first sentence of every other paper it was just handed."""
     seat, round_name = CALLED.search(papers).groups()
     said = [f"This is the {round_name} of {seat}."]
+    own = re.findall(rf"^Paper (\d+), {seat},", papers, re.MULTILINE)
     for paper, number, sentence in LINE.findall(papers):
-        if number == "1":
+        if number == "1" and paper not in own:
             words = " ".join(sentence.split()[:5])
             said.append(f'I have read paper {paper}. [[{paper}.1 "{words}"]]')
     return " ".join(said)
@@ -83,6 +101,14 @@ def call(seat, **speaker):
     preview: other words than the speech's own are shown while it arrives.
     broken: the first try stops part of the way through.
     shed: how many pieces of the preview are sent before the rest is held back.
+
+    And what came in another order, or was more, in some asks on the real service:
+
+    sooner: it asks for the floor while the usher is still speaking.
+    rests: "early", before the usher hears its report; "late", after the usher rests too; and
+    without either, while the usher answers.
+    thinks: a request goes by in thought before the speech is written.
+    report_first: it reports, and only then makes its speech.
     """
     return {"seat": seat, **speaker}
 
@@ -113,6 +139,8 @@ class _Session:
         self.usage = {"input_tokens": 0, "output_tokens": 0}
         self.results, self.waiting = {}, []
         self.messages = queue.Queue()
+        self.uncounted = 0  # rests of a thread after which nothing has been counted yet
+        self.resting = None  # a speaker that has reported, and is about to rest
         self.changed = threading.Condition()
         self.listeners = []  # (thread, previews asked for, queue)
         self.lulled, self.go, self.paused = False, False, False
@@ -154,6 +182,7 @@ class _Session:
             "cache_read_input_tokens": 0,
             "list_cost": {"amount": str(round(self.cents())), "currency": "USD"},
             "active_seconds": float(self.requests),
+            "server_tool_use": {"web_fetch_requests": 0, "web_search_requests": 0},
         }
 
     # --- the work
@@ -161,14 +190,17 @@ class _Session:
     def _work(self):
         with contextlib.suppress(Paused):
             while True:
-                text = self._next_message()
+                asked = self._next_message()
                 self._run()
+                self._at_work(self.primary)
+                self._taken_up(asked)
                 self.turns += 1
                 script = self.api.usher
                 moves = script[self.turns - 1] if self.turns <= len(script) else as_told
-                moves = moves(self.turns, text) if callable(moves) else moves
+                moves = moves(self.turns, asked["content"][0]["text"]) if callable(moves) else moves
                 if moves == "gives up":
                     self.post(self.primary, "session.error", error=self.api.error)
+                    self._idle(self.primary, {"type": "retries_exhausted"})
                     self._rest({"type": "retries_exhausted"})
                     continue
                 if moves == "hangs":
@@ -177,12 +209,50 @@ class _Session:
                     self.status = "terminated"
                     self.post(self.primary, "session.status_terminated")
                     return
-                for move in moves:
-                    self._request(self.primary)
-                    self._speaker(move)
-                self._request(self.primary)
-                self.post(self.primary, "agent.message", content=[_text("Done")])
+                self._ushers(moves)
                 self._rest({"type": "end_turn"})
+
+    def _ushers(self, moves):
+        """One turn of the usher, which sends for one speaker after another and hears each."""
+        awake = True
+        for move in moves:
+            if not awake:
+                self._at_work(self.primary)
+            self._request(self.primary, during=self._usher_reads)
+            awake = self._speaker(move)
+        if awake:
+            self._request(self.primary, during=self._usher_answers)
+            self._idle(self.primary, {"type": "end_turn"})
+        self._speaker_rests()
+
+    def _usher_reads(self):
+        self._speaker_rests()
+        self._thinks(self.primary)
+
+    def _usher_answers(self):
+        if self.resting and self.resting[0] is None:
+            self._speaker_rests()
+        self._message(self.primary, "Done.")
+
+    def _speaker_rests(self):
+        if self.resting:
+            _, thread = self.resting
+            self.resting = None
+            self._idle(thread, {"type": "end_turn"})
+            self._count()
+
+    def _taken_up(self, asked):
+        """A message that waited is taken from where it stood in the log, and put in its place."""
+        with self.changed:
+            self.primary.log[:] = [one for one in self.primary.log if one["id"] != asked["id"]]
+        self._keep(self.primary, asked | {"processed_at": WHEN})
+
+    def _keep(self, thread, event):
+        with self.changed:
+            thread.log.append(event)
+            for owner, _, feed in self.listeners:
+                if owner is thread:
+                    feed.put(event)
 
     def _next_message(self):
         while True:
@@ -194,11 +264,24 @@ class _Session:
         self.status, self.stop = "running", None
         self.post(self.primary, "session.status_running")
 
+    def _at_work(self, thread):
+        self.both(thread, "session.thread_status_running")
+
+    def _idle(self, thread, stop):
+        self.both(thread, "session.thread_status_idle", stop_reason=stop)
+        self.uncounted += 1
+
+    def _count(self):
+        """What has been used, once for every thread that came to rest since the last count."""
+        for _ in range(self.uncounted):
+            self.post(self.primary, "session.usage", usage=self.totals(), budget=self.budget)
+        self.uncounted = 0
+
     def _rest(self, stop):
         # At the cap, or past it, the session says so however its last turn ended.
         if self._at_cap():
             stop = {"type": "budget_reached"}
-            self.post(self.primary, "session.usage", usage=self.totals(), budget=self.budget)
+        self._count()
         self.status, self.stop = "idle", stop
         self.post(self.primary, "session.status_idle", stop_reason=stop)
 
@@ -223,8 +306,9 @@ class _Session:
     def _request(self, thread, *, is_error=False, during=None):
         """One request to the model, with the cap checked before it."""
         if self._at_cap():
+            self._speaker_rests()
             stop = {"type": "budget_reached"}
-            self.both(thread, "session.thread_status_idle", stop_reason=stop)
+            self._idle(thread, stop)
             self.paused = True
             self._rest(stop)
             self._wait(lambda: not self._at_cap())
@@ -232,7 +316,7 @@ class _Session:
             time.sleep(self.api.slow)
             self._run()
             time.sleep(self.api.late)
-            self.both(thread, "session.thread_status_running")
+            self._at_work(thread)
         begun = self.post(thread, "span.model_request_start")
         if during:
             during()
@@ -241,6 +325,7 @@ class _Session:
         for name, count in spent.items():
             self.usage[name] += count
         spent |= {"cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+        spent |= {"speed": "standard"}
         self.post(
             thread,
             "span.model_request_end",
@@ -257,6 +342,7 @@ class _Session:
             self.api.check_open()
 
     def _speaker(self, move):
+        """One speaker is sent for, and does its part. Whether the usher heard from it."""
         seat = move["seat"]
         theirs = [thread for thread in self.threads if thread.agent["name"] == seat]
         if move.get("copy") or not theirs:
@@ -274,24 +360,44 @@ class _Session:
         asked = [_text(move.get("told", "Take the floor."))]
         to = {"to_session_thread_id": thread.id, "to_agent_name": seat}
         self.post(self.primary, "agent.thread_message_sent", content=asked, **to)
-        origin = {"from_session_thread_id": self.primary.id}
-        self.post(thread, "agent.thread_message_received", content=asked, **origin)
-        if move.get("dies"):
-            self.both(thread, "session.thread_status_terminated")
-            return
-        self._lull()
-        self.both(thread, "session.thread_status_running")
+        call = None
+
+        def starts():
+            nonlocal call
+            if move.get("dies"):
+                self.both(thread, "session.thread_status_terminated")
+                return
+            self._at_work(thread)
+            self._hears(thread, self.primary, asked)
+            if move.get("sooner"):
+                call = self._asks_for_the_floor(thread)
+
+        def speaks():
+            if not self.api.lulls:
+                starts()
+            self._message(self.primary, f"{seat} has been called, and I wait for the report.")
+
+        self._request(self.primary, during=speaks)
+        if call:
+            self._count()
+        self._idle(self.primary, {"type": "end_turn"})
+        if self.api.lulls:
+            self._lull()
+            starts()
+        return not move.get("dies") and self._speaks(thread, move, call)
+
+    def _speaks(self, thread, move, call):
+        """A speaker at work, from its call for the floor to its rest. Whether it reported."""
         if move.get("preface"):
             self._request(thread, during=lambda: self._message(thread, move["preface"]))
         papers = ""
         for _ in range(move.get("floor", 1)):
-            papers = self._floor(thread)
-        report = "I have spoken."
+            papers = self._has_the_floor(thread, call or self._asks_for_the_floor(thread))
+            call = None
         if move.get("refuse"):
             self._request(thread)
-            self._finish(thread, None, {"type": "refusal"})
-            return
-        speech = move.get("speech", a_speech)
+            return self._declines(thread)
+        speech, report = move.get("speech", a_speech), "I have spoken."
         if callable(speech):
             speech = speech(papers) if CALLED.search(papers) else None
             report = "I have spoken." if speech else "I am waiting."
@@ -300,80 +406,98 @@ class _Session:
         if move.get("refused_halfway"):
             part = speech[: len(speech) // 2]
             self._request(thread, during=lambda: self._message(thread, part))
-            self._finish(thread, None, {"type": "refusal"})
-            return
-        if speech is not None:
-            if move.get("broken"):
-                part = speech[: len(speech) // 2]
-                show = self._preview
-                self._request(thread, is_error=True, during=lambda: show(thread, part, None))
-            shown = move.get("preview", speech), move.get("shed")
+            return self._declines(thread)
+        if move.get("thinks"):
+            self._request(thread, during=lambda: self._thinks(thread))
+        if speech is not None and move.get("broken"):
+            part = speech[: len(speech) // 2]
+            show = self._preview
+            self._request(thread, is_error=True, during=lambda: show(thread, part, None))
+        shown = move.get("preview", speech), move.get("shed")
+        last = report if report in REPORTS else "I have spoken."
+        if speech is None or move.get("report_first"):
+            self._request(thread, during=lambda: self._thinks(thread))
+            last = last if speech is None else speech
+        else:
             self._request(thread, during=lambda: self._message(thread, speech, *shown))
         if move.get("after"):
             self._request(thread, during=lambda: self._message(thread, move["after"]))
         if move.get("again"):
-            self._floor(thread)
-        self._request(thread)
+            self._has_the_floor(thread, self._asks_for_the_floor(thread))
         if move.get("refused_later"):
-            self._finish(thread, None, {"type": "refusal"})
-            return
-        self._finish(thread, report, {"type": "end_turn"})
-        if move.get("dies_after"):
-            self.both(thread, "session.thread_status_terminated")
+            self._request(thread)
+            return self._declines(thread)
+        to = {"to_session_thread_id": self.primary.id}
+        self.post(thread, "agent.thread_message_sent", content=[_text(report)], **to)
+        self._request(thread, during=lambda: self._message(thread, last))
+        self.resting = move.get("rests"), thread
+        if self.api.lulls or move.get("dies_after"):
+            self._speaker_rests()
+            if move.get("dies_after"):
+                self.both(thread, "session.thread_status_terminated")
+            self._lull()
+        self._at_work(self.primary)
+        if move.get("rests") == "early":
+            self._speaker_rests()
+        self._hears(self.primary, thread, [_text(report)])
+        return True
 
-    def _finish(self, thread, report, stop):
-        if report is not None:
-            said = {"content": [_text(report)]}
-            self.post(
-                thread, "agent.thread_message_sent", to_session_thread_id=self.primary.id, **said
-            )
-            origin = {"from_session_thread_id": thread.id, "from_agent_name": thread.agent["name"]}
-            self.post(self.primary, "agent.thread_message_received", **said, **origin)
-        self.both(thread, "session.thread_status_idle", stop_reason=stop)
+    def _declines(self, thread):
+        self._idle(thread, {"type": "refusal"})
         self._lull()
+        return False
 
-    def _floor(self, thread):
-        """The speaker asks for the floor and waits. Returns the text it is handed."""
+    def _hears(self, thread, sender, said):
+        origin = {"from_session_thread_id": sender.id, "from_agent_name": sender.agent["name"]}
+        self.post(thread, "agent.thread_message_received", content=said, **origin)
+
+    def _thinks(self, thread):
+        self.post(thread, "agent.thinking")
+
+    def _asks_for_the_floor(self, thread):
+        """The speaker calls the tool, and waits. Returns the id of its call."""
         self._request(thread)
-        asked = {"name": "take_the_floor", "input": {}}
+        asked = {
+            "name": "take_the_floor",
+            "input": {},
+            "evaluated_permission": "allow",
+            "evaluation": {"type": "always_allow"},
+        }
         own = self.post(thread, "agent.custom_tool_use", **asked)
         kept = {"id": own["id"]} if self.api.one_id else {}
         ident = self._cross_post(asked | {"session_thread_id": thread.id}, kept)
         with self.changed:
             self.waiting.append(ident)
+        self._idle(thread, {"type": "requires_action", "event_ids": [ident]})
+        return ident
+
+    def _has_the_floor(self, thread, ident):
+        """The session waits for the answer to a call. Returns the text the speaker is handed."""
         stop = {"type": "requires_action", "event_ids": [ident]}
-        self.both(thread, "session.thread_status_idle", stop_reason=stop)
+        self._count()
         self.status, self.stop = "idle", stop
         self.post(self.primary, "session.status_idle", stop_reason=stop)
         self._wait(lambda: ident in self.results)
         result = self.results[ident]
-        echo = {"custom_tool_use_id": ident, "content": result["content"]}
+        self._run()
+        self._at_work(thread)
+        echo = {"custom_tool_use_id": ident, "content": result["content"], "is_error": False}
         self.post(self.primary, "user.custom_tool_result", session_thread_id=thread.id, **echo)
         if self.api.echo:
             self.post(thread, "user.custom_tool_result", **echo)
-        self._run()
-        self.both(thread, "session.thread_status_running")
         return "\n".join(block["text"] for block in result["content"])
 
     def _cross_post(self, fields, kept):
         event = {"type": "agent.custom_tool_use", "processed_at": WHEN, **fields}
         event["id"] = kept.get("id") or self.api.name("sevt")
-        with self.changed:
-            self.primary.log.append(event)
-            for owner, _, feed in self.listeners:
-                if owner is self.primary:
-                    feed.put(event)
+        self._keep(self.primary, event)
         return event["id"]
 
     def _message(self, thread, text, shown=None, shed=None):
         ident = self._preview(thread, shown or text, shed)
         event = {"id": ident, "processed_at": WHEN, "type": "agent.message"}
         event["content"] = [_text(text)]
-        with self.changed:
-            thread.log.append(event)
-            for owner, _, feed in self.listeners:
-                if owner is thread:
-                    feed.put(event)
+        self._keep(thread, event)
 
     def _preview(self, thread, text, shed):
         ident = self.api.name("sevt")
@@ -382,7 +506,7 @@ class _Session:
         for piece in pieces(text)[:shed]:
             delta = {"type": "content_delta", "index": 0, "content": _text(piece)}
             self.post(thread, "event_delta", preview=True, event_id=ident, delta=delta)
-            if self.api.pause:
+            if self.api.pause and thread.parent:
                 time.sleep(self.api.pause)
         return ident
 
@@ -651,10 +775,12 @@ class HostedAPI:
         waits = session.stop and session.stop["type"] == "requires_action"
         if waits or (session.stop and session._at_cap()):
             raise _Refused(400, "invalid_request_error", "only settle events are accepted now")
-        kept = session.post(session.primary, "user.message", content=event["content"])
+        kept = {"type": "user.message", "id": self.name("sevt"), "processed_at": None}
+        kept |= {"content": event["content"]}
+        session._keep(session.primary, kept)
         session.status = "running"
         session.received += 1
-        session.messages.put(event["content"][0]["text"])
+        session.messages.put(kept)
         return kept
 
 

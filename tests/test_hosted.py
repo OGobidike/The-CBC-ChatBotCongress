@@ -2,21 +2,40 @@
 
 import copy
 import io
+import json
 import re
 import threading
+from pathlib import Path
 from types import SimpleNamespace
 
 import anthropic
 import pytest
 from conftest import MOTION, STARTED, hosted_client_for
 from fake_api import deadline
-from hosted_standin import HostedAPI, as_told, call
+from hosted_standin import A_SPEECH, ASKS, REPORTS, SPEAKS, HostedAPI, as_told, call
 
 from cbc import agents, chair, hosted, printer
 from cbc.record import count_checks, load, new_record, pins_of, save, verify
 
 HAIKU = "claude-haiku-5-5"
 ORDER = chair.order()
+
+
+# The log of the first sitting on the real service, with every text but the fixed ones replaced
+# by its length. What raced what in its nine asks is said in the stand-in's own words.
+REAL = json.loads((Path(__file__).parent / "data" / "hosted-trial-log.json").read_text("utf-8"))
+AS_IT_WENT = [
+    {},
+    {"thinks": True},
+    {"thinks": True, "sooner": True},
+    {"rests": "early"},
+    {"thinks": True},
+    {"report_first": True, "rests": "late"},
+    {"thinks": True},
+    {},
+    {},
+]
+IN_ORDER = [[call(seat, **how)] for (seat, _), how in zip(ORDER, AS_IT_WENT, strict=True)]
 
 
 @pytest.fixture(autouse=True)
@@ -157,9 +176,20 @@ def whole(chamber):
     return SimpleNamespace(**_WHOLE)
 
 
+def without_figures(screen):
+    """A screen but for its numbers: a speaker that thinks longer uses more."""
+    return re.sub(r"[\d.,]+", "", screen)
+
+
 def spoken_in(thread):
     """The speeches a speaker made on the service, whether or not they were recorded."""
-    return [event for event in thread.log if thread.parent and event["type"] == "agent.message"]
+    return [
+        event
+        for event in thread.log
+        if thread.parent
+        and event["type"] == "agent.message"
+        and event["content"][0]["text"] not in REPORTS
+    ]
 
 
 def who_spoke(record):
@@ -208,7 +238,7 @@ def test_no_session_is_opened_without_a_cap(chamber, cap):
     assert held.api.sessions == {}
 
 
-def test_each_speaker_is_handed_only_what_was_said_since_it_last_spoke(chamber):
+def test_each_speaker_is_handed_its_own_last_speech_and_what_was_said_since(chamber):
     held = chamber()
     held.hold()
     handed = [
@@ -219,13 +249,25 @@ def test_each_speaker_is_handed_only_what_was_said_since_it_last_spoke(chamber):
         [0],
         [0, 1],
         [0, 1, 2],
-        [3],
-        [4],
-        [2, 3, 4, 5],
-        [6],
-        [7],
-        [5, 6, 7, 8],
+        [2, 3],
+        [3, 4],
+        [1, 2, 3, 4, 5],
+        [5, 6],
+        [6, 7],
+        [4, 5, 6, 7, 8],
     ]
+
+
+def test_a_speaker_called_by_the_number_of_its_own_sentence_has_been_handed_it(chamber):
+    """In the first sitting on the real service an opponent named a speaker's own sentence by its
+    number, rightly, and the speaker replied that it could not find it."""
+    held = chamber()
+    held.hold()
+    seen = {seat: "" for seat, _ in ORDER}
+    for (seat, _), (papers, _) in zip(ORDER, held.told(), strict=True):
+        seen[seat] += papers
+    for n, (seat, round_name) in enumerate(ORDER[:6], start=1):
+        assert f"\n{n}.1 This is the {round_name} of {seat}." in seen[seat]
 
 
 def test_the_papers_number_every_sentence_and_the_call_is_the_chairs_own(chamber):
@@ -279,7 +321,7 @@ def test_the_cost_is_the_one_the_service_counts(chamber):
 def test_the_tokens_of_a_speech_are_its_own_speakers_since_it_last_spoke(chamber):
     held = chamber()
     held.hold()
-    # The stand-in's speakers make three requests a speech: the floor, the speech, the report.
+    # The stand-in's speakers make three requests a speech.
     for speech in held.record["speeches"]:
         assert speech["usage"] == {
             "input_tokens": 3_000,
@@ -306,7 +348,7 @@ def test_a_moment_of_rest_between_two_agents_is_not_the_end_of_a_turn(chamber, m
     assert who_spoke(held.record) == ORDER
     assert len(held.asked()) == 9
     assert held.part["asked_again"] == []
-    assert held.part["cost_cents"] == 9 * 5, "the usher's last request is counted"
+    assert held.part["cost_cents"] == 9 * A_SPEECH, "the usher's last request is counted"
 
 
 # --- The usher gets it wrong ------------------------------------------------------------------
@@ -362,7 +404,7 @@ def test_what_the_usher_adds_to_its_message_is_kept_and_shown(chamber):
 def test_a_sitting_that_was_ended_keeps_its_last_count(chamber, before):
     told = "Take the floor. Argue against."
     seat = ORDER[before][0]
-    held = chamber(*[as_told] * before, [call(seat, dies=True, told=told)], cents_a_request=0.5)
+    held = chamber(*[as_told] * before, [call(seat, dies=True, told=told)], cents_a_request=0.4)
     with pytest.raises(hosted.Ended, match=seat):
         held.hold()
     kept = load(held.path)["hosted"]
@@ -465,6 +507,49 @@ def test_a_speaker_with_no_speech_is_asked_again(chamber, speech):
     ]
 
 
+@pytest.mark.parametrize("cap", [7, 9, 11])
+def test_a_speech_made_only_when_asked_for_again_is_not_said_to_be_late(chamber, cap):
+    """Its speaker was handed the papers the first time, and the second time it only spoke. The
+    cap stopped the sitting there, and the speech was found when it was carried on."""
+    after_all = call("Broad", floor=0, speech="Here is my speech after all.")
+    held = chamber([call("Broad", speech=None)], [after_all], cap=cap, cents_a_request=1)
+    assert not held.hold()
+    assert held.carry_on(cap=200)
+    assert texts(held.record)[0] == "Here is my speech after all."
+    assert held.part["asked_again"] == [
+        {"speech": 1, "who": "Broad", "why": "its speech had not come yet"}
+    ]
+
+
+def test_a_speech_that_never_came_is_not_said_to_have_come_late(chamber):
+    unasked = [call("Broad", floor=0)]
+    held = chamber([call("Broad", speech=None)], unasked, unasked)
+    with pytest.raises(hosted.NotMade, match="Broad did not ask for the floor"):
+        held.hold()
+    record = load(held.path)
+    assert record["speeches"] == []
+    assert [entry["why"] for entry in record["hosted"]["asked_again"]] == [
+        "Broad made no speech",
+        "Broad did not ask for the floor",
+    ]
+
+
+@pytest.mark.parametrize("report", ["I have spoken.", "I am waiting", "  I have\nspoken!"])
+def test_a_report_written_as_a_message_is_never_shown_as_a_speech(chamber, report):
+    held = chamber([call("Broad", speech=report)], cap=A_SPEECH, cents_a_request=1, pause=0.03)
+    assert not held.hold(), "the cap ends it after one try"
+    assert "broke off" not in held.screen
+    assert " ".join(report.split()) not in " ".join(held.screen.split())
+
+
+def test_a_speech_that_begins_as_a_report_does_is_shown_whole(chamber):
+    speech = "I have spoken before of maps. I am waiting for an answer."
+    held = chamber([call("Broad", speech=speech)], cap=A_SPEECH, cents_a_request=1, pause=0.03)
+    held.hold()
+    assert texts(held.record) == [speech]
+    assert " ".join(held.screen.split()).count(speech) == 1
+
+
 def test_words_before_the_floor_are_no_part_of_the_speech(chamber):
     held = chamber([call("Broad", preface="Let me ask for the floor.")])
     held.hold()
@@ -477,9 +562,12 @@ def test_only_the_first_message_after_the_papers_is_the_speech(chamber):
     assert "One thing more" not in "".join(texts(held.record)) + held.screen
 
 
-def test_a_speech_given_only_as_the_report_is_still_the_speech(chamber):
-    held = chamber([call("Broad", speech="I hold for the motion.", by_report=True)])
+@pytest.mark.parametrize("pause", [0, 0.03])
+def test_a_speech_given_only_as_the_report_is_still_the_speech(chamber, pause):
+    silent = call("Broad", speech="I hold for the motion.", by_report=True)
+    held = chamber([silent], cap=A_SPEECH, cents_a_request=1, pause=pause)
     held.hold()
+    assert "broke off" not in held.screen and "I have spoken" not in held.screen
     assert texts(held.record)[0] == "I hold for the motion."
     assert "I hold for the motion." in held.screen
     assert held.part["asked_again"] == []
@@ -495,13 +583,35 @@ def test_a_declined_speech_is_recorded_and_no_later_speaker_is_handed_it(chamber
     assert verify(held.record) == []
 
 
-def test_a_speaker_with_no_new_paper_is_handed_the_call_alone(chamber):
-    # Speech 3 is declined, so nothing was said since the seat of speech 4 last spoke.
+def test_a_speaker_is_handed_its_own_speech_alone_when_no_other_was_made(chamber):
     held = chamber([call("Broad")], [call("Cicero")], [call("Omnibus", refuse=True)])
     assert held.hold()
+    papers, the_call = held.told()[3]
+    assert papers.startswith("Paper 2, Cicero, opening:\n2.1 ")
+    assert "Paper" not in papers[1:]
+    assert the_call == chair.call("Cicero", "rebuttal", 180)
+
+
+def test_a_speaker_that_declined_is_still_handed_the_last_speech_it_made(chamber):
+    """An opponent may just have named a sentence of it. Cicero opens with speech 2, declines
+    speech 4 and closes with speech 9."""
+    refused = [call("Cicero", refuse=True)]
+    held = chamber([call("Broad")], [call("Cicero")], [call("Omnibus")], refused)
+    assert held.hold()
+    assert held.record["speeches"][3]["state"] == "declined"
+    papers, _ = held.told()[8]
+    assert re.findall(r"^Paper ([0-9]+), ", papers, flags=re.MULTILINE) == list("235678")
+    assert papers.startswith("Paper 2, Cicero, opening:\n2.1 ")
+
+
+def test_a_speaker_with_no_paper_at_all_is_handed_the_call_alone(chamber):
+    # Speeches 2 and 3 are declined, so the seat of speech 4 has no speech of its own to be
+    # shown either.
+    declined = [call("Cicero", refuse=True)], [call("Omnibus", refuse=True)]
+    held = chamber([call("Broad")], *declined)
+    assert held.hold()
     [only] = held.told()[3]
-    assert only.startswith("The Chair calls Cicero for the rebuttal.")
-    assert [speech["state"] for speech in held.record["speeches"]].count("delivered") == 8
+    assert only == chair.call("Cicero", "rebuttal", 180)
 
 
 def test_a_whole_speech_stands_though_what_came_after_it_was_refused(chamber):
@@ -576,20 +686,22 @@ def test_a_try_the_service_broke_off_is_begun_again_on_the_screen(chamber):
 # --- The connection is lost -------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("after", range(0, 26, 3))
-def test_a_session_stream_lost_anywhere_changes_nothing(chamber, whole, after):
-    held = chamber(cuts={"session": [after, after]})
+@pytest.mark.parametrize("usher", [(), IN_ORDER], ids=["common", "raced"])
+@pytest.mark.parametrize("after", range(0, 34, 3))
+def test_a_session_stream_lost_anywhere_changes_nothing(chamber, whole, after, usher):
+    held = chamber(*usher, cuts={"session": [after, after]})
     assert held.hold() is True
-    assert held.screen == whole.screen
+    assert without_figures(held.screen) == without_figures(whole.screen)
     assert texts(held.record) == whole.texts
     assert len(held.asked()) == 9
 
 
-@pytest.mark.parametrize("after", range(0, 16))
-def test_a_speakers_stream_lost_anywhere_changes_nothing(chamber, whole, after):
-    held = chamber(cuts={"thread": [after, after, None, after]})
+@pytest.mark.parametrize("usher", [(), IN_ORDER], ids=["common", "raced"])
+@pytest.mark.parametrize("after", range(0, 20))
+def test_a_speakers_stream_lost_anywhere_changes_nothing(chamber, whole, after, usher):
+    held = chamber(*usher, cuts={"thread": [after, after, None, after]})
     assert held.hold() is True
-    assert held.screen == whole.screen
+    assert without_figures(held.screen) == without_figures(whole.screen)
     assert texts(held.record) == whole.texts
     assert held.part["asked_again"] == []
 
@@ -700,7 +812,7 @@ def test_at_the_cap_the_sitting_pauses_and_a_higher_one_carries_it_on(chamber):
 
 
 @pytest.mark.parametrize("slow, late", [(0, 0), (0.1, 0), (0.4, 0), (0, 0.1), (0, 0.4)])
-@pytest.mark.parametrize("cap", [2, 3])
+@pytest.mark.parametrize("cap", [ASKS, SPEAKS])
 def test_a_speaker_paused_at_the_cap_is_waited_for_once_it_is_raised(chamber, cap, slow, late):
     # No wait is waited out here, so any slow start is slower than the program's own patience.
     held = chamber(cap=cap, cents_a_request=1, pause=0.01, slow=slow, late=late)
@@ -711,23 +823,26 @@ def test_a_speaker_paused_at_the_cap_is_waited_for_once_it_is_raised(chamber, ca
 
 
 @pytest.mark.parametrize("slow", [0.0, 0.1, 0.4])
-def test_a_slow_start_before_the_floor_costs_one_more_ask_and_no_speech(chamber, slow):
-    held = chamber(cap=1, cents_a_request=1, slow=slow)
+@pytest.mark.parametrize("cap", range(1, ASKS))
+def test_a_slow_start_before_the_floor_costs_one_more_ask_and_no_speech(chamber, cap, slow):
+    held = chamber(cap=cap, cents_a_request=1, slow=slow)
     assert not held.hold()
     assert held.carry_on(cap=200)
     assert len(held.asked()) <= 10
     made = [text for thread in held.session.threads for text in spoken_in(thread)]
     assert len(made) == 9, "no speech was made twice"
+    late = {"speech": 1, "who": ORDER[0][0], "why": "its speech had not come yet"}
+    assert held.part["asked_again"] in ([], [late])
     assert verify(held.record) == []
 
 
 def test_a_speaker_paused_at_the_cap_again_in_a_later_round_is_not_waited_for(chamber):
-    # At a cent a request and five requests to a speech, both caps fall on the same speaker when
-    # it has its papers and no speech yet: in its opening, and when it speaks for the second time.
+    # At a cent a request both caps fall on the same speaker when it has its papers and no speech
+    # yet: in its opening, and when it speaks for the second time.
     again = [n for n, (seat, _) in enumerate(ORDER, start=1) if seat == ORDER[0][0]][1]
-    held = chamber(cap=2, cents_a_request=1)
+    held = chamber(cap=ASKS, cents_a_request=1)
     assert not held.hold()
-    assert not held.carry_on(cap=5 * (again - 1) + 2)
+    assert not held.carry_on(cap=A_SPEECH * (again - 1) + ASKS)
     assert len(held.record["speeches"]) == again - 1
     assert len(held.asked()) == again
     assert held.carry_on(cap=200)
@@ -747,8 +862,8 @@ def test_a_cap_raised_by_a_request_whose_reply_was_lost_is_the_cap_shown(chamber
 
 @pytest.mark.parametrize("silent", [False, True])
 def test_a_raised_cap_is_not_taken_for_reached_when_nothing_was_waiting(chamber, silent):
-    # Five requests make one speech and end its turn, so the cap falls between two speeches.
-    held = chamber(cap=5, cents_a_request=1, silent=silent)
+    # The cap falls between two speeches.
+    held = chamber(cap=A_SPEECH, cents_a_request=1, silent=silent)
     assert not held.hold()
     higher = {"type": "limit", "max_list_cost": {"amount": "200", "currency": "USD"}}
     held.client.beta.sessions.update(held.session.id, budget=higher)
@@ -761,7 +876,7 @@ def test_a_raised_cap_is_not_taken_for_reached_when_nothing_was_waiting(chamber,
 def test_a_speaker_paused_at_the_cap_is_not_waited_for_when_others_went_on(chamber, monkeypatch):
     # Two speakers called at once: one is told to wait, and that too is work of the session.
     monkeypatch.setattr(hosted, "QUIET", 0.3)
-    held = chamber(cap=2, cents_a_request=1)
+    held = chamber(cap=ASKS, cents_a_request=1)
     assert not held.hold()
     session = held.session
     session.post(session.primary, "session.status_running")
@@ -771,14 +886,14 @@ def test_a_speaker_paused_at_the_cap_is_not_waited_for_when_others_went_on(chamb
     assert len(held.asked()) == 9
 
 
-@pytest.mark.parametrize("raised", [[], [7, 27]])
+@pytest.mark.parametrize("raised", [[], [A_SPEECH + ASKS, 5 * A_SPEECH + ASKS]])
 def test_a_paused_speaker_goes_on_only_out_of_a_rest_at_the_cap(chamber, monkeypatch, raised):
     # The sitting is carried on in the moment before the session comes to rest: another speaker
-    # was told to wait, and the session runs for that one alone. Five requests make a speech, so
-    # these caps stop the first speaker, then the second, then the first again.
+    # was told to wait, and the session runs for that one alone. These caps stop the first
+    # speaker, then the second, then the first again, each with its papers in hand.
     assert ORDER[0][0] == ORDER[5][0]
     monkeypatch.setattr(hosted, "QUIET", 1.5)
-    held = chamber(cap=2, cents_a_request=1)
+    held = chamber(cap=ASKS, cents_a_request=1)
     assert not held.hold()
     for cap in raised:
         assert not held.carry_on(cap=cap)
@@ -834,7 +949,7 @@ def test_at_the_cap_the_screen_is_the_record_and_no_more(chamber):
 
 
 def test_a_speech_made_before_the_cap_is_read_though_no_one_was_there(chamber):
-    held = chamber(cap=3, cents_a_request=1)
+    held = chamber(cap=SPEAKS, cents_a_request=1)
     with pytest.raises(KeyboardInterrupt):
         held.hold(out=Leaves("This is"))
     assert load(held.path)["speeches"] == []
@@ -842,9 +957,10 @@ def test_a_speech_made_before_the_cap_is_read_though_no_one_was_there(chamber):
     assert who_spoke(held.record) == ORDER[:1]
 
 
+@pytest.mark.parametrize("usher", [(), IN_ORDER], ids=["common", "raced"])
 @pytest.mark.parametrize("cap", range(1, 8))
-def test_wherever_the_cap_falls_nothing_is_lost_or_said_twice(chamber, cap):
-    held = chamber(cap=cap, cents_a_request=0.13)
+def test_wherever_the_cap_falls_nothing_is_lost_or_said_twice(chamber, cap, usher):
+    held = chamber(*usher, cap=cap, cents_a_request=0.13)
     while not (held.carry_on(cap=cap) if held.path.exists() else held.hold()):
         assert verify(held.record) == []
         cap += 1
@@ -1024,3 +1140,66 @@ def test_a_pin_raised_by_hand_from_unresolved_does_not_hold(chamber):
         record["speeches"][0]["segments"][0]["pins"] = [pin]
 
     assert broken(held.record, raised)
+
+
+# --- The stand-in beside the real service -----------------------------------------------------
+
+
+def as_it_went(chamber):
+    held = chamber(*IN_ORDER)
+    assert held.hold()
+    return held, {thread.agent["name"]: thread.log for thread in held.session.threads}
+
+
+def order_of(logs, seat):
+    """What happened in one log, in order: the kind of each event, whether it was a speaker's,
+    and why a rest began. How often a model stops to think is its own affair, so that is left
+    out."""
+    speakers = {
+        event["session_thread_id"]
+        for event in logs["Usher"]
+        if event["type"] == "session.thread_created"
+    }
+    return [
+        (
+            event["type"],
+            event.get("session_thread_id") in speakers,
+            event.get("stop_reason", {}).get("type"),
+            [block["text"] for block in event.get("content", [])] == ["I have spoken."],
+        )
+        for event in logs[seat]
+        if event["type"] != "agent.thinking"
+    ]
+
+
+def fields_of(event, before=""):
+    """The names of everything an event holds, and of everything those hold."""
+    if isinstance(event, list):
+        return set().union(*(fields_of(one, before) for one in event))
+    if not isinstance(event, dict):
+        return {before}
+    return {before}.union(*(fields_of(value, f"{before}.{name}") for name, value in event.items()))
+
+
+def test_the_stand_in_tells_its_events_in_the_order_the_real_service_did(chamber):
+    _, logs = as_it_went(chamber)
+    for seat in REAL.keys() - {"log"}:
+        assert order_of(logs, seat) == order_of(REAL, seat), seat
+
+
+def test_the_stand_ins_events_hold_what_those_of_the_real_service_do(chamber):
+    _, logs = as_it_went(chamber)
+    for seat in REAL.keys() - {"log"}:
+        ours, real = (
+            {(event["type"], frozenset(fields_of(event))) for event in log}
+            for log in (logs[seat], REAL[seat])
+        )
+        assert ours == real, seat
+
+
+def test_a_sitting_that_went_as_the_first_real_one_did_is_taken_down_whole(chamber, whole):
+    held, _ = as_it_went(chamber)
+    assert without_figures(held.screen) == without_figures(whole.screen)
+    assert texts(held.record) == whole.texts
+    assert len(held.asked()) == 9
+    assert [held.part[name] for name in ("asked_again", "told_to_wait", "usher_added")] == [[]] * 3

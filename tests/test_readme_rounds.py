@@ -366,7 +366,7 @@ def test_the_readme_says_which_sittings_the_tally_counts():
 
 def test_the_older_parts_of_the_readme_are_up_to_date():
     # A sitting committed later must not turn this red, so nothing here lists a folder.
-    assert "Every sitting in `sittings/` is already judged" in flat_readme()
+    assert "Every sitting in `sittings/` but the hosted trials is already judged" in flat_readme()
     for read in ("first-sitting-haiku-5-5", "first-sitting-fable-5-2"):
         assert (ROOT / "rulings" / f"{read}.read.md").is_file()
     assert "I have checked the judge against my own reading on two sittings only" in flat_readme()
