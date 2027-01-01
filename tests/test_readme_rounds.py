@@ -123,6 +123,12 @@ def test_the_counts_in_the_readme_are_what_the_book_holds():
         f"Shown it, in {with_it}. I can see no difference there, and with so few sittings only "
         "a large one would show. | The question, in short |"
     ) in bold_off(report())
+    assert sum(map(int, expected["Settled nothing, so in no count"])) == 3
+    plan = " ".join((ROOT / "docs/hosted-plan.md").read_text(encoding="utf-8").split())
+    assert (
+        f"the house ruled the same way in {without} debates that were not shown its past ruling, "
+        f"and in {with_it} that were. Three more settled nothing."
+    ) in plan
 
 
 def test_the_readme_says_which_debate_of_a_pair_came_first():
@@ -366,7 +372,7 @@ def test_the_readme_says_which_sittings_the_tally_counts():
 
 def test_the_older_parts_of_the_readme_are_up_to_date():
     # A sitting committed later must not turn this red, so nothing here lists a folder.
-    assert "Every sitting in `sittings/` but the hosted trials is already judged" in flat_readme()
+    assert "Every sitting in `sittings/` but the hosted ones is already judged" in flat_readme()
     for read in ("first-sitting-haiku-5-5", "first-sitting-fable-5-2"):
         assert (ROOT / "rulings" / f"{read}.read.md").is_file()
     assert "I have checked the judge against my own reading on two sittings only" in flat_readme()
