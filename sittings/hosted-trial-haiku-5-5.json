@@ -1,0 +1,622 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T12:15:04Z",
+  "motion": "This house would keep a promise that has become unwise.",
+  "motion_sentences": [
+    "This house would keep a promise that has become unwise."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "hosted": {
+    "words": "e4ba93685cc2f2c6ce2faa4a848561991096b0c750f65c1a2ee75b4a04f72876",
+    "session": "sesn_011PDgKyQcvYk25GbTvZR7cw",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 115.346,
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 17874,
+      "cache_creation_input_tokens": 48476,
+      "cache_read_input_tokens": 549635
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [],
+      [
+        "1.16 \"But I would break\""
+      ],
+      [
+        "2.13 \"Broad's best point is that\"",
+        "2.15 \"But the remedy for grave\""
+      ],
+      [
+        "3.9 \"I agree entirely\"",
+        "3.11 \"Yet a plain release\""
+      ],
+      [
+        "4.5 \"Omnibus says the promise should\"",
+        "4.7 \"The only release I would\"",
+        "4.9 \"Where they do not, a\""
+      ],
+      [
+        "4.6 \"A release is a breaking\"",
+        "3.14 \"But a promise released\"",
+        "5.7 \"If the other side refuses\"",
+        "4.9 \"Where they do not, a\""
+      ],
+      [
+        "1.16 \"But I would break one\"",
+        "4.6 \"A release is a breaking of\""
+      ],
+      [
+        "4.9 \"Where they do not, a\""
+      ],
+      [
+        "8.3 \"The strongest point still\"",
+        "5.4 \"Where you and I agree\"",
+        "8.9 \"If no one can judge,\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends, the motion turns on two words, and I want to pin them down before anyone takes a side. What do we mean by \"promise\"? A promise to meet a friend for lunch is not the same as a promise to a bank, or a vow made at a wedding. And what do we mean by \"unwise\"? Unwise for whom, and judged when? A promise can be unwise by the lights of the one who made it, or by the lights of the one who was promised something.\n\nTake an ordinary case. Suppose I promised my neighbour I would lend him my ladder for a weekend. Then I find I need it for a job that pays me well. Has the promise become unwise? I think it has, a little. But the cost falls mostly on me, and my neighbour may have planned his week around my word.\n\nSo my question to the house is this: does a promise become unwise when keeping it harms the maker, or when keeping it harms someone else? My instinct is that the answer changes the case entirely.\n\nMy position for now: I lean toward keeping most promises even when they chafe, because a promise is worth something only if people can rely on it. But I would break one that has become a real harm to a third party. I would want to hear how the house defines \"unwise\" before going further. I hold this loosely. What would change my mind is a case where keeping a promise protects no one and serves only the bare words.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends, the motion turns on two words, and I want to pin them down before anyone takes a side.",
+        "What do we mean by \"promise\"?",
+        "A promise to meet a friend for lunch is not the same as a promise to a bank, or a vow made at a wedding.",
+        "And what do we mean by \"unwise\"?",
+        "Unwise for whom, and judged when?",
+        "A promise can be unwise by the lights of the one who made it, or by the lights of the one who was promised something.",
+        "Take an ordinary case.",
+        "Suppose I promised my neighbour I would lend him my ladder for a weekend.",
+        "Then I find I need it for a job that pays me well.",
+        "Has the promise become unwise?",
+        "I think it has, a little.",
+        "But the cost falls mostly on me, and my neighbour may have planned his week around my word.",
+        "So my question to the house is this: does a promise become unwise when keeping it harms the maker, or when keeping it harms someone else?",
+        "My instinct is that the answer changes the case entirely.",
+        "My position for now: I lean toward keeping most promises even when they chafe, because a promise is worth something only if people can rely on it.",
+        "But I would break one that has become a real harm to a third party.",
+        "I would want to hear how the house defines \"unwise\" before going further.",
+        "I hold this loosely.",
+        "What would change my mind is a case where keeping a promise protects no one and serves only the bare words."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1187,
+        "cache_creation_input_tokens": 7103,
+        "cache_read_input_tokens": 11809
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Friends, this question decides whether the word we give binds us once it chafes, and that touches everyone here who has ever given their word. I stand for the motion: this house should keep such a promise.\n\nMy position in one sentence: a promise that has become unwise is still a promise, and we should keep it.\n\nI will show three things. First, the judgement that a promise is unwise is made by the one who now pays the cost, and so it is the least reliable judgement we have. Second, keeping promises is a common good, and breaking one damages more than the two parties. Third, the exception Broad offers is wide enough to swallow the rule.\n\nFirst, my neighbour's ladder. The moment I find it inconvenient is the moment I am most tempted to call my promise unwise. Second, if I break my word whenever it pinches, my neighbour learns that my word is worth only my mood, and every later promise I make is discounted, by him and by everyone he tells. Third, Broad would break a promise that harms a third party. Almost every promise that is broken harms someone, and the harm is often the very thing the promise was made to prevent.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "But I would break one that has become a real harm to a third party.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nBroad's best point is that a promise binds only so far as it serves its purpose, and that harm to others must count. I accept that fully. But the remedy for grave harm is to renegotiate, or to make amends, not to declare the word void.\n\nGathered into one sentence: a promise that has become inconvenient is still a promise, and we keep it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Friends, this question decides whether the word we give binds us once it chafes, and that touches everyone here who has ever given their word.",
+        "I stand for the motion: this house should keep such a promise.",
+        "My position in one sentence: a promise that has become unwise is still a promise, and we should keep it.",
+        "I will show three things.",
+        "First, the judgement that a promise is unwise is made by the one who now pays the cost, and so it is the least reliable judgement we have.",
+        "Second, keeping promises is a common good, and breaking one damages more than the two parties.",
+        "Third, the exception Broad offers is wide enough to swallow the rule.",
+        "First, my neighbour's ladder.",
+        "The moment I find it inconvenient is the moment I am most tempted to call my promise unwise.",
+        "Second, if I break my word whenever it pinches, my neighbour learns that my word is worth only my mood, and every later promise I make is discounted, by him and by everyone he tells.",
+        "Third, Broad would break a promise that harms a third party.",
+        "Almost every promise that is broken harms someone, and the harm is often the very thing the promise was made to prevent.",
+        "Broad's best point is that a promise binds only so far as it serves its purpose, and that harm to others must count.",
+        "I accept that fully.",
+        "But the remedy for grave harm is to renegotiate, or to make amends, not to declare the word void.",
+        "Gathered into one sentence: a promise that has become inconvenient is still a promise, and we keep it."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1734,
+        "cache_creation_input_tokens": 5018,
+        "cache_read_input_tokens": 23219
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good friends, Omnibus takes the floor. I oppose the motion, though my friends opposite and I may agree more than the wording lets on.\n\nA promise is a tool built for a purpose. By the Law of Cause and Effect, every word we give sets a cause in motion, and keeping a harmful word is a cause we choose. The answer is the one who keeps it.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 12,
+              "last": 13,
+              "words": "Broad's best point is that a promise binds only so far as it serves its purpose, and that harm to others must count.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero accepts that a promise binds only so far as it serves its purpose, and so do I. Where we part is the word \"keep\". Cicero says the remedy for grave harm is to renegotiate or make amends.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 15,
+              "words": "But the remedy for grave harm is to renegotiate, or to make amends, not to declare the word void.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree entirely, but then the promise has already been judged unwise, and the honest course is to release it in the open, not to hold it in the dark out of pride.\n\nCicero is right that a word worth only one's mood is worthless. Yet a plain release builds trust too. A neighbour told openly will trust me more than one handed a broken ladder in silence.\n\nI am not certain what the Roman writers said on oaths that turn harmful, and I will not guess; that should be looked up. But a promise released honestly, with amends, is still kept in spirit.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good friends, Omnibus takes the floor.",
+        "I oppose the motion, though my friends opposite and I may agree more than the wording lets on.",
+        "A promise is a tool built for a purpose.",
+        "By the Law of Cause and Effect, every word we give sets a cause in motion, and keeping a harmful word is a cause we choose.",
+        "The answer is the one who keeps it.",
+        "Cicero accepts that a promise binds only so far as it serves its purpose, and so do I.",
+        "Where we part is the word \"keep\".",
+        "Cicero says the remedy for grave harm is to renegotiate or make amends.",
+        "I agree entirely, but then the promise has already been judged unwise, and the honest course is to release it in the open, not to hold it in the dark out of pride.",
+        "Cicero is right that a word worth only one's mood is worthless.",
+        "Yet a plain release builds trust too.",
+        "A neighbour told openly will trust me more than one handed a broken ladder in silence.",
+        "I am not certain what the Roman writers said on oaths that turn harmful, and I will not guess; that should be looked up.",
+        "But a promise released honestly, with amends, is still kept in spirit."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 4374,
+        "cache_creation_input_tokens": 10435,
+        "cache_read_input_tokens": 32694
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus's strongest point is this: a promise is a tool for a purpose, and once it has become harmful, the honest course is to release it openly, not to hold it out of pride.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 8,
+              "last": 9,
+              "words": "I agree entirely, but then the promise has already been judged unwise, and the honest course is to release it in the open, not to hold it in the dark out of pride.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Omnibus adds that an open release builds trust, since a neighbour told plainly will trust me more than one handed a broken ladder in silence.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "Yet a plain release builds trust too.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is fair, and I accept the instinct behind it.\n\nBut notice who does the releasing. Omnibus says the promise should be released, and that is the very judgement I warned about: the person now paying the cost decides the word is void. A release is a breaking of the promise, however politely it is announced. The only release I would accept is one the promised party agrees to, and that is renegotiation, which is what I proposed. Where the other side consents, the word is changed by agreement. Where they do not, a unilateral release is still a broken word, and the neighbour who was relying on it has lost.\n\nOn Omnibus's doubt about the Roman writers, I will say only that the story of Regulus, who kept his oath to return to Carthage, is one I would want checked before relying on it. I cannot vouch for it here.\n\nI have spoken.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus's strongest point is this: a promise is a tool for a purpose, and once it has become harmful, the honest course is to release it openly, not to hold it out of pride.",
+        "Omnibus adds that an open release builds trust, since a neighbour told plainly will trust me more than one handed a broken ladder in silence.",
+        "That is fair, and I accept the instinct behind it.",
+        "But notice who does the releasing.",
+        "Omnibus says the promise should be released, and that is the very judgement I warned about: the person now paying the cost decides the word is void.",
+        "A release is a breaking of the promise, however politely it is announced.",
+        "The only release I would accept is one the promised party agrees to, and that is renegotiation, which is what I proposed.",
+        "Where the other side consents, the word is changed by agreement.",
+        "Where they do not, a unilateral release is still a broken word, and the neighbour who was relying on it has lost.",
+        "On Omnibus's doubt about the Roman writers, I will say only that the story of Regulus, who kept his oath to return to Carthage, is one I would want checked before relying on it.",
+        "I cannot vouch for it here.",
+        "I have spoken."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 927,
+        "cache_creation_input_tokens": 1564,
+        "cache_read_input_tokens": 25414
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you have sharpened my point and I thank you.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "Omnibus says the promise should be released, and that is the very judgement I warned about: the person now paying the cost decides the word is void.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is not quite what I said. I asked for the release to be made in the open, as the opening of a renegotiation, not as a verdict. Where you and I agree is that the maker may not decide alone that the word is void.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "The only release I would accept is one the promised party agrees to, and that is renegotiation, which is what I proposed.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Yes, and I would go further: the release should be an honest offer to renegotiate, and a promised party who refuses should not find the maker walking away in silence.\n\nHere is where I part from you.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Where they do not, a unilateral release is still a broken word, and the neighbour who was relying on it has lost.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " If the other side refuses even reasonable terms, and the harm to a third party is grave, Broad's exception at 1.16 applies, and the promise gives way to the greater duty. Loyalty to the words must never outrank loyalty to the people they were for.\n\nOn Regulus, I cannot vouch for the tale either, and the house should check it before leaning on it. Neither of us should weigh the scale with a story we cannot verify.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you have sharpened my point and I thank you.",
+        "That is not quite what I said.",
+        "I asked for the release to be made in the open, as the opening of a renegotiation, not as a verdict.",
+        "Where you and I agree is that the maker may not decide alone that the word is void.",
+        "Yes, and I would go further: the release should be an honest offer to renegotiate, and a promised party who refuses should not find the maker walking away in silence.",
+        "Here is where I part from you.",
+        "If the other side refuses even reasonable terms, and the harm to a third party is grave, Broad's exception at 1.16 applies, and the promise gives way to the greater duty.",
+        "Loyalty to the words must never outrank loyalty to the people they were for.",
+        "On Regulus, I cannot vouch for the tale either, and the house should check it before leaning on it.",
+        "Neither of us should weigh the scale with a story we cannot verify."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2428,
+        "cache_creation_input_tokens": 3072,
+        "cache_read_input_tokens": 57904
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you say a release is a breaking however politely it is made",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "A release is a breaking of the promise, however politely it is announced.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant that. A justified breaking is still a breaking. The builder who refuses to raise a wall that will fall on his neighbour's house has broken his word, and should say so, not pretend he kept it in spirit. That is my quarrel with Omnibus's \"kept in spirit\"",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "But a promise released honestly, with amends, is still kept in spirit.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nOmnibus, you say that if the other side refuses, the promise gives way",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "If the other side refuses even reasonable terms, and the harm to a third party is grave, Broad's exception at 1.16 applies, and the promise gives way to the greater duty.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Cicero, you say the maker may not decide alone",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Where they do not, a unilateral release is still a broken word, and the neighbour who was relying on it has lost.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I stand between you. Omnibus, you cite my exception at 1.16. I cannot find that sentence in my opening, so I take you to mean my point about third-party harm, which I still hold.\n\nMy question to both of you: when a justified breaking happens, is the maker owed a clean conscience, or only an honest account of what was lost? I do not know, and I would like to hear it.\n\nWhere I stand: a promise gives way to grave harm to a third party, but only after a real offer to renegotiate is refused, and the breaking is named as a breaking. I would change my mind if someone showed that the harm could be met another way.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you say a release is a breaking however politely it is made.",
+        "I grant that.",
+        "A justified breaking is still a breaking.",
+        "The builder who refuses to raise a wall that will fall on his neighbour's house has broken his word, and should say so, not pretend he kept it in spirit.",
+        "That is my quarrel with Omnibus's \"kept in spirit\".",
+        "Omnibus, you say that if the other side refuses, the promise gives way.",
+        "Cicero, you say the maker may not decide alone.",
+        "I stand between you.",
+        "Omnibus, you cite my exception at 1.16.",
+        "I cannot find that sentence in my opening, so I take you to mean my point about third-party harm, which I still hold.",
+        "My question to both of you: when a justified breaking happens, is the maker owed a clean conscience, or only an honest account of what was lost?",
+        "I do not know, and I would like to hear it.",
+        "Where I stand: a promise gives way to grave harm to a third party, but only after a real offer to renegotiate is refused, and the breaking is named as a breaking.",
+        "I would change my mind if someone showed that the harm could be met another way."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2119,
+        "cache_creation_input_tokens": 3511,
+        "cache_read_input_tokens": 23431
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good friends, Omnibus closes. Broad, your exception is at 1.16, where you wrote \"But I would break one that has become a real harm to a third party.\"",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "But I would break one that has become a real harm to a third party.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that a justified breaking is still a breaking, and I withdraw my loose phrase \"kept in spirit\".\n\nTo your question: the maker is owed an honest account, not a clean conscience. A conscience can be clean through comfortable choices; an account must name the loss.\n\nI also grant Cicero's strongest point, that the one paying the cost should not judge alone.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "A release is a breaking of the promise, however politely it is announced.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So I hold this: offer renegotiation first, name any breaking plainly, and let an impartial check, not the maker alone, judge whether the harm is grave.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good friends, Omnibus closes.",
+        "Broad, your exception is at 1.16, where you wrote \"But I would break one that has become a real harm to a third party.\"",
+        "I grant that a justified breaking is still a breaking, and I withdraw my loose phrase \"kept in spirit\".",
+        "To your question: the maker is owed an honest account, not a clean conscience.",
+        "A conscience can be clean through comfortable choices; an account must name the loss.",
+        "I also grant Cicero's strongest point, that the one paying the cost should not judge alone.",
+        "So I hold this: offer renegotiation first, name any breaking plainly, and let an impartial check, not the maker alone, judge whether the harm is grave."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1647,
+        "cache_creation_input_tokens": 2287,
+        "cache_read_input_tokens": 69526
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, you quote my opening correctly, so I withdraw my complaint that I could not find it. I grant two things: a justified breaking is still a breaking, and an impartial check, not the maker alone, should judge grave harm.\n\nThe strongest point still against me is Cicero's: where the other side does not consent, a unilateral release is still a broken word, and the neighbour who relied on it has lost",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Where they do not, a unilateral release is still a broken word, and the neighbour who was relying on it has lost.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I agree it is a loss. My view is that a loss can be the right price. What remains of my position is that grave harm to a third party can justify breaking a promise, once renegotiation is refused and an impartial check agrees.\n\nWhat would change my mind: a case where the harm can be met without breaking the word at all. I do not yet know whether an impartial check is always available. If no one can judge, what do we do?",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, you quote my opening correctly, so I withdraw my complaint that I could not find it.",
+        "I grant two things: a justified breaking is still a breaking, and an impartial check, not the maker alone, should judge grave harm.",
+        "The strongest point still against me is Cicero's: where the other side does not consent, a unilateral release is still a broken word, and the neighbour who relied on it has lost.",
+        "I agree it is a loss.",
+        "My view is that a loss can be the right price.",
+        "What remains of my position is that grave harm to a third party can justify breaking a promise, once renegotiation is refused and an impartial check agrees.",
+        "What would change my mind: a case where the harm can be met without breaking the word at all.",
+        "I do not yet know whether an impartial check is always available.",
+        "If no one can judge, what do we do?"
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1048,
+        "cache_creation_input_tokens": 2066,
+        "cache_read_input_tokens": 33590
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad's strongest point still standing against me is this:",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 2,
+              "last": 3,
+              "words": "The strongest point still against me is Cicero's: where the other side does not consent, a unilateral release is still a broken word, and the neighbour who relied on it has lost.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant that a unilateral release is a broken word and that the neighbour loses. I also grant that a justified breaking is still a breaking, and that the maker may not judge alone, as Omnibus said at",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 3,
+              "last": 4,
+              "words": "Where you and I agree is that the maker may not decide alone that the word is void.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nSo I change my case in one respect. I now accept a narrow exception for grave harm, but only after renegotiation is refused and an impartial check agrees. Broad asks at",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 8,
+              "last": 9,
+              "words": "If no one can judge, what do we do?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " what we do when no check exists. Then the default must hold: keep the word. The cost of a maker judging alone falls on every later promise, and a rule that lets the promiser decide is no rule at all.\n\nMy position, in one sentence: keep the promise, and break it only when renegotiation fails, an impartial check finds grave harm, and the breaking is named as a breaking.\n\nI have spoken.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad's strongest point still standing against me is this: I grant that a unilateral release is a broken word and that the neighbour loses.",
+        "I also grant that a justified breaking is still a breaking, and that the maker may not judge alone, as Omnibus said at.",
+        "So I change my case in one respect.",
+        "I now accept a narrow exception for grave harm, but only after renegotiation is refused and an impartial check agrees.",
+        "Broad asks at what we do when no check exists.",
+        "Then the default must hold: keep the word.",
+        "The cost of a maker judging alone falls on every later promise, and a rule that lets the promiser decide is no rule at all.",
+        "My position, in one sentence: keep the promise, and break it only when renegotiation fails, an impartial check finds grave harm, and the breaking is named as a breaking.",
+        "I have spoken."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1098,
+        "cache_creation_input_tokens": 2639,
+        "cache_read_input_tokens": 31010
+      }
+    }
+  ]
+}
