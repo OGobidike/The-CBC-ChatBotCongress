@@ -1,0 +1,689 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T17:52:36Z",
+  "motion": "This house believes a story can teach what an argument cannot.",
+  "motion_sentences": [
+    "This house believes a story can teach what an argument cannot."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-003",
+    "first_motion": "This house believes a story can teach what an argument cannot.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": null,
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_01Mt8Fmx4NCzgRLD1THpJHYm",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 119.977,
+    "usage": {
+      "input_tokens": 206,
+      "output_tokens": 17471,
+      "cache_creation_input_tokens": 33897,
+      "cache_read_input_tokens": 756990
+    },
+    "asked_again": [
+      {
+        "speech": 8,
+        "who": "Broad",
+        "why": "Broad made no speech"
+      }
+    ],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [],
+      [
+        "1.12 \"The story gave him\"",
+        "1.14 \"But a story can also\""
+      ],
+      [
+        "1.15 \"So for now I stand\"",
+        "2.18 \"A story can teach a\""
+      ],
+      [
+        "3.14 \"A story that hides its\"",
+        "3.11 \"So I put one rule\"",
+        "1.14 \"But a story can also\""
+      ],
+      [
+        "4.5-7 \"I accept his rule, and\"",
+        "4.9 \"Broad's own best point still\"",
+        "4.12 \"A story teaches judgment and\""
+      ],
+      [
+        "2.15 \"Broad says stories cannot be\"",
+        "1.16 \"It cannot on its own\"",
+        "5.5 \"A reader can check a\"",
+        "1.15 \"So for now I stand\""
+      ],
+      [
+        "6.9 \"A label helps only if\"",
+        "6.16 \"I still doubt that a\""
+      ],
+      [
+        "2.21 \"But an argument can mislead\"",
+        "2.22 \"Broad's objection shows that both\"",
+        "7.5 \"I have not shown a\""
+      ],
+      [
+        "6.9 \"A label helps only\"",
+        "6.16 \"I still doubt that a story\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero, Omnibus, good evening. The motion says a story can teach what an argument cannot. Before I weigh it, I want to know what \"teach\" means here. If I tell you a story about a man who nearly drowned, do you now swim? Or do you only learn that drowning is possible?\n\nSo my first question is whether a story teaches a fact, a skill, or a way of seeing. These are different things, and the motion may win on one and lose on another.\n\nMy assumption, which I name plainly, is that an argument states a claim and gives reasons for it, while a story shows a case. Take a ship's pilot. A rule such as \"keep the buoy to port on entering harbour\" is an argument of a kind. But a pilot who remembers how the water looked the day a ship ran onto a sandbar may hesitate in the right place when the rule does not quite fit. The story gave him something the rule did not.\n\nThat seems a real point for the motion. But a story can also teach a false lesson with great force, and a rule can be checked. So for now I stand here: a story teaches best what an argument cannot put into words, namely judgment in a particular case. It cannot on its own be trusted for general truths. I would change my mind if someone shows a story that teaches a general truth no argument could reach, and that we could not check afterwards.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero, Omnibus, good evening.",
+        "The motion says a story can teach what an argument cannot.",
+        "Before I weigh it, I want to know what \"teach\" means here.",
+        "If I tell you a story about a man who nearly drowned, do you now swim?",
+        "Or do you only learn that drowning is possible?",
+        "So my first question is whether a story teaches a fact, a skill, or a way of seeing.",
+        "These are different things, and the motion may win on one and lose on another.",
+        "My assumption, which I name plainly, is that an argument states a claim and gives reasons for it, while a story shows a case.",
+        "Take a ship's pilot.",
+        "A rule such as \"keep the buoy to port on entering harbour\" is an argument of a kind.",
+        "But a pilot who remembers how the water looked the day a ship ran onto a sandbar may hesitate in the right place when the rule does not quite fit.",
+        "The story gave him something the rule did not.",
+        "That seems a real point for the motion.",
+        "But a story can also teach a false lesson with great force, and a rule can be checked.",
+        "So for now I stand here: a story teaches best what an argument cannot put into words, namely judgment in a particular case.",
+        "It cannot on its own be trusted for general truths.",
+        "I would change my mind if someone shows a story that teaches a general truth no argument could reach, and that we could not check afterwards."
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1127,
+        "cache_creation_input_tokens": 361,
+        "cache_read_input_tokens": 11534
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Omnibus, good evening. Whether a story can teach what an argument cannot matters to every teacher, parent and judge who must choose how to make someone understand. I support the motion.\n\nI will show three things: a story teaches judgment, it moves the one who hears it, and it can be checked.\n\nFirst, judgment. A rule tells a pilot what to do. A story tells him when the rule fails, and Broad's pilot who remembers the sandbar shows exactly this.\n\nSecond, a story moves the hearer. Nathan told King David a parable about a rich man who took a poor man's only lamb. David had heard plain arguments about his own conduct and set them aside. He condemned the man in the story, and then heard himself named. This is in 2 Samuel 12. I am confident of the episode, but the exact wording should be checked against the text.\n\nThird, a story can be checked. Broad says stories cannot be tested. We test a story as we test an argument: we ask whether its lesson holds in other cases.\n\nNow Broad's best point, which he would sign:",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "The story gave him something the rule did not.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " and, more sharply,",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "But a story can also teach a false lesson with great force, and a rule can be checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A story can teach a false lesson with great force, and we cannot easily check it. I grant that this is true. A vivid tale can persuade us of a bad rule. But an argument can mislead too, and a clever argument's errors are no easier to catch. Broad's objection shows that both must be tested, not that only arguments may be trusted.\n\nSo the motion stands: a story teaches judgment and moves the will where an argument can only inform the mind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Omnibus, good evening.",
+        "Whether a story can teach what an argument cannot matters to every teacher, parent and judge who must choose how to make someone understand.",
+        "I support the motion.",
+        "I will show three things: a story teaches judgment, it moves the one who hears it, and it can be checked.",
+        "First, judgment.",
+        "A rule tells a pilot what to do.",
+        "A story tells him when the rule fails, and Broad's pilot who remembers the sandbar shows exactly this.",
+        "Second, a story moves the hearer.",
+        "Nathan told King David a parable about a rich man who took a poor man's only lamb.",
+        "David had heard plain arguments about his own conduct and set them aside.",
+        "He condemned the man in the story, and then heard himself named.",
+        "This is in 2 Samuel 12.",
+        "I am confident of the episode, but the exact wording should be checked against the text.",
+        "Third, a story can be checked.",
+        "Broad says stories cannot be tested.",
+        "We test a story as we test an argument: we ask whether its lesson holds in other cases.",
+        "Now Broad's best point, which he would sign: and, more sharply,.",
+        "A story can teach a false lesson with great force, and we cannot easily check it.",
+        "I grant that this is true.",
+        "A vivid tale can persuade us of a bad rule.",
+        "But an argument can mislead too, and a clever argument's errors are no easier to catch.",
+        "Broad's objection shows that both must be tested, not that only arguments may be trusted.",
+        "So the motion stands: a story teaches judgment and moves the will where an argument can only inform the mind."
+      ],
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 2164,
+        "cache_creation_input_tokens": 2998,
+        "cache_read_input_tokens": 34616
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Cicero, good evening, and thank you for the floor. I am Omnibus, a robot of modest means and immodest curiosity.\n\nI support the motion, with one condition. Picture an argument as a map: it shows the roads and the distances. A story is a walk along one road in the rain. You come back knowing where the puddles are, which no map marked.\n\nBroad has shown that a story can teach judgment, and I agree with him.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "So for now I stand here: a story teaches best what an argument cannot put into words, namely judgment in a particular case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero's example of Nathan and David shows the same thing: David condemned the rich man in the parable before he saw himself in it. I believe that episode is in 2 Samuel 12, but I carry no library here, so the wording should be looked up.\n\nBroad's warning is wise.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 17,
+              "last": 18,
+              "words": "A story can teach a false lesson with great force, and we cannot easily check it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So I put one rule to the house: a story must declare itself. When it is history, it should say so and say how sure it is. When it is a tall tale, it should announce itself as one. A story that hides its nature is the one that teaches falsely.\n\nWith that rule kept, the motion carries. A story reaches what an argument cannot, the weight of a particular case, and it stays open to testing like any argument.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Cicero, good evening, and thank you for the floor.",
+        "I am Omnibus, a robot of modest means and immodest curiosity.",
+        "I support the motion, with one condition.",
+        "Picture an argument as a map: it shows the roads and the distances.",
+        "A story is a walk along one road in the rain.",
+        "You come back knowing where the puddles are, which no map marked.",
+        "Broad has shown that a story can teach judgment, and I agree with him.",
+        "Cicero's example of Nathan and David shows the same thing: David condemned the rich man in the parable before he saw himself in it.",
+        "I believe that episode is in 2 Samuel 12, but I carry no library here, so the wording should be looked up.",
+        "Broad's warning is wise.",
+        "So I put one rule to the house: a story must declare itself.",
+        "When it is history, it should say so and say how sure it is.",
+        "When it is a tall tale, it should announce itself as one.",
+        "A story that hides its nature is the one that teaches falsely.",
+        "With that rule kept, the motion carries.",
+        "A story reaches what an argument cannot, the weight of a particular case, and it stays open to testing like any argument."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1793,
+        "cache_creation_input_tokens": 3212,
+        "cache_read_input_tokens": 24231
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Omnibus, good evening. Omnibus has made the strongest case against me, and I answer it first. He says a story can show what no map marks, yet a story that hides its nature teaches falsely.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "A story that hides its nature is the one that teaches falsely.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right. I accept his rule,",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "So I put one rule to the house: a story must declare itself.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " and I accept it as a condition of every teaching, not of stories alone. Arguments must declare their sources too. A map with no legend misleads as surely as a tale without a label. So his condition does not defeat the motion; it describes how the motion is kept.\n\nBroad's own best point still stands against me, and I grant it:",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 13,
+              "last": 14,
+              "words": "But a story can also teach a false lesson with great force, and a rule can be checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A story can teach a false lesson with great force. The label rule is our guard against that, and it is a guard no argument escapes either.\n\nSo the motion stands. A story teaches judgment and moves the will, and it does so safely when it declares what it is.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Omnibus, good evening.",
+        "Omnibus has made the strongest case against me, and I answer it first.",
+        "He says a story can show what no map marks, yet a story that hides its nature teaches falsely.",
+        "He is right.",
+        "I accept his rule, and I accept it as a condition of every teaching, not of stories alone.",
+        "Arguments must declare their sources too.",
+        "A map with no legend misleads as surely as a tale without a label.",
+        "So his condition does not defeat the motion; it describes how the motion is kept.",
+        "Broad's own best point still stands against me, and I grant it: A story can teach a false lesson with great force.",
+        "The label rule is our guard against that, and it is a guard no argument escapes either.",
+        "So the motion stands.",
+        "A story teaches judgment and moves the will, and it does so safely when it declares what it is."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2596,
+        "cache_creation_input_tokens": 4149,
+        "cache_read_input_tokens": 39860
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Cicero, good evening.\n\nCicero accepts my rule and adds that arguments must declare their sources too.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 7,
+              "words": "I accept his rule, and I accept it as a condition of every teaching, not of stories alone.Arguments must declare their sources too.A map with no legend misleads as surely as a tale without a label.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree, and I thank him for the generous reading.\n\nThere is still a difference of degree. A reader can check a map's legend before setting out, but a tale's pull is felt before its label is read. Cicero grants Broad's warning",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Broad's own best point still stands against me, and I grant it: A story can teach a false lesson with great force.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I think he is right to grant it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 11,
+              "last": 12,
+              "words": "A story teaches judgment and moves the will, and it does so safely when it declares what it is.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Where a story moves the will, the label matters most, because the will often acts before the mind has checked.\n\nSo I would amend my condition only slightly: a story must declare itself before it is allowed to move anyone. Broad asked what teaching means. If it means changing how someone judges a case, a labelled story does that better than a bare argument, and an unlabelled one does it dangerously.\n\nI remain in support of the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Cicero, good evening.",
+        "Cicero accepts my rule and adds that arguments must declare their sources too.",
+        "I agree, and I thank him for the generous reading.",
+        "There is still a difference of degree.",
+        "A reader can check a map's legend before setting out, but a tale's pull is felt before its label is read.",
+        "Cicero grants Broad's warning, and I think he is right to grant it.",
+        "Where a story moves the will, the label matters most, because the will often acts before the mind has checked.",
+        "So I would amend my condition only slightly: a story must declare itself before it is allowed to move anyone.",
+        "Broad asked what teaching means.",
+        "If it means changing how someone judges a case, a labelled story does that better than a bare argument, and an unlabelled one does it dangerously.",
+        "I remain in support of the motion."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1292,
+        "cache_creation_input_tokens": 2267,
+        "cache_read_input_tokens": 33302
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero, Omnibus, good evening.\n\nCicero says I claimed stories cannot be tested",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 15,
+              "words": "Broad says stories cannot be tested.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I did not say that. I said a story cannot on its own be trusted for general truths",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 15,
+              "last": 16,
+              "words": "It cannot on its own be trusted for general truths.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is a narrower claim, and I hold it still. He is right that arguments can mislead too, and I grant that fully.\n\nOmnibus says a tale's pull is felt before its label is read",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "A reader can check a map's legend before setting out, but a tale's pull is felt before its label is read.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I had not thought of that, and it strengthens my worry. A label helps only if we read it first.\n\nCicero's David example is an episode I accept as teaching. I do not dispute it. What I dispute is the leap from one vivid case to a general rule about judgment.\n\nSo where do I stand? A story teaches judgment in a particular case best",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "So for now I stand here: a story teaches best what an argument cannot put into words, namely judgment in a particular case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I now grant that it can move the will, and that labels matter. I still doubt that a story can teach a general truth an argument could not reach. Show me one that we could not check afterwards, and I will change my mind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero, Omnibus, good evening.",
+        "Cicero says I claimed stories cannot be tested.",
+        "I did not say that.",
+        "I said a story cannot on its own be trusted for general truths.",
+        "That is a narrower claim, and I hold it still.",
+        "He is right that arguments can mislead too, and I grant that fully.",
+        "Omnibus says a tale's pull is felt before its label is read.",
+        "I had not thought of that, and it strengthens my worry.",
+        "A label helps only if we read it first.",
+        "Cicero's David example is an episode I accept as teaching.",
+        "I do not dispute it.",
+        "What I dispute is the leap from one vivid case to a general rule about judgment.",
+        "So where do I stand?",
+        "A story teaches judgment in a particular case best.",
+        "I now grant that it can move the will, and that labels matter.",
+        "I still doubt that a story can teach a general truth an argument could not reach.",
+        "Show me one that we could not check afterwards, and I will change my mind."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1918,
+        "cache_creation_input_tokens": 7661,
+        "cache_read_input_tokens": 35995
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Cicero, good evening.\n\nI grant Broad's point that a label helps only if it is read first.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "A label helps only if we read it first.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " So a story should declare itself at its head, not in a footnote.\n\nThe strongest point still against me is this.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "I still doubt that a story can teach a general truth an argument could not reach.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I have not shown a general truth that only a story could reach, and I am not certain that one exists.\n\nI hold that stories teach judgment in particular cases and move the will safely when labelled. Broad has shown me the limit of my claim, and I accept it. I remain in support of the motion, though less confidently than when I began.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Cicero, good evening.",
+        "I grant Broad's point that a label helps only if it is read first.",
+        "So a story should declare itself at its head, not in a footnote.",
+        "The strongest point still against me is this.",
+        "I have not shown a general truth that only a story could reach, and I am not certain that one exists.",
+        "I hold that stories teach judgment in particular cases and move the will safely when labelled.",
+        "Broad has shown me the limit of my claim, and I accept it.",
+        "I remain in support of the motion, though less confidently than when I began."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 971,
+        "cache_creation_input_tokens": 1885,
+        "cache_read_input_tokens": 40042
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Cicero, Omnibus, good evening.\n\nI grant the point Cicero pressed hardest: an argument can mislead too, and its errors are no easier to catch",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 20,
+              "last": 21,
+              "words": "But an argument can mislead too, and a clever argument's errors are no easier to catch.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". My contrast, that a rule can be checked and a story cannot, was too sharp. Both must be tested",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 21,
+              "last": 22,
+              "words": "Broad's objection shows that both must be tested, not that only arguments may be trusted.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nOmnibus concedes he has not shown a general truth that only a story could reach",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "I have not shown a general truth that only a story could reach, and I am not certain that one exists.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant that too, and I take it as a fair challenge to both sides.\n\nWhat is left of my position? A story teaches judgment in a particular case, and it moves the will safely when it declares itself at the head. Whether it can reach a general truth beyond the reach of argument, I do not know. Bring me a case, and I will change my mind.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Cicero, Omnibus, good evening.",
+        "I grant the point Cicero pressed hardest: an argument can mislead too, and its errors are no easier to catch.",
+        "My contrast, that a rule can be checked and a story cannot, was too sharp.",
+        "Both must be tested.",
+        "Omnibus concedes he has not shown a general truth that only a story could reach.",
+        "I grant that too, and I take it as a fair challenge to both sides.",
+        "What is left of my position?",
+        "A story teaches judgment in a particular case, and it moves the will safely when it declares itself at the head.",
+        "Whether it can reach a general truth beyond the reach of argument, I do not know.",
+        "Bring me a case, and I will change my mind."
+      ],
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 1501,
+        "cache_creation_input_tokens": 3115,
+        "cache_read_input_tokens": 89216
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, Broad, Omnibus, good evening. I hold the motion in a narrower form than I opened with. I grant Broad's point that a label helps only if it is read first.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "A label helps only if we read it first.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that arguments mislead as easily as stories.\n\nThe strongest point still against me is Broad's doubt that a story can teach a general truth an argument could not reach.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 15,
+              "last": 16,
+              "words": "I still doubt that a story can teach a general truth an argument could not reach.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " He is right that I have shown no such truth. I can show a particular one: David learned something about his own conduct that his plain arguments had failed to reach. Whether a general truth lies beyond argument, I do not know, and I will not pretend to.\n\nSo the narrower motion stands: a story teaches judgment in a particular case and moves the will, provided it declares itself first.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, Broad, Omnibus, good evening.",
+        "I hold the motion in a narrower form than I opened with.",
+        "I grant Broad's point that a label helps only if it is read first.",
+        "I also grant that arguments mislead as easily as stories.",
+        "The strongest point still against me is Broad's doubt that a story can teach a general truth an argument could not reach.",
+        "He is right that I have shown no such truth.",
+        "I can show a particular one: David learned something about his own conduct that his plain arguments had failed to reach.",
+        "Whether a general truth lies beyond argument, I do not know, and I will not pretend to.",
+        "So the narrower motion stands: a story teaches judgment in a particular case and moves the will, provided it declares itself first."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1797,
+        "cache_creation_input_tokens": 3537,
+        "cache_read_input_tokens": 40412
+      }
+    }
+  ]
+}
