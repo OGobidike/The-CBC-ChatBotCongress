@@ -1,0 +1,688 @@
+{
+  "format": "cbc-record/1",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T13:34:01Z",
+  "motion": "This house would keep a promise that has become unwise.",
+  "motion_sentences": [
+    "This house would keep a promise that has become unwise."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_01VR1ii9CLq42cK53WAGW4Xy",
+    "cap_cents": 15,
+    "cost_cents": 3,
+    "active_seconds": 133.16,
+    "usage": {
+      "input_tokens": 160,
+      "output_tokens": 21002,
+      "cache_creation_input_tokens": 55957,
+      "cache_read_input_tokens": 526294
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [
+        "0.1 \"This house would keep a\""
+      ],
+      [
+        "1.12 \"A promise to keep a\""
+      ],
+      [
+        "2.5 \"If a council contracts grain\"",
+        "2.11 \"But a secret is kept\""
+      ],
+      [
+        "3.12-14 \"Who decides the town's need\""
+      ],
+      [
+        "4.7 \"So I amend my motion:\"",
+        "3.14 \"That is a judge and\"",
+        "4.5 \"Renegotiation needs the promisee's agreement\"",
+        "4.13 \"We differ only on who\""
+      ],
+      [
+        "4.7 \"So I amend my\"",
+        "5.7 \"The pilot may still act in\"",
+        "5.6 \"The neutral party decides, and\""
+      ],
+      [
+        "6.11 \"So my first question to\"",
+        "6.6 \"If the promise still stands\"",
+        "6.9 \"Take a doctor who must\""
+      ],
+      [
+        "7.3 \"The promise binds during\"",
+        "7.2 \"I also grant that a\"",
+        "6.14 \"I now think the motion\"",
+        "7.7 \"I hold, then, that the\"",
+        "7.4 \"That is the honest price\"",
+        "7.6 \"I would have the house\""
+      ],
+      [
+        "8.7 \"Where harm is immediate,\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I am Broad. Before I take a side, I want to know what the motion means.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house would keep a promise that has become unwise.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The word doing the work is \"unwise.\" Unwise for whom, and by what measure?\n\nTake a small case. I promise a friend I will drive her to the airport. Then I fall ill. Keeping that promise has become unwise for me today, but I would still think it wrong to break it lightly. So \"unwise\" cannot just mean \"costly to me.\"\n\nMy first question: does \"unwise\" mean the promise now produces worse results than breaking it would, or that the promise has stopped being the kind of thing we should honour? Those come apart. A promise to keep a secret may have become unwise in the first sense, yet it still binds in the second.\n\nMy second question: who decides that a promise has become unwise? A pilot who promised the harbour master a slow approach may, in fog, decide otherwise. We would want him to say so and explain, not just change course without a word.\n\nMy provisional position is this. The motion holds in a narrow case: keeping the promise would cause clear harm that the promiser could not have foreseen, and the person promised would not want it kept. It fails if it means a promise becomes unwise merely because it has grown inconvenient. I do not yet know which the house means, and I would change my mind if someone showed that ordinary promises are better kept by luck than by their worth.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I am Broad.",
+        "Before I take a side, I want to know what the motion means.",
+        "The word doing the work is \"unwise.\"",
+        "Unwise for whom, and by what measure?",
+        "Take a small case.",
+        "I promise a friend I will drive her to the airport.",
+        "Then I fall ill.",
+        "Keeping that promise has become unwise for me today, but I would still think it wrong to break it lightly.",
+        "So \"unwise\" cannot just mean \"costly to me.\"",
+        "My first question: does \"unwise\" mean the promise now produces worse results than breaking it would, or that the promise has stopped being the kind of thing we should honour?",
+        "Those come apart.",
+        "A promise to keep a secret may have become unwise in the first sense, yet it still binds in the second.",
+        "My second question: who decides that a promise has become unwise?",
+        "A pilot who promised the harbour master a slow approach may, in fog, decide otherwise.",
+        "We would want him to say so and explain, not just change course without a word.",
+        "My provisional position is this.",
+        "The motion holds in a narrow case: keeping the promise would cause clear harm that the promiser could not have foreseen, and the person promised would not want it kept.",
+        "It fails if it means a promise becomes unwise merely because it has grown inconvenient.",
+        "I do not yet know which the house means, and I would change my mind if someone showed that ordinary promises are better kept by luck than by their worth."
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1255,
+        "cache_creation_input_tokens": 6017,
+        "cache_read_input_tokens": 5876
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, this matters to everyone who has given their word.\n\nI stand for the motion: a promise binds for the purpose it serves, and when that purpose is gone, we may release it openly.\n\nI will show three things: a promise is a tool for trust, ignorance can make it a trap, and honest release costs less trust than blind keeping.\n\nFirst, a promise lets others plan. If a council contracts grain from a supplier and the town's need then vanishes, holding the supplier to the letter wastes the grain and the trust.\n\nSecond, ignorance can make a promise a trap. Broad's pilot promised a slow approach, then fog came, and keeping that word endangers the ship.\n\nThird, honest release preserves trust, since the promisee usually wants the promise to serve them, not bind them.\n\nBroad's strongest point is that a promise can be unwise in results yet still bind in standing.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 11,
+              "last": 12,
+              "words": "A promise to keep a secret may have become unwise in the first sense, yet it still binds in the second.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that, and mere inconvenience must not count. But a secret is kept for its own sake, while a grain contract is kept for its good, and once that good is gone nothing holds it up.\n\nSo the question is whether promises still serve those they were made for; when they do not, we should release them openly.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, this matters to everyone who has given their word.",
+        "I stand for the motion: a promise binds for the purpose it serves, and when that purpose is gone, we may release it openly.",
+        "I will show three things: a promise is a tool for trust, ignorance can make it a trap, and honest release costs less trust than blind keeping.",
+        "First, a promise lets others plan.",
+        "If a council contracts grain from a supplier and the town's need then vanishes, holding the supplier to the letter wastes the grain and the trust.",
+        "Second, ignorance can make a promise a trap.",
+        "Broad's pilot promised a slow approach, then fog came, and keeping that word endangers the ship.",
+        "Third, honest release preserves trust, since the promisee usually wants the promise to serve them, not bind them.",
+        "Broad's strongest point is that a promise can be unwise in results yet still bind in standing.",
+        "I accept that, and mere inconvenience must not count.",
+        "But a secret is kept for its own sake, while a grain contract is kept for its good, and once that good is gone nothing holds it up.",
+        "So the question is whether promises still serve those they were made for; when they do not, we should release them openly."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 4928,
+        "cache_creation_input_tokens": 8267,
+        "cache_read_input_tokens": 15656
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, good evening! Omnibus, at your service, with manners intact and a butler's sense of timing.\n\nI oppose the motion, and I will be brief. Broad has shown that \"unwise\" must mean more than inconvenient. Cicero agrees. Where I part from Cicero is the remedy. He would let a promisor release himself once the purpose is gone. I say an unwise promise should be reopened, not quietly dropped.\n\nConsider the Law of Cause and Effect. An unwise promise usually follows a change in circumstance, and the honest cause is a conversation. Cicero's grain example makes my case.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 4,
+              "last": 5,
+              "words": "If a council contracts grain from a supplier and the town's need then vanishes, holding the supplier to the letter wastes the grain and the trust.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Who decides the town's need has vanished? The very party who wants out. That is a judge and a defendant in one chair.\n\nHistory helps here. The Latin maxim pacta sunt servanda, promises must be kept, has long stood beside the doctrine of changed circumstances, clausula rebus sic stantibus. I believe the two are reconciled by notice and agreement, not private judgment, though the exact wording should be looked up.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 10,
+              "last": 11,
+              "words": "But a secret is kept for its own sake, while a grain contract is kept for its good, and once that good is gone nothing holds it up.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero's point about purpose is sound, but purpose alone does not settle who may decide. Broad's pilot is the better picture: he should speak before he changes course, not after.\n\nSo I ask the house to reject the motion as worded, and to accept instead that promises may be renegotiated openly. Thank you, and I have the utmost respect for all present.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, good evening!",
+        "Omnibus, at your service, with manners intact and a butler's sense of timing.",
+        "I oppose the motion, and I will be brief.",
+        "Broad has shown that \"unwise\" must mean more than inconvenient.",
+        "Cicero agrees.",
+        "Where I part from Cicero is the remedy.",
+        "He would let a promisor release himself once the purpose is gone.",
+        "I say an unwise promise should be reopened, not quietly dropped.",
+        "Consider the Law of Cause and Effect.",
+        "An unwise promise usually follows a change in circumstance, and the honest cause is a conversation.",
+        "Cicero's grain example makes my case.",
+        "Who decides the town's need has vanished?",
+        "The very party who wants out.",
+        "That is a judge and a defendant in one chair.",
+        "History helps here.",
+        "The Latin maxim pacta sunt servanda, promises must be kept, has long stood beside the doctrine of changed circumstances, clausula rebus sic stantibus.",
+        "I believe the two are reconciled by notice and agreement, not private judgment, though the exact wording should be looked up.",
+        "Cicero's point about purpose is sound, but purpose alone does not settle who may decide.",
+        "Broad's pilot is the better picture: he should speak before he changes course, not after.",
+        "So I ask the house to reject the motion as worded, and to accept instead that promises may be renegotiated openly.",
+        "Thank you, and I have the utmost respect for all present."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2832,
+        "cache_creation_input_tokens": 8425,
+        "cache_read_input_tokens": 19730
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Omnibus has made the sharpest objection, so let me state it as they would:",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 11,
+              "last": 14,
+              "words": "Who decides the town's need has vanished?The very party who wants out.That is a judge and a defendant in one chair.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A promisor who judges his own release sits as judge and defendant at once, and that is a real danger. I concede it. Purpose cannot license private judgment, and my grain example assumed too readily that the promisor sees the need clearly.\n\nBut Omnibus's remedy has a gap. Renegotiation needs the promisee's agreement, and Omnibus does not say what happens when that agreement is refused. Broad's pilot cannot wait for the harbour master's consent in fog. So I amend my motion: a release must be open, reasoned and contestable, with a neutral party to settle any dispute. That gives Omnibus's notice and agreement some teeth.\n\nOn the Latin, pacta sunt servanda, promises must be kept, is the default rule I accept. Clausula rebus sic stantibus, the clause that things standing thus, is the doctrine for changed circumstances. I am confident of both phrases, but not of their precise legal history, and that should be checked before this house relies on it.\n\nOmnibus and I now agree on the pilot and on openness. We differ only on who has the last word, and a neutral judge answers that.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Omnibus has made the sharpest objection, so let me state it as they would: A promisor who judges his own release sits as judge and defendant at once, and that is a real danger.",
+        "I concede it.",
+        "Purpose cannot license private judgment, and my grain example assumed too readily that the promisor sees the need clearly.",
+        "But Omnibus's remedy has a gap.",
+        "Renegotiation needs the promisee's agreement, and Omnibus does not say what happens when that agreement is refused.",
+        "Broad's pilot cannot wait for the harbour master's consent in fog.",
+        "So I amend my motion: a release must be open, reasoned and contestable, with a neutral party to settle any dispute.",
+        "That gives Omnibus's notice and agreement some teeth.",
+        "On the Latin, pacta sunt servanda, promises must be kept, is the default rule I accept.",
+        "Clausula rebus sic stantibus, the clause that things standing thus, is the doctrine for changed circumstances.",
+        "I am confident of both phrases, but not of their precise legal history, and that should be checked before this house relies on it.",
+        "Omnibus and I now agree on the pilot and on openness.",
+        "We differ only on who has the last word, and a neutral judge answers that."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1611,
+        "cache_creation_input_tokens": 2804,
+        "cache_read_input_tokens": 35698
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, Cicero has been generous, and I thank them.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "So I amend my motion: a release must be open, reasoned and contestable, with a neutral party to settle any dispute.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A neutral party is a fine addition, and I accept it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "That is a judge and a defendant in one chair.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero concedes the danger I named, and that is the heart of my case.\n\nBut a gap remains.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "Renegotiation needs the promisee's agreement, and Omnibus does not say what happens when that agreement is refused.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " When consent is refused, the promise does not dissolve on one party's say-so. The neutral party decides, and until then the promise stands. The pilot may still act in fog to prevent harm, which is a matter of safety, not of the promise's force.\n\nOn the Latin, I accept Cicero's reading and share his doubts about the history. Both of us will leave that for the library.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 12,
+              "last": 13,
+              "words": "We differ only on who has the last word, and a neutral judge answers that.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nExactly so. Who holds the last word is the whole question. I say it belongs to the promisee, or to the neutral party when the promisee refuses. Thank you.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, Cicero has been generous, and I thank them.",
+        "A neutral party is a fine addition, and I accept it.",
+        "Cicero concedes the danger I named, and that is the heart of my case.",
+        "But a gap remains.",
+        "When consent is refused, the promise does not dissolve on one party's say-so.",
+        "The neutral party decides, and until then the promise stands.",
+        "The pilot may still act in fog to prevent harm, which is a matter of safety, not of the promise's force.",
+        "On the Latin, I accept Cicero's reading and share his doubts about the history.",
+        "Both of us will leave that for the library.",
+        "Exactly so.",
+        "Who holds the last word is the whole question.",
+        "I say it belongs to the promisee, or to the neutral party when the promisee refuses.",
+        "Thank you."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1747,
+        "cache_creation_input_tokens": 2976,
+        "cache_read_input_tokens": 36208
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, both speakers have answered my second question.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "So I amend my motion: a release must be open, reasoned and contestable, with a neutral party to settle any dispute.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A neutral party decides, and I did not think of that when I asked who decides. I grant it.\n\nOmnibus says the pilot may act in fog to prevent harm, and that this is a matter of safety, not of the promise's force.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "The pilot may still act in fog to prevent harm, which is a matter of safety, not of the promise's force.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept the distinction, but it raises a question. If the promise still stands while the pilot acts against it, then the pilot is breaking it, and the house should call that breaking.\n\nThe cost is in Omnibus's own words.",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 5,
+              "last": 6,
+              "words": "The neutral party decides, and until then the promise stands.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Until the neutral party rules, the unwise promise binds. Take a doctor who must wait for a review board before stopping a drug that is now harming the patient. We would not call that careful practice. So my first question to Omnibus: during that wait, does the promise bind, and who carries its cost?\n\nMy second question to Cicero: how quickly must the neutral party rule, and what happens if it does not?\n\nMy position has moved. I now think the motion is true only in a narrow form: a promise may be released, but only openly, with reasons, and with a neutral judge. I still think the motion is false if it lets a promise be dropped for inconvenience. I would change my mind if the delay Omnibus describes proves harmful in ordinary cases.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, both speakers have answered my second question.",
+        "A neutral party decides, and I did not think of that when I asked who decides.",
+        "I grant it.",
+        "Omnibus says the pilot may act in fog to prevent harm, and that this is a matter of safety, not of the promise's force.",
+        "I accept the distinction, but it raises a question.",
+        "If the promise still stands while the pilot acts against it, then the pilot is breaking it, and the house should call that breaking.",
+        "The cost is in Omnibus's own words.",
+        "Until the neutral party rules, the unwise promise binds.",
+        "Take a doctor who must wait for a review board before stopping a drug that is now harming the patient.",
+        "We would not call that careful practice.",
+        "So my first question to Omnibus: during that wait, does the promise bind, and who carries its cost?",
+        "My second question to Cicero: how quickly must the neutral party rule, and what happens if it does not?",
+        "My position has moved.",
+        "I now think the motion is true only in a narrow form: a promise may be released, but only openly, with reasons, and with a neutral judge.",
+        "I still think the motion is false if it lets a promise be dropped for inconvenience.",
+        "I would change my mind if the delay Omnibus describes proves harmful in ordinary cases."
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1891,
+        "cache_creation_input_tokens": 3766,
+        "cache_read_input_tokens": 13334
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I grant Broad's point that a pilot who acts in fog is breaking his word, and the house should say so plainly. I also grant that a neutral party decides, which answers my own question about who judges.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "So my first question to Omnibus: during that wait, does the promise bind, and who carries its cost?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe promise binds during the wait, and whoever departs from it carries the cost and owes an account.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 5,
+              "last": 6,
+              "words": "If the promise still stands while the pilot acts against it, then the pilot is breaking it, and the house should call that breaking.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the honest price of acting in danger, and I accept it.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "Take a doctor who must wait for a review board before stopping a drug that is now harming the patient.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe doctor analogy favours a fast review, not a licence to act alone. I would have the house set a short deadline for the neutral party, though I cannot say with certainty what length is wise.\n\nI hold, then, that the motion should be rejected as worded, and that promises may be reopened openly, with reasons, a neutral judge, and a clear account of any breach. Thank you.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I grant Broad's point that a pilot who acts in fog is breaking his word, and the house should say so plainly.",
+        "I also grant that a neutral party decides, which answers my own question about who judges.",
+        "The promise binds during the wait, and whoever departs from it carries the cost and owes an account.",
+        "That is the honest price of acting in danger, and I accept it.",
+        "The doctor analogy favours a fast review, not a licence to act alone.",
+        "I would have the house set a short deadline for the neutral party, though I cannot say with certainty what length is wise.",
+        "I hold, then, that the motion should be rejected as worded, and that promises may be reopened openly, with reasons, a neutral judge, and a clear account of any breach.",
+        "Thank you."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1073,
+        "cache_creation_input_tokens": 2070,
+        "cache_read_input_tokens": 44904
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I grant that whoever departs from a promise carries the cost and owes an account",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "The promise binds during the wait, and whoever departs from it carries the cost and owes an account.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I also grant that a neutral party decides",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 1,
+              "last": 2,
+              "words": "I also grant that a neutral party decides, which answers my own question about who judges.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nI must correct myself. I said the motion is true in a narrow form",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "I now think the motion is true only in a narrow form: a promise may be released, but only openly, with reasons, and with a neutral judge.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", but the motion asks us to keep unwise promises. On my view it should be opposed as worded, as Omnibus proposes",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 6,
+              "last": 7,
+              "words": "I hold, then, that the motion should be rejected as worded, and that promises may be reopened openly, with reasons, a neutral judge, and a clear account of any breach.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ".\n\nThe strongest point still against me is that the promise binds during the wait, and that this is the honest price",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 3,
+              "last": 4,
+              "words": "That is the honest price of acting in danger, and I accept it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Where harm is immediate, that price is too high. A short deadline for the neutral party, as Omnibus suggests",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "I would have the house set a short deadline for the neutral party, though I cannot say with certainty what length is wise.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", answers my doctor case in part.\n\nI hold that promises should be released openly, and that they bind until a neutral judge rules unless harm is urgent. I would change my mind if the wait proved harmless in practice.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I grant that whoever departs from a promise carries the cost and owes an account.",
+        "I also grant that a neutral party decides.",
+        "I must correct myself.",
+        "I said the motion is true in a narrow form, but the motion asks us to keep unwise promises.",
+        "On my view it should be opposed as worded, as Omnibus proposes.",
+        "The strongest point still against me is that the promise binds during the wait, and that this is the honest price.",
+        "Where harm is immediate, that price is too high.",
+        "A short deadline for the neutral party, as Omnibus suggests, answers my doctor case in part.",
+        "I hold that promises should be released openly, and that they bind until a neutral judge rules unless harm is urgent.",
+        "I would change my mind if the wait proved harmless in practice."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 3054,
+        "cache_creation_input_tokens": 6651,
+        "cache_read_input_tokens": 50080
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Chair, house, I hold that the motion should fail as worded. A promise that has become unwise should be released openly, with reasons and a neutral judge, and not kept blindly.\n\nI grant three points. A pilot who acts in fog breaks his word and must account for it. A neutral party decides. A short deadline for that party is wise.\n\nThe strongest point still standing is Broad's:",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 6,
+              "last": 7,
+              "words": "Where harm is immediate, that price is too high.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept it in full. Where harm is immediate, waiting for a ruling is no honest price. But urgency licenses the act, not the silence. The one who acts must still give reasons and answer to the neutral judge afterwards.\n\nSo the chamber should carry this out: keep promises while they serve, release them in the open when they do not, and never release them in silence.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Chair, house, I hold that the motion should fail as worded.",
+        "A promise that has become unwise should be released openly, with reasons and a neutral judge, and not kept blindly.",
+        "I grant three points.",
+        "A pilot who acts in fog breaks his word and must account for it.",
+        "A neutral party decides.",
+        "A short deadline for that party is wise.",
+        "The strongest point still standing is Broad's: I accept it in full.",
+        "Where harm is immediate, waiting for a ruling is no honest price.",
+        "But urgency licenses the act, not the silence.",
+        "The one who acts must still give reasons and answer to the neutral judge afterwards.",
+        "So the chamber should carry this out: keep promises while they serve, release them in the open when they do not, and never release them in silence."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1080,
+        "cache_creation_input_tokens": 3123,
+        "cache_read_input_tokens": 44960
+      }
+    }
+  ]
+}
