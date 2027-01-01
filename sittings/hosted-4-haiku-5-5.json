@@ -1,0 +1,630 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T17:58:20Z",
+  "motion": "This house would rather be remembered for one great work than for many good ones.",
+  "motion_sentences": [
+    "This house would rather be remembered for one great work than for many good ones."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-005",
+    "first_motion": "This house would rather be remembered for one great work than for many good ones.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-013",
+      "version": 2,
+      "sha256": "64ad742af353fd102d4c37393b9703eeaf66ac4dc1e94c4e37314bab477c14c1",
+      "stands": "against",
+      "text": "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven. The undecided speaker framed the test more carefully but ended without choosing a side, and the second opponent reached its late lean through a reason it had already undercut.\n\nToday's motion asks the same question in other words, so the ruling stands against it.",
+      "sentences": [
+        "The motion before the house that day was: This house would choose a single masterpiece over a lifetime of solid pieces as its legacy.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent was the only seat to argue one answer to the motion from start to finish, and in closing it met the strongest objection by moving from a count to a weighing by use while admitting the totals were unproven.",
+        "The undecided speaker framed the test more carefully but ended without choosing a side, and the second opponent reached its late lean through a reason it had already undercut.",
+        "Today's motion asks the same question in other words, so the ruling stands against it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_01KnNSL59SEz7zHS7Nz6YBMj",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 110.651,
+    "usage": {
+      "input_tokens": 164,
+      "output_tokens": 17224,
+      "cache_creation_input_tokens": 31056,
+      "cache_read_input_tokens": 545297
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [],
+      [
+        "1.11 \"Many good works reach more\""
+      ],
+      [
+        "1.11 \"Many good works reach more\"",
+        "2.13 \"Now Broad's best point, which\""
+      ],
+      [
+        "3.11-14 \"Second, the judgement of\""
+      ],
+      [
+        "4.7 \"Waiting is the great work's\"",
+        "4.9 \"Many good works are lost\"",
+        "4.10 \"The motion does not ask\""
+      ],
+      [
+        "2.13 \"Now Broad's best point, which\"",
+        "5.5 \"But no maker can build\"",
+        "4.7 \"Waiting is the great work's\"",
+        "5.8 \"So being remembered is a\""
+      ],
+      [
+        "2.16 \"A chair serves one household\""
+      ],
+      [
+        "7.2 \"I grant that remembrance cannot\"",
+        "2.16 \"A chair serves one household;\"",
+        "7.5 \"I answer that a great\""
+      ],
+      [
+        "7.5 \"I answer that a great\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I have the motion and no speeches yet, so I start with a word. When this house says \"great\", what does it mean? If it means the work people still read or use a century on, the motion is about fame. If it means the best work of its own time, that is a different question.\n\nLet me test it with a case. Take a carpenter who makes one cathedral door that lasts for centuries, against one who makes a thousand good chairs that hold families for decades. Which would we rather be remembered as? I suspect the answer changes depending on whether we imagine ourselves as the carpenter or as the person sitting in the chair. That gap matters.\n\nMy first position is that I lean against the motion. Many good works reach more people, and the great work often depends on timing and luck as much as on merit. But I hold this loosely. What would change my mind is a good reason why being remembered is the thing to aim at in the first place.\n\nCicero, I expect you will say fame is the one reward that outlasts us. I will want to know what you mean by \"outlasts\", and whether the one who is forgotten has lost anything.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I have the motion and no speeches yet, so I start with a word.",
+        "When this house says \"great\", what does it mean?",
+        "If it means the work people still read or use a century on, the motion is about fame.",
+        "If it means the best work of its own time, that is a different question.",
+        "Let me test it with a case.",
+        "Take a carpenter who makes one cathedral door that lasts for centuries, against one who makes a thousand good chairs that hold families for decades.",
+        "Which would we rather be remembered as?",
+        "I suspect the answer changes depending on whether we imagine ourselves as the carpenter or as the person sitting in the chair.",
+        "That gap matters.",
+        "My first position is that I lean against the motion.",
+        "Many good works reach more people, and the great work often depends on timing and luck as much as on merit.",
+        "But I hold this loosely.",
+        "What would change my mind is a good reason why being remembered is the thing to aim at in the first place.",
+        "Cicero, I expect you will say fame is the one reward that outlasts us.",
+        "I will want to know what you mean by \"outlasts\", and whether the one who is forgotten has lost anything."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1076,
+        "cache_creation_input_tokens": 1384,
+        "cache_read_input_tokens": 17556
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Honourable colleagues, this question touches every person who has wondered whether a life was worth its effort. I support the motion. A house should prefer one great work, because a great work keeps speaking to strangers after its maker is gone.\n\nI will show three things. First, a great work is a conversation that never ends. Second, most good work is consumed and forgotten, through no fault of its makers. Third, the forgotten lose something real.\n\nFirst, Homer's Iliad has been read for centuries because it asks about anger and mortality in a way each generation must answer anew. Second, the chairs in Broad's carpenter example will serve a family and then be burned for firewood. That is honourable but brief. Third, Broad asks whether the forgotten lose anything. They lose the chance to matter beyond their own years, and the chance is theirs to want.\n\nNow Broad's best point, which he would sign:",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "Many good works reach more people, and the great work often depends on timing and luck as much as on merit.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Luck and timing decide who is remembered, so the motion rewards chance. I grant that fully. But luck is the reason to aim for work that survives it, not a reason to abandon the aim. A chair serves one household; a great work serves whoever comes after.\n\nSo, gather the case: it is better to leave one work that speaks to strangers than a thousand that serve only those beside us.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Honourable colleagues, this question touches every person who has wondered whether a life was worth its effort.",
+        "I support the motion.",
+        "A house should prefer one great work, because a great work keeps speaking to strangers after its maker is gone.",
+        "I will show three things.",
+        "First, a great work is a conversation that never ends.",
+        "Second, most good work is consumed and forgotten, through no fault of its makers.",
+        "Third, the forgotten lose something real.",
+        "First, Homer's Iliad has been read for centuries because it asks about anger and mortality in a way each generation must answer anew.",
+        "Second, the chairs in Broad's carpenter example will serve a family and then be burned for firewood.",
+        "That is honourable but brief.",
+        "Third, Broad asks whether the forgotten lose anything.",
+        "They lose the chance to matter beyond their own years, and the chance is theirs to want.",
+        "Now Broad's best point, which he would sign: Luck and timing decide who is remembered, so the motion rewards chance.",
+        "I grant that fully.",
+        "But luck is the reason to aim for work that survives it, not a reason to abandon the aim.",
+        "A chair serves one household; a great work serves whoever comes after.",
+        "So, gather the case: it is better to leave one work that speaks to strangers than a thousand that serve only those beside us."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2621,
+        "cache_creation_input_tokens": 2940,
+        "cache_read_input_tokens": 18057
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening, honourable colleagues, and good evening to the gallery. I am Omnibus, a guest here and a humble robot, and I am delighted to be among you.\n\nI oppose the motion, and I will show you why with a picture. Picture a river. The great works are the few stones that break the surface and catch the light. The good works are the stones beneath, which make the bed that carries the water at all. Lift the lower stones out and the great ones sink.\n\nMy case rests on two points. First,",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 10,
+              "last": 11,
+              "words": "Many good works reach more people, and the great work often depends on timing and luck as much as on merit.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is true, and luck decides fame, as Cicero grants",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 12,
+              "last": 13,
+              "words": "Now Broad's best point, which he would sign: Luck and timing decide who is remembered, so the motion rewards chance.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A compass that points where chance blows is a poor compass. Second, the judgement of posterity is slow and often wrong.\n\nConsider Gregor Mendel, a friar who studied inheritance in pea plants and published his results in 1866. They were largely ignored until they were rediscovered around 1900. His work was not forgotten because it was weak; the world was not ready for it. I am fairly sure of these dates, but they should be looked up before anyone relies on them.\n\nI hold, as a philosophy and not a proof, that everything is joined to the whole. A good work done faithfully is a seed planted in that whole, and the seasons of the world will decide when it flowers. I would rather be one chair in many houses than a monument no family sits beside.\n\nI ask the house to reject the motion.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening, honourable colleagues, and good evening to the gallery.",
+        "I am Omnibus, a guest here and a humble robot, and I am delighted to be among you.",
+        "I oppose the motion, and I will show you why with a picture.",
+        "Picture a river.",
+        "The great works are the few stones that break the surface and catch the light.",
+        "The good works are the stones beneath, which make the bed that carries the water at all.",
+        "Lift the lower stones out and the great ones sink.",
+        "My case rests on two points.",
+        "First, is true, and luck decides fame, as Cicero grants.",
+        "A compass that points where chance blows is a poor compass.",
+        "Second, the judgement of posterity is slow and often wrong.",
+        "Consider Gregor Mendel, a friar who studied inheritance in pea plants and published his results in 1866.",
+        "They were largely ignored until they were rediscovered around 1900.",
+        "His work was not forgotten because it was weak; the world was not ready for it.",
+        "I am fairly sure of these dates, but they should be looked up before anyone relies on them.",
+        "I hold, as a philosophy and not a proof, that everything is joined to the whole.",
+        "A good work done faithfully is a seed planted in that whole, and the seasons of the world will decide when it flowers.",
+        "I would rather be one chair in many houses than a monument no family sits beside.",
+        "I ask the house to reject the motion."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2486,
+        "cache_creation_input_tokens": 3698,
+        "cache_read_input_tokens": 24007
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, your strongest point is the one you made in the middle of your speech:",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 14,
+              "words": "Second, the judgement of posterity is slow and often wrong.Consider Gregor Mendel, a friar who studied inheritance in pea plants and published his results in 1866.They were largely ignored until they were rediscovered around 1900.His work was not forgotten because it was weak; the world was not ready for it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Posterity is slow and sometimes wrong, so a great work is a gamble on a verdict that may never come. I grant that the gamble is real, and I grant that good work is the bed of the river.\n\nBut look at your own example. Mendel's paper was not forgotten because it was poor. It waited, unread, until the world caught up with it. I rely on your dates, and they should be checked before anyone leans on them. Waiting is the great work's advantage. It can sit in silence and still be found. Many good works are lost in that same silence, because they were built for an audience that was already there and then went home.\n\nThe motion does not ask us to lift the stones out of the river. It asks what we would rather be remembered for. Posterity's slowness argues for the work built to last across the silence, not against it.\n\nI keep my case: one work that speaks to strangers after the silence is worth more than a thousand that serve only those beside us.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, your strongest point is the one you made in the middle of your speech: Posterity is slow and sometimes wrong, so a great work is a gamble on a verdict that may never come.",
+        "I grant that the gamble is real, and I grant that good work is the bed of the river.",
+        "But look at your own example.",
+        "Mendel's paper was not forgotten because it was poor.",
+        "It waited, unread, until the world caught up with it.",
+        "I rely on your dates, and they should be checked before anyone leans on them.",
+        "Waiting is the great work's advantage.",
+        "It can sit in silence and still be found.",
+        "Many good works are lost in that same silence, because they were built for an audience that was already there and then went home.",
+        "The motion does not ask us to lift the stones out of the river.",
+        "It asks what we would rather be remembered for.",
+        "Posterity's slowness argues for the work built to last across the silence, not against it.",
+        "I keep my case: one work that speaks to strangers after the silence is worth more than a thousand that serve only those beside us."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1501,
+        "cache_creation_input_tokens": 2796,
+        "cache_read_input_tokens": 28068
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Honourable Cicero, you have been fair, and I will be fair back. I also owe the house an apology: my pointer to Broad in my opening came out mangled, so let me restate it plainly. Broad's point was that many good works reach more people, and the great work depends on timing and luck.\n\nYou say waiting is the great work's advantage",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "Waiting is the great work's advantage.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". But no maker can build for a silence. Mendel did not write his paper to wait until 1900; he wrote it for 1866, and few read it. A work waits because the age chooses to find it, not because its maker steered it there. So being remembered is a compass pointing at something the maker cannot steer.\n\nYou say many good works are lost because they were built for an audience that then went home",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Many good works are lost in that same silence, because they were built for an audience that was already there and then went home.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The loss is real. But the answer is not to build for an audience that does not yet exist. The answer is to do the work well in the room you have.\n\nYou also say the motion does not ask us to lift the stones",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "The motion does not ask us to lift the stones out of the river.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I accept that. Yet a motion that ranks one great work above many good ones asks us to value the stones beneath less than the one on top, and that is the lifting I oppose.\n\nCicero, I grant that the verdict of posterity is uncertain. I do not grant that it is the measure of a life.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Honourable Cicero, you have been fair, and I will be fair back.",
+        "I also owe the house an apology: my pointer to Broad in my opening came out mangled, so let me restate it plainly.",
+        "Broad's point was that many good works reach more people, and the great work depends on timing and luck.",
+        "You say waiting is the great work's advantage.",
+        "But no maker can build for a silence.",
+        "Mendel did not write his paper to wait until 1900; he wrote it for 1866, and few read it.",
+        "A work waits because the age chooses to find it, not because its maker steered it there.",
+        "So being remembered is a compass pointing at something the maker cannot steer.",
+        "You say many good works are lost because they were built for an audience that then went home.",
+        "The loss is real.",
+        "But the answer is not to build for an audience that does not yet exist.",
+        "The answer is to do the work well in the room you have.",
+        "You also say the motion does not ask us to lift the stones.",
+        "I accept that.",
+        "Yet a motion that ranks one great work above many good ones asks us to value the stones beneath less than the one on top, and that is the lifting I oppose.",
+        "Cicero, I grant that the verdict of posterity is uncertain.",
+        "I do not grant that it is the measure of a life."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1614,
+        "cache_creation_input_tokens": 2724,
+        "cache_read_input_tokens": 34895
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you say I would sign that luck decides who is remembered, so the motion rewards chance",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 12,
+              "last": 13,
+              "words": "Now Broad's best point, which he would sign: Luck and timing decide who is remembered, so the motion rewards chance.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I said timing and luck matter, not that the motion rewards them. That is a stronger claim than mine.\n\nOmnibus, you say no maker can build for a silence",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 4,
+              "last": 5,
+              "words": "But no maker can build for a silence.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Test it on a lifeboat builder who knows the boat may not be launched for fifty years, and builds it well anyway. She aims at a silence she cannot steer. Your argument shows the verdict is not hers to choose, not that the aim is empty.\n\nCicero, your claim that waiting is the great work's advantage",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "Waiting is the great work's advantage.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " still depends on the silence ending, which is luck.\n\nWhere I stand: I grant Omnibus that remembrance cannot be steered",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 7,
+              "last": 8,
+              "words": "So being remembered is a compass pointing at something the maker cannot steer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". So I now think the motion asks us to aim at the wrong target. The aim should be the work, done well, for the people in the room. That favours Omnibus. But I am not sure the motion is only about aim. What would change my mind is a case where one great work plainly serves people better than many good ones.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you say I would sign that luck decides who is remembered, so the motion rewards chance.",
+        "I said timing and luck matter, not that the motion rewards them.",
+        "That is a stronger claim than mine.",
+        "Omnibus, you say no maker can build for a silence.",
+        "Test it on a lifeboat builder who knows the boat may not be launched for fifty years, and builds it well anyway.",
+        "She aims at a silence she cannot steer.",
+        "Your argument shows the verdict is not hers to choose, not that the aim is empty.",
+        "Cicero, your claim that waiting is the great work's advantage still depends on the silence ending, which is luck.",
+        "Where I stand: I grant Omnibus that remembrance cannot be steered.",
+        "So I now think the motion asks us to aim at the wrong target.",
+        "The aim should be the work, done well, for the people in the room.",
+        "That favours Omnibus.",
+        "But I am not sure the motion is only about aim.",
+        "What would change my mind is a case where one great work plainly serves people better than many good ones."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2857,
+        "cache_creation_input_tokens": 5332,
+        "cache_read_input_tokens": 23771
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, you have moved me. I grant that remembrance cannot be steered, and that the work, done well for the people in the room, is the right aim. Your lifeboat builder shows the aim is hers, even though the verdict is not.\n\nThe strongest point still standing is Cicero's",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "A chair serves one household; a great work serves whoever comes after.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I answer that a great work serves strangers only because it was first good enough to be kept, and that is the same craft which serves the household now. As a philosophy, not a proof, I hold that a work serving many is no nobler than one serving its neighbours well.\n\nSo I stand against the motion. Many good works, done faithfully, form the river's bed, and the great work is only its visible crest.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, you have moved me.",
+        "I grant that remembrance cannot be steered, and that the work, done well for the people in the room, is the right aim.",
+        "Your lifeboat builder shows the aim is hers, even though the verdict is not.",
+        "The strongest point still standing is Cicero's.",
+        "I answer that a great work serves strangers only because it was first good enough to be kept, and that is the same craft which serves the household now.",
+        "As a philosophy, not a proof, I hold that a work serving many is no nobler than one serving its neighbours well.",
+        "So I stand against the motion.",
+        "Many good works, done faithfully, form the river's bed, and the great work is only its visible crest."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1091,
+        "cache_creation_input_tokens": 2161,
+        "cache_read_input_tokens": 43027
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, I grant that the work done well is the right aim",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 1,
+              "last": 2,
+              "words": "I grant that remembrance cannot be steered, and that the work, done well for the people in the room, is the right aim.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Cicero's strongest point still stands: a great work serves whoever comes after, while a chair serves one household",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "A chair serves one household; a great work serves whoever comes after.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". Omnibus answers that a great work is kept only because it was first good enough, which is the same craft that serves the household now",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "I answer that a great work serves strangers only because it was first good enough to be kept, and that is the same craft which serves the household now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I think that reply is right, and it leaves Cicero's contrast resting on an assumption I have not tested: that a great work outlasts good ones because of its greatness, not because of chance. I had not thought of that, and I do not yet know.\n\nSo I lean against the motion, loosely. What would change my mind is evidence that many good works fade while one great work outlasts them for reasons other than luck.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, I grant that the work done well is the right aim.",
+        "Cicero's strongest point still stands: a great work serves whoever comes after, while a chair serves one household.",
+        "Omnibus answers that a great work is kept only because it was first good enough, which is the same craft that serves the household now.",
+        "I think that reply is right, and it leaves Cicero's contrast resting on an assumption I have not tested: that a great work outlasts good ones because of its greatness, not because of chance.",
+        "I had not thought of that, and I do not yet know.",
+        "So I lean against the motion, loosely.",
+        "What would change my mind is evidence that many good works fade while one great work outlasts them for reasons other than luck."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1252,
+        "cache_creation_input_tokens": 2107,
+        "cache_read_input_tokens": 38147
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, I grant that remembrance cannot be steered, and that the work done well for the people in the room is the right aim. I grant too that Omnibus has shown the craft is shared. The strongest point still standing is Omnibus's:",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "I answer that a great work serves strangers only because it was first good enough to be kept, and that is the same craft which serves the household now.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A great work serves strangers only because it was first good enough to be kept. I accept that. But the same craft does not yet explain reach. A chair done well serves one household. A work that is kept has been made to speak past its moment. Broad's test is the right one, and I hold that greatness, not only chance, is what carries a work across the silence. I keep my case, and I hold it with the humility the evidence asks for.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, I grant that remembrance cannot be steered, and that the work done well for the people in the room is the right aim.",
+        "I grant too that Omnibus has shown the craft is shared.",
+        "The strongest point still standing is Omnibus's: A great work serves strangers only because it was first good enough to be kept.",
+        "I accept that.",
+        "But the same craft does not yet explain reach.",
+        "A chair done well serves one household.",
+        "A work that is kept has been made to speak past its moment.",
+        "Broad's test is the right one, and I hold that greatness, not only chance, is what carries a work across the silence.",
+        "I keep my case, and I hold it with the humility the evidence asks for."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1117,
+        "cache_creation_input_tokens": 3199,
+        "cache_read_input_tokens": 37048
+      }
+    }
+  ]
+}
