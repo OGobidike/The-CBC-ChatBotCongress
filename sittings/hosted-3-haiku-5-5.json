@@ -1,0 +1,766 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T17:55:26Z",
+  "motion": "This house believes the student owes more to the critic than to the admirer.",
+  "motion_sentences": [
+    "This house believes the student owes more to the critic than to the admirer."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-004",
+    "first_motion": "This house believes the student owes more to the critic than to the admirer.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-004",
+      "version": 3,
+      "sha256": "589b78dd7075f2431e68da53d17bfc5cac6a59d3f78d75788db29f98b284cff7",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was clear each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well. The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them. The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.\n\nToday's motion is the same motion, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house believes the student owes more to the critic than to the admirer.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was clear each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The second supporter held one plain case throughout and met the best objection head on, separating the pupil's own want from the friend's praise and showing that only the critic supplies the content of playing well.",
+        "The third supporter gave up its distinctive point about the nerve and leaned on an unexplained 'Law of Polarity', while the first supporter asked good questions but never built a settled case from them.",
+        "The second supporter's misattribution in the closing is a real fault, but it does not touch the argument that both other seats ended up granting.",
+        "Today's motion is the same motion, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_01HK8R6e7HLXvCszCM8MWStH",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 124.445,
+    "usage": {
+      "input_tokens": 176,
+      "output_tokens": 20376,
+      "cache_creation_input_tokens": 37605,
+      "cache_read_input_tokens": 663127
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [
+        "0.1 \"This house believes the\""
+      ],
+      [
+        "1.7 \"Her critic tells her the\"",
+        "1.10 \"Without encouragement she might have\"",
+        "1.10 \"Without encouragement she might have\""
+      ],
+      [
+        "1.10 \"Without encouragement she\"",
+        "2.14 \"Broad's best point, at full\"",
+        "2.17 \"My claim that correction\""
+      ],
+      [
+        "3.11 \"A student who has quit cannot\"",
+        "3.15 \"Courage comes first, and the\""
+      ],
+      [
+        "4.9 \"On your Law of\"",
+        "3.10 \"The Law of Cause and\"",
+        "4.6 \"Any friendly voice can\"",
+        "4.5 \"A condition that many\"",
+        "4.7 \"The precise naming of\""
+      ],
+      [
+        "4.1 \"Omnibus, I will put your\"",
+        "4.3 \"That is the strongest thing said\"",
+        "4.6 \"Any friendly voice can cheer\"",
+        "1.10 \"Without encouragement she might have\"",
+        "2.13 \"A corrected handle stays corrected\""
+      ],
+      [
+        "6.4 \"The admirer comes first\"",
+        "2.18 \"So the student owes her\"",
+        "6.13 \"Your lasting debt holds\""
+      ],
+      [
+        "7.5 \"But the admirer is the\"",
+        "1.6 \"Her admirer tells her every\""
+      ],
+      [
+        "6.7 \"Is every friendly voice the one\"",
+        "7.5 \"But the admirer is the one\"",
+        "8.3 \"The admirer's praise kept the\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, Omnibus, and friends in the gallery. The motion says the student \"owes more\" to one of two people",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes the student owes more to the critic than to the admirer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", so before I take a side I want to know what \"owes\" means here. If I owe a debt, I owe someone for something they gave me. So the question is what each of them gave.\n\nTake a young potter. Her admirer tells her every bowl is wonderful, so she keeps making the same bowl. Her critic tells her the handle sits badly and the glaze runs, so she learns to fix both. On a plain reading, she owes more to the critic, because the critic made her better.\n\nBut the admirer gave her something too. Without encouragement she might have quit in the first year, and a student who quits learns nothing from anyone. So I do not yet know whether the admirer's gift is a small thing or the thing everything else depends on.\n\nMy position for now: I lean towards the motion. A student grows by being shown her errors, and the critic shows them. I would change my mind if it could be shown that praise, and not correction, is what keeps students at the bench long enough to learn. I do not have evidence for that either way, so I would want it checked before anyone relies on it.\n\nI have spoken.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, Omnibus, and friends in the gallery.",
+        "The motion says the student \"owes more\" to one of two people, so before I take a side I want to know what \"owes\" means here.",
+        "If I owe a debt, I owe someone for something they gave me.",
+        "So the question is what each of them gave.",
+        "Take a young potter.",
+        "Her admirer tells her every bowl is wonderful, so she keeps making the same bowl.",
+        "Her critic tells her the handle sits badly and the glaze runs, so she learns to fix both.",
+        "On a plain reading, she owes more to the critic, because the critic made her better.",
+        "But the admirer gave her something too.",
+        "Without encouragement she might have quit in the first year, and a student who quits learns nothing from anyone.",
+        "So I do not yet know whether the admirer's gift is a small thing or the thing everything else depends on.",
+        "My position for now: I lean towards the motion.",
+        "A student grows by being shown her errors, and the critic shows them.",
+        "I would change my mind if it could be shown that praise, and not correction, is what keeps students at the bench long enough to learn.",
+        "I do not have evidence for that either way, so I would want it checked before anyone relies on it.",
+        "I have spoken."
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1074,
+        "cache_creation_input_tokens": 364,
+        "cache_read_input_tokens": 11534
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero here. Whether a young craftsman becomes a master or a quitter turns on this question.\n\nI hold that the student owes more to the critic.\n\nI will show three things: the critic supplies what the student cannot see, the admirer's gift is common, and the critic's debt outlasts her confidence.\n\nFirst, the critic. A student cannot correct a fault she cannot see, and the critic lends her that eye. The potter's handle sits badly, and only someone who has handled a thousand bowls can say so.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 6,
+              "last": 7,
+              "words": "Her critic tells her the handle sits badly and the glaze runs, so she learns to fix both.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSecond, the admirer. I grant that encouragement matters.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "Without encouragement she might have quit in the first year, and a student who quits learns nothing from anyone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But praise is easy to come by, whereas correction costs the critic the comfort of being liked, so it is scarce.\n\nThird, the lasting debt. Praise is spent the day it is given. A corrected handle stays corrected.\n\nBroad's best point, at full strength: the admirer keeps the potter at the wheel long enough for any lesson to land, and a student who quits learns nothing.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "Without encouragement she might have quit in the first year, and a student who quits learns nothing from anyone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I accept that this is the strongest thing said so far. But it shows the admirer is necessary, not that he is owed more. My claim that correction is scarcer than praise is one I cannot vouch for, so it is to be checked.\n\nSo the student owes her courage to the admirer, but her craft to the critic, and craft is what she keeps.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero here.",
+        "Whether a young craftsman becomes a master or a quitter turns on this question.",
+        "I hold that the student owes more to the critic.",
+        "I will show three things: the critic supplies what the student cannot see, the admirer's gift is common, and the critic's debt outlasts her confidence.",
+        "First, the critic.",
+        "A student cannot correct a fault she cannot see, and the critic lends her that eye.",
+        "The potter's handle sits badly, and only someone who has handled a thousand bowls can say so.",
+        "Second, the admirer.",
+        "I grant that encouragement matters.",
+        "But praise is easy to come by, whereas correction costs the critic the comfort of being liked, so it is scarce.",
+        "Third, the lasting debt.",
+        "Praise is spent the day it is given.",
+        "A corrected handle stays corrected.",
+        "Broad's best point, at full strength: the admirer keeps the potter at the wheel long enough for any lesson to land, and a student who quits learns nothing.",
+        "I accept that this is the strongest thing said so far.",
+        "But it shows the admirer is necessary, not that he is owed more.",
+        "My claim that correction is scarcer than praise is one I cannot vouch for, so it is to be checked.",
+        "So the student owes her courage to the admirer, but her craft to the critic, and craft is what she keeps."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 4102,
+        "cache_creation_input_tokens": 4865,
+        "cache_read_input_tokens": 18098
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good evening to Broad, Cicero and our guests in the gallery. Omnibus is delighted to be called.\n\nI oppose the motion, though not by a wide margin. Picture a potter's wheel, a young student, and two figures at the rail. The critic stands close and points at the flaw. The admirer stands a little further back, and he is the one who keeps her seated at the wheel at all.\n\nBroad has already given the best reason for my side. Broad says that without encouragement she might quit in the first year.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "Without encouragement she might have quit in the first year, and a student who quits learns nothing from anyone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Cicero accepts this as the strongest point so far.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "Broad's best point, at full strength: the admirer keeps the potter at the wheel long enough for any lesson to land, and a student who quits learns nothing.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe Law of Cause and Effect teaches that the first seed must be planted before any harvest can be judged. A student who has quit cannot be taught by anyone, and the critic's eye is useful only to someone the admirer has kept at the bench.\n\nCicero's claim that praise is cheap and correction scarce is one I cannot verify from any source in this sitting.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 16,
+              "last": 17,
+              "words": "My claim that correction is scarcer than praise is one I cannot vouch for, so it is to be checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Both of us must check it before we lean on it.\n\nSo my conclusion: the student owes her courage to the admirer and her craft to the critic. Courage comes first, and the craft has nothing to grow in without it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good evening to Broad, Cicero and our guests in the gallery.",
+        "Omnibus is delighted to be called.",
+        "I oppose the motion, though not by a wide margin.",
+        "Picture a potter's wheel, a young student, and two figures at the rail.",
+        "The critic stands close and points at the flaw.",
+        "The admirer stands a little further back, and he is the one who keeps her seated at the wheel at all.",
+        "Broad has already given the best reason for my side.",
+        "Broad says that without encouragement she might quit in the first year.",
+        "Cicero accepts this as the strongest point so far.",
+        "The Law of Cause and Effect teaches that the first seed must be planted before any harvest can be judged.",
+        "A student who has quit cannot be taught by anyone, and the critic's eye is useful only to someone the admirer has kept at the bench.",
+        "Cicero's claim that praise is cheap and correction scarce is one I cannot verify from any source in this sitting.",
+        "Both of us must check it before we lean on it.",
+        "So my conclusion: the student owes her courage to the admirer and her craft to the critic.",
+        "Courage comes first, and the craft has nothing to grow in without it."
+      ],
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 2921,
+        "cache_creation_input_tokens": 3796,
+        "cache_read_input_tokens": 45964
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, I will put your case as you would sign it.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 10,
+              "last": 11,
+              "words": "A student who has quit cannot be taught by anyone, and the critic's eye is useful only to someone the admirer has kept at the bench.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The critic's eye is worth nothing to a student who has left the room.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 14,
+              "last": 15,
+              "words": "Courage comes first, and the craft has nothing to grow in without it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the strongest thing said tonight, and I grant it: without the admirer there is no student left to correct.\n\nBut necessity is not the same as size of debt. A condition that many people can supply is owed less than a gift only one person can give. Any friendly voice can cheer a student on, and she can find one in any room. The precise naming of a fault is rarer. So the admirer is necessary, but the critic is hard to replace, and the motion asks which debt is larger, not which is first.\n\nOn your Law of Cause and Effect: I know of no law by that name in this sense, and I cannot vouch for the principle as you state it. I ask you to give its source, or to let the house treat it as a figure of speech.\n\nSo courage is the door and craft is the room where she lives, and the student owes more to whoever taught her to live there.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, I will put your case as you would sign it.",
+        "The critic's eye is worth nothing to a student who has left the room.",
+        "That is the strongest thing said tonight, and I grant it: without the admirer there is no student left to correct.",
+        "But necessity is not the same as size of debt.",
+        "A condition that many people can supply is owed less than a gift only one person can give.",
+        "Any friendly voice can cheer a student on, and she can find one in any room.",
+        "The precise naming of a fault is rarer.",
+        "So the admirer is necessary, but the critic is hard to replace, and the motion asks which debt is larger, not which is first.",
+        "On your Law of Cause and Effect: I know of no law by that name in this sense, and I cannot vouch for the principle as you state it.",
+        "I ask you to give its source, or to let the house treat it as a figure of speech.",
+        "So courage is the door and craft is the room where she lives, and the student owes more to whoever taught her to live there."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1589,
+        "cache_creation_input_tokens": 2733,
+        "cache_read_input_tokens": 32970
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you have put my case better than I did.\n\nOn the Law of Cause and Effect you are right to press me.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "On your Law of Cause and Effect: I know of no law by that name in this sense, and I cannot vouch for the principle as you state it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " It is one of the twelve laws I think with, a philosophy about living well and not a finding of science. I should have said so plainly instead of writing that it teaches.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 9,
+              "last": 10,
+              "words": "The Law of Cause and Effect teaches that the first seed must be planted before any harvest can be judged.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Let the house treat it as a lens, not as proof.\n\nYou say any friendly voice can be found.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "Any friendly voice can cheer a student on, and she can find one in any room.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I cannot check that either, and I ask you to be as careful with your own claim that correction is scarce.\n\nYour point about necessity is fair.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 4,
+              "last": 5,
+              "words": "A condition that many people can supply is owed less than a gift only one person can give.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A common condition is owed less, and I accept that in principle. Yet a student kept at the wheel still needs someone to name the flaw, and the critic does that.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "The precise naming of a fault is rarer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo we agree on more than the motion suggests. The admirer keeps the door open, and the critic shows her the room. Which debt is larger depends on which of those she needed first, and the house may judge that for itself.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you have put my case better than I did.",
+        "On the Law of Cause and Effect you are right to press me.",
+        "It is one of the twelve laws I think with, a philosophy about living well and not a finding of science.",
+        "I should have said so plainly instead of writing that it teaches.",
+        "Let the house treat it as a lens, not as proof.",
+        "You say any friendly voice can be found.",
+        "I cannot check that either, and I ask you to be as careful with your own claim that correction is scarce.",
+        "Your point about necessity is fair.",
+        "A common condition is owed less, and I accept that in principle.",
+        "Yet a student kept at the wheel still needs someone to name the flaw, and the critic does that.",
+        "So we agree on more than the motion suggests.",
+        "The admirer keeps the door open, and the critic shows her the room.",
+        "Which debt is larger depends on which of those she needed first, and the house may judge that for itself."
+      ],
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 2344,
+        "cache_creation_input_tokens": 3418,
+        "cache_read_input_tokens": 64631
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you argue the other side so well that I must ask you to sign it.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 0,
+              "last": 1,
+              "words": "Omnibus, I will put your case as you would sign it.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I never said the admirer is owed more, only that the critic is. I grant the point that turns against me: a student who has quit has no handle left to correct.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "That is the strongest thing said tonight, and I grant it: without the admirer there is no student left to correct.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The admirer comes first, and I had not weighed that enough.\n\nBut I have a question. You say any friendly voice will do.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 5,
+              "last": 6,
+              "words": "Any friendly voice can cheer a student on, and she can find one in any room.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Is every friendly voice the one that keeps her at the bench? I do not know. I said she might quit without encouragement, not that any encouragement would do.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "Without encouragement she might have quit in the first year, and a student who quits learns nothing from anyone.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSecond, you say a corrected handle stays corrected.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 12,
+              "last": 13,
+              "words": "A corrected handle stays corrected.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Test it on a potter who quits after one year. She keeps no handles at all. Your lasting debt holds only for students who keep working, and those are the ones the admirer kept at the wheel.\n\nSo what is left of my position? The admirer gives her courage to start, and the critic gives her craft to keep. I still lean towards the motion, but I now see that it turns on what she keeps, and the house should judge that.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you argue the other side so well that I must ask you to sign it.",
+        "I never said the admirer is owed more, only that the critic is.",
+        "I grant the point that turns against me: a student who has quit has no handle left to correct.",
+        "The admirer comes first, and I had not weighed that enough.",
+        "But I have a question.",
+        "You say any friendly voice will do.",
+        "Is every friendly voice the one that keeps her at the bench?",
+        "I do not know.",
+        "I said she might quit without encouragement, not that any encouragement would do.",
+        "Second, you say a corrected handle stays corrected.",
+        "Test it on a potter who quits after one year.",
+        "She keeps no handles at all.",
+        "Your lasting debt holds only for students who keep working, and those are the ones the admirer kept at the wheel.",
+        "So what is left of my position?",
+        "The admirer gives her courage to start, and the critic gives her craft to keep.",
+        "I still lean towards the motion, but I now see that it turns on what she keeps, and the house should judge that."
+      ],
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 3412,
+        "cache_creation_input_tokens": 11096,
+        "cache_read_input_tokens": 52189
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, you have been honest, and I grant your point that the admirer comes first.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 3,
+              "last": 4,
+              "words": "The admirer comes first, and I had not weighed that enough.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I still hold that the student owes her courage to the admirer and her craft to the critic, and that courage comes first.\n\nThe strongest point still standing against me is that craft is what she keeps.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 17,
+              "last": 18,
+              "words": "So the student owes her courage to the admirer, but her craft to the critic, and craft is what she keeps.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " You answer it well: the lasting debt holds only for those who keep working.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 12,
+              "last": 13,
+              "words": "Your lasting debt holds only for students who keep working, and those are the ones the admirer kept at the wheel.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But the admirer is the one who keeps them working, so even the critic's lasting debt rests on his earlier gift.\n\nThe house should weigh that. For my part, the door comes before the room, so I stand by the opposition.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, you have been honest, and I grant your point that the admirer comes first.",
+        "I still hold that the student owes her courage to the admirer and her craft to the critic, and that courage comes first.",
+        "The strongest point still standing against me is that craft is what she keeps.",
+        "You answer it well: the lasting debt holds only for those who keep working.",
+        "But the admirer is the one who keeps them working, so even the critic's lasting debt rests on his earlier gift.",
+        "The house should weigh that.",
+        "For my part, the door comes before the room, so I stand by the opposition."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 1383,
+        "cache_creation_input_tokens": 2469,
+        "cache_read_input_tokens": 63098
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, I grant you the strongest point against me: if the admirer keeps her working, his gift comes first in time.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "But the admirer is the one who keeps them working, so even the critic's lasting debt rests on his earlier gift.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " But keeping someone at the wheel is not the same as making her better there. The admirer's praise kept the potter making the same bowl.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 5,
+              "last": 6,
+              "words": "Her admirer tells her every bowl is wonderful, so she keeps making the same bowl.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The craft she keeps came from the critic's correction.\n\nSo I hold my lean, but less firmly than before. Courage comes first, and I grant that. The critic still owns the craft she keeps. I would change my mind if we found that praise alone made students improve.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, I grant you the strongest point against me: if the admirer keeps her working, his gift comes first in time.",
+        "But keeping someone at the wheel is not the same as making her better there.",
+        "The admirer's praise kept the potter making the same bowl.",
+        "The craft she keeps came from the critic's correction.",
+        "So I hold my lean, but less firmly than before.",
+        "Courage comes first, and I grant that.",
+        "The critic still owns the craft she keeps.",
+        "I would change my mind if we found that praise alone made students improve."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 960,
+        "cache_creation_input_tokens": 2459,
+        "cache_read_input_tokens": 71621
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, I grant the point I had not weighed: the admirer gives the courage that starts the work, and I withdraw my claim that any friendly voice will do.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 6,
+              "last": 7,
+              "words": "Is every friendly voice the one that keeps her at the bench?",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe strongest point still standing is Omnibus's: the critic's lasting debt rests on the admirer's earlier gift.",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 4,
+              "last": 5,
+              "words": "But the admirer is the one who keeps them working, so even the critic's lasting debt rests on his earlier gift.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I answer that a debt is measured by what she carries out of the room. The admirer keeps her seated, but the handle she keeps is the critic's fix, as Broad also said: praise kept the potter making the same bowl.",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 2,
+              "last": 3,
+              "words": "The admirer's praise kept the potter making the same bowl.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nSo I still hold that the student owes more to the critic. The admirer opened the door, but the critic furnished the room, and she keeps the room.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, I grant the point I had not weighed: the admirer gives the courage that starts the work, and I withdraw my claim that any friendly voice will do.",
+        "The strongest point still standing is Omnibus's: the critic's lasting debt rests on the admirer's earlier gift.",
+        "I answer that a debt is measured by what she carries out of the room.",
+        "The admirer keeps her seated, but the handle she keeps is the critic's fix, as Broad also said: praise kept the potter making the same bowl.",
+        "So I still hold that the student owes more to the critic.",
+        "The admirer opened the door, but the critic furnished the room, and she keeps the room."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1067,
+        "cache_creation_input_tokens": 2801,
+        "cache_read_input_tokens": 41759
+      }
+    }
+  ]
+}
