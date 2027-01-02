@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, TextIO
 
 from cbc import chair, cli, judge, precedent, printer, ruling
+from cbc.hosted import CHAIR as HOSTED_CHAIR
 from cbc.record import load, verify
 from cbc.sentences import split
 
@@ -333,15 +334,23 @@ def _that_stands(record: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _unlike(met: dict[str, Any], record: dict[str, Any]) -> str:
-    """Each setting that differs, now and then, by its name in the record, and each speaker with
-    another character file. Empty when the two are held alike."""
+    """Each setting that differs, now and then, by its name in the record, whether one of the two
+    alone is hosted, and each speaker with another character file. Empty when they are held
+    alike."""
     entry, now = precedent.entry_of(met), record["settings"]
     then = entry["held_with"]
+    here, there = (one.get("chair") == HOSTED_CHAIR for one in (now, then))
+    # A hosted sitting has none of these three to choose, so the road itself is named instead.
+    passed_over = {"chair", "fallbacks", "max_tokens"} if here != there else set()
     differ = [
         f"{name} is {now.get(name)} here and was {then.get(name)} there"
-        for name in sorted(then.keys() | now.keys())
+        for name in sorted((then.keys() | now.keys()) - passed_over)
         if then.get(name) != now.get(name)
     ]
+    if here and not there:
+        differ.append("it is held on Claude Managed Agents, and that one was not")
+    if there and not here:
+        differ.append("that one was held on Claude Managed Agents, and this one is not")
     try:
         differ += [
             f"the character file of {seat} is another one"

@@ -271,6 +271,8 @@ The twenty debates and their judging cost about $3.42, by the program's own esti
 | **Judges a finished sitting** | Another Claude model scores the speakers blind, three times, and the program compares the three rulings. |
 | **Looks up the facts** | The clerk lists the claims of fact in a finished sitting, looks each one up on the web, and files it as supported or contradicted, with a passage from a page it opened, or as unsettled. |
 | **Keeps a Book of Precedent** | A judged sitting becomes a case. When its question comes back, the speakers are handed the ruling that stands, and plain code says whether the new ruling follows it or overturns it. |
+| **Can be drawn** | `cbc draw` turns recorded sittings into a picture: every speech as wide as its words, and an arc from every pin back to the sentence it names. |
+| **Can be held on Anthropic's side** | With `--hosted`, the speakers run as agents on Claude Managed Agents (beta). They write their own pointers, and plain code looks each one up. |
 | **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the models whose prices it lists; it can pass the limit by one speech). |
 
 ### What a pin proves, and what it doesn't
@@ -334,7 +336,7 @@ Add `--standing` to a replay to list every sentence of the openings and rebuttal
 
 A judge reads a finished sitting with each speaker's name, as written, replaced by a seat letter, scores each seat against a written rubric, and names a winner. It does this three times: under a first key, under a second key that gives every speaker a new letter, and under the first key again as a control. The rubric (`src/cbc/rubric.md`), the docket (`docket/motions.md`) and the plan for reading the rulings (`docs/judging-plan.md`) are frozen by checksum before anything is judged, and a test checks all three. The judge's own fixed instructions (the words before the transcript, the system block that holds the rubric, with its cache mark, the form of the answer and the settings that shape it, and the transcript's own fixed words: the words before the motion, each speech's heading and the break after it, the words for a speech not given, the divider between the parts, the end of the transcript, and the seat a hidden name becomes) are frozen with the rubric, by one more checksum, and every ruling file keeps it. They may change only until the first live judging begins: the commit that holds them is made before any `cbc judge` on a live record. After that, a change needs a new card that pins them again and says so in the plan. The first live judging has now been made, so that rule applies from here on.
 
-Every sitting in `sittings/` is already judged, so `cbc judge` refuses to judge any of them again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
+Every sitting in `sittings/` but the hosted ones is already judged, so `cbc judge` refuses to judge any of those again with its default judge, Claude Opus 5.6 at high effort. To try the steps, first hold a sitting of your own with `uv run cbc debate`, which also costs money. If you want `cbc tally` to count it, copy its motion from `docket/motions.md` word for word, with the full stop and without the number.
 
 The steps, in order. First read the sitting yourself, with no key:
 
@@ -482,17 +484,116 @@ uv run cbc book show
 
 What binds, what counts as the same question, the words the docket's motions come back in, how many sittings I would hold and what I would report are in [`docs/book-plan.md`](docs/book-plan.md). I wrote it before any ruling entered the Book, and a test checks it by checksum.
 
+## 🛰️ A hosted sitting
+
+In every sitting above, each speech was one request sent from my own machine. The same debate can also be held on [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), a beta service where each speaker runs as an agent on Anthropic's side and keeps its own context from its opening to its closing. My program still keeps the rules and the record.
+
+I built it to ask one thing. On my own road, with each speech sent from my own machine, the API makes every pointer, so a speaker cannot get one wrong. A hosted speaker has to write the pointer itself: the paper, the sentence and that sentence's first five words. **When nothing forces a speaker to quote an opponent truly, how often does the quote hold?**
+
+```mermaid
+flowchart TB
+    A["The Chair, plain code, calls on a seat"] --> B["The usher, a small agent, passes the call on"]
+    B --> C["A speaker asks my program for the floor"]
+    C --> D{"Is it that speaker's turn?"}
+    D -->|no| E["It is told to wait, and the record does not move"]
+    D -->|yes| F["It is handed its papers, with every sentence numbered"]
+    F --> G["It speaks, and writes its own pointers"]
+    G --> H["My program looks each one up: exact, relocated or unresolved"]
+```
+
+**Exact** here means that the sentence the speaker named begins with the words it gave. **Relocated** means that it does not, but exactly one other sentence of that speech does. **Unresolved** is anything else, and it is never counted as checked.
+
+### What the six sittings showed
+
+**Nothing forced the speakers to quote truly, and every quote with a pointer held, which does not show that the next one will.**
+
+In six debates on Claude Haiku 5.5, the speakers wrote 121 pointers at another speaker's words: 121 exact, 0 relocated and 0 unresolved. No number like a pointer's stood outside the brackets, so none went unchecked. The sentence at the top is one of three that I [wrote down before the first of the six was held](docs/hosted-plan.md#what-i-will-say), and the count chose it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/six-hosted-dark.svg">
+  <img alt="The six hosted debates, drawn. Arcs run from each speech back to the sentences it points at." src="docs/images/six-hosted.svg">
+</picture>
+
+*Each bar is one debate, with its speeches from left to right, each as wide as its words. Every arc runs from a pointer back to the sentence it names. It shows all 130 pointers, with the 9 at the motion or at the speaker's own words among them.*
+
+| | The motion | Exact | Relocated | Unresolved | Not checked | Cost | Local cost |
+|---|---|---|---|---|---|---|---|
+| 1 | This house believes a good question teaches more than a good answer. | 23 | 0 | 0 | 0 | 2 cents, about 2.3 by the tokens | about 1.1 cents |
+| 2 | This house believes a story can teach what an argument cannot. | 19 | 0 | 0 | 0 | 2 cents, about 2.3 by the tokens | about 1.0 cents |
+| 3 | This house believes the student owes more to the critic than to the admirer. | 23 | 0 | 0 | 0 | 2 cents, about 2.4 by the tokens | about 1.0 cents |
+| 4 | This house would rather be remembered for one great work than for many good ones. | 16 | 0 | 0 | 0 | 2 cents, about 2.0 by the tokens | about 0.9 cents |
+| 5 | This house believes the rules of a game matter more than its players. | 19 | 0 | 0 | 0 | 2 cents, about 2.2 by the tokens | about 0.9 cents |
+| 6 | This house believes a map should be trusted over a guide. | 21 | 0 | 0 | 0 | 2 cents, about 1.8 by the tokens | about 0.9 cents |
+|  | **All six** | **121** | **0** | **0** | **0** | **12 cents, about 13.1 by the tokens** | **about 5.9 cents** |
+
+"Not checked" is how many numbers like a pointer's stood outside the brackets. The cost is Anthropic's own count, in whole cents, with the usher and the running time in it. Beside it is an estimate from the tokens and that time. The local cost is the program's estimate for the sitting on the same motion held from my own machine, which had only its speeches to pay for.
+
+Pointers at the motion or at the speaker's own words stand apart, because they quote no opponent: 9 exact, 0 relocated and 0 unresolved (sitting by sitting, 2, 2, 4, 0, 0 and 1 exact). The records hold 54 of 54 speeches, and the speakers declined none. One of them is only a note, because [my program missed the speech that came after it](#one-speech-my-program-missed). One speech ends with "I have spoken.", the report that the fixed words say is no part of a speech: Broad's opening in sitting 3. One speech was asked for more than once: Broad's closing in sitting 2. No speaker was told to wait, and the usher added no words of its own.
+
+<!-- the report ends here -->
+
+### One speech my program missed
+
+In the fifth sitting Broad first wrote one sentence, "I have the papers and the Chair's call, so I will give my opening as Broad and then report to the coordinator." Then it gave its opening, 287 words, in a second message. My program took the first message for the speech and did not read on. So the record holds the note as Broad's opening. Cicero and Omnibus were handed the note and never saw the speech. Broad was handed it too, as its own last speech, though it still had the real one in its own context.
+
+No count had shown it. The picture did: its fifth bar begins with a sliver where the others begin with a speech.
+
+**The opening holds no pointer, so the numbers above stay the same with it or without it.** What the other two would have said to it, nobody can know. [The plan](docs/hosted-plan.md) says that none of the six is held again for any reason, so the record stays as it was made, and [the whole opening stands here](docs/hosted-5-left-out.md). Anthropic's own logs of the six and of the two trials show no other speech lost.
+
+My program now reads everything a speaker writes while it has the floor. The longest of it is the speech, and whatever else there is, such as a note, is kept beside it in the record. `cbc hosted count` also names the shortest speech, so a note taken for one would show there.
+
+### Would the check notice a wrong pointer?
+
+I broke some on purpose to find out. My 27 sittings of 2026 were held on my own road. For each of the 3,468 sentences spoken in those 27 sittings I wrote one right pointer and three wrong ones. One had the last of its words changed, one the number of the sentence beside it, and one the number of the speech beside it. The right ones were all exact. Of the wrong ones, 0, 3 and 86 passed as exact too. Of the 86, 50 are the first words of a speech, such as "Chair, members of the house,". So of these three mistakes the check misses mostly the wrong speech, about once in 40. It cannot notice a pointer that gives the right number and words of a sentence that does not fit.
+
+### The two trials before them
+
+Before the six I held two trials on the real service, and neither counts in the numbers above. On January 1, 2027, three speakers on Claude Haiku 5.5 twice debated *This house would keep a promise that has become unwise.* Both times they made all nine speeches. In the first they wrote 18 pointers in brackets, all of them exact, for 2 cents. Three more numbers like a pointer's stood outside any brackets, so nothing checked them. That trial showed me three things to mend. In the second, with the mends in, they wrote 22, all of them exact, for 3 cents, and no number was left unchecked. Of those, 19 pointed at another speaker's words, as all 18 of the first trial did. You can read the second one without a key, and the first is kept beside it. Omnibus often put a pointer just before the answer it belongs to, so a number can seem to follow the wrong sentence:
+
+```bash
+uv run cbc replay sittings/hosted-trial-2-haiku-5-5.json
+```
+
+[`docs/hosted-plan.md`](docs/hosted-plan.md) says what the trials showed, what I would hold next, what I would report and what it cannot show. I froze it before the first of the six, and a test checks it by checksum.
+
+### Hold one yourself
+
+First, one command makes an environment and four agents in your Anthropic account. It starts nothing, and run again it makes only what is missing or has changed. An agent can be archived later, but never deleted:
+
+```bash
+uv run cbc hosted setup
+```
+
+Then hold a sitting. It costs real money, charged to your key:
+
+```bash
+uv run cbc debate --hosted "This house would rather be right than kind."
+```
+
+**Anthropic holds the cap, not my program.** A hosted sitting is always opened with one: 15 cents, unless you set another with `--max-cost`. It is checked before each request, so a sitting can pass it by the requests already running. At the cap the sitting pauses, and the program prints the command that carries it on under a higher one.
+
+Hosted speakers are never handed a past ruling. If one stands on your motion, the program asks you to add `--unseen`.
+
+The record has the same format as any other, so `cbc verify`, `cbc replay` and `cbc judge` read it as they read a local one. If the usher added anything to the one message it may send, or a speaker wrote more than its speech, the record says what. To count what the pointers show, and set the cost beside a local sitting on the same motion, you need no key. It counts only sittings on the docket's six motions, so it leaves out the two trials and a motion of your own:
+
+```bash
+uv run cbc hosted count sittings/<the file>.json
+```
+
+The history of a hosted sitting stays on Anthropic's side until you delete it. Once it is gone, a sitting that stopped part way cannot be carried on.
+
 ## ✅ Tested
 
-- ✅ **2,131 tests**, run by CI on every push to main and every pull request
+- ✅ **2,669 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
-- ✅ **Two kinds of stand-in.** Where a test holds a sitting, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
+- ✅ **Two kinds of stand-in.** Where a test holds a sitting on my own road, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
 - ✅ **A sitting that is stopped and resumed** ends with the same record as one that ran straight through (tested with scripted replies).
 - ✅ **The judge is tested on the real SDK against a stand-in judge server**, and every figure the tally tests expect is worked out by hand. No test judges the records in `sittings/`, and a test checks every ruling file committed in `rulings/`.
 - ✅ **The live path is tested end to end.** `cbc judge` builds its own client, as it does for a real judging, and the real SDK sends its requests over a socket to a stand-in of the Messages API on 127.0.0.1 (`tests/fake_api.py`), with a dummy key. The tests check each request body and the fallback header, the cost against the usage the server sent, and the screen and file after a refusal, a schema failure, an error in the middle of a reply, a lost connection and an overloaded API.
 - ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
 - ✅ **The Book is tested through its own commands**: sittings are held, judged and entered, and later ones follow or overturn them. With `--unseen`, every request is compared with that of a sitting with no Book, byte for byte. Other tests change a case file by hand, once carelessly and once with every checksum taken again, and `cbc book check` catches each change. One test deletes the Book, enters the rulings again and compares the files byte for byte.
+- ✅ **The hosted chamber is tested on the real SDK against a stand-in of the hosted service** on 127.0.0.1. Its usher calls the wrong seat, calls nobody, calls twice or adds words of its own, its speakers write notes before and after a speech, put the speech in their report or ask for the floor twice, its connections break at many points, and it stops at the cap. When a lost connection comes back, the screen and the speeches must come out the same as in a sitting where nothing went wrong. The stand-in is also held against the log of my first trial on the real service: played the way that trial went, it must tell the same events in the same order, apart from the moments a model stops to think. What the trials never met, such as a stop at the cap, still rests on Anthropic's documentation.
 - ✅ `ruff check` and `ruff format --check` pass
 - ✅ **The passages in this README, and its tables of rulings, findings and returning questions, are checked against their files**, and every record in `sittings/` is verified by the tests.
 
@@ -530,12 +631,18 @@ uv run pytest
 | [`docs/clerk-plan.md`](docs/clerk-plan.md) | How the clerk is checked, and what the first exam showed |
 | [`src/cbc/precedent.py`](src/cbc/precedent.py) | The Book of Precedent: what a ruling settles, when two motions ask one question, and what follows or overturns what |
 | [`docs/book-plan.md`](docs/book-plan.md) | The Book's rules, written before any ruling entered it |
-| [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `judge`, `ruling` and `tally` |
+| [`src/cbc/agents.py`](src/cbc/agents.py) | The hosted agents: their fixed words, and finding or making them |
+| [`src/cbc/hosted.py`](src/cbc/hosted.py) | One hosted sitting: who may speak, what each speaker is handed, and how a broken connection is picked up again |
+| [`src/cbc/pointers.py`](src/cbc/pointers.py) | The pointers a hosted speaker writes, and how each is looked up |
+| [`docs/hosted-plan.md`](docs/hosted-plan.md) | What is held on the hosted chamber and what is reported, written before any sitting that counts |
+| [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `draw`, `judge`, `ruling` and `tally` |
 | [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
 | [`src/cbc/shelf.py`](src/cbc/shelf.py) | The Book's commands: `book enter`, `book show`, `book find` and `book check` |
+| [`src/cbc/drawing.py`](src/cbc/drawing.py) | The picture of who points at whose words |
+| [`src/cbc/stage.py`](src/cbc/stage.py) | The hosted chamber's commands: `hosted setup`, `hosted count` and `debate --hosted` |
 | [`tests/`](tests) | The tests and the stand-ins for Claude |
 
-A few choices worth knowing about:
+A few choices worth knowing about, in a sitting held from my own machine:
 
 - **The record is the contract.** The request for each speech is built from the record and the three character files, and nothing else. That is why a stopped sitting can carry on from its file. And because the record holds every word and every pin, a replay needs no key.
 - **One sentence, one block.** Claude can cite a whole block and nothing smaller, so I choose what a pin can point at, and a pin is checked by sentence number.
@@ -543,6 +650,7 @@ A few choices worth knowing about:
 - **Speakers receive words only.** No thinking and no citation object is ever sent back to Claude.
 - **A declined speech is not the end.** If Claude's safety checks decline a speech, the program asks the API to try a second model, on the models that offer one (Claude Haiku 5.5 does not). If it is still declined, the record marks it, later speakers never see it, and the sitting carries on. No speech in the sittings kept here so far was declined, so this has run only against stand-ins.
 - **There is no `temperature` setting.** Current Claude models reject it. The dial that remains is `--effort`.
+- **A hosted sitting differs.** Its speakers keep their own context, the Chair's instruction reaches them through a tool, there is no second model, and it can be carried on only while Anthropic still has the session.
 
 ## ⚠️ What it does not do yet
 
@@ -553,6 +661,8 @@ A few choices worth knowing about:
 - **A finding is only as good as its page.** The code checks that a passage is on the page. It cannot check that the page is right, or that the passage settles the claim. The clerk may also miss a claim.
 - **The word limits are asked for, not enforced.** By a plain word count, 17 of the 18 speeches in the first sittings ran over, one of them by 158 words.
 - **A speech written to hijack the next speaker is untested on a real model.** A test checks that a speech imitating the Chair stays inside its own document. I have not tried one on Claude.
+- **Six hosted sittings on one small model are few.** They show how often a quote held here, not how often it would hold on a larger model or in a hundred more debates.
+- **A hosted speaker's longest message is taken for its speech.** If it splits a speech over two messages, only the longer one is handed to the others, and the record keeps the other beside it. And if Claude's safety checks stop a speech part of the way through, a longer note before it would be taken for the speech.
 - **Twenty returning debates on five questions are few**, all with one model speaking and one judging. They show what happened here, not how a house of other models would rule.
 - **The Book is searched by words, not by meaning.** An old question in quite other words is not found, and I have to name it.
 - **The judge hears of the past ruling from the speakers.** The program does not tell it, but every speaker has that ruling to read, and six of the nine speeches are asked to speak of it. So if the house rules the same way more often with its past ruling on the table, that may come from the speakers, from the judge or from the longer request.
@@ -563,7 +673,6 @@ A few choices worth knowing about:
 
 ## 🗺️ What comes next
 
-- **A hosted chamber** that writes this same record format.
 - **A gallery** where anyone can watch recorded sittings.
 
 ---

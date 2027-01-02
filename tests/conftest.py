@@ -12,7 +12,10 @@ import socket
 from pathlib import Path
 from types import SimpleNamespace
 
+import anthropic
 import pytest
+from fake_api import only_to
+from hosted_standin import HostedAPI
 
 from cbc import judge, precedent
 from cbc.chair import order
@@ -345,3 +348,23 @@ def fixed_record(personas):
         ),
     ]
     return record
+
+
+@pytest.fixture
+def hosted_client(monkeypatch, request):
+    """The real SDK's client, pointed at the stand-in for the hosted service and nothing else."""
+    return hosted_client_for(request.getfixturevalue("hosted"), monkeypatch)
+
+
+def hosted_client_for(api, monkeypatch):
+    for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(socket.socket, "connect", only_to(api.address))
+    return anthropic.Anthropic(api_key="test-key", auth_token=None, base_url=api.url)
+
+
+@pytest.fixture
+def hosted():
+    """A stand-in for the hosted service whose usher does as it is told."""
+    with HostedAPI() as api:
+        yield api

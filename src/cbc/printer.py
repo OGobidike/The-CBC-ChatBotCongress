@@ -1,8 +1,8 @@
 """Everything the terminal shows. A live sitting and a replay print through the same code.
 
-So a replay shows what the sitting showed. The one exception is a speech that was declined
-or came back with no words: whatever arrived of it was on the live screen, and the record
-does not keep it.
+So a replay shows what the sitting showed. The exceptions are words the record does not keep:
+whatever arrived of a speech that was declined or came back with no words, and whatever
+arrived of a try that the hosted service broke off and made again.
 
 Output is plain text, wrapped at 78 columns. Only a terminal gets anything more: bold
 headings, dimmed notes, and, while a speech is awaited, a waiting line that is wiped as soon
@@ -32,6 +32,8 @@ EMPTY = (
     "(This reply ended with no speech in it, so later speakers are not shown it. "
     "Its stop reason was {stop_reason}.)"
 )
+BROKE_OFF = "(That try broke off on the way, and the speech begins again.)"
+GOES_ON = "({seat} goes on in another message.)"
 CUT_SHORT = "(This speech reached its length limit and was cut short.)"
 
 _BOLD = "\x1b[1m"
@@ -254,6 +256,9 @@ def opening(record: dict[str, Any], out: TextIO) -> None:
     _say(out, f"Motion: {record['motion']}", hang="  ")
     speakers = ", ".join(f"{seat['name']} {seat['school']}" for seat in record["seats"])
     _say(out, f"Speakers: {speakers}", hang="  ")
+    if record.get("hosted"):
+        cap = counted(record["hosted"]["cap_cents"], "cent")
+        _say(out, f"Held on Claude Managed Agents, under a cap of {cap}.", hang="  ")
     if record.get("book"):
         _the_book(record["book"], out)
 
@@ -283,6 +288,16 @@ def _the_book(book: dict[str, Any], out: TextIO) -> None:
             _say(out, on_one_line(paragraph), indent="  ")
 
 
+def broke_off(out: TextIO) -> None:
+    """Say that what was just shown of a speech is no part of it, and that it begins again."""
+    _say(out, BROKE_OFF, indent="  ")
+
+
+def goes_on(seat: str, out: TextIO) -> None:
+    """Say that what follows is another message of the same speaker, in the same turn."""
+    _say(out, GOES_ON.format(seat=seat), indent="  ")
+
+
 def heading(seat: str, round_name: str, out: TextIO) -> None:
     """The line above a speech: who speaks, and in which round."""
     out.write("\n")
@@ -301,7 +316,29 @@ def notes(speech: dict[str, Any], record: dict[str, Any], out: TextIO) -> None:
         _say(out, EMPTY.format(stop_reason=speech["stop_reason"]), indent="  ")
     elif speech["stop_reason"] == "max_tokens":
         _say(out, CUT_SHORT, indent="  ")
+    if record.get("hosted"):
+        _out_of_order(speech["n"], record["hosted"], out)
     _say(out, usage_line(speech["model"], speech["usage"]), indent="  ", style=_DIM)
+
+
+def _out_of_order(n: int, hosted: dict[str, Any], out: TextIO) -> None:
+    """What the usher added to its message while speech `n` was due, who was told to wait, each
+    time the Chair asked again, and what the speaker wrote beside its speech."""
+    for entry in hosted["usher_added"]:
+        if entry["speech"] == n:
+            said = " ".join(entry["said"].split())
+            _say(out, f'(The usher told {entry["to"]}: "{said}")', indent="  ")
+    for entry in hosted["told_to_wait"]:
+        if entry["speech"] == n:
+            _say(out, f"({entry['who']} was told to wait: {entry['why']}.)", indent="  ")
+    for entry in hosted["asked_again"]:
+        if entry["speech"] == n:
+            _say(out, f"(The Chair asked again: {entry['why']}.)", indent="  ")
+    for entry in hosted.get("beside", []):
+        if entry["speech"] == n:
+            said = " ".join(entry["said"].split())
+            also = f'({entry["who"]} also wrote this, which is no part of its speech: "{said}")'
+            _say(out, also, indent="  ")
 
 
 def _read_back(number: int, pin: dict[str, Any], record: dict[str, Any]) -> str:
@@ -361,6 +398,30 @@ def stopped_at_cost(record: dict[str, Any], spent: float, limit: float, out: Tex
     )
 
 
+def stopped_at_cap(record: dict[str, Any], out: TextIO) -> None:
+    """Say that the cap Anthropic holds ended a hosted sitting early, and before which speech."""
+    seat, round_name = chair.order()[len(record["speeches"])]
+    cap = counted(record["hosted"]["cap_cents"], "cent")
+    out.write("\n")
+    _say(
+        out,
+        f"(The sitting stopped before {seat}'s {round_name} was made: it has reached its cap of "
+        f"{cap}. The record is kept, and the sitting can be carried on under a higher cap.)",
+    )
+
+
+def cut_at_cap(record: dict[str, Any], out: TextIO) -> None:
+    """Say that the cap stopped the last speaker, whose speech may not be whole."""
+    last, cap = record["speeches"][-1], counted(record["hosted"]["cap_cents"], "cent")
+    out.write("\n")
+    _say(
+        out,
+        f"(The cap of {cap} stopped {last['seat']} here, and there may be more of its "
+        f"{last['round']} to come. The record is kept, and the sitting can be carried on under a "
+        "higher cap.)",
+    )
+
+
 def closing(record: dict[str, Any], out: TextIO, *, standing: bool = False) -> None:
     """The end of a sitting: the flow sheet, and a note first if speeches are still to come."""
     held, due = len(record["speeches"]), len(chair.order())
@@ -410,6 +471,8 @@ def flow_sheet(record: dict[str, Any], out: TextIO, *, standing: bool = False) -
     if sheet["past_ruling"] is not None:
         _say(out, _past_ruling_line(sheet["past_ruling"]))
     _say(out, _cost_line(sheet))
+    if record.get("hosted"):
+        _say(out, _hosted_cost_line(record["hosted"]))
     out.write("\n")
     _say(out, WHAT_A_PIN_PROVES)
 
@@ -490,6 +553,17 @@ def _cost_line(sheet: dict[str, Any]) -> str:
         left_out = counted(unpriced, "speech", "speeches")
         line += f", not counting {left_out} made by a model with no listed price"
     return line + "."
+
+
+def _hosted_cost_line(hosted: dict[str, Any]) -> str:
+    """What the service itself counted, which is what the cap is held against."""
+    cap = counted(hosted["cap_cents"], "cent")
+    if hosted["cost_cents"] is None:
+        return f"Anthropic has given no count of the cost. The cap is {cap}."
+    return (
+        "That counts the speeches alone. Anthropic's own count, with the usher and the running "
+        f"time: {counted(hosted['cost_cents'], 'cent')}, under a cap of {cap}."
+    )
 
 
 def replay(record: dict[str, Any], out: TextIO, *, standing: bool = False) -> None:

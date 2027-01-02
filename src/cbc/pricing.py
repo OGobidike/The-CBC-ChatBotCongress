@@ -42,11 +42,15 @@ PRICES = {
 
 # Claude Haiku 5.5 costs more once one prompt holds over 100,000 tokens, cached ones included.
 # A lookup by the clerk reports the sum of all it read, search after search, so there the
-# dearer price can be used too early: the estimate then errs on the high side.
+# dearer price can be used too early: the estimate then errs on the high side. A speech of a
+# hosted sitting is such a sum as well, of the two or three requests it took.
 LONG_PROMPT = 100_000
 LONG_PROMPT_PRICES = {
     "claude-haiku-5-5": Price(input=0.50, output=2.50, cache_write=0.625, cache_read=0.05),
 }
+
+# An hour of a session on Claude Managed Agents in which at least one agent was running.
+RUNNING_HOUR = 0.08
 
 # One web search, on any model. Opening a page costs nothing beyond the tokens it adds.
 SEARCH_PRICE = 0.01
@@ -67,15 +71,16 @@ def limit_to_finish(spent: float, to_come: float) -> float:
     return math.ceil(round((spent + to_come) * 100, 6)) / 100
 
 
-def estimate_cost(model: str, usage: dict[str, int]) -> float | None:
-    """The estimated cost of one reply in US dollars, or None for an unlisted model."""
+def estimate_cost(model: str, usage: dict[str, int], *, summed: bool = False) -> float | None:
+    """The estimated cost of one reply in US dollars, or None for an unlisted model. `summed`
+    says that the usage is of many short requests together, none of them a long prompt."""
     price = PRICES.get(model)
     if price is None:
         return None
     fresh = _count(usage, "input_tokens")
     written = _count(usage, "cache_creation_input_tokens")
     read = _count(usage, "cache_read_input_tokens")
-    if fresh + written + read > LONG_PROMPT:
+    if fresh + written + read > LONG_PROMPT and not summed:
         price = LONG_PROMPT_PRICES.get(model, price)
     tokens = (
         fresh * price.input

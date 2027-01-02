@@ -152,7 +152,7 @@ def instructions() -> list[list[Any]]:
 def words_sha256() -> str:
     """The checksum of the fixed words as they are now. A record keeps it, so a paper is only
     ever compared with one written in the same words."""
-    return judge.sha256(_canonical(instructions()))
+    return judge.sha256(canonical(instructions()))
 
 
 def words_have_changed() -> bool:
@@ -164,7 +164,7 @@ def plan_has_changed(plan: bytes) -> bool:
     return judge.sha256(plan) != FROZEN[PLAN]
 
 
-def _canonical(value: Any) -> bytes:
+def canonical(value: Any) -> bytes:
     """JSON with its keys sorted, no spaces and no escapes, as every checksum here is taken."""
     text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return text.encode("utf-8")
@@ -327,7 +327,7 @@ def entry_of(case: dict[str, Any]) -> dict[str, Any]:
 
 
 def version_sha256(version: dict[str, Any]) -> str:
-    return judge.sha256(_canonical(version))
+    return judge.sha256(canonical(version))
 
 
 def _other(side: str) -> str:

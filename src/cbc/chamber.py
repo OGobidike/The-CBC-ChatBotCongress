@@ -314,12 +314,18 @@ def _check_before_a_request(
 ) -> None:
     """Refuse a sitting that would send a bad request or write an untrue record."""
     settings = record["settings"]
-    if settings["effort"] not in EFFORTS:
-        raise ValueError(f"effort must be one of {', '.join(EFFORTS)}; got {settings['effort']!r}")
     if settings["chair"] not in chair.CHAIRS:
         raise ValueError(
             f"chair must be one of {', '.join(chair.CHAIRS)}; got {settings['chair']!r}"
         )
+    check_it_can_be_held(record, personas, provenance)
+
+
+def check_it_can_be_held(record: dict[str, Any], personas: dict[str, str], provenance: str) -> None:
+    """What holds on either road before a sitting is begun or carried on. Raises ValueError."""
+    effort = record["settings"]["effort"]
+    if effort not in EFFORTS:
+        raise ValueError(f"effort must be one of {', '.join(EFFORTS)}; got {effort!r}")
     if record["provenance"] != provenance:
         raise ValueError(
             f"this record is {record['provenance']}, and a {provenance} sitting cannot add to it"

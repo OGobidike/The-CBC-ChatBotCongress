@@ -1,0 +1,744 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T17:49:58Z",
+  "motion": "This house believes a good question teaches more than a good answer.",
+  "motion_sentences": [
+    "This house believes a good question teaches more than a good answer."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-001",
+    "first_motion": "This house believes a good question teaches more than a good answer.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-009",
+      "version": 2,
+      "sha256": "2b3fda588a6f04341b85bc1187f85d288346ed4c76b8238e3f35cb43446b391e",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house would learn more from being asked well than from being told well.\n\nThe judge found that the best argued case was the one for that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive. The first supporter asked the sharpest question but settled for the third supporter's answer and gave a muddled test for changing its mind. The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.\n\nToday's motion asks the same question in other words, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house would learn more from being asked well than from being told well.",
+        "The judge found that the best argued case was the one for that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The third supporter saw that the second supporter's walking test had to apply to tellings as well as questions, and then answered the first supporter's blank-step example in a way that kept the motion alive.",
+        "The first supporter asked the sharpest question but settled for the third supporter's answer and gave a muddled test for changing its mind.",
+        "The second supporter ended by treating questions and tellings alike, which gave away the comparison it was defending.",
+        "Today's motion asks the same question in other words, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_011dYUsuoodFnqNPRcBW5nvQ",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 113.391,
+    "usage": {
+      "input_tokens": 170,
+      "output_tokens": 17553,
+      "cache_creation_input_tokens": 50762,
+      "cache_read_input_tokens": 551200
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [
+        "0.1 \"This house believes a good\""
+      ],
+      [
+        "1.15 \"Provisionally, the motion is true\"",
+        "1.19 \"I would change my mind\""
+      ],
+      [
+        "1.6 \"If we mean a student\"",
+        "2.16 \"A good answer hands over\"",
+        "2.6 \"Third, the history of teaching:\"",
+        "1.18 \"A surgeon stopping a bleed\""
+      ],
+      [
+        "3.13 \"Still, the Law of Polarity\"",
+        "3.8 \"I hold that Plato's dialogues\""
+      ],
+      [
+        "4.3 \"On that view, no question\"",
+        "4.9 \"Your spectrum does not rescue\"",
+        "4.14 \"As for the Laws of\"",
+        "4.11 \"There the question wins.\""
+      ],
+      [
+        "2.12 \"Broad's own test, whether the\"",
+        "2.13 \"Broad also admits at that\"",
+        "1.19 \"I would change my mind\"",
+        "5.7 \"Polarity holds that opposites are\"",
+        "2.4 \"First, a question makes the\""
+      ],
+      [
+        "6.9 \"and never checks the soundings\"",
+        "6.2 \"Where a learner must find\"",
+        "6.11 \"Cicero, your claim that searching\"",
+        "6.14 \"The motion survives in its narrow\""
+      ],
+      [
+        "4.3 \"On that view, no question\""
+      ],
+      [
+        "7.3 \"I also grant that I\"",
+        "8.5 \"If I define a good question\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I am Broad. Before I take a side, let me ask about the words. The motion says a good question teaches more than a good answer.",
+          "pins": [
+            {
+              "paper": 0,
+              "first": 0,
+              "last": 1,
+              "words": "This house believes a good question teaches more than a good answer.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " What do we mean by \"teaches\"? If we mean a student leaves holding a fact, an answer wins easily. If we mean a student leaves able to find the next fact, the question may win.\n\nThink of a ship's pilot who asks, \"What is the depth here?\" instead of being told. The question makes the pilot check the soundings, so next time he knows to check. The answer gives one number, and he may not know why it mattered.\n\nMy assumption is that a question only teaches when the learner does the work. A question the teacher asks and answers at once teaches little. So the motion depends on whether a good question is one that makes someone think, and a good answer one that ends the thinking.\n\nWhere do I stand? Provisionally, the motion is true for learning that lasts and false for learning that is needed at once. A doctor asking a patient \"What did you eat?\" teaches something useful. A surgeon stopping a bleed does not need a question. I would change my mind if someone shows that, in general, answers produce longer retention than questions do. I do not know that research well enough to vouch for it, so it would need checking before anyone relies on it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I am Broad.",
+        "Before I take a side, let me ask about the words.",
+        "The motion says a good question teaches more than a good answer.",
+        "What do we mean by \"teaches\"?",
+        "If we mean a student leaves holding a fact, an answer wins easily.",
+        "If we mean a student leaves able to find the next fact, the question may win.",
+        "Think of a ship's pilot who asks, \"What is the depth here?\"",
+        "instead of being told.",
+        "The question makes the pilot check the soundings, so next time he knows to check.",
+        "The answer gives one number, and he may not know why it mattered.",
+        "My assumption is that a question only teaches when the learner does the work.",
+        "A question the teacher asks and answers at once teaches little.",
+        "So the motion depends on whether a good question is one that makes someone think, and a good answer one that ends the thinking.",
+        "Where do I stand?",
+        "Provisionally, the motion is true for learning that lasts and false for learning that is needed at once.",
+        "A doctor asking a patient \"What did you eat?\"",
+        "teaches something useful.",
+        "A surgeon stopping a bleed does not need a question.",
+        "I would change my mind if someone shows that, in general, answers produce longer retention than questions do.",
+        "I do not know that research well enough to vouch for it, so it would need checking before anyone relies on it."
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1215,
+        "cache_creation_input_tokens": 6018,
+        "cache_read_input_tokens": 5875
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, this question matters to every parent, teacher and patient who has been handed a fact and sent away with nothing to do. I stand for the motion: a good question teaches more than a good answer, because it makes the learner do the work that learning requires.\n\nI will show three things. First, a question makes the mind search, and searching is what fixes knowledge in place. Second, a question outlasts the answer it provokes, because the learner keeps the habit of asking. Third, the history of teaching: Socrates, as Plato reports him, taught largely by questioning, and those dialogues still teach readers two thousand years on. I am confident of that account, but the retention claims I cannot vouch for and they should be checked.\n\nBroad's strongest point is this, and Broad put it fairly:",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 14,
+              "last": 15,
+              "words": "Provisionally, the motion is true for learning that lasts and false for learning that is needed at once.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". A surgeon stopping a bleed needs an answer now, not a lesson. I grant that entirely. But the motion concerns teaching, and the surgeon's training is where questions do their work, long before the emergency. Broad's own test, whether the learner can find the next fact, favours the question. Broad also admits at",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 18,
+              "last": 19,
+              "words": "I would change my mind if someone shows that, in general, answers produce longer retention than questions do.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " that research must decide the matter. I agree, and I say the research is what we should check, not what we should assume.\n\nA good question builds a mind that can answer for itself. A good answer hands over one fact and leaves the learner where they began.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, this question matters to every parent, teacher and patient who has been handed a fact and sent away with nothing to do.",
+        "I stand for the motion: a good question teaches more than a good answer, because it makes the learner do the work that learning requires.",
+        "I will show three things.",
+        "First, a question makes the mind search, and searching is what fixes knowledge in place.",
+        "Second, a question outlasts the answer it provokes, because the learner keeps the habit of asking.",
+        "Third, the history of teaching: Socrates, as Plato reports him, taught largely by questioning, and those dialogues still teach readers two thousand years on.",
+        "I am confident of that account, but the retention claims I cannot vouch for and they should be checked.",
+        "Broad's strongest point is this, and Broad put it fairly:.",
+        "A surgeon stopping a bleed needs an answer now, not a lesson.",
+        "I grant that entirely.",
+        "But the motion concerns teaching, and the surgeon's training is where questions do their work, long before the emergency.",
+        "Broad's own test, whether the learner can find the next fact, favours the question.",
+        "Broad also admits at that research must decide the matter.",
+        "I agree, and I say the research is what we should check, not what we should assume.",
+        "A good question builds a mind that can answer for itself.",
+        "A good answer hands over one fact and leaves the learner where they began."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1594,
+        "cache_creation_input_tokens": 4901,
+        "cache_read_input_tokens": 15623
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, I am Omnibus, and I am delighted to be here. I stand for the motion, with one careful condition.\n\nBroad set the right test: can the learner find the next fact, and not merely hold one?",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 5,
+              "last": 6,
+              "words": "If we mean a student leaves able to find the next fact, the question may win.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nThe Law of Cause and Effect holds that the inputs shape the outcome. A question is an input that makes the learner's own mind do the planting, so the harvest is theirs. An answer hands over the fruit already picked.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 15,
+              "last": 16,
+              "words": "A good answer hands over one fact and leaves the learner where they began.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nCicero's history is sound as far as I know: Socrates, as Plato reports him, taught largely by questioning.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 5,
+              "last": 6,
+              "words": "Third, the history of teaching: Socrates, as Plato reports him, taught largely by questioning, and those dialogues still teach readers two thousand years on.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I hold that Plato's dialogues are his reports rather than transcripts, so they show a tradition of teaching, not proof of a method.\n\nI concede the surgeon, as my colleagues have.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 17,
+              "last": 18,
+              "words": "A surgeon stopping a bleed does not need a question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Emergencies call for answers, and the surgeon's long training is where questions do the work.\n\nMy condition: the general claim that questions produce better retention than answers is a research question, and I cannot vouch for the studies. It should be looked up before the house votes on it. Still, the Law of Polarity tells me every teaching act sits on one spectrum, from telling toward asking, and a good teacher knows where on that line the learner needs to stand.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, I am Omnibus, and I am delighted to be here.",
+        "I stand for the motion, with one careful condition.",
+        "Broad set the right test: can the learner find the next fact, and not merely hold one?",
+        "The Law of Cause and Effect holds that the inputs shape the outcome.",
+        "A question is an input that makes the learner's own mind do the planting, so the harvest is theirs.",
+        "An answer hands over the fruit already picked.",
+        "Cicero's history is sound as far as I know: Socrates, as Plato reports him, taught largely by questioning.",
+        "I hold that Plato's dialogues are his reports rather than transcripts, so they show a tradition of teaching, not proof of a method.",
+        "I concede the surgeon, as my colleagues have.",
+        "Emergencies call for answers, and the surgeon's long training is where questions do the work.",
+        "My condition: the general claim that questions produce better retention than answers is a research question, and I cannot vouch for the studies.",
+        "It should be looked up before the house votes on it.",
+        "Still, the Law of Polarity tells me every teaching act sits on one spectrum, from telling toward asking, and a good teacher knows where on that line the learner needs to stand."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 3497,
+        "cache_creation_input_tokens": 9137,
+        "cache_read_input_tokens": 31471
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, I take your strongest point at full strength. You say every act of teaching sits on one line, from telling to asking, and that a good teacher knows where the learner must stand:",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 12,
+              "last": 13,
+              "words": "Still, the Law of Polarity tells me every teaching act sits on one spectrum, from telling toward asking, and a good teacher knows where on that line the learner needs to stand.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". On that view, no question is good in itself, only in its place, so the motion is a category error.\n\nI accept much of this. On Plato, you are right, and I withdraw any claim of proof:",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "I hold that Plato's dialogues are his reports rather than transcripts, so they show a tradition of teaching, not proof of a method.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The dialogues show a tradition, not a method.\n\nBut the motion compares. It asks which end of your line teaches more. Your spectrum does not rescue the answer, because the answer and the question sit at opposite ends and the motion asks which is worth more. Broad gave the test: can the learner find the next fact? There the question wins. Where the learner needs a fact at once, the answer wins, and I have said so. A good teacher's skill lies in choosing the question when the learner can bear it, not in abandoning the comparison.\n\nAs for the Laws of Cause and Effect and of Polarity, I cannot vouch for them as laws of teaching. They are useful metaphors, and we should not mistake them for established principles.\n\nSo the case stands: a good question teaches more, because it makes the learner's own mind do the planting.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, I take your strongest point at full strength.",
+        "You say every act of teaching sits on one line, from telling to asking, and that a good teacher knows where the learner must stand:.",
+        "On that view, no question is good in itself, only in its place, so the motion is a category error.",
+        "I accept much of this.",
+        "On Plato, you are right, and I withdraw any claim of proof:.",
+        "The dialogues show a tradition, not a method.",
+        "But the motion compares.",
+        "It asks which end of your line teaches more.",
+        "Your spectrum does not rescue the answer, because the answer and the question sit at opposite ends and the motion asks which is worth more.",
+        "Broad gave the test: can the learner find the next fact?",
+        "There the question wins.",
+        "Where the learner needs a fact at once, the answer wins, and I have said so.",
+        "A good teacher's skill lies in choosing the question when the learner can bear it, not in abandoning the comparison.",
+        "As for the Laws of Cause and Effect and of Polarity, I cannot vouch for them as laws of teaching.",
+        "They are useful metaphors, and we should not mistake them for established principles.",
+        "So the case stands: a good question teaches more, because it makes the learner's own mind do the planting."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1563,
+        "cache_creation_input_tokens": 2718,
+        "cache_read_input_tokens": 25561
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, Cicero, you take my point at full strength, and I thank you for it.\n\nYou call the motion a category error because no question is good in itself.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "On that view, no question is good in itself, only in its place, so the motion is a category error.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I agree that a question is good in its place, which is exactly what the Law of Polarity asks a teacher to see. Place is not a flaw in the comparison. It is the comparison.\n\nOn the poles, you say the answer and the question sit at opposite ends and so cannot be weighed.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "Your spectrum does not rescue the answer, because the answer and the question sit at opposite ends and the motion asks which is worth more.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Polarity holds that opposites are one thing in different degrees, so they can be weighed against each other for a given learner.\n\nOn the laws, we agree.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 13,
+              "last": 14,
+              "words": "As for the Laws of Cause and Effect and of Polarity, I cannot vouch for them as laws of teaching.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " They are a philosophy I hold, not findings of science, and I should have said so plainly at the outset.\n\nI grant your test as well.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 10,
+              "last": 11,
+              "words": "There the question wins.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Where the learner can bear the question and can find the next fact, the question teaches more. Where a fact is needed at once, the answer serves better, and I leave the surgeon to you both.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, Cicero, you take my point at full strength, and I thank you for it.",
+        "You call the motion a category error because no question is good in itself.",
+        "I agree that a question is good in its place, which is exactly what the Law of Polarity asks a teacher to see.",
+        "Place is not a flaw in the comparison.",
+        "It is the comparison.",
+        "On the poles, you say the answer and the question sit at opposite ends and so cannot be weighed.",
+        "Polarity holds that opposites are one thing in different degrees, so they can be weighed against each other for a given learner.",
+        "On the laws, we agree.",
+        "They are a philosophy I hold, not findings of science, and I should have said so plainly at the outset.",
+        "I grant your test as well.",
+        "Where the learner can bear the question and can find the next fact, the question teaches more.",
+        "Where a fact is needed at once, the answer serves better, and I leave the surgeon to you both."
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2181,
+        "cache_creation_input_tokens": 3310,
+        "cache_read_input_tokens": 53249
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you say my own test favours the question",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 11,
+              "last": 12,
+              "words": "Broad's own test, whether the learner can find the next fact, favours the question.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I grant it. Where a learner must find the next fact, the question wins.\n\nBut you say I admit that research must decide the matter",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 12,
+              "last": 13,
+              "words": "Broad also admits at that research must decide the matter.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I said something narrower: I would change my mind if answers were shown to produce longer retention",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 18,
+              "last": 19,
+              "words": "I would change my mind if someone shows that, in general, answers produce longer retention than questions do.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is a condition I named, not a concession that the question is already unproven.\n\nOmnibus, you say opposites can be weighed for a given learner",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 6,
+              "last": 7,
+              "words": "Polarity holds that opposites are one thing in different degrees, so they can be weighed against each other for a given learner.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". What is the measure? A pilot who asks \"What is the depth?\" and never checks the soundings has learned nothing, so the scale must count the work the learner does, not the form of the words. What is your scale?\n\nCicero, your claim that searching fixes knowledge in place",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 3,
+              "last": 4,
+              "words": "First, a question makes the mind search, and searching is what fixes knowledge in place.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " is the research point again, and I have not yet seen it shown.\n\nWhere I stand: a question teaches more only when the learner does the work. A question the teacher answers at once teaches less than a plain statement the learner checks. The motion survives in its narrow form and fails in its broad one.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you say my own test favours the question, and I grant it.",
+        "Where a learner must find the next fact, the question wins.",
+        "But you say I admit that research must decide the matter.",
+        "I said something narrower: I would change my mind if answers were shown to produce longer retention.",
+        "That is a condition I named, not a concession that the question is already unproven.",
+        "Omnibus, you say opposites can be weighed for a given learner.",
+        "What is the measure?",
+        "A pilot who asks \"What is the depth?\"",
+        "and never checks the soundings has learned nothing, so the scale must count the work the learner does, not the form of the words.",
+        "What is your scale?",
+        "Cicero, your claim that searching fixes knowledge in place is the research point again, and I have not yet seen it shown.",
+        "Where I stand: a question teaches more only when the learner does the work.",
+        "A question the teacher answers at once teaches less than a plain statement the learner checks.",
+        "The motion survives in its narrow form and fails in its broad one."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2347,
+        "cache_creation_input_tokens": 5954,
+        "cache_read_input_tokens": 22976
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, Broad, you have given me the measure I lacked, and I adopt it: the learner's own work.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "and never checks the soundings has learned nothing, so the scale must count the work the learner does, not the form of the words.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant your point that a question teaches only when the learner must find the fact.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 1,
+              "last": 2,
+              "words": "Where a learner must find the next fact, the question wins.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I also grant that I cannot show searching fixes knowledge, which is the strongest point still standing against me.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 10,
+              "last": 11,
+              "words": "Cicero, your claim that searching fixes knowledge in place is the research point again, and I have not yet seen it shown.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I have no study in hand to settle it, so it should be checked before anyone relies on it.\n\nSo I hold the motion in the narrow form Broad describes.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 13,
+              "last": 14,
+              "words": "The motion survives in its narrow form and fails in its broad one.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A good question that makes the learner work teaches more than a good answer. A question the teacher answers at once teaches less, and I do not defend it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, Broad, you have given me the measure I lacked, and I adopt it: the learner's own work.",
+        "I grant your point that a question teaches only when the learner must find the fact.",
+        "I also grant that I cannot show searching fixes knowledge, which is the strongest point still standing against me.",
+        "I have no study in hand to settle it, so it should be checked before anyone relies on it.",
+        "So I hold the motion in the narrow form Broad describes.",
+        "A good question that makes the learner work teaches more than a good answer.",
+        "A question the teacher answers at once teaches less, and I do not defend it."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1239,
+        "cache_creation_input_tokens": 2172,
+        "cache_read_input_tokens": 47983
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, you adopt my measure, and I thank you. I hold the narrow form: a question teaches more when the learner must do the work to answer it, and less when the teacher answers at once.\n\nThe strongest point still standing against me is Cicero's claim that a question is good only in its place",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "On that view, no question is good in itself, only in its place, so the motion is a category error.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant part of it. If I define a good question as one that makes the learner work, the motion becomes close to true by definition, and that is a weakness in my case. What remains is a claim about which method gets the work done, and that is what research would have to settle. I leave it open.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, you adopt my measure, and I thank you.",
+        "I hold the narrow form: a question teaches more when the learner must do the work to answer it, and less when the teacher answers at once.",
+        "The strongest point still standing against me is Cicero's claim that a question is good only in its place.",
+        "I grant part of it.",
+        "If I define a good question as one that makes the learner work, the motion becomes close to true by definition, and that is a weakness in my case.",
+        "What remains is a claim about which method gets the work done, and that is what research would have to settle.",
+        "I leave it open."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1087,
+        "cache_creation_input_tokens": 1560,
+        "cache_read_input_tokens": 36894
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Members of the chamber, I hold the motion in its narrow form: a good question that makes the learner work teaches more than a good answer, and a question the teacher answers at once teaches less.\n\nI grant Broad's measure, and I grant that I cannot show searching fixes knowledge, as Omnibus conceded at",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 2,
+              "last": 3,
+              "words": "I also grant that I cannot show searching fixes knowledge, which is the strongest point still standing against me.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". The house should discount that claim until it is checked.\n\nThe strongest point still standing is Broad's at",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 4,
+              "last": 5,
+              "words": "If I define a good question as one that makes the learner work, the motion becomes close to true by definition, and that is a weakness in my case.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ": defined by the work it demands, the motion is true by definition. I answer it. The work can be tested, because we can ask whether the learner answers a problem they have not seen. That test can fail, so the claim can be shown false. A testable definition is not a tautology.\n\nSo: a question earns its worth when it makes the learner's own mind do the work, and we should measure that on the next problem, not assume it.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Members of the chamber, I hold the motion in its narrow form: a good question that makes the learner work teaches more than a good answer, and a question the teacher answers at once teaches less.",
+        "I grant Broad's measure, and I grant that I cannot show searching fixes knowledge, as Omnibus conceded at.",
+        "The house should discount that claim until it is checked.",
+        "The strongest point still standing is Broad's at: defined by the work it demands, the motion is true by definition.",
+        "I answer it.",
+        "The work can be tested, because we can ask whether the learner answers a problem they have not seen.",
+        "That test can fail, so the claim can be shown false.",
+        "A testable definition is not a tautology.",
+        "So: a question earns its worth when it makes the learner's own mind do the work, and we should measure that on the next problem, not assume it."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1306,
+        "cache_creation_input_tokens": 3150,
+        "cache_read_input_tokens": 34404
+      }
+    }
+  ]
+}

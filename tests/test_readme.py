@@ -5,13 +5,15 @@ import io
 import re
 import shlex
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 import pytest
 from book_standin import debate
+from conftest import committed_records
 
-from cbc import cli, exam, findings, judge, pricing, printer, ruling
-from cbc.record import load
+from cbc import cli, exam, findings, hosted, judge, pointers, pricing, printer, ruling
+from cbc.record import count_checks, load, paper_sentences
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -508,3 +510,102 @@ def test_the_readme_and_the_help_point_to_an_exam_that_can_be_marked(capsys):
 def test_ruff_leaves_the_notes_in_findings_alone():
     settings = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert "findings" in settings["tool"]["ruff"]["extend-exclude"]
+
+
+def test_the_readme_tells_of_the_hosted_sittings_that_were_held():
+    records = {path.name: load(path) for path in committed_records()}
+    judged = {ruling.load(path)["record"]["file"] for path in (ROOT / "rulings").glob("*.json")}
+    left = [name for name in records if name not in {Path(file).name for file in judged}]
+    assert left and all(name.startswith("hosted-") for name in left)
+    readme = flat_readme()
+    assert "Every sitting in `sittings/` but the hosted ones is already judged" in readme
+
+    trial = records["hosted-trial-haiku-5-5.json"]
+    made = sum(speech["state"] == "delivered" for speech in trial["speeches"])
+    pins = count_checks(trial)
+    cents = trial["hosted"]["cost_cents"]
+    assert (made, pins["relocated"], pins["unresolved"]) == (9, 0, 0)
+    told = f"In the first they wrote {pins['exact']} pointers in brackets, all of them exact,"
+    assert f"{told} for {cents} cents." in readme
+    texts = ["".join(part["text"] for part in speech["segments"]) for speech in trial["speeches"]]
+    assert sum(map(pointers.numbers_left, texts)) == 3
+    assert "Three more numbers like a pointer's stood outside any brackets" in readme
+    assert f"twice debated *{trial['motion']}*" in readme
+
+    again = records["hosted-trial-2-haiku-5-5.json"]
+    texts = ["".join(part["text"] for part in speech["segments"]) for speech in again["speeches"]]
+    assert sum(speech["state"] == "delivered" for speech in again["speeches"]) == 9
+    assert "Both times they made all nine speeches." in readme
+    pins = count_checks(again)
+    assert (again["motion"], pins["relocated"], pins["unresolved"]) == (trial["motion"], 0, 0)
+    told = (
+        f"they wrote {pins['exact']}, all of them exact, for {again['hosted']['cost_cents']} cents"
+    )
+    first, second = (
+        sum(
+            pointers.at_another_speaker(mark, one, n)
+            for n, made in enumerate(one["hosted"]["marks"], start=1)
+            for mark in made
+        )
+        for one in (trial, again)
+    )
+    assert (
+        f"Of those, {second} pointed at another speaker's words, as all {first} of the first "
+        "trial did."
+    ) in readme and first == count_checks(trial)["exact"]
+    assert sum(map(pointers.numbers_left, texts)) == 0
+    assert f"{told}, and no number was left unchecked." in readme
+
+    trials = [
+        one for one in records.values() if one.get("hosted") and one["motion"] == trial["motion"]
+    ]
+    assert len(trials) == 2 and all(one["started"].startswith("2027-01-01") for one in trials)
+    assert "Before the six I held two trials on the real service" in readme
+    assert "On January 1, 2027, three speakers" in readme
+    assert sum(len(one["speeches"]) for one in trials) == 18
+
+
+def test_the_check_notices_a_pointer_broken_on_purpose_as_often_as_the_readme_says():
+    """Every sentence spoken on the local road is pointed at rightly, and then wrongly in three
+    ways, by a speech that would come after the last."""
+    exact, every, openings = Counter(), 0, 0
+    sittings = [one for one in map(load, committed_records()) if one["started"] < "2027"]
+    for record in sittings:
+        papers = {
+            speech["n"]: paper_sentences(record, speech["n"]) for speech in record["speeches"]
+        }
+        last = len(papers) + 1
+        for paper, sentences in papers.items():
+            beside = paper + 1 if paper + 1 in papers else paper - 1
+            for n, sentence in enumerate(sentences, start=1):
+                words = sentence.split()[:5]
+                other = n + 1 if n < len(sentences) else n - 1
+                pointed = {
+                    "right": (paper, n, words),
+                    "word": (paper, n, [*words[:-1], "zebra"]),
+                    "sentence": (paper, other, words),
+                    "speech": (beside, n, words),
+                }
+                every += 1
+                for kind, (at, number, said) in pointed.items():
+                    mark = f'{at}.{number} "{" ".join(said)}"'
+                    held = pointers.pin_for(mark, record, last)["check"] == "exact"
+                    exact[kind] += held
+                    openings += held and kind == "speech" and n == 1
+    readme = flat_readme()
+    assert exact["right"] == every
+    assert f"For each of the {every:,} sentences spoken in those {len(sittings)} sittings" in readme
+    wrong = [exact[kind] for kind in ("word", "sentence", "speech")]
+    assert "Of the wrong ones, {}, {} and {} passed as exact too.".format(*wrong) in readme
+    assert f"Of the {wrong[2]}, {openings} are the first words of a speech" in readme
+    assert f"about once in {round(every / wrong[2])}" in readme
+
+
+def test_every_command_of_the_hosted_part_is_one_the_program_takes():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    part = readme.split("## 🛰️ A hosted sitting")[1].split("\n## ")[0]
+    commands = re.findall(r"```bash\nuv run cbc (.+)\n```", part)
+    assert len(commands) == 4
+    for command in commands:
+        cli.build_parser().parse_args(shlex.split(command.replace("<the file>", "a")))
+    assert f"{hosted.DEFAULT_CAP} cents, unless you set another with `--max-cost`" in part

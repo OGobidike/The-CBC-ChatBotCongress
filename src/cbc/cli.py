@@ -1,7 +1,8 @@
 """The command line: hold a sitting, replay or check a record, and judge it blind.
 
-The clerk's commands are in desk.py and the Book of Precedent's in shelf.py. Both use this
-module's helpers, so they are imported where they are needed and not at the top.
+The clerk's commands are in desk.py, the Book of Precedent's in shelf.py and the hosted
+chamber's in stage.py. All three use this module's helpers, so they are imported where they are
+needed and not at the top.
 """
 
 import argparse
@@ -58,8 +59,8 @@ JUDGE_NO_KEY = NO_KEY.replace("to hold a sitting", "to judge a sitting")
 NO_MOTION = 'Give the motion in quotes: cbc debate "This house would ..."'
 RESUME_KEEPS_ITS_SETTINGS = (
     "--resume carries on with the motion and settings in the record. "
-    "Leave out --model, --effort, --chair, --no-fallbacks and --out, and --same, --reversed, "
-    "--apart and --unseen."
+    "Leave out --hosted, --model, --effort, --chair, --no-fallbacks and --out, and --same, "
+    "--reversed, --apart and --unseen."
 )
 RESUME_KEEPS_ITS_RULING = (
     "--resume carries on with the record and settings in the ruling file. Leave out the "
@@ -82,6 +83,7 @@ COMMAND_LABELS = (
     "Replay it with:",
     "Move it with:",
     "Enter it with:",
+    "Set it up with:",
 )
 # Shown when the API refuses a sitting's first request outright. These are the two parts of
 # a request's shape that can be changed from the command line.
@@ -143,7 +145,7 @@ def build_parser() -> argparse.ArgumentParser:
         ),
         epilog=WHAT_A_PIN_PROVES,
     )
-    commands = parser.add_subparsers(dest="command", required=True)
+    commands = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
     debate = commands.add_parser(
         "debate",
@@ -152,8 +154,22 @@ def build_parser() -> argparse.ArgumentParser:
         description="Hold a sitting on a motion: nine speeches, streamed here and recorded.",
     )
     debate.add_argument("motion", nargs="?", help="the motion to debate, in quotes")
+    from cbc import desk, hosted, shelf, stage
+
     debate.add_argument(
-        "--model", help=f"the Claude model that plays every speaker (default: {DEFAULT_MODEL})"
+        "--hosted",
+        action="store_true",
+        help=(
+            "hold it on Claude Managed Agents, where the speakers run as agents on Anthropic's "
+            "side (beta; set it up first with cbc hosted setup)"
+        ),
+    )
+    debate.add_argument(
+        "--model",
+        help=(
+            f"the Claude model that plays every speaker (default: {DEFAULT_MODEL}; with "
+            f"--hosted: {hosted.DEFAULT_MODEL})"
+        ),
     )
     debate.add_argument(
         "--effort",
@@ -174,11 +190,11 @@ def build_parser() -> argparse.ArgumentParser:
     debate.add_argument(
         "--max-cost",
         type=float,
-        default=DEFAULT_MAX_COST,
         metavar="D",
         help=(
             "stop before a speech once the sitting's estimated cost has reached this many "
-            "dollars (default: %(default).2f)"
+            f"dollars (default: {DEFAULT_MAX_COST:.2f}); with --hosted, the cap Anthropic holds "
+            f"on the whole sitting (default: {hosted.DEFAULT_CAP / 100:.2f})"
         ),
     )
     debate.add_argument(
@@ -194,8 +210,6 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="do not ask the API to run a declined request again on another model",
     )
-
-    from cbc import desk, shelf
 
     shelf.add_question_flags(debate)
     debate.add_argument(
@@ -230,6 +244,23 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     check.add_argument("path", help="the record file")
+
+    picture = commands.add_parser(
+        "draw",
+        formatter_class=_Help,
+        help="draw who points at whose words, as a picture",
+        description=(
+            "Draw recorded sittings as an SVG picture: every speech as wide as its words, and an "
+            "arc from every pin back to the sentence it names. No API key, no network. "
+            f"{WHAT_A_PIN_PROVES}"
+        ),
+    )
+    picture.add_argument("paths", nargs="+", metavar="RECORD", help="a record file")
+    picture.add_argument("--out", required=True, metavar="PATH", help="the .svg file to write")
+    picture.add_argument("--dark", action="store_true", help="draw it for a dark page")
+    picture.add_argument(
+        "--over", action="store_true", help="write over the picture if it is there already"
+    )
 
     bench = commands.add_parser(
         "judge",
@@ -382,6 +413,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     desk.add_commands(commands, _Help)
     shelf.add_commands(commands, _Help)
+    stage.add_commands(commands, _Help)
     return parser
 
 
@@ -451,6 +483,8 @@ def _run(
         return _replay(args.path, out, standing=args.standing)
     if args.command == "verify":
         return _verify(args.path, out)
+    if args.command == "draw":
+        return _draw(args, out)
     if args.command == "ruling":
         return _ruling(args.path, out, reasons=args.reasons, record=args.record)
     if args.command == "judge":
@@ -465,6 +499,10 @@ def _run(
         from cbc import shelf
 
         return shelf.run(args, out)
+    if args.command == "hosted":
+        from cbc import stage
+
+        return stage.run(args, client, out)
     return _debate(args, client, out, now)
 
 
@@ -493,7 +531,8 @@ def _debate(args: argparse.Namespace, client: Any, out: TextIO, now: datetime | 
     try:
         return _hold(args, client, record, path, personas, provenance, out)
     finally:
-        if not record["speeches"]:
+        # A hosted sitting with a session open can be carried on before its first speech.
+        if not record["speeches"] and not record.get("hosted", {}).get("session"):
             path.unlink(missing_ok=True)
 
 
@@ -543,18 +582,21 @@ def _hold(
     out: TextIO,
 ) -> int:
     """Hold a sitting whose record is ready, and say how it ended."""
-    from cbc import shelf
+    from cbc import shelf, stage
 
+    if "hosted" in record:
+        return stage.hold(args, client, record, path, personas, provenance, out)
     if client is None:
         client = anthropic.Anthropic()
 
-    print(ceiling(record, args.max_cost), file=out)
+    max_cost = DEFAULT_MAX_COST if args.max_cost is None else args.max_cost
+    print(ceiling(record, max_cost), file=out)
     for warning in shelf.before_it_spends(record):
         print(_fill(warning), file=out)
     print(file=out)
     try:
         finished = run_sitting(
-            client, record, path, personas, out, provenance=provenance, max_cost=args.max_cost
+            client, record, path, personas, out, provenance=provenance, max_cost=max_cost
         )
     except ValueError as error:
         print(f"This sitting cannot be held: {error}.", file=out)
@@ -621,23 +663,41 @@ def _fresh_record(
                 "The record's name given with --out must end in .json, and one in sittings/ must "
                 "be directly in it, where cbc book check looks. Name another file with --out."
             )
+    from cbc import hosted, shelf, stage
+
+    if args.hosted:
+        stage.check_flags(args)
     started = datetime.now(UTC) if now is None else now
-    path = Path(args.out) if args.out else default_path(args.motion, started, args.unseen)
+    if args.out:
+        path = Path(args.out)
+    else:
+        path = default_path(args.motion, started, args.unseen, args.hosted)
     if path.exists():
         raise ValueError(_is_there_already(path))
-    from cbc import shelf
-
+    book = shelf.for_a_sitting(args, provenance)
+    if args.hosted:
+        road = {
+            "model": args.model or hosted.DEFAULT_MODEL,
+            "max_tokens": None,  # an agent takes no limit on one reply; the cap holds them all
+            "chair": hosted.CHAIR,
+            "fallbacks": False,
+            "hosted": stage.new_part(args, book),
+        }
+    else:
+        road = {
+            "model": args.model or DEFAULT_MODEL,
+            "max_tokens": DEFAULT_MAX_TOKENS,
+            "chair": args.chair or "system",
+            "fallbacks": not args.no_fallbacks,
+        }
     record = new_record(
         args.motion,
         personas,
         provenance=provenance,
         started=started.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        model=args.model or DEFAULT_MODEL,
         effort=args.effort or DEFAULT_EFFORT,
-        max_tokens=DEFAULT_MAX_TOKENS,
-        chair=args.chair or "system",
-        fallbacks=not args.no_fallbacks,
-        book=shelf.for_a_sitting(args, provenance),
+        book=book,
+        **road,
     )
     return record, path
 
@@ -657,18 +717,21 @@ def _followed(path: str) -> Path:
     return Path(led)
 
 
-def default_path(motion: str, started: datetime, unseen: bool = False) -> Path:
+def default_path(
+    motion: str, started: datetime, unseen: bool = False, hosted: bool = False
+) -> Path:
     """Where a new sitting is saved unless --out says otherwise: named by day and motion, and
-    marked when the Book's past ruling is kept from its speakers."""
+    marked when it is hosted and when the Book's past ruling is kept from its speakers."""
     slug = re.sub(r"[^a-z0-9]+", "-", motion.lower()).strip("-")[:60].rstrip("-")
-    mark = "-unseen" if unseen else ""
+    mark = ("-hosted" if hosted else "") + ("-unseen" if unseen else "")
     return Path("sittings") / f"{started:%Y-%m-%d}-{slug or 'motion'}{mark}.json"
 
 
 def _record_to_resume(args: argparse.Namespace) -> dict[str, Any]:
     """The record a stopped sitting left, checked. Raises ValueError with plain words."""
     of_the_book = args.same or args.reversed or args.apart or args.unseen
-    if args.model or args.effort or args.chair or args.no_fallbacks or args.out or of_the_book:
+    of_the_road = args.hosted or args.chair or args.no_fallbacks
+    if args.model or args.effort or args.out or of_the_road or of_the_book:
         raise ValueError(RESUME_KEEPS_ITS_SETTINGS)
     _printable_path(args.resume, "with --resume", "Move or rename it, then carry it on.")
     record = _load_checked(args.resume)
@@ -812,6 +875,33 @@ def _verify(path: str, out: TextIO) -> int:
     print(_fill(holds), file=out)
     if record["provenance"] == "stand-in":
         print(_fill(printer.STAND_IN_BANNER), file=out)
+    return 0
+
+
+def _draw(args: argparse.Namespace, out: TextIO) -> int:
+    """Write the picture of one sitting or several, from records that hold."""
+    from cbc import drawing
+
+    try:
+        records = [_load_checked(path) for path in args.paths]
+    except ValueError as error:
+        print(_message(str(error)), file=out)
+        return 1
+    target, where = Path(args.out), printer.path(args.out)
+    if any(target.resolve() == Path(path).resolve() for path in args.paths):
+        print(_message(f"{where} is one of the records, so no picture goes there."), file=out)
+        return 2
+    try:
+        with target.open("w" if args.over else "x", encoding="utf-8", newline="\n") as file:
+            file.write(drawing.draw(records, dark=args.dark))
+    except FileExistsError:
+        said = f"{where} is there already. To write over it, add --over."
+        print(_message(said), file=out)
+        return 2
+    except OSError as error:
+        print(_message(f"{where} could not be written: {_why(error)}."), file=out)
+        return 1
+    print(_message(f"The picture is in {where}."), file=out)
     return 0
 
 
@@ -2247,27 +2337,32 @@ def _named_record(sheet: Any) -> Named:
 def _tally(paths: list[str], docket: str, judge_model: str, effort: str, out: TextIO) -> int:
     """Count what several ruling files show, as the judging plan reports it."""
     try:
-        docket_bytes = Path(docket).read_bytes()
-    except OSError as error:
-        said = (
-            f"The docket could not be read from {printer.path(docket)}: {_why(error)}. Run "
-            "this from the folder that holds docket/motions.md, or name it with --docket."
-        )
-        print(_fill(said), file=out)
+        motions = _docket(docket, or_else=", or name it with --docket")
+    except ValueError as error:
+        print(_fill(str(error)), file=out)
         return 2
-    if judge.sha256(docket_bytes) != judge.FROZEN["docket/motions.md"]:
-        said = (
-            f"{printer.path(docket)} is not the frozen docket (its SHA-256 differs), so no "
-            "sitting can be counted against it."
-        )
-        print(_fill(said), file=out)
-        return 2
-    motions = ruling.docket_motions(docket_bytes.decode("utf-8"))
     entries = [_tally_entry(path) for path in _each_file_once(paths)]
     found = ruling.tally(entries, motions, judge_model, effort)
     for line in ruling.tally_lines(found):
         print(line, file=out)
     return 0 if found["counted"] else 1
+
+
+def _docket(docket: str, *, or_else: str = "") -> list[str]:
+    """The motions of the frozen docket. Raises ValueError, in plain words, for any other."""
+    try:
+        docket_bytes = Path(docket).read_bytes()
+    except OSError as error:
+        raise ValueError(
+            f"The docket could not be read from {printer.path(docket)}: {_why(error)}. Run "
+            f"this from the folder that holds docket/motions.md{or_else}."
+        ) from error
+    if judge.sha256(docket_bytes) != judge.FROZEN["docket/motions.md"]:
+        raise ValueError(
+            f"{printer.path(docket)} is not the frozen docket (its SHA-256 differs), so no "
+            "sitting can be counted against it."
+        )
+    return ruling.docket_motions(docket_bytes.decode("utf-8"))
 
 
 def _each_file_once(paths: list[str]) -> list[str]:

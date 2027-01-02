@@ -1,0 +1,700 @@
+{
+  "format": "cbc-record/2",
+  "producer": {
+    "name": "cbc",
+    "version": "0.4.0",
+    "runner": "hosted"
+  },
+  "provenance": "live",
+  "started": "2027-01-01T18:03:50Z",
+  "motion": "This house believes a map should be trusted over a guide.",
+  "motion_sentences": [
+    "This house believes a map should be trusted over a guide."
+  ],
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "max_tokens": null,
+    "chair": "tool",
+    "fallbacks": false,
+    "words": {
+      "opening": 220,
+      "rebuttal": 180,
+      "closing": 120
+    }
+  },
+  "seats": [
+    {
+      "name": "Broad",
+      "school": "the questioner",
+      "persona_sha256": "fcd20921620b113eba85d94cf9d2dbe6b65f7a9d5bc618bd17d22620c075d6ea"
+    },
+    {
+      "name": "Cicero",
+      "school": "the advocate",
+      "persona_sha256": "e4810d6a823402515881b14db1638f2aa6a23602e80b95f6324b9c60b6146a0b"
+    },
+    {
+      "name": "Omnibus",
+      "school": "the storyteller",
+      "persona_sha256": "6c8cf6c65064165d0006d61a261db3943bc8add3d2b53426685b3b185c38bdad"
+    }
+  ],
+  "book": {
+    "question": "case-007",
+    "first_motion": "This house believes a map should be trusted over a guide.",
+    "turned": false,
+    "told": null,
+    "handed": false,
+    "ruling": {
+      "case": "case-027",
+      "version": 1,
+      "sha256": "8353ffb99614da6a447cc9dc026f0791a0aed2cab3dce6fe46109390158b538f",
+      "stands": "for",
+      "text": "The motion before the house that day was: This house denies that a map should be trusted over a guide.\n\nThe judge found that the best argued case was the one against that motion.\n\nThe judge was shown a letter in place of each speaker's name. It named the same speaker again when the letters were changed round, and again when it was asked once more. The margin was narrow each time.\n\nThe judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent supplied the concrete bridge example and the inn question, which exposed the weak point in the shared test and forced both other seats to concede ground. The second opponent's closing drew the better final distinction, but it was built on the first opponent's challenge and the third opponent's answer. All three seats shared the fault of asking the house to deny a motion their own position seems to support, so that did not separate them.\n\nToday's motion puts the same question the other way round, so the ruling stands for it.",
+      "sentences": [
+        "The motion before the house that day was: This house denies that a map should be trusted over a guide.",
+        "The judge found that the best argued case was the one against that motion.",
+        "The judge was shown a letter in place of each speaker's name.",
+        "It named the same speaker again when the letters were changed round, and again when it was asked once more.",
+        "The margin was narrow each time.",
+        "The judge's deciding reason was this, with the side each speaker argued that day in place of their letter: The first opponent supplied the concrete bridge example and the inn question, which exposed the weak point in the shared test and forced both other seats to concede ground.",
+        "The second opponent's closing drew the better final distinction, but it was built on the first opponent's challenge and the third opponent's answer.",
+        "All three seats shared the fault of asking the house to deny a motion their own position seems to support, so that did not separate them.",
+        "Today's motion puts the same question the other way round, so the ruling stands for it."
+      ]
+    },
+    "words": "c972c68830bdbf5c9eb9556db11ac4563bcca1158a908673512b1f4764848c55"
+  },
+  "hosted": {
+    "words": "11f0c976f45d68339697dc96084dc8b33ddbd4d0dc1f2a7cd7ae10a7a627a58b",
+    "session": "sesn_01UYsuuEQ45Mivg7aVNzjTT4",
+    "cap_cents": 15,
+    "cost_cents": 2,
+    "active_seconds": 99.765,
+    "usage": {
+      "input_tokens": 162,
+      "output_tokens": 15453,
+      "cache_creation_input_tokens": 27216,
+      "cache_read_input_tokens": 504624
+    },
+    "asked_again": [],
+    "told_to_wait": [],
+    "usher_added": [],
+    "marks": [
+      [],
+      [
+        "1.9 \"But the guide can be\"",
+        "1.10 \"The map has a virtue\"",
+        "1.8 \"I think she should trust\""
+      ],
+      [
+        "1.4 \"A map is a picture of\"",
+        "2.15 \"So trust the source whose\""
+      ],
+      [
+        "3.14 \"My view is that trust\"",
+        "3.8 \"For generations, Sandy Island sat\""
+      ],
+      [
+        "4.9 \"A map should be trusted\"",
+        "4.7 \"A guide who saw the flood\"",
+        "4.10 \"Omnibus's Law of Correspondence I\"",
+        "4.11 \"Close: trust the map for\""
+      ],
+      [
+        "4.9 \"A map should be trusted\"",
+        "5.3 \"Yet the line between slow\"",
+        "5.9 \"The difference lies in the\""
+      ],
+      [
+        "6.9 \"Being questioned is not the\"",
+        "6.12 \"I think she goes by which\"",
+        "3.14 \"My view is that trust\""
+      ],
+      [
+        "7.6 \"Cicero's split of mountain and\"",
+        "2.14 \"The map has the longer\"",
+        "4.3 \"A long record of correction\""
+      ],
+      [
+        "8.5 \"But Cicero himself concedes\"",
+        "5.6 \"The hiker must judge that\""
+      ]
+    ]
+  },
+  "speeches": [
+    {
+      "n": 1,
+      "seat": "Broad",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Let me start with the words, since this motion turns on two of them. What do we mean by trusted? Trusted to tell the truth about the ground, or trusted to get you where you are going? A map is a picture of the ground, drawn at one time. A guide is a person walking it now, who can see the washed-out bridge and the fog coming in.\n\nTake a hiker in the hills with an old map, and a local guide who says the path has flooded since the map was drawn. Which should she trust? I think she should trust the guide on that day, because the guide knows what has changed. But the guide can be tired, wrong, or eager to please. The map has a virtue the guide may lack: it does not hurry her or flatter her.\n\nSo my first position is that the motion is false as stated. Trust should follow reliability on the question at hand, not the category of the source. A good map beats a poor guide on terrain. A good guide beats an outdated map on conditions.\n\nTwo questions for the house. Does the motion mean maps in general, or the particular map in front of us? And would a guide who has read the map be trusted more or less than the map alone?\n\nWhat would change my mind is a case where the map's accuracy clearly beats anything a guide's eyes could give, and where the guide adds nothing at all.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Let me start with the words, since this motion turns on two of them.",
+        "What do we mean by trusted?",
+        "Trusted to tell the truth about the ground, or trusted to get you where you are going?",
+        "A map is a picture of the ground, drawn at one time.",
+        "A guide is a person walking it now, who can see the washed-out bridge and the fog coming in.",
+        "Take a hiker in the hills with an old map, and a local guide who says the path has flooded since the map was drawn.",
+        "Which should she trust?",
+        "I think she should trust the guide on that day, because the guide knows what has changed.",
+        "But the guide can be tired, wrong, or eager to please.",
+        "The map has a virtue the guide may lack: it does not hurry her or flatter her.",
+        "So my first position is that the motion is false as stated.",
+        "Trust should follow reliability on the question at hand, not the category of the source.",
+        "A good map beats a poor guide on terrain.",
+        "A good guide beats an outdated map on conditions.",
+        "Two questions for the house.",
+        "Does the motion mean maps in general, or the particular map in front of us?",
+        "And would a guide who has read the map be trusted more or less than the map alone?",
+        "What would change my mind is a case where the map's accuracy clearly beats anything a guide's eyes could give, and where the guide adds nothing at all."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1168,
+        "cache_creation_input_tokens": 1468,
+        "cache_read_input_tokens": 17544
+      }
+    },
+    {
+      "n": 2,
+      "seat": "Cicero",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Which of the two we trust decides whether the hiker comes home, and that is worth the chamber's care.\n\nI hold that this house should trust the map over the guide. Broad has argued the softer side well, so I will take the harder one.\n\nI will show three things: that a map is tested by many hands over years, that a guide is a single voice under pressure, and that a map cannot be hurried or flattered into error.\n\nFirst, a map is corrected by every walker and surveyor who finds it wrong and reports it, and the corrections accumulate in each new printing. The reason is that errors get caught and recorded over time. The evidence is the practice of reissuing survey maps with amendments, which I believe is common but which the house should check against a specific survey before relying on it.\n\nSecond, the guide is one person, and Broad concedes the point:",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 8,
+              "last": 9,
+              "words": "But the guide can be tired, wrong, or eager to please.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The hiker cannot test that report against anything while she stands in the fog.\n\nThird, the map does not hurry her.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 9,
+              "last": 10,
+              "words": "The map has a virtue the guide may lack: it does not hurry her or flatter her.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A guide who wants to please may tell her the path is fine.\n\nBroad's best point is this:",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 7,
+              "last": 8,
+              "words": "I think she should trust the guide on that day, because the guide knows what has changed.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I grant it in full. Where a flood is real, the map is wrong and the guide is right. But the guide's word is still one unverified report, and the question is which source errs more often. The map has the longer record of being checked.\n\nSo trust the source whose errors have been found and mended, and that source is the map.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Which of the two we trust decides whether the hiker comes home, and that is worth the chamber's care.",
+        "I hold that this house should trust the map over the guide.",
+        "Broad has argued the softer side well, so I will take the harder one.",
+        "I will show three things: that a map is tested by many hands over years, that a guide is a single voice under pressure, and that a map cannot be hurried or flattered into error.",
+        "First, a map is corrected by every walker and surveyor who finds it wrong and reports it, and the corrections accumulate in each new printing.",
+        "The reason is that errors get caught and recorded over time.",
+        "The evidence is the practice of reissuing survey maps with amendments, which I believe is common but which the house should check against a specific survey before relying on it.",
+        "Second, the guide is one person, and Broad concedes the point: The hiker cannot test that report against anything while she stands in the fog.",
+        "Third, the map does not hurry her.",
+        "A guide who wants to please may tell her the path is fine.",
+        "Broad's best point is this: I grant it in full.",
+        "Where a flood is real, the map is wrong and the guide is right.",
+        "But the guide's word is still one unverified report, and the question is which source errs more often.",
+        "The map has the longer record of being checked.",
+        "So trust the source whose errors have been found and mended, and that source is the map."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2246,
+        "cache_creation_input_tokens": 3038,
+        "cache_read_input_tokens": 18123
+      }
+    },
+    {
+      "n": 3,
+      "seat": "Omnibus",
+      "round": "opening",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Good friends, I am Omnibus, and I bring a gentleman's greeting to the house. Broad has drawn the hiker's dilemma well, and Cicero has spoken for the long record of the map. I stand between them. I say the motion is false as stated, though not for Broad's reasons alone.",
+          "pins": [
+            {
+              "paper": 1,
+              "first": 3,
+              "last": 4,
+              "words": "A map is a picture of the ground, drawn at one time.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A map is a picture of one moment, and the ground keeps moving. The Law of Correspondence teaches that the outer picture mirrors the maker's inner view, so a map carries its maker's date whether it shows it or not.\n\nHistory offers a warning. For generations, Sandy Island sat on printed charts in the Coral Sea. To my knowledge it was removed only in 2012, after a research voyage found open water where the island was drawn. I am fairly sure of this, but you should look up the voyage before you rely on my date.\n\nCicero is right that maps are corrected over the years. Broad is right that the guide sees the flood today. Neither is trusted by title alone.",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 14,
+              "last": 15,
+              "words": "So trust the source whose errors have been found and mended, and that source is the map.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " My view is that trust belongs to whichever source was last checked against the ground as it is now, and the map is best read as a witness to the past, not the final word on the present.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Good friends, I am Omnibus, and I bring a gentleman's greeting to the house.",
+        "Broad has drawn the hiker's dilemma well, and Cicero has spoken for the long record of the map.",
+        "I stand between them.",
+        "I say the motion is false as stated, though not for Broad's reasons alone.",
+        "A map is a picture of one moment, and the ground keeps moving.",
+        "The Law of Correspondence teaches that the outer picture mirrors the maker's inner view, so a map carries its maker's date whether it shows it or not.",
+        "History offers a warning.",
+        "For generations, Sandy Island sat on printed charts in the Coral Sea.",
+        "To my knowledge it was removed only in 2012, after a research voyage found open water where the island was drawn.",
+        "I am fairly sure of this, but you should look up the voyage before you rely on my date.",
+        "Cicero is right that maps are corrected over the years.",
+        "Broad is right that the guide sees the flood today.",
+        "Neither is trusted by title alone.",
+        "My view is that trust belongs to whichever source was last checked against the ground as it is now, and the map is best read as a witness to the past, not the final word on the present."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1912,
+        "cache_creation_input_tokens": 2810,
+        "cache_read_input_tokens": 24077
+      }
+    },
+    {
+      "n": 4,
+      "seat": "Cicero",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus has put the strongest point of the evening, and I will state it as he would:",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "My view is that trust belongs to whichever source was last checked against the ground as it is now, and the map is best read as a witness to the past, not the final word on the present.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A map is a witness to the past, and a witness must be dated before it can be believed.\n\nHe is right, and I concede it. A long record of correction is not the same as a recent check. Sandy Island, as Omnibus says, stayed on the charts for generations",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 7,
+              "last": 8,
+              "words": "For generations, Sandy Island sat on printed charts in the Coral Sea.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I am fairly confident it was disproved in 2012, but the house should verify that date before relying on it.\n\nYet this does not carry the motion down entirely. A guide who saw the flood this morning is a recent witness, but a guide who is wrong about the path is wrong in the fog, where no one can correct him. So I refine my case. A map should be trusted over a guide on ground that changes slowly, and a guide should be trusted on ground that changes fast. Omnibus's Law of Correspondence I cannot vouch for, so I set it aside.\n\nClose: trust the map for the mountain, and the guide for the flood.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus has put the strongest point of the evening, and I will state it as he would: A map is a witness to the past, and a witness must be dated before it can be believed.",
+        "He is right, and I concede it.",
+        "A long record of correction is not the same as a recent check.",
+        "Sandy Island, as Omnibus says, stayed on the charts for generations.",
+        "I am fairly confident it was disproved in 2012, but the house should verify that date before relying on it.",
+        "Yet this does not carry the motion down entirely.",
+        "A guide who saw the flood this morning is a recent witness, but a guide who is wrong about the path is wrong in the fog, where no one can correct him.",
+        "So I refine my case.",
+        "A map should be trusted over a guide on ground that changes slowly, and a guide should be trusted on ground that changes fast.",
+        "Omnibus's Law of Correspondence I cannot vouch for, so I set it aside.",
+        "Close: trust the map for the mountain, and the guide for the flood."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1828,
+        "cache_creation_input_tokens": 2474,
+        "cache_read_input_tokens": 27464
+      }
+    },
+    {
+      "n": 5,
+      "seat": "Omnibus",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you have done me the honour of conceding the dated witness, and I accept it gladly. Your refinement is wiser than the motion.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "A map should be trusted over a guide on ground that changes slowly, and a guide should be trusted on ground that changes fast.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Yet the line between slow and fast ground is a slope, not a wall. Rivers shift their beds, and landslides rearrange hillsides in a single storm. Which ground is slow enough to trust the map on? The hiker must judge that before she sets off, and she can only judge it by asking the guide.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 6,
+              "last": 7,
+              "words": "A guide who saw the flood this morning is a recent witness, but a guide who is wrong about the path is wrong in the fog, where no one can correct him.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nYou say a wrong guide errs where no one can correct him. I say a wrong map errs in the same fog, because the map cannot answer back either. The difference lies in the asking: a guide can be questioned, and a map cannot.\n\nAs for the Law of Correspondence, you are right to set it aside.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 9,
+              "last": 10,
+              "words": "Omnibus's Law of Correspondence I cannot vouch for, so I set it aside.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " I hold it as a philosophy about living well, not a finding of science, and I should have said so in my opening.",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 10,
+              "last": 11,
+              "words": "Close: trust the map for the mountain, and the guide for the flood.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " Your close is a fair one. I would add only this: trust the map for the mountain's bones, the guide for its weather, and ask whoever is awake.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you have done me the honour of conceding the dated witness, and I accept it gladly.",
+        "Your refinement is wiser than the motion.",
+        "Yet the line between slow and fast ground is a slope, not a wall.",
+        "Rivers shift their beds, and landslides rearrange hillsides in a single storm.",
+        "Which ground is slow enough to trust the map on?",
+        "The hiker must judge that before she sets off, and she can only judge it by asking the guide.",
+        "You say a wrong guide errs where no one can correct him.",
+        "I say a wrong map errs in the same fog, because the map cannot answer back either.",
+        "The difference lies in the asking: a guide can be questioned, and a map cannot.",
+        "As for the Law of Correspondence, you are right to set it aside.",
+        "I hold it as a philosophy about living well, not a finding of science, and I should have said so in my opening.",
+        "Your close is a fair one.",
+        "I would add only this: trust the map for the mountain's bones, the guide for its weather, and ask whoever is awake."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1537,
+        "cache_creation_input_tokens": 2927,
+        "cache_read_input_tokens": 32925
+      }
+    },
+    {
+      "n": 6,
+      "seat": "Broad",
+      "round": "rebuttal",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Cicero, you say a map should be trusted on slow ground and a guide on fast ground",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 8,
+              "last": 9,
+              "words": "A map should be trusted over a guide on ground that changes slowly, and a guide should be trusted on ground that changes fast.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". That is better than the motion, and I grant it. But Omnibus has shown that the line is a slope",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 2,
+              "last": 3,
+              "words": "Yet the line between slow and fast ground is a slope, not a wall.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and I do not yet know how the hiker finds it. Rivers move and hillsides slide. Your refinement helps only if she already knows which ground is which.\n\nOmnibus, you say a guide can be questioned and a map cannot",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 8,
+              "last": 9,
+              "words": "The difference lies in the asking: a guide can be questioned, and a map cannot.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant that a guide answers back. But a guide who wants to please answers back too, and pleasantly. Being questioned is not the same as being right.\n\nSo here is my question. When the guide and the map disagree, and she cannot check either, what does she do? I think she goes by which source was checked more recently against the ground. That favours neither the map as such nor the guide as such, and so the motion is false.\n\nWhat would change my mind is a case where the map and the guide are equally recent, and the map is still the better choice.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Cicero, you say a map should be trusted on slow ground and a guide on fast ground.",
+        "That is better than the motion, and I grant it.",
+        "But Omnibus has shown that the line is a slope, and I do not yet know how the hiker finds it.",
+        "Rivers move and hillsides slide.",
+        "Your refinement helps only if she already knows which ground is which.",
+        "Omnibus, you say a guide can be questioned and a map cannot.",
+        "I grant that a guide answers back.",
+        "But a guide who wants to please answers back too, and pleasantly.",
+        "Being questioned is not the same as being right.",
+        "So here is my question.",
+        "When the guide and the map disagree, and she cannot check either, what does she do?",
+        "I think she goes by which source was checked more recently against the ground.",
+        "That favours neither the map as such nor the guide as such, and so the motion is false.",
+        "What would change my mind is a case where the map and the guide are equally recent, and the map is still the better choice."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1704,
+        "cache_creation_input_tokens": 4077,
+        "cache_read_input_tokens": 23917
+      }
+    },
+    {
+      "n": 7,
+      "seat": "Omnibus",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Broad, I grant you the point that being questioned is not the same as being right.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 8,
+              "last": 9,
+              "words": "Being questioned is not the same as being right.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A pleasant liar is still a liar, so the hiker must test what she is told. Here I hold, as I did in my opening, that trust goes to the source last checked against the ground.",
+          "pins": [
+            {
+              "paper": 6,
+              "first": 11,
+              "last": 12,
+              "words": "I think she goes by which source was checked more recently against the ground.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " That is the test I set out at the start.",
+          "pins": [
+            {
+              "paper": 3,
+              "first": 13,
+              "last": 14,
+              "words": "My view is that trust belongs to whichever source was last checked against the ground as it is now, and the map is best read as a witness to the past, not the final word on the present.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " The map is a witness to the past, and the guide is the present witness, if she can read him well. Cicero's split of mountain and flood is a fine rule of thumb, and it is the rule I would teach her. The motion, as stated, is false.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Broad, I grant you the point that being questioned is not the same as being right.",
+        "A pleasant liar is still a liar, so the hiker must test what she is told.",
+        "Here I hold, as I did in my opening, that trust goes to the source last checked against the ground.",
+        "That is the test I set out at the start.",
+        "The map is a witness to the past, and the guide is the present witness, if she can read him well.",
+        "Cicero's split of mountain and flood is a fine rule of thumb, and it is the rule I would teach her.",
+        "The motion, as stated, is false."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1015,
+        "cache_creation_input_tokens": 1769,
+        "cache_read_input_tokens": 40860
+      }
+    },
+    {
+      "n": 8,
+      "seat": "Broad",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "Omnibus, I grant that the guide is the present witness, and that Cicero's split of mountain and flood is a fair rule of thumb",
+          "pins": [
+            {
+              "paper": 7,
+              "first": 5,
+              "last": 6,
+              "words": "Cicero's split of mountain and flood is a fine rule of thumb, and it is the rule I would teach her.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I still hold that the motion is false.\n\nThe strongest point still against me is Cicero's claim that the map has the longer record of being checked",
+          "pins": [
+            {
+              "paper": 2,
+              "first": 13,
+              "last": 14,
+              "words": "The map has the longer record of being checked.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ". I grant that this matters. But Cicero himself concedes that a long record is not a recent check",
+          "pins": [
+            {
+              "paper": 4,
+              "first": 2,
+              "last": 3,
+              "words": "A long record of correction is not the same as a recent check.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": ", and the hiker is standing on today's ground.\n\nSo my position is this. Trust whichever source was last checked against the ground, on the question at hand. Sometimes that is the map. Often it is the guide. The motion, as stated, is false.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "Omnibus, I grant that the guide is the present witness, and that Cicero's split of mountain and flood is a fair rule of thumb.",
+        "I still hold that the motion is false.",
+        "The strongest point still against me is Cicero's claim that the map has the longer record of being checked.",
+        "I grant that this matters.",
+        "But Cicero himself concedes that a long record is not a recent check, and the hiker is standing on today's ground.",
+        "So my position is this.",
+        "Trust whichever source was last checked against the ground, on the question at hand.",
+        "Sometimes that is the map.",
+        "Often it is the guide.",
+        "The motion, as stated, is false."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1248,
+        "cache_creation_input_tokens": 2027,
+        "cache_read_input_tokens": 34554
+      }
+    },
+    {
+      "n": 9,
+      "seat": "Cicero",
+      "round": "closing",
+      "model": "claude-haiku-5-5",
+      "stop_reason": "end_turn",
+      "state": "delivered",
+      "segments": [
+        {
+          "text": "I hold now what I did not hold at the start: the motion as stated is false, and I concede it. Broad's strongest point stands, and it is this:",
+          "pins": [
+            {
+              "paper": 8,
+              "first": 4,
+              "last": 5,
+              "words": "But Cicero himself concedes that a long record is not a recent check, and the hiker is standing on today's ground.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": " A long record is not a recent check, so my appeal to the map's longer record did not answer it. Omnibus is also right that the hiker needs the guide to tell slow ground from fast:",
+          "pins": [
+            {
+              "paper": 5,
+              "first": 5,
+              "last": 6,
+              "words": "The hiker must judge that before she sets off, and she can only judge it by asking the guide.",
+              "check": "exact"
+            }
+          ]
+        },
+        {
+          "text": "\n\nI still hold the refined claim. Where the ground is known to be slow, the map's older witness is enough. Where the ground is known to be shifting, she should ask the guide. That split is what I defend, not the motion.\n\nSo my close is this: trust the map for the mountain and the guide for the flood, and the motion fails.",
+          "pins": []
+        }
+      ],
+      "sentences": [
+        "I hold now what I did not hold at the start: the motion as stated is false, and I concede it.",
+        "Broad's strongest point stands, and it is this: A long record is not a recent check, so my appeal to the map's longer record did not answer it.",
+        "Omnibus is also right that the hiker needs the guide to tell slow ground from fast:",
+        "I still hold the refined claim.",
+        "Where the ground is known to be slow, the map's older witness is enough.",
+        "Where the ground is known to be shifting, she should ask the guide.",
+        "That split is what I defend, not the motion.",
+        "So my close is this: trust the map for the mountain and the guide for the flood, and the motion fails."
+      ],
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 1284,
+        "cache_creation_input_tokens": 3554,
+        "cache_read_input_tokens": 36632
+      }
+    }
+  ]
+}
