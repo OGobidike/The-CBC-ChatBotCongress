@@ -17,7 +17,7 @@ import sys
 import tempfile
 import textwrap
 import unicodedata
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, NamedTuple, NoReturn, TextIO
@@ -84,6 +84,7 @@ COMMAND_LABELS = (
     "Move it with:",
     "Enter it with:",
     "Set it up with:",
+    "Look at it with:",
 )
 # Shown when the API refuses a sitting's first request outright. These are the two parts of
 # a request's shape that can be changed from the command line.
@@ -260,6 +261,21 @@ def build_parser() -> argparse.ArgumentParser:
     picture.add_argument("--dark", action="store_true", help="draw it for a dark page")
     picture.add_argument(
         "--over", action="store_true", help="write over the picture if it is there already"
+    )
+
+    gallery = commands.add_parser(
+        "gallery",
+        formatter_class=_Help,
+        help="make the web page on which anyone can watch the recorded debates",
+        description=(
+            "Make a web page out of the records in sittings/, with the judge's rulings, the Book "
+            "and the clerk's findings. Every file is checked first, and one that does not hold "
+            "stops it. Run it from the repository's own folder. No API key, no network."
+        ),
+    )
+    gallery.add_argument("folder", metavar="FOLDER", help="the folder to write the page into")
+    gallery.add_argument(
+        "--over", action="store_true", help="write into the folder even if it holds files already"
     )
 
     bench = commands.add_parser(
@@ -485,6 +501,8 @@ def _run(
         return _verify(args.path, out)
     if args.command == "draw":
         return _draw(args, out)
+    if args.command == "gallery":
+        return _gallery(args, out)
     if args.command == "ruling":
         return _ruling(args.path, out, reasons=args.reasons, record=args.record)
     if args.command == "judge":
@@ -902,6 +920,65 @@ def _draw(args: argparse.Namespace, out: TextIO) -> int:
         print(_message(f"{where} could not be written: {_why(error)}."), file=out)
         return 1
     print(_message(f"The picture is in {where}."), file=out)
+    return 0
+
+
+def _in_the_way(target: Path, names: Iterable[str]) -> Path | None:
+    """What stands where a file or a folder of the page is to be, and is the other of the two."""
+    for path in (target / name for name in names):
+        if path.is_dir():
+            return path
+        for folder in path.parents:
+            if folder.exists():
+                if not folder.is_dir():
+                    return folder
+                break
+    return None
+
+
+def _gallery(args: argparse.Namespace, out: TextIO) -> int:
+    """Write the gallery's page, made from the repository this is run in."""
+    from cbc import gallery
+
+    try:
+        made = gallery.make(Path())
+    except ValueError as error:
+        print(_message(str(error)), file=out)
+        return 1
+    target, where = Path(args.folder), printer.path(args.folder)
+    try:
+        root, there = Path().resolve(), target.resolve()
+        inside = there.relative_to(root).parts[:1] if there.is_relative_to(root) else None
+        if inside == () or inside and inside[0] in gallery.MADE_FROM:
+            said = f"The page is made from {where}, so it cannot be written there."
+            print(_message(f"{said} Choose a folder of its own, such as site."), file=out)
+            return 2
+        if target.is_dir() and any(target.iterdir()) and not args.over:
+            said = f"{where} holds files already. To write the page into it, add --over."
+            print(_message(said), file=out)
+            return 2
+        if (blocked := _in_the_way(target, made.files)) is not None:
+            said = f"{where} could not be written: {printer.path(blocked)} is in the way."
+            print(_message(said), file=out)
+            return 1
+        for name, held in made.files.items():
+            path = target / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(held)
+    except OSError as error:
+        print(_message(f"{where} could not be written: {_why(error)}."), file=out)
+        return 1
+    for reason in made.left_out:
+        print(_message(f"Left out: {reason}."), file=out)
+    exact = (
+        "every one is exact" if made.exact == made.pointers else f"{made.exact:,} of them are exact"
+    )
+    held = f"{made.debates} debates with {made.pointers:,} pointers, and {exact}"
+    print(_message(f"The page is in {where}. It holds {held}."), file=out)
+    print("A browser will not open it straight from the disk.", file=out)
+    served = f"uv run python -m http.server --directory {shlex.quote(args.folder)}"
+    print(f"Look at it with: {served}", file=out)
+    print("Then open http://localhost:8000 in your browser.", file=out)
     return 0
 
 

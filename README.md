@@ -1,5 +1,9 @@
 # 🏛️ The CBC, my Chatbot Congress
 
+<a href="https://ogobidike.github.io/The-CBC-ChatBotCongress/"><picture><source media="(prefers-color-scheme: dark)" srcset="src/cbc/page/art/chamber-night.webp"><img src="src/cbc/page/art/chamber-day.webp" alt="The debating chamber, seen from the front. Broad, Cicero and Omnibus stand at three lecterns with listeners of every age on both sides, and a city of spires behind the tall windows."></picture></a>
+
+**[Watch the debates in the gallery](https://ogobidike.github.io/The-CBC-ChatBotCongress/).** There is nothing to install, and you need no key.
+
 Three characters debate a motion in your terminal, each played by Claude. **Broad** asks the questions, **Cicero** builds the case, and **Omnibus** tells the story. Every debate, which I call a sitting, is saved as a record that anyone can replay and check without an API key.
 
 The part I care most about is **the read-back**. When a speaker points at something another speaker said, the program prints the exact sentences they pointed at, word for word from the record. You can see for yourself which words each speaker was pointing at.
@@ -8,6 +12,22 @@ I made it for two kinds of people:
 
 - **Anyone who likes to hear a question argued from several sides**, and wants to see exactly which words each speaker pointed at in the others' speeches.
 - **Anyone learning to build with Claude.** This repo is a small working example of citations, streaming, prompt caching and a conversation with more than two speakers, with tests that run without an API key.
+
+## 🖼️ The gallery
+
+[The gallery](https://ogobidike.github.io/The-CBC-ChatBotCongress/) is one web page with all 35 recorded debates. Touch any of its 924 pointers, which are the words in gold, and it shows you the exact sentence they point at, and who said it. Say who argued best before you open the judge's ruling. Every debate, speech and pointer has its own link, so you can send someone a single one.
+
+`cbc gallery` makes the page from the files in this repo, and every number on it is counted from them. It writes nothing if a record, a ruling, a case or a findings file no longer holds. CI makes it again after each push to main, once the tests have passed. To make it yourself, with no key:
+
+```bash
+uv run cbc gallery site
+```
+
+```bash
+uv run python -m http.server --directory site
+```
+
+Then open <http://localhost:8000> in your browser.
 
 ## 📊 The first two sittings
 
@@ -272,6 +292,7 @@ The twenty debates and their judging cost about $3.42, by the program's own esti
 | **Looks up the facts** | The clerk lists the claims of fact in a finished sitting, looks each one up on the web, and files it as supported or contradicted, with a passage from a page it opened, or as unsettled. |
 | **Keeps a Book of Precedent** | A judged sitting becomes a case. When its question comes back, the speakers are handed the ruling that stands, and plain code says whether the new ruling follows it or overturns it. |
 | **Can be drawn** | `cbc draw` turns recorded sittings into a picture: every speech as wide as its words, and an arc from every pin back to the sentence it names. |
+| **Shows its debates to anyone** | `cbc gallery` makes a web page from the recorded sittings, where a visitor can check every quote. |
 | **Can be held on Anthropic's side** | With `--hosted`, the speakers run as agents on Claude Managed Agents (beta). They write their own pointers, and plain code looks each one up. |
 | **Shows what it cost** | An estimate after each speech, a total at the end, and a limit at which the sitting stops by itself (on the models whose prices it lists; it can pass the limit by one speech). |
 
@@ -584,7 +605,7 @@ The history of a hosted sitting stays on Anthropic's side until you delete it. O
 
 ## ✅ Tested
 
-- ✅ **2,669 tests**, run by CI on every push to main and every pull request
+- ✅ **2,757 tests**, run by CI on every push to main and every pull request
 - ✅ **No test needs a key, reaches beyond this computer or costs anything.** A fixture fails any test that tries to connect, except to the stand-in API server that the live-path tests start on 127.0.0.1.
 - ✅ **Two kinds of stand-in.** Where a test holds a sitting on my own road, it uses one of two. Most replace the Anthropic SDK with a simple fake. The others keep the real SDK and replace only the network under it, with a stand-in server that builds each citation out of the documents the request really sent.
 - ✅ **A record that no longer agrees with itself fails `cbc verify`**: a changed sentence, changed pin words, or a pin to words not yet spoken. The file is not signed, so an edit that changes a sentence and every pin on it together still passes.
@@ -594,6 +615,7 @@ The history of a hosted sitting stays on Anthropic's side until you delete it. O
 - ✅ **A test plants a false citation, and it is filed as contradicted**, with the passage that shows it. The clerk's reply in that test is a script, so the test shows that the program files a finding rightly, not that Claude would find it: the exam is for that. The clerk's tests run on the real SDK against the same stand-in API, with pages written for the tests. Others hand it a passage that is on no page, a page of this project, a PDF and a page that tries to send commands to your terminal.
 - ✅ **The Book is tested through its own commands**: sittings are held, judged and entered, and later ones follow or overturn them. With `--unseen`, every request is compared with that of a sitting with no Book, byte for byte. Other tests change a case file by hand, once carelessly and once with every checksum taken again, and `cbc book check` catches each change. One test deletes the Book, enters the rulings again and compares the files byte for byte.
 - ✅ **The hosted chamber is tested on the real SDK against a stand-in of the hosted service** on 127.0.0.1. Its usher calls the wrong seat, calls nobody, calls twice or adds words of its own, its speakers write notes before and after a speech, put the speech in their report or ask for the floor twice, its connections break at many points, and it stops at the cap. When a lost connection comes back, the screen and the speeches must come out the same as in a sitting where nothing went wrong. The stand-in is also held against the log of my first trial on the real service: played the way that trial went, it must tell the same events in the same order, apart from the moments a model stops to think. What the trials never met, such as a stop at the cap, still rests on Anthropic's documentation.
+- ✅ **The gallery's numbers, pointers, rulings and facts are checked against the files they come from**, and a spoiled record, ruling, case or findings file stops it by name. The tests also hold the page to asking no other site for anything. Before I first published it, a script opened the page in Chromium at the sizes of a desk and a phone, and compared all 315 speeches, 924 quotes, 81 rulings and 1,215 scores on the screen with the records. CI does not repeat that walk.
 - ✅ `ruff check` and `ruff format --check` pass
 - ✅ **The passages in this README, and its tables of rulings, findings and returning questions, are checked against their files**, and every record in `sittings/` is verified by the tests.
 
@@ -635,7 +657,9 @@ uv run pytest
 | [`src/cbc/hosted.py`](src/cbc/hosted.py) | One hosted sitting: who may speak, what each speaker is handed, and how a broken connection is picked up again |
 | [`src/cbc/pointers.py`](src/cbc/pointers.py) | The pointers a hosted speaker writes, and how each is looked up |
 | [`docs/hosted-plan.md`](docs/hosted-plan.md) | What is held on the hosted chamber and what is reported, written before any sitting that counts |
-| [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `draw`, `judge`, `ruling` and `tally` |
+| [`src/cbc/gallery.py`](src/cbc/gallery.py) | What the gallery is given: each debate with its pointers, rulings and facts, and the numbers on the page |
+| [`src/cbc/page/`](src/cbc/page) | The gallery's page: its words, style, script, paintings and fonts |
+| [`src/cbc/cli.py`](src/cbc/cli.py) | The command line: `debate`, `replay`, `verify`, `draw`, `gallery`, `judge`, `ruling` and `tally` |
 | [`src/cbc/desk.py`](src/cbc/desk.py) | The clerk's commands: `clerk`, `findings` and `exam` |
 | [`src/cbc/shelf.py`](src/cbc/shelf.py) | The Book's commands: `book enter`, `book show`, `book find` and `book check` |
 | [`src/cbc/drawing.py`](src/cbc/drawing.py) | The picture of who points at whose words |
@@ -666,14 +690,11 @@ A few choices worth knowing about, in a sitting held from my own machine:
 - **Twenty returning debates on five questions are few**, all with one model speaking and one judging. They show what happened here, not how a house of other models would rule.
 - **The Book is searched by words, not by meaning.** An old question in quite other words is not found, and I have to name it.
 - **The judge hears of the past ruling from the speakers.** The program does not tell it, but every speaker has that ruling to read, and six of the nine speeches are asked to speak of it. So if the house rules the same way more often with its past ruling on the table, that may come from the speakers, from the judge or from the longer request.
+- **The gallery shows recordings only.** A visitor cannot put a motion of their own to the house there. I have tried the page in one browser engine, Chromium, at the sizes of a desk and a phone, and with the keyboard alone. I have not tried it with a screen reader.
 - **A record is not signed.** `cbc verify` shows that a record agrees with itself, not who made it.
 - **A ruling file is not signed**, so the tally trusts the files it is given. Keeping them all in git is what makes a missing one visible.
 - **A findings file is not signed either.** `cbc findings` shows that it agrees with itself, with its record and with the pages kept beside it, not who made it or that no claim was taken out.
 - **The judge may still tell who is speaking.** A name is hidden only as written (and in capitals), not in lower case or as a nickname, and each speaker argues in its own manner. The judging plan (`docs/judging-plan.md`) says what the swap does and does not test.
-
-## 🗺️ What comes next
-
-- **A gallery** where anyone can watch recorded sittings.
 
 ---
 
