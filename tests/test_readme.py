@@ -560,10 +560,9 @@ def test_the_readme_tells_of_the_hosted_sittings_that_were_held():
         one for one in records.values() if one.get("hosted") and one["motion"] == trial["motion"]
     ]
     assert len(trials) == 2 and all(one["started"].startswith("2027-01-01") for one in trials)
-    assert "So far I have held two trials on the real service" in readme
+    assert "Before the six I held two trials on the real service" in readme
     assert "On January 1, 2027, three speakers" in readme
-    assert "The hosted chamber has held two trials" in readme
-    assert sum(len(one["speeches"]) for one in trials) == 18 and "Eighteen speeches show" in readme
+    assert sum(len(one["speeches"]) for one in trials) == 18
 
 
 def test_the_check_notices_a_pointer_broken_on_purpose_as_often_as_the_readme_says():

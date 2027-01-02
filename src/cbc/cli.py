@@ -245,6 +245,23 @@ def build_parser() -> argparse.ArgumentParser:
     )
     check.add_argument("path", help="the record file")
 
+    picture = commands.add_parser(
+        "draw",
+        formatter_class=_Help,
+        help="draw who points at whose words, as a picture",
+        description=(
+            "Draw recorded sittings as an SVG picture: every speech as wide as its words, and an "
+            "arc from every pin back to the sentence it names. No API key, no network. "
+            f"{WHAT_A_PIN_PROVES}"
+        ),
+    )
+    picture.add_argument("paths", nargs="+", metavar="RECORD", help="a record file")
+    picture.add_argument("--out", required=True, metavar="PATH", help="the .svg file to write")
+    picture.add_argument("--dark", action="store_true", help="draw it for a dark page")
+    picture.add_argument(
+        "--over", action="store_true", help="write over the picture if it is there already"
+    )
+
     bench = commands.add_parser(
         "judge",
         formatter_class=_Help,
@@ -466,6 +483,8 @@ def _run(
         return _replay(args.path, out, standing=args.standing)
     if args.command == "verify":
         return _verify(args.path, out)
+    if args.command == "draw":
+        return _draw(args, out)
     if args.command == "ruling":
         return _ruling(args.path, out, reasons=args.reasons, record=args.record)
     if args.command == "judge":
@@ -856,6 +875,33 @@ def _verify(path: str, out: TextIO) -> int:
     print(_fill(holds), file=out)
     if record["provenance"] == "stand-in":
         print(_fill(printer.STAND_IN_BANNER), file=out)
+    return 0
+
+
+def _draw(args: argparse.Namespace, out: TextIO) -> int:
+    """Write the picture of one sitting or several, from records that hold."""
+    from cbc import drawing
+
+    try:
+        records = [_load_checked(path) for path in args.paths]
+    except ValueError as error:
+        print(_message(str(error)), file=out)
+        return 1
+    target, where = Path(args.out), printer.path(args.out)
+    if any(target.resolve() == Path(path).resolve() for path in args.paths):
+        print(_message(f"{where} is one of the records, so no picture goes there."), file=out)
+        return 2
+    try:
+        with target.open("w" if args.over else "x", encoding="utf-8", newline="\n") as file:
+            file.write(drawing.draw(records, dark=args.dark))
+    except FileExistsError:
+        said = f"{where} is there already. To write over it, add --over."
+        print(_message(said), file=out)
+        return 2
+    except OSError as error:
+        print(_message(f"{where} could not be written: {_why(error)}."), file=out)
+        return 1
+    print(_message(f"The picture is in {where}."), file=out)
     return 0
 
 

@@ -33,6 +33,7 @@ EMPTY = (
     "Its stop reason was {stop_reason}.)"
 )
 BROKE_OFF = "(That try broke off on the way, and the speech begins again.)"
+GOES_ON = "({seat} goes on in another message.)"
 CUT_SHORT = "(This speech reached its length limit and was cut short.)"
 
 _BOLD = "\x1b[1m"
@@ -292,6 +293,11 @@ def broke_off(out: TextIO) -> None:
     _say(out, BROKE_OFF, indent="  ")
 
 
+def goes_on(seat: str, out: TextIO) -> None:
+    """Say that what follows is another message of the same speaker, in the same turn."""
+    _say(out, GOES_ON.format(seat=seat), indent="  ")
+
+
 def heading(seat: str, round_name: str, out: TextIO) -> None:
     """The line above a speech: who speaks, and in which round."""
     out.write("\n")
@@ -316,8 +322,8 @@ def notes(speech: dict[str, Any], record: dict[str, Any], out: TextIO) -> None:
 
 
 def _out_of_order(n: int, hosted: dict[str, Any], out: TextIO) -> None:
-    """What the usher added to its message while speech `n` was due, who was told to wait, and
-    each time the Chair asked again."""
+    """What the usher added to its message while speech `n` was due, who was told to wait, each
+    time the Chair asked again, and what the speaker wrote beside its speech."""
     for entry in hosted["usher_added"]:
         if entry["speech"] == n:
             said = " ".join(entry["said"].split())
@@ -328,6 +334,11 @@ def _out_of_order(n: int, hosted: dict[str, Any], out: TextIO) -> None:
     for entry in hosted["asked_again"]:
         if entry["speech"] == n:
             _say(out, f"(The Chair asked again: {entry['why']}.)", indent="  ")
+    for entry in hosted.get("beside", []):
+        if entry["speech"] == n:
+            said = " ".join(entry["said"].split())
+            also = f'({entry["who"]} also wrote this, which is no part of its speech: "{said}")'
+            _say(out, also, indent="  ")
 
 
 def _read_back(number: int, pin: dict[str, Any], record: dict[str, Any]) -> str:
@@ -396,6 +407,18 @@ def stopped_at_cap(record: dict[str, Any], out: TextIO) -> None:
         out,
         f"(The sitting stopped before {seat}'s {round_name} was made: it has reached its cap of "
         f"{cap}. The record is kept, and the sitting can be carried on under a higher cap.)",
+    )
+
+
+def cut_at_cap(record: dict[str, Any], out: TextIO) -> None:
+    """Say that the cap stopped the last speaker, whose speech may not be whole."""
+    last, cap = record["speeches"][-1], counted(record["hosted"]["cap_cents"], "cent")
+    out.write("\n")
+    _say(
+        out,
+        f"(The cap of {cap} stopped {last['seat']} here, and there may be more of its "
+        f"{last['round']} to come. The record is kept, and the sitting can be carried on under a "
+        "higher cap.)",
     )
 
 

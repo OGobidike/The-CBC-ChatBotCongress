@@ -251,10 +251,13 @@ HOSTED_PARTS = {
     "asked_again",
     "told_to_wait",
     "usher_added",
+    "beside",
     "marks",
 }
+_NOT_KEPT_AT_FIRST = {"beside"}  # the first hosted records were made without it
 _ENTRY = {"speech": int, "who": str, "why": str}
 _ADDED = {"speech": int, "to": str, "said": str}
+_BESIDE = {"speech": int, "who": str, "said": str}
 
 
 def _hosted_faults(record: dict[str, Any]) -> list[str]:
@@ -267,7 +270,7 @@ def _hosted_faults(record: dict[str, Any]) -> list[str]:
     if "hosted" not in record:
         return []
     hosted = record["hosted"]
-    if set(hosted) != HOSTED_PARTS:
+    if set(hosted) | _NOT_KEPT_AT_FIRST != HOSTED_PARTS:
         return ["what it says of being hosted does not have the parts it should have"]
     faults = []
     if not re.fullmatch(r"[0-9a-f]{64}", hosted["words"]):
@@ -281,6 +284,8 @@ def _hosted_faults(record: dict[str, Any]) -> list[str]:
             faults.append(f"it does not say who was {said}, when and why")
     if not all(_is_an_entry(entry, _ADDED) for entry in hosted["usher_added"]):
         faults.append("it does not say what the usher added, when and to whom")
+    if not _is_entries(hosted.get("beside", []), _BESIDE):
+        faults.append("it does not say what was written beside a speech, and by whom")
     marks = hosted["marks"]
     written = [len(of_one) for of_one in marks]
     if written != [len(pins_of(speech)) for speech in record["speeches"]]:
@@ -295,6 +300,10 @@ def _hosted_faults(record: dict[str, Any]) -> list[str]:
 
 def _is_cents(value: Any) -> bool:
     return type(value) is int and value >= 0
+
+
+def _is_entries(entries: Any, parts: dict[str, type]) -> bool:
+    return isinstance(entries, list) and all(_is_an_entry(entry, parts) for entry in entries)
 
 
 def _is_an_entry(entry: Any, parts: dict[str, type] = _ENTRY) -> bool:

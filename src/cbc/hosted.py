@@ -55,7 +55,8 @@ USAGE = (
     "cache_creation_input_tokens",
     "cache_read_input_tokens",
 )
-_REPORTS = ("i have spoken", "i am waiting")
+MESSAGE, REPORT = "agent.message", "agent.thread_message_sent"
+_BARE_REPORTS = ("ihavespoken", "iamwaiting")
 
 
 class NotMade(Exception):
@@ -82,6 +83,7 @@ def new_part(cap: int) -> dict[str, Any]:
         "asked_again": [],
         "told_to_wait": [],
         "usher_added": [],
+        "beside": [],
         "marks": [],
     }
 
@@ -140,7 +142,8 @@ def run_sitting(
 
     `company` is what a new session is opened with; one carried on needs none. `cap` raises
     the cap of a sitting carried on. The record is saved as soon as the session is open and
-    after every speech. Returns True when the sitting is finished, and False at the cap.
+    after every speech. Returns True when the sitting is finished, and False at the cap, also
+    when it stopped the last speaker before that one had reported.
     """
     _check(record, personas, provenance, cap)
     sitting = _Sitting(client, record, path)
@@ -148,8 +151,7 @@ def run_sitting(
         sitting.open(company)
     elif cap is not None and cap > record["hosted"]["cap_cents"]:
         sitting.raise_cap(cap)
-    held = len(record["speeches"])
-    sitting.bring_up_to_date(held)
+    held = sitting.bring_up_to_date()
     printer.opening(record, out)
     for said in record["speeches"]:
         printer.recorded_speech(said, record, out)
@@ -168,6 +170,9 @@ def run_sitting(
             printer.stopped_at_cap(record, out)
             return False
         printer.notes(record["speeches"][n - 1], record, out)
+    if sitting.cut_off:
+        printer.cut_at_cap(record, out)
+        return False
     printer.closing(record, out)
     return True
 
@@ -225,6 +230,7 @@ class _Call:
     def __init__(self, ident: str, thread: str, nth: int, turn: _Turn | None) -> None:
         self.id, self.thread, self.nth, self.turn = ident, thread, nth, turn
         self.told: str | None = None
+        self.paused = False  # whether the cap stopped its speaker at some point after it
 
 
 class _Log:
@@ -319,6 +325,8 @@ class _Log:
     def _session_thread_status_idle(self, event: Any) -> None:
         if event.stop_reason.type == "budget_reached":
             self._paused.append(event.session_thread_id)
+            for call in self.calls:
+                call.paused |= call.thread == event.session_thread_id
 
     def _session_thread_status_terminated(self, event: Any) -> None:
         self.gone.add(event.session_thread_id)
@@ -368,20 +376,25 @@ def _whole_text_of(event: Any) -> str:
 class _Ear:
     """Listens to one speaker's thread for the speech that follows its `nth` call for the floor.
 
-    The speech is the first message after it. Should the speaker write none and put its words
-    in the report to the usher, they are its speech: it had the floor, and it used it.
+    A speaker is asked for one message and a short report, and now and then it writes more: a
+    note before its speech, a word after it, or the speech once again in its report. So
+    everything it writes until it rests is read, and the longest of it is the speech. What
+    else there is, unless it only repeats the speech, is kept beside it. One that asked for the
+    floor again has written more after that call, up to its `last`.
     """
 
-    def __init__(self, nth: int, voice: "_Voice | None") -> None:
-        self._nth, self._voice = nth, voice
+    def __init__(self, nth: int, voice: "_Voice | None", last: int | None = None) -> None:
+        self._nth, self._last, self._voice = nth, last or nth, voice
         self._calls = 0
         self._seen: set[str] = set()
         self._arriving: str | None = None  # the message whose preview this stream is giving
         self._begun = ""  # what has arrived of it
         self._shown = 0  # how much of that is on the screen: none while it may be only a report
-        self._message: str | None = None
-        self._report: str | None = None
-        self._whole = False  # whether another request was begun after the speech had come
+        # All it has written with the floor, in order: where, and the event and its text.
+        self._written: list[tuple[str, str, str]] = []
+        self.reported = False  # whether it has told the usher that it is done
+        self._before: str | None = None  # the speech as it was when the last request began
+        self.declined = False  # whether the speech was refused, and not a request made after it
         self.stop: str | None = None  # why the speaker rests, once it does
         self.pauses = 0  # how often its thread was paused at the cap
         self.usage = dict.fromkeys(USAGE, 0)  # everything its thread has used
@@ -389,16 +402,41 @@ class _Ear:
     @property
     def done(self) -> bool:
         """Whether nothing more of this speech can come."""
-        return self._calls > self._nth or (self._calls == self._nth and self.stop is not None)
+        return self._calls > self._last or (self._calls == self._last and self.stop is not None)
 
     @property
     def speech(self) -> str | None:
-        return self._message or self._report
+        """The longest it wrote: a message, unless its report says more than any of them."""
+        return None if (chosen := self._longest()) is None else chosen[2]
+
+    def _longest(self) -> tuple[str, str, str] | None:
+        """Where the speech is. A report that is longer only because of a few words around a
+        message it repeats is not the speech: its pointers may be missing."""
+        said = [one for one in self._written if _bare(one[2])]
+        longest = {
+            kind: max(
+                (one for one in said if one[0] == kind),
+                key=lambda one: len(_bare(one[2])),
+                default=None,
+            )
+            for kind in (MESSAGE, REPORT)
+        }
+        message, report = longest[MESSAGE], longest[REPORT]
+        if message is None or report is None:
+            return message or report
+        own, told = _bare(message[2]), _bare(report[2])
+        repeats = own in told and len(told) < 2 * len(own)
+        return message if repeats or len(own) >= len(told) else report
 
     @property
-    def declined(self) -> bool:
-        """Whether it was the speech that was refused, and not a request made after it."""
-        return self.stop == "refusal" and not self._whole
+    def beside(self) -> list[str]:
+        """What else it wrote, each thing once."""
+        kept: list[str] = []
+        if self.speech is not None and not self.declined:
+            for _, _, text in self._written:
+                if not any(_says_no_more(text, than) for than in (self.speech, *kept)):
+                    kept.append(text)
+        return kept
 
     def take(self, event: Any) -> None:
         if event.type == "event_start":
@@ -416,7 +454,10 @@ class _Ear:
             self._read(event)
 
     def _listening(self) -> bool:
-        return self._message is None and self._voice is not None
+        return self._voice is not None and self._has_the_floor()
+
+    def _has_the_floor(self) -> bool:
+        return not self.declined and self._nth <= self._calls <= self._last
 
     def _read(self, event: Any) -> None:
         if event.type == "agent.custom_tool_use":
@@ -427,74 +468,116 @@ class _Ear:
         elif event.type == "session.thread_status_idle":
             if event.stop_reason.type != "requires_action":
                 self.stop = event.stop_reason.type
+            if self.stop == "refusal" and self._has_the_floor():
+                # It stands, whatever its speaker writes when it is called once more.
+                self.declined = self.speech is None or self.speech != self._before
             self.pauses += event.stop_reason.type == "budget_reached"
         elif event.type == "session.thread_status_terminated":
             self.stop = "terminated"
         elif event.type == "span.model_request_start":
-            self._whole = self.speech is not None
+            self._before = self.speech
         elif event.type == "span.model_request_end":
             for name in USAGE:
                 self.usage[name] += getattr(event.model_usage, name, None) or 0
-        elif self._calls != self._nth:
-            return
-        elif event.type == "agent.message" and self._message is None:
-            self._message = _a_speech(_whole_text_of(event))
-            if self._message and self._voice:
-                self._voice.ends(event.id, self._message)
-        elif event.type == "agent.thread_message_sent" and self._message is None:
-            self._report = self._report or _a_speech(_whole_text_of(event))
+        elif event.type in (MESSAGE, REPORT) and self._has_the_floor():
+            self.reported |= event.type == REPORT
+            text = _whole_text_of(event)
+            if not _is_a_report(text):
+                self._written.append((event.type, event.id, text))
+                if event.type == MESSAGE and self._voice:
+                    self._voice.ends(event.id, text)
 
     def close(self) -> None:
-        """Show a speech that came only as the report."""
-        if self._message is None and self._report and self._voice:
-            self._voice.ends("", self._report)
+        """Show a speech that came only in the report."""
+        chosen = self._longest()
+        if chosen is not None and chosen[0] == REPORT and self._voice:
+            self._voice.ends(*chosen[1:])
 
 
-def _a_speech(text: str) -> str | None:
-    """The text, unless it is only one of the two reports a speaker is asked for, or has no
-    words but those of its pointers."""
-    words = "".join(part for kind, part in parts_of(text) if kind == "words")
-    said = " ".join(words.split()).rstrip(" .!").lower()
-    return None if not any(map(str.isalnum, said)) or said in _REPORTS else text
+def _letters(text: str) -> str:
+    return "".join(filter(str.isalnum, text.lower()))
+
+
+def _bare(text: str) -> str:
+    """The letters and figures of what was written, without its pointers and without the report
+    it may begin or end with. Empty when it is no more than reports and pointers."""
+    bare = _letters("".join(part for kind, part in parts_of(text) if kind == "words"))
+    while ends := [report for report in _BARE_REPORTS if bare.endswith(report)]:
+        bare = bare.removesuffix(ends[0])
+    return _after_reports(bare)
+
+
+def _after_reports(letters: str) -> str:
+    while begins := [report for report in _BARE_REPORTS if letters.startswith(report)]:
+        letters = letters.removeprefix(begins[0])
+    return letters
+
+
+def _is_a_report(text: str) -> bool:
+    """Whether a text is one of the two reports, or both, and nothing more."""
+    return not _bare(text) and all(kind == "words" for kind, _ in parts_of(text))
+
+
+def _says_no_more(text: str, than: str) -> bool:
+    """Whether a text has the same words as another, and no pointer that the other has not."""
+    marks, others = (
+        [part for kind, part in parts_of(one) if kind == "mark"] for one in (text, than)
+    )
+    return _bare(text) == _bare(than) and set(marks) <= set(others)
 
 
 def _may_be_a_report(begun: str) -> bool:
-    """Whether a message that has begun so may turn out to be one of those two reports."""
-    said = " ".join(begun.split()).rstrip(" .!").lower()
-    return any(report.startswith(said) for report in _REPORTS)
+    """Whether a message that has begun so may turn out to be no more than a report."""
+    rest = _after_reports(_letters(begun))
+    return any(report.startswith(rest) for report in _BARE_REPORTS)
 
 
 class _Voice:
-    """Prints one speech: what arrives of it as it comes, and the rest from the log."""
+    """Prints what one speaker writes with the floor: what arrives of a message as it comes, and
+    the rest from the log."""
 
     def __init__(self, out: TextIO, seat: str) -> None:
-        self._out = out
+        self._out, self._seat = out, seat
         self._typist = printer.Typist(out, waiting_for=seat)
         self._reader = Reader()
         self._message: str | None = None
         self._said = ""
+        self._ended: set[str] = set()  # the messages that are on the screen to their end
+        self._goes_on = False  # whether the words on the screen are those of an earlier message
 
     def begins(self, message: str) -> None:
-        if self._message not in (None, message) and self._said:
+        if self._message not in (None, message) and self._said and not self._goes_on:
             self._start_over()
         self._message = message
 
     def says(self, piece: str) -> None:
+        if self._goes_on and piece:
+            self._typist.close()
+            printer.goes_on(self._seat, self._out)
+            self._start_anew()
         self._said += piece
         show(self._reader.take(piece), self._typist)
 
     def ends(self, message: str, text: str) -> None:
-        """The whole speech has come. A preview is its beginning, unless it was of another try."""
+        """A whole message has come. A preview is its beginning, unless it was of another try."""
+        if message in self._ended:
+            return  # the connection was lost since, and the log read from its start
         self.begins(message)
-        if not text.startswith(self._said):
+        if not self._goes_on and not text.startswith(self._said):
             self._start_over()
-        self.says(text[len(self._said) :])
+        self.says(text if self._goes_on else text[len(self._said) :])
         show(self._reader.close(), self._typist)
+        self._ended.add(message)
+        self._goes_on = True
 
     def _start_over(self) -> None:
         self._typist.close()
         printer.broke_off(self._out)
+        self._start_anew()
+
+    def _start_anew(self) -> None:
         self._typist, self._reader, self._said = printer.Typist(self._out), Reader(), ""
+        self._goes_on = False
 
     def close(self) -> None:
         self._typist.close()
@@ -517,6 +600,7 @@ class _Sitting:
         self._lifted: str | None = None  # the rest at an old cap that a higher one put behind us
         self._asked = 0
         self._known: set[str] = set()
+        self.cut_off = False  # whether the cap stopped the last speaker before it had reported
 
     @property
     def _id(self) -> str:
@@ -565,16 +649,34 @@ class _Sitting:
             sleep(1)
         self._lifted = self._log.rest.id
 
-    def bring_up_to_date(self, held: int) -> None:
+    def bring_up_to_date(self) -> int:
         """Before a sitting is carried on: see the turn of its last speech to its end, and learn
-        where the session stands."""
+        where the session stands. Returns how many of its speeches stand."""
+        held = len(self._record["speeches"])
         if self._id is None:
-            return
+            return held
         if self._raised_since():
             self._leave_the_old_cap()
+        if held and self._may_have_gone_on(held):
+            self._take_back(held)
+            held -= 1
         self._until_over(held, None)
         if held:
             self._keep_count()
+        return held
+
+    def _may_have_gone_on(self, n: int) -> bool:
+        """Whether the cap stopped a speaker in the turn of speech `n`, so that what is recorded
+        may not be all of it. Once the next speech was asked for, it stands as it was handed on."""
+        if any((turn.n or 0) > n for turn in self._log.turns):
+            return False
+        return any(call.paused for call in self._log.calls if call.turn and call.turn.n == n)
+
+    def _take_back(self, n: int) -> None:
+        """Have speech `n` heard again. Nothing is lost by it: the service's log holds it."""
+        self._record["speeches"].pop()
+        self._part["marks"].pop()
+        self._keep_beside(n, [])
 
     def _raised_since(self) -> bool:
         """Whether the session rests at a cap that is higher by now: the request that raised it may
@@ -594,7 +696,7 @@ class _Sitting:
         """Have speech `n` made and recorded, and see its turn to the end. False at the cap."""
         self._asked = 0
         made = self._until_over(n, voice)
-        self._keep_count()
+        self._keep_count(voice)
         return made
 
     def _at_cap(self) -> bool:
@@ -656,7 +758,8 @@ class _Sitting:
                 if refused is not None:
                     self._tell(waiting, [refused])
                     continue
-            due = waiting or (None if made else self._unheard(n))
+            # One that had its papers is listened to first: the call that waits may be its second.
+            due = (None if made else self._unheard(n)) or waiting
             if due is not None:
                 self._hear(due, n, voice)
                 continue
@@ -672,7 +775,9 @@ class _Sitting:
                 continue
             if self._at_cap():
                 return False
-            if not log.was_asked_for(n) or self._rest_lasts():
+            if log.was_asked_for(n) and not self._rest_lasts():
+                continue
+            if not self._hear_out(n, voice):
                 self._ask(n)
 
     def _end(self, why: str) -> NoReturn:
@@ -772,10 +877,16 @@ class _Sitting:
                 self._known.add(getattr(event, "id", None) or repr(event))
                 ear.take(event)
         ear.close()
-        if ear.declined or ear.speech:
-            self._record_speech(n, ear)
-        else:
+        if not self._keep_what_was_heard(n, ear):
             self._heard.add(call.id)
+
+    def _keep_what_was_heard(self, n: int, ear: _Ear) -> bool:
+        """Record speech `n`, if it was made or declined. Returns whether it was."""
+        self.cut_off = ear.stop == "budget_reached" and not ear.reported
+        if not (ear.declined or ear.speech):
+            return False
+        self._record_speech(n, ear)
+        return True
 
     def _goes_on(self, call: _Call, ear: _Ear) -> bool:
         """Whether a speaker paused at the cap is about to go on, because the cap was raised
@@ -808,7 +919,17 @@ class _Sitting:
             }
         )
         self._part["marks"].append(marks)
+        self._keep_beside(n, ear.beside)
         save(self._record, self._path)
+
+    def _keep_beside(self, n: int, texts: list[str]) -> None:
+        """Keep what was written beside speech `n`. A record begun before such words were kept
+        goes without: it could not say it of every speech."""
+        if "beside" in self._part:
+            seat, _ = chair.order()[n - 1]
+            self._part["beside"] = [one for one in self._part["beside"] if one["speech"] != n] + [
+                {"speech": n, "who": seat, "said": text} for text in texts
+            ]
 
     def _since_it_last_spoke(self, n: int, used: dict[str, int]) -> dict[str, int]:
         """What a speaker's thread has used in all, less what its earlier speeches hold."""
@@ -816,7 +937,7 @@ class _Sitting:
         earlier = [one for one in self._record["speeches"][: n - 1] if one["seat"] == seat]
         return {name: used[name] - sum(one["usage"][name] for one in earlier) for name in USAGE}
 
-    def _keep_count(self) -> None:
+    def _keep_count(self, voice: "_Voice | None" = None) -> None:
         """Keep what the service has counted so far, and what its log says of the order."""
         session = self._sessions.retrieve(self._id)
         self._keep_cap(session)
@@ -842,7 +963,8 @@ class _Sitting:
             for turn in turns
             for seat, said in turn.added
         ]
-        self._count_what_followed()
+        if self._record["speeches"]:
+            self._hear_out(len(self._record["speeches"]), voice)
         save(self._record, self._path)
 
     def _why_asked_again(self, turn: _Turn, turns: list[_Turn]) -> dict[str, Any]:
@@ -854,25 +976,29 @@ class _Sitting:
             why["why"] = "its speech had not come yet"
         return why
 
-    def _count_what_followed(self) -> None:
-        """A speaker that asked for the floor again after its speech used more than its record
-        says, so its log is read once more."""
-        if not self._record["speeches"]:
-            return
-        last = self._record["speeches"][-1]
-        later = [
-            call
-            for call in self._log.calls
-            if call.told == agents.already_spoken() and call.turn and call.turn.n == last["n"]
-        ]
-        if later:
-            ear = _Ear(0, None)
-            log = self._sessions.threads.events.list(
-                later[-1].thread, session_id=self._id, limit=PAGE
-            )
-            for event in log:
-                ear.take(event)
-            last["usage"] = self._since_it_last_spoke(last["n"], ear.usage)
+    def _hear_out(self, n: int, voice: "_Voice | None") -> bool:
+        """Read all that the speaker of speech `n` wrote once more, now that its turn is over:
+        called again, it may have written or used more after it was listened to. A speech that
+        was handed on stands as it is. Returns whether there is one."""
+        holder = self._log.holder(chair.order()[n - 1][0])
+        calls = [call for call in self._log.calls if call.thread == holder]
+        handed = next((call for call in reversed(calls) if _is_the_papers(call)), None)
+        made = len(self._record["speeches"]) >= n
+        # Papers that led to a speech were handed for that one, which may be an earlier one.
+        if handed is None or not (made or handed.id in self._heard):
+            return made
+        ear = _Ear(handed.nth, voice, calls[-1].nth)
+        for event in self._sessions.threads.events.list(holder, session_id=self._id, limit=PAGE):
+            ear.take(event)
+        ear.close()
+        if made:
+            last = self._record["speeches"][-1]
+            handed_on = any((turn.n or 0) > n for turn in self._log.turns)
+            if handed_on or not (ear.declined or ear.speech):
+                last["usage"] = self._since_it_last_spoke(n, ear.usage)
+                return True
+            self._take_back(n)
+        return self._keep_what_was_heard(n, ear)
 
 
 def _may_pass(error: Exception) -> bool:

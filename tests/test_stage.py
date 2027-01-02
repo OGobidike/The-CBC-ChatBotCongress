@@ -533,6 +533,25 @@ def test_the_count_says_how_often_the_usher_added_to_its_message(desk, docket):
     assert "the usher added to its message: 1 time" in said
 
 
+def test_the_count_says_how_much_was_written_beside_the_speeches(desk, docket):
+    one = desk([call("Broad", note="I have the papers, so I begin.", after="One thing more.")])
+    one.run("debate", "--hosted", docket[0], "--out", "1.json")
+    said = flat(one.run("hosted", "count", "1.json")[1])
+    assert "written beside the speeches, and no part of them: 2 times" in said
+    record = load("1.json")
+    del record["hosted"]["beside"]
+    save(record, "1.json")
+    said = flat(one.run("hosted", "count", "1.json")[1])
+    assert "written beside the speeches, and no part of them: not kept in this record" in said
+
+
+def test_the_count_names_the_shortest_speech(desk, docket):
+    one = desk([call("Broad", speech="I hold for it.")], [call("Cicero", refuse=True)])
+    one.run("debate", "--hosted", docket[0], "--out", "1.json")
+    said = flat(one.run("hosted", "count", "1.json")[1])
+    assert "the shortest speech made: 4 words, Broad's opening" in said
+
+
 def test_the_count_estimates_the_cost_from_the_tokens_and_the_running_time(desk, docket):
     one = desk()
     one.run("debate", "--hosted", docket[0], "--out", "1.json")

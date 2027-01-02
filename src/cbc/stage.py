@@ -366,7 +366,7 @@ def _row(name: str, record: dict[str, Any]) -> dict[str, Any]:
         beside = f"the local sitting, {printer.path(where)}: about {dollars(spent)}"
     at_others, at_the_rest = _checks(record)
     speeches, of = record["speeches"], len(chair.order())
-    made = sum(speech["state"] == "delivered" for speech in speeches)
+    made = sum(map(_made, speeches))
     return {
         "name": name,
         "motion": record["motion"],
@@ -382,6 +382,9 @@ def _row(name: str, record: dict[str, Any]) -> dict[str, Any]:
         "asked once": sum(speech["n"] not in asked_twice for speech in speeches),
         "told to wait": len(part["told_to_wait"]),
         "added": len(part["usher_added"]),
+        "beside speeches": len(part["beside"]) if "beside" in part else None,
+        "beside not kept": "not kept in this record",
+        "shortest": min((_length(speech) for speech in speeches if _made(speech)), default=None),
         "cents": part["cost_cents"],
         "counted how": "in whole cents" + (", when it was last read" if len(speeches) < of else ""),
         "nobody counted": "not counted by Anthropic",
@@ -389,6 +392,16 @@ def _row(name: str, record: dict[str, Any]) -> dict[str, Any]:
         "local": spent,
         "beside": beside,
     }
+
+
+def _made(speech: dict[str, Any]) -> bool:
+    return speech["state"] == "delivered"
+
+
+def _length(speech: dict[str, Any]) -> tuple[int, str]:
+    """How many words a speech has, and whose it is."""
+    words = "".join(one["text"] for one in speech["segments"]).split()
+    return len(words), f"{speech['seat']}'s {speech['round']}"
 
 
 def _checks(record: dict[str, Any]) -> tuple[dict[str, int], dict[str, int]]:
@@ -438,6 +451,9 @@ def _together(rows: list[dict[str, Any]]) -> dict[str, Any]:
             for kind in ("at others", "at the rest")
         },
         **{name: sum(row[name] for row in rows) for name in names},
+        "beside speeches": _sum_if_all(rows, "beside speeches"),
+        "beside not kept": "not kept in every record",
+        "shortest": min((row["shortest"] for row in rows if row["shortest"]), default=None),
         "cents": _sum_if_all(rows, "cents"),
         "counted how": "the whole cents added up",
         "nobody counted": "not counted by Anthropic for every sitting",
@@ -461,12 +477,18 @@ def _lines(row: dict[str, Any]) -> list[str]:
     if row["estimate"] is not None:
         estimate = f"about {dollars(row['estimate'])} by the tokens and the time it ran"
     beside = row["beside"] + ("" if row["local"] is None else ", for the speeches alone")
+    more = row["beside speeches"]
+    words, whose = row["shortest"] or (0, "")
+    shortest = f"{printer.counted(words, 'word')}, {whose}" if whose else "none was made"
     return [
         f"pointers at another speaker: {_as_checked(row['at others'])}",
         f"pointers at the motion or its own speech: {_as_checked(row['at the rest'])}",
         f"numbers like a pointer's left in the speeches, not checked: {row['numbers left']}",
         f"{row['made']} of {row['of']} speeches made, {row['declined']} declined; nobody was asked "
         f"twice for {row['asked once']} of them",
+        f"the shortest speech made: {shortest}",
+        "written beside the speeches, and no part of them: "
+        f"{row['beside not kept'] if more is None else printer.counted(more, 'time')}",
         f"speakers told to wait: {row['told to wait']}; the usher added to its message: "
         f"{printer.counted(row['added'], 'time')}",
         f"cost, with the usher and the running time: {cost}; {estimate}",

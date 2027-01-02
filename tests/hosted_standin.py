@@ -95,7 +95,8 @@ def call(seat, **speaker):
     floor: how many times it asks for the floor before it speaks (1; 0 is never).
     speech: its text, or a function of the papers, or None for no speech at all.
     by_report: the speech is only in its report to the usher, never a message of its own.
-    after: another message after the speech. again: it asks for the floor once more.
+    note: a message of its own before the speech. after: another after it. report: what it
+    reports, if not "I have spoken." again: it asks for the floor once more.
     refuse: the model declines, and says nothing. refused_later: the speech is whole, and the
     request after it is refused. refused_halfway: part of the speech came, and the rest is refused.
     preview: other words than the speech's own are shown while it arrives.
@@ -397,12 +398,15 @@ class _Session:
         if move.get("refuse"):
             self._request(thread)
             return self._declines(thread)
+        if move.get("note"):
+            self._request(thread, during=lambda: self._message(thread, move["note"]))
         speech, report = move.get("speech", a_speech), "I have spoken."
         if callable(speech):
             speech = speech(papers) if CALLED.search(papers) else None
             report = "I have spoken." if speech else "I am waiting."
         if move.get("by_report"):
             speech, report = None, speech
+        report = move.get("report", report)
         if move.get("refused_halfway"):
             part = speech[: len(speech) // 2]
             self._request(thread, during=lambda: self._message(thread, part))

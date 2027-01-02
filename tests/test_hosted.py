@@ -5,6 +5,7 @@ import io
 import json
 import re
 import threading
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -12,6 +13,7 @@ import anthropic
 import pytest
 from conftest import MOTION, STARTED, hosted_client_for
 from fake_api import deadline
+from hosted_report import missed
 from hosted_standin import A_SPEECH, ASKS, REPORTS, SPEAKS, HostedAPI, as_told, call
 
 from cbc import agents, chair, hosted, printer
@@ -556,10 +558,349 @@ def test_words_before_the_floor_are_no_part_of_the_speech(chamber):
     assert "Let me ask" not in texts(held.record)[0] + held.screen
 
 
-def test_only_the_first_message_after_the_papers_is_the_speech(chamber):
-    held = chamber([call("Broad", after="One thing more.")])
+NOTE = "I have the papers, so I will speak now and then report."
+OPENING = "Members of the house, I hold that a map is a promise. Here is my reason for it, in full."
+
+
+def opening_on_screen(held):
+    """What the screen shows of the first speaker's turn, in one line. Later ones quote it."""
+    return " ".join(held.screen.split("CICERO")[0].split())
+
+
+def beside(held):
+    """What the record says each speaker wrote beside its speech."""
+    return [(entry["speech"], entry["who"], entry["said"]) for entry in held.part["beside"]]
+
+
+@pytest.mark.parametrize("pause", [0, 0.03])
+def test_a_note_written_before_the_speech_is_not_taken_for_it(chamber, pause):
+    """As in the fifth hosted sitting, whose record holds the note as Broad's opening."""
+    held = chamber([call("Broad", note=NOTE, speech=OPENING)], pause=pause)
+    assert held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", NOTE)]
+    papers, _ = held.told()[1]
+    assert "1.1 Members of the house" in papers and "I have the papers" not in papers
+    assert verify(held.record) == []
+
+
+def test_the_opening_missed_in_the_fifth_sitting_would_be_heard_now(chamber):
+    note, opening = missed()
+    held = chamber([call("Broad", note=note, speech=opening)])
     held.hold()
-    assert "One thing more" not in "".join(texts(held.record)) + held.screen
+    assert texts(held.record)[0] == opening
+    assert beside(held) == [(1, "Broad", note)]
+
+
+def test_words_written_after_the_speech_are_no_part_of_it(chamber):
+    held = chamber([call("Broad", speech=OPENING, after="One thing more.")])
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", "One thing more.")]
+
+
+@pytest.mark.parametrize("pause", [0, 0.03])
+def test_a_speech_put_in_the_report_after_a_note_is_found_there(chamber, pause):
+    held = chamber([call("Broad", note=NOTE, speech=OPENING, by_report=True)], pause=pause)
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", NOTE)]
+    assert opening_on_screen(held).count("I hold that a map is a promise.") == 1
+
+
+@pytest.mark.parametrize("ending", ["", " I have spoken.", "\n\nI have spoken"])
+def test_a_report_that_repeats_the_speech_is_nothing_more(chamber, ending):
+    held = chamber([call("Broad", speech=OPENING, report=OPENING + ending)])
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == []
+    assert opening_on_screen(held).count("I hold that a map is a promise.") == 1
+
+
+AGAIN = "I have spoken. Here is my speech once more: "
+
+
+@pytest.mark.parametrize("lead, kept", [("I have spoken.\n\n", False), (AGAIN, True)])
+def test_a_report_that_says_more_before_it_repeats_the_speech_is_not_taken_for_it(
+    chamber, lead, kept
+):
+    speech = f'{OPENING} You say it plainly. [[0.1 "This house believes a good"]] I do not.'
+    bare = f"{lead}{OPENING} You say it plainly. I do not."
+    held = chamber([call("Broad", speech=speech, report=bare)])
+    held.hold()
+    assert texts(held.record)[0].startswith("Members of the house")
+    assert len(held.part["marks"][0]) == 1, "the report has no pointers"
+    assert beside(held) == ([(1, "Broad", bare)] if kept else [])
+
+
+def test_a_note_whose_words_come_again_in_the_speech_is_not_taken_for_it(chamber):
+    held = chamber([call("Broad", note="A map is a promise.", speech=OPENING, by_report=True)])
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", "A map is a promise.")]
+
+
+def test_a_speech_that_its_report_repeats_keeps_its_pointers(chamber):
+    speech = 'You say it plainly. [[0.1 "This house believes a good"]] I do not.'
+    bare = "You say it plainly. I do not."
+    held = chamber([call("Broad", speech=speech, report=bare)])
+    held.hold()
+    assert len(held.part["marks"][0]) == 1 and beside(held) == []
+
+
+def test_a_report_with_the_same_words_and_one_more_pointer_is_kept(chamber):
+    """What it points at was written nowhere else, and would be lost without a word."""
+    more = OPENING + ' [[0.1 "This house believes a good"]]'
+    held = chamber([call("Broad", speech=OPENING, report=more)])
+    held.hold()
+    assert texts(held.record)[0] == OPENING and held.part["marks"][0] == []
+    assert beside(held) == [(1, "Broad", more)]
+
+
+def test_a_message_that_is_only_a_pointer_is_kept_beside_the_speech(chamber):
+    alone = '[[0.1 "This house believes a good"]]'
+    held = chamber([call("Broad", note=alone, speech=OPENING)])
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", alone)]
+
+
+def test_a_pointer_alone_is_no_speech(chamber):
+    alone = '[[0.1 "This house believes a good"]]'
+    held = chamber([call("Broad", speech=alone)], [call("Broad", speech=OPENING)])
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert [entry["why"] for entry in held.part["asked_again"]] == ["Broad made no speech"]
+
+
+@pytest.mark.parametrize("pause", [0, 0.03])
+def test_two_reports_in_one_message_are_not_shown_as_a_speech(chamber, pause):
+    held = chamber(
+        [call("Broad", note="I am waiting. I have spoken.", speech=OPENING)], pause=pause
+    )
+    held.hold()
+    said = opening_on_screen(held)
+    assert "I am waiting" not in said and "broke off" not in said and "goes on" not in said
+    assert texts(held.record)[0] == OPENING and beside(held) == []
+
+
+def test_a_report_that_says_more_is_kept_beside_the_speech(chamber):
+    said = "I have spoken. My earlier report was sent in error."
+    held = chamber([call("Broad", speech=OPENING, report=said)])
+    held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", said)]
+
+
+@pytest.mark.parametrize("slow, late", [(0, 0), (0.1, 0), (0, 0.1)])
+@pytest.mark.parametrize("cap", [SPEAKS, SPEAKS + 1], ids=["at the note", "at the speech"])
+def test_a_note_at_the_cap_is_not_the_speech_once_its_speaker_goes_on(chamber, cap, slow, late):
+    held = chamber(
+        [call("Broad", note=NOTE, speech=OPENING)],
+        cap=cap,  # the note is written in the speech's place, and the speech one request later
+        cents_a_request=1,
+        slow=slow,
+        late=late,
+    )
+    assert not held.hold()
+    assert held.carry_on(cap=200)
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", NOTE)]
+    assert "1.1 Members of the house" in held.told()[1][0]
+    assert who_spoke(held.record) == ORDER
+    assert held.part["asked_again"] == []
+    assert verify(held.record) == []
+
+
+ALREADY = "My speech is made already, so I wait now."
+
+
+def test_a_speaker_that_asks_again_after_the_cap_is_not_handed_its_papers_twice(chamber):
+    """Its speech is heard once more when the cap is raised, and by then it may have asked for the
+    floor again."""
+    usher = [call("Broad", speech=OPENING, again=True, report=ALREADY)]
+    held = chamber(usher, cap=SPEAKS, cents_a_request=1)
+    assert not held.hold()
+    assert held.carry_on(cap=200)
+    assert texts(held.record)[0] == OPENING
+    assert held.told()[1] == [agents.already_spoken()]
+    assert beside(held) == [(1, "Broad", ALREADY)]
+    assert held.part["told_to_wait"][0]["why"] == "its speech was already made"
+    assert verify(held.record) == []
+
+
+@pytest.mark.parametrize("cut", [0, 6, 11])
+def test_a_speaker_that_asks_again_while_the_connection_is_lost_keeps_its_speech(
+    chamber, monkeypatch, cut
+):
+    # Long enough for it to speak and to ask again before the log is read.
+    monkeypatch.setattr(hosted, "sleep", lambda _: time.sleep(0.3))
+    usher = [call("Broad", speech=OPENING, again=True, report=ALREADY)]
+    held = chamber(usher, cuts={"thread": [cut]}, pause=0.02)
+    assert held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert held.told()[1] == [agents.already_spoken()]
+
+
+@pytest.mark.parametrize("pause", [0, 0.03])
+def test_a_speech_written_after_a_note_and_a_second_call_is_heard(chamber, pause):
+    """The note was taken down by then, and nobody had been handed it."""
+    usher = [call("Broad", speech=NOTE, again=True, report=OPENING)]
+    held = chamber(usher, pause=pause)
+    assert held.hold()
+    assert texts(held.record)[0] == OPENING
+    assert beside(held) == [(1, "Broad", NOTE)]
+    said = opening_on_screen(held)
+    assert said.count("I hold that a map is a promise.") == 1
+    assert said.index(NOTE) < said.index("(Broad goes on in another message.)")
+    assert "1.1 Members of the house" in held.told()[2][0]
+    assert verify(held.record) == []
+
+
+def test_a_speech_handed_on_stands_though_its_speaker_wrote_more(chamber):
+    """The same, in a record whose next speaker had its papers before this was looked for."""
+    usher = [call("Broad", speech=NOTE, again=True, report=OPENING)]
+    held = chamber(usher)
+    with pytest.raises(KeyboardInterrupt):
+        held.hold(Leaves("This is the opening of Cicero"))
+    old = load(held.path)
+    del old["speeches"][1:], old["hosted"]["marks"][1:]
+    old["speeches"][0].update(segments=[{"text": NOTE, "pins": []}], sentences=[NOTE])
+    old["hosted"]["beside"] = []
+    used, old["speeches"][0]["usage"] = old["speeches"][0]["usage"], dict.fromkeys(hosted.USAGE, 1)
+    save(old, held.path)
+    assert held.carry_on()
+    assert texts(held.record)[0] == NOTE and beside(held) == []
+    assert held.record["speeches"][0]["usage"] == used, "what it used is counted all the same"
+
+
+def test_a_recorded_speech_stands_though_the_log_no_longer_shows_it(chamber):
+    held = chamber(cap=A_SPEECH, cents_a_request=1)
+    assert not held.hold()
+    [made] = texts(held.record)
+    [broad] = [thread for thread in held.session.threads if thread.agent["name"] == "Broad"]
+    broad.log[:] = [one for one in broad.log if one["type"] not in (hosted.MESSAGE, hosted.REPORT)]
+    assert held.carry_on(cap=200)
+    assert texts(held.record)[0] == made and len(held.asked()) == 9
+
+
+# What a speaker may do when the usher calls it twice in one turn: what it wrote the first time,
+# whether it asks for the floor again, and what it writes then; and the speech, and what is kept
+# beside it.
+CALLED_TWICE = {
+    "a note, then the speech": (NOTE, 0, OPENING, OPENING, [NOTE]),
+    "a note, then the floor and the speech": (NOTE, 1, OPENING, OPENING, [NOTE]),
+    "nothing, then the speech": (None, 0, OPENING, OPENING, []),
+    "the speech, then a word": (OPENING, 0, ALREADY, OPENING, [ALREADY]),
+    "the speech, then the floor and a word": (OPENING, 1, ALREADY, OPENING, [ALREADY]),
+}
+
+
+@pytest.mark.parametrize("pause", [0, 0.02, 0.06])
+@pytest.mark.parametrize("name", CALLED_TWICE)
+def test_a_speaker_called_twice_is_heard_to_the_end_however_slow_the_service(chamber, name, pause):
+    first, floor, then, speech, more = CALLED_TWICE[name]
+    held = chamber(
+        [call("Broad", speech=first), call("Broad", floor=floor, speech=then)], pause=pause
+    )
+    assert held.hold()
+    assert texts(held.record)[0] == speech
+    assert [text for n, _, text in beside(held) if n == 1] == more
+    assert held.record["speeches"][0]["usage"]["output_tokens"] == 500 + 100 * floor
+    assert held.part["asked_again"] == [], "nobody is asked for a speech that was made"
+
+
+@pytest.mark.parametrize("pause", [0, 0.02, 0.06])
+@pytest.mark.parametrize("floor", [0, 1])
+def test_a_speaker_that_declined_has_declined_however_often_it_is_called(chamber, floor, pause):
+    """The usher calls it twice in one turn, and only the second time it writes a speech."""
+    twice = [call("Broad", refuse=True), call("Broad", floor=floor, speech=OPENING)]
+    held = chamber(twice, pause=pause)
+    assert held.hold()
+    first = held.record["speeches"][0]
+    assert (first["state"], first["segments"]) == ("declined", [])
+    assert first["usage"]["output_tokens"] == 400 + 100 * floor, "what it used since is counted"
+    assert beside(held) == [] and OPENING not in " ".join(held.screen.split())
+    assert [told for told in held.told() if told == [agents.already_spoken()]] == (
+        [[agents.already_spoken()]] * floor
+    )
+
+
+def test_a_last_speaker_stopped_by_the_cap_has_not_finished(chamber):
+    """Nine speeches are in the record, and the ninth is only a note so far."""
+    usher = [as_told] * 8 + [[call("Cicero", note=NOTE, speech=OPENING)]]
+    cap = A_SPEECH * 8 + SPEAKS
+    held = chamber(*usher, cap=cap, cents_a_request=1)
+    assert held.hold() is False
+    assert len(held.record["speeches"]) == 9 and texts(held.record)[8] == NOTE
+    told = "(The cap of 52 cents stopped Cicero here, and there may be more of its closing to come."
+    assert told in " ".join(held.screen.split())
+    assert held.carry_on() is False, "the cap is where it was"
+    assert held.carry_on(cap=300) is True
+    assert texts(held.record)[8] == OPENING and beside(held) == [(9, "Cicero", NOTE)]
+    assert "stopped Cicero here" not in " ".join(held.screen.split())
+
+
+@pytest.mark.parametrize("stopped", ["its speaker", "the usher"])
+def test_a_last_speaker_stopped_after_its_report_has_finished(chamber, stopped):
+    held = chamber(cap=A_SPEECH * 8 + SPEAKS + (stopped == "the usher"), cents_a_request=1)
+    assert held.hold() is True
+    assert "may be more" not in held.screen
+
+
+def test_what_others_were_handed_is_not_taken_back_later(chamber):
+    """A record begun by the program as it was before, which took the note for the speech."""
+    held = chamber([call("Broad", note=NOTE, speech=OPENING)], cap=SPEAKS, cents_a_request=1)
+    assert not held.hold()
+    with pytest.raises(KeyboardInterrupt):
+        held.carry_on(cap=200, out=Leaves("This is the opening of Cicero"))
+    old = load(held.path)
+    assert len(old["speeches"]) == 1
+    old["speeches"][0].update(segments=[{"text": NOTE, "pins": []}], sentences=[NOTE])
+    save(old, held.path)
+    assert held.carry_on()
+    assert texts(held.record)[0] == NOTE
+
+
+def test_a_speech_refused_part_of_the_way_through_after_a_note_is_declined(chamber):
+    held = chamber([call("Broad", note="So.", refused_halfway=True)])
+    assert held.hold()
+    first = held.record["speeches"][0]
+    assert (first["state"], first["segments"]) == ("declined", [])
+    assert beside(held) == []
+
+
+@pytest.mark.parametrize("pause", [0, 0.03])
+def test_the_screen_shows_each_message_once_and_says_which_was_the_speech(chamber, pause):
+    held = chamber([call("Broad", note=NOTE, speech=OPENING)], pause=pause)
+    held.hold()
+    said = opening_on_screen(held)
+    assert said.count("I hold that a map is a promise.") == 1
+    assert "broke off" not in said
+    at = said.index("I hold that a map")
+    assert said.index(NOTE) < said.index("(Broad goes on in another message.)") < at
+    assert at < said.index(f'(Broad also wrote this, which is no part of its speech: "{NOTE}")')
+    assert held.screen.count("also wrote this") == 1, "it is said where it was written"
+
+
+def test_what_was_written_beside_a_speech_is_kept_once_when_a_sitting_is_carried_on(chamber):
+    held = chamber([call("Broad", note=NOTE, speech=OPENING)])
+    with pytest.raises(KeyboardInterrupt):
+        held.hold(Leaves("CICERO"))
+    assert held.carry_on()
+    assert beside(held) == [(1, "Broad", NOTE)]
+
+
+def test_a_record_made_before_such_words_were_kept_still_holds(chamber):
+    held = chamber([call("Broad", speech=OPENING)], [call("Cicero", after="One thing more.")])
+    with pytest.raises(KeyboardInterrupt):
+        held.hold(Leaves("CICERO"))
+    old = load(held.path)
+    del old["hosted"]["beside"]
+    save(old, held.path)
+    assert verify(load(held.path)) == []
+    assert held.carry_on()
+    assert "beside" not in held.part, "it cannot say what was not kept from the start"
 
 
 @pytest.mark.parametrize("pause", [0, 0.03])
@@ -1007,12 +1348,30 @@ def test_a_sitting_left_at_any_moment_is_carried_on_to_the_same_end(chamber, who
 def test_what_followed_a_speech_is_kept_when_it_is_carried_on(chamber, monkeypatch):
     held = chamber([call("Broad", again=True)])
     with monkeypatch.context() as patch:
-        patch.setattr(hosted._Sitting, "_keep_count", lambda sitting: 1 / 0)
+        patch.setattr(hosted._Sitting, "_keep_count", lambda *_: 1 / 0)
         with pytest.raises(ZeroDivisionError):
             held.hold()
     assert held.carry_on() is True
     told = held.screen.index("(Broad was told to wait: its speech was already made.)")
     assert told < held.screen.index("CICERO  opening")
+
+
+def test_a_call_made_before_the_speech_was_asked_for_is_followed_to_its_end_too(
+    chamber, monkeypatch
+):
+    """The log then files the call that was met with the papers under the turn before."""
+    read = hosted._Log._agent_custom_tool_use
+
+    def early(log, event):
+        read(log, event)
+        if len(log.calls) == 2:
+            log.calls[-1].turn = log.turns[0]
+
+    monkeypatch.setattr(hosted._Log, "_agent_custom_tool_use", early)
+    held = chamber(as_told, [call("Cicero", speech=NOTE, again=True, report=OPENING)])
+    assert held.hold()
+    assert texts(held.record)[1] == OPENING
+    assert beside(held) == [(2, "Cicero", NOTE)]
 
 
 def test_a_finished_sitting_carried_on_asks_for_nothing(chamber):
@@ -1100,6 +1459,7 @@ def test_a_hosted_record_says_how_it_was_held(finished):
         "asked_again",
         "told_to_wait",
         "usher_added",
+        "beside",
         "marks",
     }
 
@@ -1122,6 +1482,8 @@ def test_a_hosted_record_says_how_it_was_held(finished):
         (lambda r: r["hosted"].update(asked_again=[{"speech": 1}]), "asked again"),
         (lambda r: r["hosted"].update(told_to_wait=[7]), "told to wait"),
         (lambda r: r["hosted"].update(usher_added=[{"speech": 1}]), "usher"),
+        (lambda r: r["hosted"].update(beside=[{"speech": 1, "who": "Broad"}]), "beside"),
+        (lambda r: r["hosted"].update(beside=None), "beside"),
     ],
 )
 def test_a_hosted_part_changed_by_hand_does_not_hold(finished, change, fault):
