@@ -3693,7 +3693,8 @@ def test_the_freeze_ends_when_the_first_live_judging_begins():
 def readme_section(heading):
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     start = text.index(heading)
-    return text[start : text.index("\n## ", start + 1)]
+    end = text.find("\n## ", start + 1)
+    return text[start : None if end < 0 else end]
 
 
 def test_the_readme_puts_the_readers_own_pick_before_the_judge():

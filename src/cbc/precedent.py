@@ -334,7 +334,7 @@ def _other(side: str) -> str:
     return SIDES[1 - SIDES.index(side)]
 
 
-def _side_on_question(entry: dict[str, Any]) -> str | None:
+def side_on_question(entry: dict[str, Any]) -> str | None:
     """The side a case took on its question's first motion, whichever way round its own was."""
     if entry["holds"] is None:
         return None
@@ -362,7 +362,7 @@ def reckon(cases: list[dict[str, Any]]) -> dict[str, Any]:
     sides: dict[str, str] = {}
     for case in cases:
         name, entry = case["case"], entry_of(case)
-        question, side = entry["question"], _side_on_question(entry)
+        question, side = entry["question"], side_on_question(entry)
         old = stands.get(question)
         if side is None:
             standing[name] = {"kind": NOTHING, "case": old, "same_way": None}
@@ -970,14 +970,14 @@ def returns(cases: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if table is None:
             continue
         past = entry_of(_find(cases, table["case"]))
-        side = _side_on_question(entry)
+        side = side_on_question(entry)
         found.append(
             {
                 "case": case["case"],
                 "past": table["case"],
                 "handed": table["handed"],
                 "way": _way(past, entry["motion"], entry["turned"]),
-                "same_way": None if side is None else side == _side_on_question(past),
+                "same_way": None if side is None else side == side_on_question(past),
             }
         )
     return found

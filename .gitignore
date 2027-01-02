@@ -8,6 +8,9 @@
 .cbc-*.tmp
 .cbc-*.probe
 
+# The gallery, when `cbc gallery site` makes it here. CI makes its own.
+/site/
+
 # Python
 .venv/
 __pycache__/

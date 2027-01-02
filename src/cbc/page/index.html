@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The CBC: a debate where you can check every quote</title>
+<meta name="description" content="Three AI characters argue a question. Touch the gold words and see the exact sentence they point at. Watch recorded debates, judge them yourself, then open a blind judge’s ruling.">
+<meta name="theme-color" content="#651022">
+<link rel="canonical" href="${address}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${address}">
+<meta property="og:title" content="A debate where you can check every quote">
+<meta property="og:description" content="Three AI characters argue a question. Touch the gold words and see the exact sentence they point at.">
+<meta property="og:image" content="${address}art/share.jpg">
+<meta property="og:image:alt" content="A questioner in a blue robe, an advocate in a toga and a robot butler debate at their lecterns before a full hall.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="light.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#watch">Skip to the debates</a>
+<header><div class="in"><a class="home" href="#top">The CBC</a><nav aria-label="On this page"><a href="#watch">Watch</a><a href="#judge">The ruling</a><a href="#facts">The facts</a><a href="#all">All debates</a></nav><button id="light" type="button">Night</button></div></header>
+
+<main>
+<section id="top">
+  <div class="say">
+    <h1>A debate where you can check every quote</h1>
+    <p>Three AI characters argue a question. When one of them points at something said before, the words turn gold. Touch them and see the exact sentence.</p>
+    <div class="trade">
+      <div class="card"><small class="Omnibus">${speaker}</small><p id="said">${said}</p></div>
+      <div class="card source" id="source" hidden><small class="Cicero">${source_speaker} had said, in the ${source_place} of his ${source_round}</small><p>“${source}”</p></div>
+    </div>
+    <div class="row"><a class="btn" id="begin" href="#watch">Watch this debate</a></div>
+  </div>
+  <div class="hall" id="hall">
+    <picture><source srcset="art/opening-night.webp" media="(prefers-color-scheme: dark)" data-night><img src="art/opening-day.webp" width="1024" height="760" alt="Three debaters at their lecterns in a grand hall: Broad, an old philosopher in a blue robe, Cicero, a young Roman with a laurel wreath, and Omnibus, a robot butler with a lamp on its head. The crowd behind them is laughing."></picture>
+  </div>
+</section>
+
+<section id="watch">
+  <div class="motion"><div class="in"><h2 id="title" tabindex="-1">Opening the debate</h2><p id="meta"></p><p id="lost" role="status"></p><button class="btn quiet" id="again" type="button" hidden>Try again</button></div></div>
+  <noscript><div class="motion"><div class="in"><p>This page needs JavaScript to tell a debate. You can read every record <a href="${repository}/tree/main/sittings">on GitHub</a>.</p></div></div></noscript>
+  <div id="show">
+    <div class="stage" id="stage">
+      <picture><source srcset="art/chamber-night.webp" media="(prefers-color-scheme: dark)" data-night><img src="art/chamber-day.webp" width="1536" height="503" alt="The debating chamber, seen from the front. Broad, Cicero and Omnibus stand at three lecterns with listeners of every age on both sides, and a city of spires behind the tall windows." loading="lazy"></picture>
+    </div>
+    <div class="bar"><div class="in"><button class="btn quiet" id="back" type="button" aria-label="Back one speech" disabled>Back</button><button class="btn" id="play" type="button">Play</button><button class="btn quiet" id="next" type="button" aria-label="Next speech" disabled>Next</button><button class="btn quiet" id="listen" type="button" hidden>Listen</button><span id="where"></span></div></div>
+  </div>
+  <div class="in">
+    <div id="map"></div>
+    <div class="read">
+      <div><h3 class="who" id="who" tabindex="-1"></h3><div id="before"></div><div class="speech" id="speech"></div><div id="after"></div></div>
+      <aside class="side" id="side" aria-live="polite" aria-label="Where the words come from"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="judge" class="burgundy">
+  <div class="scene">
+    <picture><source srcset="art/judge-night.webp" media="(prefers-color-scheme: dark)" data-night><img src="art/judge-day.webp" width="1536" height="502" alt="An old judge in a blindfold writes at a desk beside a pair of scales. Three cloth screens hide the speakers, whose shadows show through, and two young ushers move the screens while five people look on." loading="lazy"></picture>
+    <div class="over"><h2 id="asked">Now you judge. Who argued best?</h2><p class="lead" id="ruled"></p><div class="pick" id="pick"></div></div>
+  </div>
+  <div class="in" id="rulings"></div>
+</section>
+
+<section id="facts">
+  <div class="scene">
+    <picture><source srcset="art/clerk-night.webp" media="(prefers-color-scheme: dark)" data-night><img src="art/clerk-day.webp" width="1536" height="503" alt="In a tall library the clerk stands on a ladder and reads a book through a magnifying glass. Omnibus holds the ladder and a stack of books, and Broad and Cicero lean over a map at a table." loading="lazy"></picture>
+    <div class="over"><h2>The clerk looks up the facts</h2><p class="lead" id="looked"></p></div>
+  </div>
+  <div class="in" id="claims"></div>
+  <p class="in" id="elsewhere">The clerk has read two debates so far: ${read_by_the_clerk}.</p>
+</section>
+
+<section id="all">
+  <div class="scene">
+    <picture><source srcset="art/records-night.webp" media="(prefers-color-scheme: dark)" data-night><img src="art/records-day.webp" width="1536" height="504" alt="Visitors walk through a long gallery of framed debates. Omnibus shows a class of schoolchildren round, a girl points from a man’s shoulders, and someone in a wheelchair sketches." loading="lazy"></picture>
+    <div class="over"><h2>Ask again. Does the house agree with itself?</h2><p class="lead">Debaters call the chamber “the house”. I brought ${questions_back} questions back to it, first in other words and then as a denial. Some debates were shown the house’s past ruling and some were not.</p></div>
+  </div>
+  <div class="in">
+    <p class="lead">This is how often the new ruling took the same side as the past ruling that stood at the time:</p>
+    <div class="big"><p><b>${unseen}</b> when not shown the past ruling</p><p><b>${handed}</b> when shown it</p></div>
+    <p class="lead">On ${questions_turned} questions that was no longer the first one, because the house had changed its side before the denials came. I see no difference between the two, and with so few debates only a large one would show. ${settled_nothing} more debates settled nothing. Open any debate to watch it. “For” and “Against” always mean the question as it was first worded.</p>
+    <div id="rows">
+${rows}
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="in">
+    <h2>What this can tell you, and what it can’t</h2>
+    <div class="cols">
+      <div><h3>“Exact” is about words</h3><p>A pointer is exact when the words kept with it stand in the record at the place it names. ${all_exact} It doesn’t mean the speaker read the words rightly, or that the argument is good. Words that are not gold have no pointer, and nothing here checks them.</p></div>
+      <div><h3>Who made the pointers</h3><p>In ${debates_by_the_api} of the debates the Claude API made them, so there “exact” checks my program and not the speaker. In the other ${debates_by_speakers} the speakers had to write their own, ${written_by_speakers} in all: the place, and the first words of the sentence.</p></div>
+      <div><h3>The judge is a model too</h3><p>It sees seat letters and no names. It rules three times: once, then again with every seat moved, and then as it did at first. A speaker’s manner can still give it away. Read the reasons and disagree.</p></div>
+      <div><h3>The clerk sat an exam</h3><p>I planted twelve claims in a debate written for it: five true, five false and two that nothing could settle. The clerk did not pass, and the fault was in my program, which missed passages the clerk had found. I mended it and wrote a second exam, and the clerk passed that one. It can still be wrong about a claim here.</p></div>
+      <div><h3>You can send a single line</h3><p>Every debate, every speech and every gold line has its own link. Open one, copy its link, and send it to a friend or a whole class.</p></div>
+      <div><h3>It asks nothing of you</h3><p>The debates are recordings, so you need no key and no account. The page sets no cookies and counts no visitors. Your pick stays with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="end">
+  <div class="scene">
+    <picture><source srcset="art/ending-night.webp" media="(prefers-color-scheme: dark)" data-night><img src="art/ending-day.webp" width="1536" height="502" alt="The debate is over. Broad, Cicero and Omnibus walk down the steps together, still talking, with the audience around them and a city of spires across the river." loading="lazy"></picture>
+    <div class="over"><h2>The next time you hear a quote, ask where it came from.</h2></div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><span>Made by Francis Obidike</span><a href="${repository}">The code and the records on GitHub</a></div></footer>
+</body>
+</html>
